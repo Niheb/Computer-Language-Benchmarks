@@ -212,18 +212,19 @@ CSS += "\n/* Alle Diagramme auf Viewport-Hoehe begrenzen (ohne Scrollen sichtbar
 
 
 def series_stats(d):
-    """Liefert stats aus dem JSON oder berechnet sie aus den Rohwerten aelterer Messreihen."""
-    st = d.get("stats")
-    if st and "timings" in st and "rss_mib" in st:
-        return st
+    """Liefert stats aus dem JSON und ergaenzt fehlende Eintraege (z. B. Blood Original) aus den Rohwerten."""
+    st = d.get("stats") or {}
     out = {"timings": {}, "rss_mib": {}}
+    for kind in ("timings", "rss_mib"):
+        for v, per in (st.get(kind) or {}).items():
+            out[kind][v] = dict(per)
     for v in d.get("versions", []):
         for b in BENCH:
             ts = d.get("timings", {}).get(v, {}).get(b) or []
             rs = d.get("rss_kb", {}).get(v, {}).get(b) or []
-            if ts:
+            if ts and b not in out["timings"].get(v, {}):
                 out["timings"].setdefault(v, {})[b] = bench_common.compute_stats(ts)
-            if rs:
+            if rs and b not in out["rss_mib"].get(v, {}):
                 out["rss_mib"].setdefault(v, {})[b] = bench_common.compute_stats([x / 1024.0 for x in rs])
     return out
 
