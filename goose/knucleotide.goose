@@ -93,8 +93,8 @@ fn main() {
         let k = idx1[q];
         out.push(nuc_char(k));
         out.push(' ');
-        let pct: f32 = 100.0 * c1[k] as f32 / total as f32;
-        format_flt(out, pct as f64, 3);
+        let pct: f32 = 100.0 * c1[k] / total;
+        format_flt(out, pct, 3);
         out.push('\n');
     }
     out.push('\n');
@@ -117,8 +117,8 @@ fn main() {
         out.push(nuc_char(k / 4));
         out.push(nuc_char(k % 4));
         out.push(' ');
-        let pct: f32 = 100.0 * c2[k] as f32 / denom2 as f32;
-        format_flt(out, pct as f64, 3);
+        let pct: f32 = 100.0 * c2[k] / denom2;
+        format_flt(out, pct, 3);
         out.push('\n');
     }
     out.push('\n');

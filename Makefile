@@ -1,5 +1,5 @@
 py ?= python3
-.PHONY: all bench build measure verify jit scaling compiler site report manifest test
+.PHONY: all bench build measure verify jit scaling compiler goose-compare site report manifest test check
 
 all: bench
 bench: build measure verify jit scaling compiler manifest report site test
@@ -22,5 +22,10 @@ report:
 	$(py) bench_pipeline.py --report
 manifest:
 	$(py) bench_pipeline.py --manifest
+goose-compare:
+	$(py) bench_pipeline.py --goose-compiler
 test:
 	$(py) -m unittest discover -s tests -v
+check:
+	$(py) -m unittest discover -s tests -v
+	$(py) verify_all.py

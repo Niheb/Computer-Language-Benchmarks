@@ -1,9 +1,9 @@
 [options="header",cols="2,3"]
 |===
 | Feld | Wert
-| Git-Commit | `1f53fb4f80d3153029302e890c0cf81a3f169acb` 
-| Erzeugt | 2026-12-28T05:33:24+01:00 
-| CPU | AMD Ryzen 5 5500 (12 Threads, Governor powersave, Boost 1, 60.75 °C) 
+| Git-Commit | `5cd545e09af425e5c77f4a8eef19bdeb0837ce3a` 
+| Erzeugt | 2026-12-28T05:55:06+01:00 
+| CPU | AMD Ryzen 5 5500 (12 Threads, Governor powersave, Boost 1, 59.75 °C) 
 | Kernel | 7.4.0-6-cachyos 
 |===
 
@@ -65,13 +65,15 @@ Rohdaten-Snapshots (SHA-256):
 | `bench_results_opt1.json` | 8249 | `b3c18d24400a397bf75663ff948146241ffb1bf104082abfaf6f995b3b198a88` 
 | `bench_results_opt2.json` | 8242 | `ec71b979591507206c19bb30c2cd84f3cc4cef82277099631de45200e21dc868` 
 | `bench_results_python_js.json` | 62305 | `bf9f1faab61b125e0572e97070d452c6c27fb48f1e2de00fe3db51b9163c450f` 
-| `bench_results_python_js_opt.json` | 267546 | `52604580b6dd480018f953a6e6cfb3fb257f3ec2504e3dc946f67307591d63b9` 
+| `bench_results_python_js_opt.json` | 266827 | `c0321649dbacd4235b82303f4e5aea422b0c01bcb4e40ce6e84bc4a0813b705d` 
 | `bench_results_rustopt.json` | 11714 | `023897f03faf7f4f825e4cb4467f42653caaa74d6ae47254eb9efbdec085c85d` 
-| `scaling_results.json` | 214979 | `56ade4ee3e034aaa8ebbc4365603e5ddf2e313ffabbcb7ae0c4670ebe5491660` 
+| `scaling_results.json` | 87086 | `7fc12bbaceae743663fef2d932710ebbeb135c89812344ac3ddfa8b9ab9553f2` 
 | `compiler_comparison.json` | 55303 | `a25e882fe42a7b044cee5ae23fec01511ce5bcdae9ac7d8e8b7251fd1d1d824d` 
+| `goose_compiler_comparison.json` | 38239 | `5d5f62d9ca66d6dd3edc70b9d4671e3d2c7a0552b65db3643fabfb6918118356` 
+| `goose_significance.json` | 2976 | `5da05331b3cf1f5c61556b9fc5f7dfc755adf4c7c5f85c032d4aa66f028dd245` 
 | `optimization_matrix.json` | 5185 | `146fd789a28ce55bd68e694761dd1996af69485a3ee4d465f7744592e48388b4` 
-| `code_lines.json` | 14857 | `dab93e0e7dd5e91179fee5c63e4b56672418c76db591685b5e9a06a0033e0e91` 
-| `output_verification.json` | 30026 | `ee0f0065e498275aae781d184a5b3cd9619a6c73819825b283dceee1d24a3917` 
+| `code_lines.json` | 14856 | `0507154e96d738e67295a150b0e2661963cc96df2838e6f3cfcd57228336c5f8` 
+| `output_verification.json` | 30027 | `b0e81b383ecd55ee261298cf1d0e0deb743935271744c11e2d89573a58175b60` 
 | `jit_verification.json` | 2123 | `1c83334b6abb9269eb6fe32a0b003fe650c21af698c63170c455b55432619bb9` 
 | `rss_tree_verification.json` | 6599 | `1365a5e4678975e1826bd98767f34c643af59e5d138f7362d7e6584ec0d4408e` 
 |===

@@ -1,0 +1,3 @@
+c_sources = ["pidigits_empty.c"];
+c_headers = ["pidigits_gmp.h"];
+c_libs = ["gmp"];

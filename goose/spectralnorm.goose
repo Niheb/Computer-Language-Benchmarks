@@ -4,7 +4,7 @@ import os;
 
 fn eval_a(i: i64, j: i64) -> f64 {
     let n = i + j;
-    return 1.0 / ((n * (n + 1) / 2 + i + 1) as f64);
+    return 1.0 / (n * (n + 1) / 2 + i + 1);
 }
 
 fn eval_a_times_u(n: i64, u: const f64[:], au: f64[:]) {

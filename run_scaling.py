@@ -10,8 +10,9 @@ from pathlib import Path
 import bench_common
 
 ROOT = Path(__file__).resolve().parent
-VERSIONS = ["c", "c_opt", "rust", "rust_opt", "blood", "go", "go_opt", "cpp", "cpp_opt",
-            "csharp", "csharp_opt", "python_jit", "python_opt", "javascript", "javascript_opt"]
+VERSIONS = ["c", "c_opt", "rust", "rust_opt", "blood", "goose", "goose_opt", "go", "go_opt",
+            "cpp", "cpp_opt", "csharp", "csharp_opt", "python_jit", "python_opt",
+            "javascript", "javascript_opt"]
 SCALING = {
     "binarytrees": ([14, 16, 18], lambda n: [str(n)], None),
     "fannkuchredux": ([9, 10, 11], lambda n: [str(n)], None),
@@ -32,17 +33,27 @@ def main():
     ap.add_argument("--warmup", type=int, default=1)
     ap.add_argument("--out", default="scaling_results.json")
     ap.add_argument("--only", nargs="*")
+    ap.add_argument("--variants", nargs="*")
     ap.add_argument("--no-perf", action="store_true")
     args = ap.parse_args()
     benches = args.only or list(SCALING)
     out_path = ROOT / args.out
-    results = {
-        "runs": args.runs,
-        "warmup": args.warmup,
-        "variants": VERSIONS,
-        "benchmarks": {},
-        "environment": bench_common.collect_environment(),
-    }
+    selected = args.variants or VERSIONS
+    if args.variants and out_path.exists():
+        results = json.loads(out_path.read_text())
+        for v in selected:
+            if v not in results["variants"]:
+                results["variants"].append(v)
+        results["runs"] = max(results.get("runs", 0), args.runs)
+        results["environment"] = bench_common.collect_environment()
+    else:
+        results = {
+            "runs": args.runs,
+            "warmup": args.warmup,
+            "variants": selected,
+            "benchmarks": {},
+            "environment": bench_common.collect_environment(),
+        }
     # Inputdateien pruefen
     for b in benches:
         for n in SCALING[b][0]:
@@ -55,14 +66,17 @@ def main():
         for n in sizes:
             argv = argf(n)
             stdin_file = stdinf(n) if stdinf else None
-            bench["points"].append({
+            point = {
                 "size": n, "args": argv, "stdin": stdin_file,
-                "timings": {v: [] for v in VERSIONS},
-                "rss_kb": {v: [] for v in VERSIONS},
-                "cpu_user_s": {v: [] for v in VERSIONS},
-                "cpu_sys_s": {v: [] for v in VERSIONS},
+                "timings": {}, "rss_kb": {}, "cpu_user_s": {}, "cpu_sys_s": {},
                 "instructions": {},
-            })
+            }
+            for v in (args.variants and results.get("variants") or VERSIONS):
+                point["timings"][v] = []
+                point["rss_kb"][v] = []
+                point["cpu_user_s"][v] = []
+                point["cpu_sys_s"][v] = []
+            bench["points"].append(point)
         results["benchmarks"][b] = bench
     out_path.write_text(json.dumps(results, indent=2))
     for b in benches:
@@ -70,14 +84,16 @@ def main():
         print(f"== Skalierung {b}: Groessen {bench['sizes']}", flush=True)
         # Aufwaermlaeufe
         for _ in range(args.warmup):
-            for v in VERSIONS:
+            for v in selected:
                 for pt in bench["points"]:
                     bench_common.run_once_metrics(v, b, pt["args"], pt["stdin"])
         for run in range(args.runs):
-            # Variantenreihenfolge rotieren
-            order = VERSIONS[run % len(VERSIONS):] + VERSIONS[:run % len(VERSIONS)]
+            order = selected[run % len(selected):] + selected[:run % len(selected)]
             for v in order:
                 for pi, pt in enumerate(bench["points"]):
+                    if v not in pt["timings"]:
+                        pt["timings"][v] = []; pt["rss_kb"][v] = []
+                        pt["cpu_user_s"][v] = []; pt["cpu_sys_s"][v] = []
                     m = bench_common.run_once_metrics(v, b, pt["args"], pt["stdin"])
                     pt["timings"][v].append(m["seconds"])
                     pt["rss_kb"][v].append(m["rss_kb"])
@@ -90,7 +106,7 @@ def main():
         # Instruktionen einmalig an der kleinsten Groesse (perf stat)
         if not args.no_perf:
             pt = bench["points"][0]
-            for v in VERSIONS:
+            for v in selected:
                 ins = bench_common.measure_instructions(v, b, pt["args"], pt["stdin"])
                 if ins is not None:
                     pt["instructions"][v] = ins

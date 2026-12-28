@@ -284,15 +284,15 @@
       }
     },
     "goose_opt": {
-      "total": 1119,
+      "total": 1027,
       "benchmarks": {
         "binarytrees": 96,
         "fannkuchredux": 135,
         "fasta": 90,
         "knucleotide": 128,
-        "mandelbrot": 81,
+        "mandelbrot": 88,
         "nbody": 123,
-        "pidigits": 145,
+        "pidigits": 46,
         "regexredux": 143,
         "revcomp": 71,
         "spectralnorm": 107

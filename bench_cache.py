@@ -44,7 +44,8 @@ def _files_for(variant, bench):
     if variant == "goose":
         return [f"goose/{bench}.goose", "build_goose.sh"]
     if variant == "goose_opt":
-        return [f"goose_opt/{bench}.goose", "goose_opt/goose_cc.sh", "build_goose_opt.sh"]
+        return [f"goose_opt/{bench}.goose", "goose_opt/goose_cc.sh", "build_goose_opt.sh",
+                f"goose_opt/{bench}.build", f"goose_opt/{bench}_*.c", f"goose_opt/{bench}_*.h"]
     if variant == "go":
         return [f"go/{bench}-*.go", "go/go.mod", "go/go.sum", "build_go.sh"]
     if variant == "go_opt":

@@ -566,7 +566,7 @@
     if (!sc) { host.textContent = "Keine Skalierungsdaten vorhanden"; return; }
     const benches = S.benchmarks;
     const vs = sc.variants;
-    const defaults = ["c_opt", "rust_opt", "blood", "csharp_opt", "python_jit", "python_opt", "javascript_opt"];
+    const defaults = ["c_opt", "rust_opt", "blood", "goose", "goose_opt", "csharp_opt", "python_jit", "python_opt", "javascript_opt"];
     if (!host._active) host._active = new Set(defaults.filter(v => vs.indexOf(v) >= 0));
     const active = host._active;
     const isTime = metric !== "rss";

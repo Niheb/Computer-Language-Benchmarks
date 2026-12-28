@@ -7,7 +7,7 @@ struct Result { start: i64, vals: f64[] }
 
 fn eval_a(i: i64, j: i64) -> f64 {
     let n = i + j;
-    return 1.0 / ((n * (n + 1) / 2 + i + 1) as f64);
+    return 1.0 / (n * (n + 1) / 2 + i + 1);
 }
 
 fn compute_rows(start: i64, end: i64, transpose: bool, u: const f64[:]) -> f64[>..] {

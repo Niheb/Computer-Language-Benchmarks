@@ -159,7 +159,10 @@ variant. An unchanged run finishes without executing any benchmark.
 - `compare_results.py old.json new.json [--metric timings|rss_mib|both] [--threshold 5] [--fail-on-regression]` – compares two result files per variant/benchmark using bootstrap 95 % CIs for the mean difference and flags regressions/improvements outside the CI. `bench_common.compute_stats` additionally stores `bootstrap_ci95_low/high`.
 - `optimization_matrix.py` – classifies every benchmark × variant cell as Original, general optimization, benchmark-specific (`fasta`, `knucleotide`) or fallback and writes `optimization_matrix.json` plus `optimization_matrix_table.adoc`. The website uses it for badges, fallback shading and filtering.
 - `write_manifest.py` – writes `measurement_manifest.json` and `manifest_table.adoc` with git commit, environment, tool/library versions, SHA-256 of raw data snapshots and a note that exact toolchain versions of historical series 01–13 were not archived separately.
-- `bench_pipeline.py` and `Makefile` – one-command flow: `make bench` (or `python3 bench_pipeline.py --all`) runs build, measurement, output verification, JIT check, scaling, compiler comparison, report, website, manifest and unit tests; single stages are available via `make build|measure|verify|jit|scaling|compiler|site|report|manifest|test`.
+- `bench_pipeline.py` and `Makefile` – one-command flow: `make bench` (or `python3 bench_pipeline.py --all`) runs build, measurement, output verification, JIT check, scaling, compiler comparison, Goose compiler comparison, report, website, manifest and unit tests; single stages are available via `make build|measure|verify|jit|scaling|compiler|goose-compare|site|report|manifest|test|check`.
+- `significance.py` – bootstrap 95 % CIs for the goose → goose_opt speedup per benchmark (`goose_significance.json`, `goose_significance_table.adoc`).
+- `run_goose_compiler_comparison.py` / `plot_goose.py` / `build_goose_opt_gcc.sh` – split source-code gains (GCC build of `goose_opt`) from compiler effects (GCC vs Clang) in `goose_compiler_comparison.json` / `goose_compiler_table.adoc` / `goose_compiler_comparison.svg`.
+- `verify_all.py` and `make check` – consistency gate: unit tests, output verification, manifest hashes, optimization matrix, required plots and Website/Report files.
 - `tests/` – unit tests for `bench_common` and `compare_results` (`python3 -m unittest discover -s tests`).
 
 `bench_common` additionally records CPU user/sys time from `bench_runner` (getrusage), environment data including CPU temperature, MHz, boost, affinity and per-runtime startup overhead, extends tests faster than 50 ms automatically to 15 runs, offers `measure_instructions()` via `perf stat` and detects cgroup-v2 `memory.peak` (not delegated in this environment, so PSS polling remains the fallback). `BENCH_CPU_AFFINITY` can pin runs via `taskset`.
@@ -175,7 +178,7 @@ variant. An unchanged run finishes without executing any benchmark.
 - `python_support/check_jit.py` – verifies that Python was started with `PYTHON_JIT=1` and that JIT code pages are created (CPython is built with `--enable-experimental-jit=yes-off`)
 - `python_support/verify_jit_benchmarks.py` – checks per optimized Python benchmark whether a JIT code page appears during execution; results in `jit_verification.json` (all benchmarks with full benchmark arguments; 9/10 programs yes, `knucleotide` no)
 - `python_support/measure_tree_rss.py` – measures aggregate PSS over the process tree for Python multiprocessing benchmarks (`--runs 5`, five runs per test); results in `rss_tree_verification.json` and are used for the RSS values of those tests
-- `benchmark_results.adoc` / `benchmark_results.html` – report (currently Rev. 16.2) including the code-line heatmap/table and notes on RSS/PSS measurement, measurement spread, JIT verification and benchmark-specific optimizations
+- `benchmark_results.adoc` / `benchmark_results.html` – report (currently Rev. 16.3) including the code-line heatmap/table and notes on RSS/PSS measurement, measurement spread, JIT verification and benchmark-specific optimizations
 
 ## Repositories and recovered sources
 

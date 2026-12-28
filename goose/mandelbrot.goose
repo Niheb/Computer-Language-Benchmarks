@@ -17,12 +17,12 @@ fn main() {
     var buf: u8[>..] = [];
     var rows_in_buf: i64 = 0;
     for y in w {
-        let ci = scale * y as f64 - 1.0;
+        let ci = scale * y - 1.0;
         var x: i64 = 0;
         while x < w {
             var byte_val: u8 = 0;
             for k in 8 {
-                let cr = scale * (x + k) as f64 - 1.5;
+                let cr = scale * (x + k) - 1.5;
                 var zr = cr;
                 var zi = ci;
                 var inside = true;

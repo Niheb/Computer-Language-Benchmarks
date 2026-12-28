@@ -32,6 +32,29 @@ def _affinity_prefix():
     return ["taskset", "-c", aff] if aff else []
 
 
+def probe_system():
+    out = {"temp_c": None, "cpu_mhz": None, "loadavg1": None}
+    try:
+        for hw in sorted(Path("/sys/class/hwmon").glob("hwmon*")):
+            if (hw / "name").read_text().strip() == "k10temp":
+                out["temp_c"] = int((hw / "temp1_input").read_text().strip()) / 1000.0
+                break
+    except Exception:
+        pass
+    try:
+        for line in Path("/proc/cpuinfo").read_text().splitlines():
+            if line.startswith("cpu MHz"):
+                out["cpu_mhz"] = float(line.split(":", 1)[1].strip())
+                break
+    except Exception:
+        pass
+    try:
+        out["loadavg1"] = os.getloadavg()[0]
+    except Exception:
+        pass
+    return out
+
+
 def run_once_metrics(version, name, args, stdin_file, out_file=None):
     exe = ROOT / "build" / version / name
     cmd = _affinity_prefix() + [str(RUNNER), str(exe)] + list(args)
@@ -59,6 +82,7 @@ def run_once_metrics(version, name, args, stdin_file, out_file=None):
     if len(parts) >= 5:
         out["user_s"] = float(parts[3])
         out["sys_s"] = float(parts[4])
+    out.update(probe_system())
     return out
 
 
@@ -237,6 +261,8 @@ def run_suite(VERSIONS, BENCHMARKS, argv, default_out="bench_results_final.json"
         "rss_kb": {v: {b[0]: [] for b in BENCHMARKS} for v in VERSIONS},
         "cpu_user_s": {v: {b[0]: [] for b in BENCHMARKS} for v in VERSIONS},
         "cpu_sys_s": {v: {b[0]: [] for b in BENCHMARKS} for v in VERSIONS},
+        "run_temp_c": {v: {b[0]: [] for b in BENCHMARKS} for v in VERSIONS},
+        "run_loadavg1": {v: {b[0]: [] for b in BENCHMARKS} for v in VERSIONS},
         "fingerprints": fingerprints,
         "status": {v: {} for v in VERSIONS},
         "meta": {},
@@ -346,6 +372,8 @@ def run_suite(VERSIONS, BENCHMARKS, argv, default_out="bench_results_final.json"
                 if m.get("user_s") is not None:
                     results["cpu_user_s"][version][name].append(m["user_s"])
                     results["cpu_sys_s"][version][name].append(m["sys_s"])
+                results["run_temp_c"][version][name].append(m.get("temp_c"))
+                results["run_loadavg1"][version][name].append(m.get("loadavg1"))
                 if len(results["timings"][version][name]) == RUNS:
                     results["status"][version][name] = "measured"
                 save()

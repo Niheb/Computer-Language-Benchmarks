@@ -18,16 +18,23 @@ fn render_band(w: i64, band: i64, band_rows: i64) -> u8[>..] {
             var byte_val: u8 = 0;
             for k in 8 {
                 let cr = scale * (x + k) - 1.5;
-                var zr = cr;
-                var zi = ci;
                 var inside = true;
-                for it in 50 {
-                    let r2 = zr * zr;
-                    let i2 = zi * zi;
-                    if r2 + i2 > 4.0 { inside = false; break; }
-                    let ri = zr * zi;
-                    zr = r2 - i2 + cr;
-                    zi = ri + ri + ci;
+                let dx = cr - 0.25;
+                let q = dx * dx + ci * ci;
+                let in_cardioid = q * (q + dx) <= 0.25 * ci * ci;
+                let ex = cr + 1.0;
+                let in_bulb = ex * ex + ci * ci <= 0.0625;
+                if !in_cardioid && !in_bulb {
+                    var zr = cr;
+                    var zi = ci;
+                    for it in 50 {
+                        let r2 = zr * zr;
+                        let i2 = zi * zi;
+                        if r2 + i2 > 4.0 { inside = false; break; }
+                        let ri = zr * zi;
+                        zr = r2 - i2 + cr;
+                        zi = ri + ri + ci;
+                    }
                 }
                 byte_val = byte_val << 1;
                 if inside { byte_val |= 1; }

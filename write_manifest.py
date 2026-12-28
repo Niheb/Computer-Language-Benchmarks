@@ -51,6 +51,7 @@ def main():
             libs[name] = None
     files = []
     for pattern in ("bench_results*.json", "scaling_results.json", "compiler_comparison.json",
+                    "goose_compiler_comparison.json", "goose_significance.json",
                     "optimization_matrix.json", "code_lines.json", "output_verification.json",
                     "jit_verification.json", "rss_tree_verification.json"):
         for p in sorted(ROOT.glob(pattern)):

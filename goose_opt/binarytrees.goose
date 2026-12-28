@@ -58,7 +58,7 @@ fn main() {
     format(out, "stretch tree of depth ", maximum + 1, "\t check: ", stretch, "\n");
     let long_check = sum_trees(maximum, 1);
 
-    let nworkers = max(1, hardware_threads());
+    let nworkers = max(1, min(hardware_threads(), 6));
     var depths: i64 = 0;
     var d = minimum;
     while d <= maximum { depths++; d += 2; }

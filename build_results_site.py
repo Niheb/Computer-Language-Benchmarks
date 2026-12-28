@@ -124,6 +124,8 @@ SCALING = _load_json("scaling_results.json")
 COMPILER = _load_json("compiler_comparison.json")
 MANIFEST = _load_json("measurement_manifest.json")
 MATRIX = _load_json("optimization_matrix.json", {})
+GOOSE_COMPILER = _load_json("goose_compiler_comparison.json")
+GOOSE_SIG = _load_json("goose_significance.json")
 
 BASELINE = json.loads((ROOT / "bench_results_baseline.json").read_text())
 BLOOD_ORIG = {
@@ -726,7 +728,8 @@ Die untere Zeile zeigt die Summe je Variante (inkl. Blood).</figcaption></figure
 
 
 SCALING_SHOW = [("c_opt", "C opt"), ("cpp_opt", "C++ opt"), ("rust_opt", "Rust opt"),
-                ("blood", "Blood opt"), ("csharp_opt", "C# opt"), ("python_jit", "Python JIT"),
+                ("blood", "Blood opt"), ("goose", "Goose"), ("goose_opt", "Goose opt"),
+                ("csharp_opt", "C# opt"), ("python_jit", "Python JIT"),
                 ("python_opt", "Python opt"), ("javascript_opt", "JS opt")]
 
 
@@ -867,6 +870,48 @@ Ein-Kommando-Ablauf: <code>make bench</code> bzw. <code>python3 bench_pipeline.p
 </section>'''
 
 
+
+
+def goose_compare_html():
+    if not GOOSE_SIG and not GOOSE_COMPILER:
+        return ""
+    parts = ['<section id="goose-vergleich"><h2>Goose: Original vs. optimiert</h2>']
+    parts.append('<p>Vergleich der unoptimierten Goose-Fassung mit der optimierten Fassung sowie Trennung von '
+                 'Quellcode- und Compiler-Effekt (GCC vs. Clang). Optimierungen werden nur behalten, wenn sie '
+                 'reproduzierbar schneller sind (mindestens 5 % Mittelwertverbesserung und keine Verschlechterung); '
+                 'sonst bleibt die Originalquelle bzw. ein Fallback.</p>')
+    if GOOSE_SIG:
+        rows = []
+        for r in GOOSE_SIG.get("rows", []):
+            ci = f"{r['ci95_low']:.2f}×–{r['ci95_high']:.2f}×" if r.get("ci95_low") is not None else "–"
+            sig = "ja" if r.get("significant") else "nein"
+            rows.append(f'<tr><td>{E(r["benchmark"])}</td><td class="num">{r["old_mean_s"]:.4f}</td>'
+                        f'<td class="num">{r["new_mean_s"]:.4f}</td><td class="num">{r["speedup"]:.2f}×</td>'
+                        f'<td class="num">{ci}</td><td>{sig}</td></tr>')
+        parts.append('<h3>Speedup mit Bootstrap-95-%-CI</h3><div class="table-wrap"><table class="sortable"><thead><tr>'
+                     '<th>Benchmark</th><th class="num">Goose [s]</th><th class="num">Goose optimiert [s]</th>'
+                     '<th class="num">Speedup</th><th class="num">95-%-CI</th><th>Signifikant</th></tr></thead>'
+                     f'<tbody>{"".join(rows)}</tbody></table></div>')
+    if GOOSE_COMPILER:
+        rows = []
+        for b in BENCH:
+            g = GOOSE_COMPILER["means"]["timings"]["goose"][b]
+            gg = GOOSE_COMPILER["means"]["timings"]["goose_opt_gcc"][b]
+            gc = GOOSE_COMPILER["means"]["timings"]["goose_opt"][b]
+            rows.append(f'<tr><td>{E(b)}</td><td class="num">{g:.4f}</td><td class="num">{gg:.4f}</td>'
+                        f'<td class="num">{gc:.4f}</td><td class="num">{g/gg:.2f}×</td><td class="num">{gg/gc:.2f}×</td></tr>')
+        img = ('<figure class="chart"><img src="assets/goose_compiler_comparison.svg" alt="Goose Quellcode- vs. Compilervergleich" '
+               'style="width:100%;height:auto"></figure>' if (OUT / "assets" / "goose_compiler_comparison.svg").exists() else "")
+        parts.append('<h3>Quellcode- vs. Compileroptimierung</h3>' + img +
+                     '<div class="table-wrap"><table class="sortable"><thead><tr><th>Benchmark</th>'
+                     '<th class="num">Goose (GCC) [s]</th><th class="num">Goose opt (GCC) [s]</th>'
+                     '<th class="num">Goose opt (Clang) [s]</th><th class="num">Quelle GCC/Goose</th>'
+                     '<th class="num">Compiler Clang/GCC</th></tr></thead><tbody>' + "".join(rows) + '</tbody></table></div>')
+    parts.append('<p class="muted small">Rohdaten: <a href="assets/data/goose_significance.json"><code>goose_significance.json</code></a>, '
+                 '<a href="assets/data/goose_compiler_comparison.json"><code>goose_compiler_comparison.json</code></a>.</p></section>')
+    return "".join(parts)
+
+
 def build_index(series):
     last = series[-1]
     last_num = last["num"]
@@ -967,6 +1012,7 @@ Jede Messreihen-Seite zeigt ihre eigenen, im Ergebnis-JSON gespeicherten Codezei
 </section>
 {scaling_html()}
 {compiler_html()}
+{goose_compare_html()}
 {matrix_html()}
 
 <section id="entwicklung">
@@ -1154,13 +1200,14 @@ def main():
     # Rohdaten-Kopien
     for f in sorted(ROOT.glob("bench_results*.json")):
         shutil.copy2(f, DATA / f.name)
-    for name in ("scaling_results.json", "compiler_comparison.json", "measurement_manifest.json",
+    for name in ("scaling_results.json", "compiler_comparison.json", "goose_compiler_comparison.json",
+                 "goose_significance.json", "measurement_manifest.json",
                  "optimization_matrix.json", "code_lines.json", "jit_verification.json",
                  "output_verification.json", "rss_tree_verification.json"):
         f = ROOT / name
         if f.exists():
             shutil.copy2(f, DATA / f.name)
-    for svg in ("compiler_comparison.svg", "scaling.svg"):
+    for svg in ("compiler_comparison.svg", "scaling.svg", "goose_compiler_comparison.svg"):
         f = ROOT / svg
         if f.exists():
             shutil.copy2(f, OUT / "assets" / svg)

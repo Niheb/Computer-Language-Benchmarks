@@ -54,6 +54,8 @@ def main():
     ap.add_argument("--jit", action="store_true")
     ap.add_argument("--scaling", action="store_true")
     ap.add_argument("--compiler", action="store_true")
+    ap.add_argument("--goose-compiler", action="store_true")
+    ap.add_argument("--check", action="store_true")
     ap.add_argument("--site", action="store_true")
     ap.add_argument("--report", action="store_true")
     ap.add_argument("--manifest", action="store_true")
@@ -61,9 +63,9 @@ def main():
     a = ap.parse_args()
     if a.all:
         a.build = a.measure = a.verify = a.jit = a.scaling = a.compiler = True
-        a.site = a.report = a.manifest = True
+        a.goose_compiler = a.site = a.report = a.manifest = a.check = True
     if not any([a.build, a.measure, a.verify, a.jit, a.scaling, a.compiler,
-                a.site, a.report, a.manifest]):
+                a.goose_compiler, a.site, a.report, a.manifest, a.check]):
         ap.print_help()
         return
     py = sys.executable
@@ -81,10 +83,18 @@ def main():
     if a.compiler:
         run([py, "run_compiler_comparison.py"])
         run([py, "plot_compiler.py"])
+    if a.goose_compiler:
+        run(["sh", "build_goose_opt_gcc.sh"])
+        run([py, "run_goose_compiler_comparison.py"])
+        run([py, "plot_goose.py"])
+        run([py, "significance.py"])
     if a.manifest:
         run([py, "write_manifest.py"])
     if a.site:
         run([py, "build_results_site.py"])
+    if a.check:
+        run([py, "-m", "unittest", "discover", "-s", "tests", "-v"])
+        run([py, "verify_all.py"])
     if a.report:
         run([py, "plot_boxplot.py"])
         run([py, "plot_code_lines.py"])
