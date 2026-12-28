@@ -1,9 +1,9 @@
 [options="header",cols="2,3"]
 |===
 | Feld | Wert
-| Git-Commit | `74861c6b3f0c9b8cb278cdefb9958ca636a70e60` 
-| Erzeugt | 2026-12-28T05:18:28+01:00 
-| CPU | AMD Ryzen 5 5500 (12 Threads, Governor powersave, Boost 1, 49.375 °C) 
+| Git-Commit | `1f53fb4f80d3153029302e890c0cf81a3f169acb` 
+| Erzeugt | 2026-12-28T05:33:24+01:00 
+| CPU | AMD Ryzen 5 5500 (12 Threads, Governor powersave, Boost 1, 60.75 °C) 
 | Kernel | 7.4.0-6-cachyos 
 |===
 
@@ -12,18 +12,22 @@
 | Werkzeug/Variante | Version
 | c | `gcc (GCC) 16.2.1 20261122` 
 | c_opt | `gcc (GCC) 16.2.1 20261122` 
-| rust | `rustc 1.101.0 (4fe83d837 2026-12-22) (Arch Linux rust 1:1.101.0-1) | cargo 1.101.0 (6b5fa4792 2026-12-16) (Arch Linux rust 1:1.101.0-1)` 
-| rust_opt | `rustc 1.101.0 (4fe83d837 2026-12-22) (Arch Linux rust 1:1.101.0-1) | cargo 1.101.0 (6b5fa4792 2026-12-16) (Arch Linux rust 1:1.101.0-1)` 
+| rust | `rustc 1.101.0 (4fe83d837 2026-12-22) (Arch Linux rust 1:1.101.0-1) \| cargo 1.101.0 (6b5fa4792 2026-12-16) (Arch Linux rust 1:1.101.0-1)` 
+| rust_opt | `rustc 1.101.0 (4fe83d837 2026-12-22) (Arch Linux rust 1:1.101.0-1) \| cargo 1.101.0 (6b5fa4792 2026-12-16) (Arch Linux rust 1:1.101.0-1)` 
 | blood | `blood 0.0.25 (store vintage #e480e909)` 
 | goose | `goose v2026.6 (runtime 7dae532b125a)` 
+| goose_opt | `goose v2026.6 (runtime 7dae532b125a) \| clang version 23.1.7
+Target: x86_64-pc-linux-gnu
+Thread model: posix
+InstalledDir: /usr/bin -O3 -march=native` 
 | go | `go version go1.27.5-X:nodwarf5 linux/amd64` 
 | go_opt | `go version go1.27.5-X:nodwarf5 linux/amd64` 
 | cpp | `g++ (GCC) 16.2.1 20261122` 
 | cpp_opt | `g++ (GCC) 16.2.1 20261122` 
 | csharp | `dotnet 10.0.404` 
 | csharp_opt | `dotnet 10.0.404` 
-| python_jit | `python3.14 3.14.7 (main, Aug  7 2026, 02:26:00) [Clang 22.1.3 ] | jit_available=True` 
-| python_opt | `python3.14 3.14.7 (main, Aug  7 2026, 02:26:00) [Clang 22.1.3 ] | jit_available=True` 
+| python_jit | `python3.14 3.14.7 (main, Aug  7 2026, 02:26:00) [Clang 22.1.3 ] \| jit_available=True` 
+| python_opt | `python3.14 3.14.7 (main, Aug  7 2026, 02:26:00) [Clang 22.1.3 ] \| jit_available=True` 
 | javascript | `node v26.15.0` 
 | javascript_opt | `node v26.15.0` 
 | clang | `clang version 23.1.7` 
@@ -61,13 +65,13 @@ Rohdaten-Snapshots (SHA-256):
 | `bench_results_opt1.json` | 8249 | `b3c18d24400a397bf75663ff948146241ffb1bf104082abfaf6f995b3b198a88` 
 | `bench_results_opt2.json` | 8242 | `ec71b979591507206c19bb30c2cd84f3cc4cef82277099631de45200e21dc868` 
 | `bench_results_python_js.json` | 62305 | `bf9f1faab61b125e0572e97070d452c6c27fb48f1e2de00fe3db51b9163c450f` 
-| `bench_results_python_js_opt.json` | 251550 | `3f541a3ebb5553db901e9ae231d5034a1988950c7204e76c16ef8c60ac0a94cd` 
+| `bench_results_python_js_opt.json` | 267546 | `52604580b6dd480018f953a6e6cfb3fb257f3ec2504e3dc946f67307591d63b9` 
 | `bench_results_rustopt.json` | 11714 | `023897f03faf7f4f825e4cb4467f42653caaa74d6ae47254eb9efbdec085c85d` 
 | `scaling_results.json` | 214979 | `56ade4ee3e034aaa8ebbc4365603e5ddf2e313ffabbcb7ae0c4670ebe5491660` 
 | `compiler_comparison.json` | 55303 | `a25e882fe42a7b044cee5ae23fec01511ce5bcdae9ac7d8e8b7251fd1d1d824d` 
-| `optimization_matrix.json` | 4882 | `fbdeb20e139e07f1b0e4b2a88b70a7c127f34519e68bb4893a31c175c3287ff3` 
-| `code_lines.json` | 13994 | `23aad3f4d65684283db588ecb1e5319abcc8b9cd7a3427410e27916e4cbfb673` 
-| `output_verification.json` | 28252 | `d1f9fb6875542b38f8550547846ea3903604a9212e8c5ffeff538522dcca327c` 
+| `optimization_matrix.json` | 5185 | `146fd789a28ce55bd68e694761dd1996af69485a3ee4d465f7744592e48388b4` 
+| `code_lines.json` | 14857 | `dab93e0e7dd5e91179fee5c63e4b56672418c76db591685b5e9a06a0033e0e91` 
+| `output_verification.json` | 30026 | `ee0f0065e498275aae781d184a5b3cd9619a6c73819825b283dceee1d24a3917` 
 | `jit_verification.json` | 2123 | `1c83334b6abb9269eb6fe32a0b003fe650c21af698c63170c455b55432619bb9` 
 | `rss_tree_verification.json` | 6599 | `1365a5e4678975e1826bd98767f34c643af59e5d138f7362d7e6584ec0d4408e` 
 |===

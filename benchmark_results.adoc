@@ -1,6 +1,6 @@
 = Benchmark-Vergleich: C, C++, Rust, Go, Blood, C#, Python und JavaScript
 :date: 2026-12-28
-:revnumber: 16.1
+:revnumber: 16.2
 :data-uri:
 :toc:
 :toc-title: Inhalt
@@ -33,7 +33,7 @@ Zuletzt wurden die C#-Programme (Native AOT) mitgemessen.
 Danach wurden auch die C#-Programme optimiert.
 Zuletzt wurden die schnellsten Python-3- und JavaScript-Programme (Node.js) des Benchmarks Game mitgemessen;
 Python läuft mit aktiviertem experimentellem JIT. Danach wurden auch die Python- und JavaScript-Programme optimiert.
-Der aktuelle Stand steht im <<gesamt15,Gesamtstand mit allen 16 Varianten>>.
+Der aktuelle Stand steht im <<gesamt15,Gesamtstand mit allen 17 Varianten>>.
 
 == Messumgebung
 
@@ -121,7 +121,7 @@ Der aktuelle Stand steht im <<gesamt15,Gesamtstand mit allen 16 Varianten>>.
 | rustc | 1.101.0 (4fe83d837, 2026-12-22), LLVM 23.1.7 | alle Rust-Programme
 | Cargo | 1.101.0 (6b5fa4792, 2026-12-16) | Bau der Rust-Programme
 | Blood | 0.0.25 (Store-Vintage `#e480e909`) | alle Blood-Programme
-| Goose | v2026.6 (runtime 7dae532b125a) | alle Goose-Programme (`goose/`)
+| Goose | v2026.6 (runtime 7dae532b125a), Clang 23.1.7 für goose_opt | alle Goose-Programme (`goose/`, `goose_opt/`)
 | clang / LLVM | 23.1.7 | Code-Erzeugung für Blood; außerdem die Vergleichstests mit C
 | LLD | 23.1.7 | Linker für Rust und Blood
 | Asciidoctor | 2.0.26 | HTML-Fassung dieses Berichts
@@ -1748,18 +1748,22 @@ Die unveränderten Tests wurden per Cache aus Messreihe 13 übernommen; nur die 
 
 == Erweiterung: Goose 2026.6
 
-Zusätzlich zu den 15 bisherigen Varianten wurden alle zehn Benchmarks neu in der Sprache Goose
-(Compiler v2026.6, Laufzeit 7dae532b125a) implementiert. Die Quellen liegen in `goose/*.goose` und werden mit
-`build_goose.sh` per `goose build --cc gcc` nach `build/goose/` gebaut. Die Goose-Programme sind unoptimierte
-Original-Implementierungen (keine separate Optimierungsrunde); sie nutzen Gooses Standardbibliothek
-(`std`, `math`, `os`, `regex`), kommen ohne Heap aus und sind byteweise ausgabegleich mit den übrigen Varianten.
-In den Tabellen steht Goose direkt hinter Blood; im unoptimierten und im Best-of-Boxplot ist Goose enthalten,
-im Boxplot der optimierten Fassungen gibt es keine Goose-Variante.
+Zusätzlich zu den 15 bisherigen Varianten wurden alle zehn Benchmarks in der Sprache Goose
+(Compiler v2026.6, Laufzeit 7dae532b125a) implementiert. Die unoptimierten Quellen liegen in `goose/*.goose`
+und werden mit `build_goose.sh` per `goose build --cc gcc` nach `build/goose/` gebaut.
+Die optimierten Fassungen liegen in `goose_opt/*.goose` und werden mit `build_goose_opt.sh` über
+`goose_opt/goose_cc.sh` (Clang 23.1.7, `-O3 -march=native`) nach `build/goose_opt/` gebaut.
+Maßnahmen der optimierten Fassungen: Thread-Worker für `binarytrees`, `fannkuchredux`, `mandelbrot` und
+`spectralnorm`; LCG-Periodenblöcke in `fasta`; Tabellen-/Chunk-Optimierungen in `knucleotide` und
+`revcomp`; 8-Mer-Tabelle und direkte Ersatzlängenberechnung in `regexredux`; schlankere Big-Integer-Operationen
+in `pidigits`. `nbody` nutzt unveränderten Goose-Quellcode mit optimierten Build-Flags (Fallback).
+Alle Goose-Programme nutzen Gooses Standardbibliothek (`std`, `math`, `os`, `regex`), kommen ohne Heap aus
+und liefern byteweise identische Ausgaben. In den Tabellen stehen Goose und Goose optimiert direkt hinter Blood.
 
 [[gesamt15]]
-== Gesamtstand: alle 16 Varianten
+== Gesamtstand: alle 17 Varianten
 
-Neue gemeinsame Messreihe aller 16 Varianten (je 5 Läufe, Reihenfolge rotierend); die 15 bisherigen Varianten wurden aus Messreihe 14 übernommen, die Goose-Programme neu gemessen. Blood ist die optimierte Fassung aus Runde 3; Python läuft mit aktiviertem JIT, JavaScript
+Neue gemeinsame Messreihe aller 17 Varianten (je 5 Läufe, Reihenfolge rotierend); die 16 bisherigen Varianten wurden aus Messreihe 14 übernommen, die optimierten Goose-Programme neu gemessen. Blood ist die optimierte Fassung aus Runde 3; Python läuft mit aktiviertem JIT, JavaScript
 mit Node.js. Nach Profiling wurden Hotspots überarbeitet und die betroffenen Tests neu gemessen:
 `csharp_opt/mandelbrot` (FMA-Innenschleife), `fasta` in `c_opt`, `cpp_opt`, `rust_opt`, `go_opt`, `csharp_opt`, `blood`, `javascript_opt` und `python_opt`
 (LCG-Periode einmal erzeugt und wiederholt ausgegeben; in Python Lookup-Tabelle statt bisect je Zustand) sowie
@@ -1770,63 +1774,65 @@ identisch.
 
 === Laufzeit (Ø in Sekunden)
 
-[options="header",cols="2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1"]
+[options="header",cols="2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1"]
 |===
-| Benchmark | C Original | C optimiert | C++ Original | C++ optimiert | Rust Original | Rust optimiert | Blood | Blood optimiert | Goose | Go Original | Go optimiert | C# Original | C# optimiert | Python 3.14 Original | Python 3.14 optimiert | JavaScript Original | JavaScript optimiert
-| binarytrees | 0.4984 | 0.1881 | 0.3350 | 0.1980 | 0.4051 | 0.1621 | 0.5495 | *0.1502* | 1.9842 | 3.1853 | 0.2397 | 3.8719 | 0.2294 | 11.5074 | 11.4380 | 3.6273 | 1.0194
-| fannkuchredux | 1.7189 | 0.6443 | 1.5349 | 0.6420 | 1.5034 | 0.7396 | 1.4877 | 0.8439 | 21.8822 | 5.1677 | 0.8553 | 1.6226 | *0.6031* | 95.0058 | 91.8127 | 3.1500 | 3.1937
-| fasta | 0.5985 | 0.0062 | 0.6060 | 0.0067 | 0.6012 | 0.0064 | 0.6763 | *0.0059* | 0.9297 | 0.7260 | 0.0068 | 0.7848 | 0.0082 | 16.6922 | 0.0569 | 1.1029 | 0.0424
-| knucleotide | 1.5359 | 0.1190 | 0.9690 | 0.1279 | 1.0995 | *0.0459* | 3.1370 | 0.1528 | 1.2187 | 1.8803 | 0.0541 | 1.8164 | 0.0843 | 15.9265 | 0.7859 | 9.5674 | 0.2425
-| mandelbrot | 0.3306 | 0.2153 | 0.2285 | 0.2172 | 0.2034 | 0.1918 | 0.2101 | 0.2171 | 13.6826 | 0.9192 | 0.2343 | 0.2211 | *0.1911* | 66.6025 | 56.5633 | 1.0384 | 0.5130
-| nbody | 1.3425 | 1.3465 | 1.3178 | 1.3094 | 1.2785 | *1.2571* | 1.3691 | 1.4042 | 3.0449 | 2.6776 | 1.8859 | 1.9289 | 1.5298 | 234.0768 | 157.2535 | 3.7633 | 3.6527
-| pidigits | 0.4242 | 0.4247 | 0.4430 | 0.4054 | 0.4046 | *0.4030* | 0.8075 | 0.4058 | 6.7373 | 0.4685 | 0.4701 | 0.4444 | 0.4402 | 0.6636 | 0.6635 | 0.6397 | 0.6514
-| regexredux | 0.5179 | 0.5052 | 0.5766 | 0.5172 | 0.4991 | *0.4856* | 0.5929 | 0.5784 | 1.4420 | 1.4259 | 0.5315 | 0.7101 | 0.5665 | 0.7914 | 0.7962 | 1.9367 | 0.5830
-| revcomp | 0.0270 | 0.0234 | 0.0410 | 0.0245 | 0.0277 | *0.0222* | 0.1615 | 0.0283 | 0.2356 | 0.0539 | 0.0292 | 0.1015 | 0.0262 | 0.3246 | 0.3159 | 1.0511 | 0.3208
-| spectralnorm | 0.1603 | 0.0884 | 0.1557 | 0.0831 | 0.1387 | *0.0585* | 0.2140 | 0.0633 | 1.3369 | 0.3737 | 0.0635 | 0.2047 | 0.0605 | 39.8471 | 11.5820 | 0.3750 | 0.3454
+| Benchmark | C Original | C optimiert | C++ Original | C++ optimiert | Rust Original | Rust optimiert | Blood | Blood optimiert | Goose | Goose optimiert | Go Original | Go optimiert | C# Original | C# optimiert | Python 3.14 Original | Python 3.14 optimiert | JavaScript Original | JavaScript optimiert
+| binarytrees | 0.4984 | 0.1881 | 0.3350 | 0.1980 | 0.4051 | 0.1621 | 0.5495 | *0.1502* | 1.9842 | 0.3922 | 3.1853 | 0.2397 | 3.8719 | 0.2294 | 11.5074 | 11.4380 | 3.6273 | 1.0194
+| fannkuchredux | 1.7189 | 0.6443 | 1.5349 | 0.6420 | 1.5034 | 0.7396 | 1.4877 | 0.8439 | 21.8822 | 1.9426 | 5.1677 | 0.8553 | 1.6226 | *0.6031* | 95.0058 | 91.8127 | 3.1500 | 3.1937
+| fasta | 0.5985 | 0.0062 | 0.6060 | 0.0067 | 0.6012 | 0.0064 | 0.6763 | *0.0059* | 0.9297 | 0.0070 | 0.7260 | 0.0068 | 0.7848 | 0.0082 | 16.6922 | 0.0569 | 1.1029 | 0.0424
+| knucleotide | 1.5359 | 0.1190 | 0.9690 | 0.1279 | 1.0995 | *0.0459* | 3.1370 | 0.1528 | 1.2187 | 0.6686 | 1.8803 | 0.0541 | 1.8164 | 0.0843 | 15.9265 | 0.7859 | 9.5674 | 0.2425
+| mandelbrot | 0.3306 | 0.2153 | 0.2285 | 0.2172 | 0.2034 | 0.1918 | 0.2101 | 0.2171 | 13.6826 | 1.4375 | 0.9192 | 0.2343 | 0.2211 | *0.1911* | 66.6025 | 56.5633 | 1.0384 | 0.5130
+| nbody | 1.3425 | 1.3465 | 1.3178 | 1.3094 | 1.2785 | *1.2571* | 1.3691 | 1.4042 | 3.0449 | 1.7431 | 2.6776 | 1.8859 | 1.9289 | 1.5298 | 234.0768 | 157.2535 | 3.7633 | 3.6527
+| pidigits | 0.4242 | 0.4247 | 0.4430 | 0.4054 | 0.4046 | *0.4030* | 0.8075 | 0.4058 | 6.7373 | 4.8134 | 0.4685 | 0.4701 | 0.4444 | 0.4402 | 0.6636 | 0.6635 | 0.6397 | 0.6514
+| regexredux | 0.5179 | 0.5052 | 0.5766 | 0.5172 | 0.4991 | 0.4856 | 0.5929 | 0.5784 | 1.4420 | *0.3388* | 1.4259 | 0.5315 | 0.7101 | 0.5665 | 0.7914 | 0.7962 | 1.9367 | 0.5830
+| revcomp | 0.0270 | 0.0234 | 0.0410 | 0.0245 | 0.0277 | *0.0222* | 0.1615 | 0.0283 | 0.2356 | 0.1394 | 0.0539 | 0.0292 | 0.1015 | 0.0262 | 0.3246 | 0.3159 | 1.0511 | 0.3208
+| spectralnorm | 0.1603 | 0.0884 | 0.1557 | 0.0831 | 0.1387 | *0.0585* | 0.2140 | 0.0633 | 1.3369 | 0.2566 | 0.3737 | 0.0635 | 0.2047 | 0.0605 | 39.8471 | 11.5820 | 0.3750 | 0.3454
 |===
 
 === Speicher (Ø Peak RSS bzw. PSS in MiB)
 
-[options="header",cols="2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1"]
+[options="header",cols="2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1"]
 |===
-| Benchmark | C Original | C optimiert | C++ Original | C++ optimiert | Rust Original | Rust optimiert | Blood | Blood optimiert | Goose | Go Original | Go optimiert | C# Original | C# optimiert | Python 3.14 Original | Python 3.14 optimiert | JavaScript Original | JavaScript optimiert
-| binarytrees | 174.5 | 226.5 | 312.5 | 228.6 | 373.3 | 212.2 | 287.6 | 129.0 | *69.3* | 597.6 | 288.9 | 1049.6 | 228.9 | 991.7 | 979.5 | 1245.6 | 349.3
-| fannkuchredux | *1.9* | 2.1 | 4.7 | 4.5 | 2.6 | 2.5 | 2.5 | 2.9 | 2.1 | 5.6 | 9.5 | 13.7 | 3.9 | 35.8 | 55.5 | 181.5 | 181.2
-| fasta | *1.8* | 2.7 | 4.8 | 5.2 | 3.1 | 3.4 | 3.0 | 3.4 | 2.4 | 16.0 | 6.6 | 20.5 | 5.5 | 432.7 | 37.7 | 110.2 | 80.3
-| knucleotide | 127.8 | 244.8 | 152.8 | 246.9 | 131.6 | 245.0 | 400.8 | 157.1 | *2.2* | 168.2 | 250.9 | 168.5 | 246.4 | 806.3 | 154.1 | 420.7 | 359.2
-| mandelbrot | 33.2 | 32.8 | 36.3 | 34.8 | 33.4 | 33.3 | 32.5 | 33.1 | *2.2* | 45.5 | 39.4 | 50.9 | 33.9 | 46.8 | 44.1 | 222.5 | 232.6
-| nbody | 2.1 | 2.1 | 4.3 | 4.2 | 2.5 | 2.2 | *2.0* | 2.3 | 2.2 | 4.8 | 5.1 | 13.4 | 3.7 | 14.8 | 15.2 | 56.0 | 57.5
-| pidigits | 3.1 | 3.1 | 5.2 | 5.0 | 2.9 | 2.9 | *2.6* | 3.3 | 2.9 | 7.7 | 8.0 | 14.8 | 4.9 | 18.6 | 18.5 | 60.6 | 60.2
-| regexredux | 151.5 | 152.6 | 271.4 | 154.6 | 142.5 | *140.3* | 231.3 | 153.7 | 321.4 | 313.7 | 264.9 | 336.0 | 154.0 | 187.4 | 187.4 | 870.7 | 344.9
-| revcomp | 56.2 | 56.1 | 53.3 | 58.3 | 52.6 | *51.4* | 197.5 | 57.7 | 100.2 | 80.7 | 111.4 | 82.1 | 52.6 | 222.3 | 231.0 | 158.9 | 370.9
-| spectralnorm | 2.6 | 2.6 | 4.7 | 4.7 | 2.8 | 2.6 | 2.7 | 3.0 | *2.3* | 6.1 | 9.6 | 14.5 | 3.7 | 30.7 | 44.2 | 198.3 | 201.4
+| Benchmark | C Original | C optimiert | C++ Original | C++ optimiert | Rust Original | Rust optimiert | Blood | Blood optimiert | Goose | Goose optimiert | Go Original | Go optimiert | C# Original | C# optimiert | Python 3.14 Original | Python 3.14 optimiert | JavaScript Original | JavaScript optimiert
+| binarytrees | 174.5 | 226.5 | 312.5 | 228.6 | 373.3 | 212.2 | 287.6 | 129.0 | *69.3* | 285.1 | 597.6 | 288.9 | 1049.6 | 228.9 | 991.7 | 979.5 | 1245.6 | 349.3
+| fannkuchredux | *1.9* | 2.1 | 4.7 | 4.5 | 2.6 | 2.5 | 2.5 | 2.9 | 2.1 | 2.8 | 5.6 | 9.5 | 13.7 | 3.9 | 35.8 | 55.5 | 181.5 | 181.2
+| fasta | *1.8* | 2.7 | 4.8 | 5.2 | 3.1 | 3.4 | 3.0 | 3.4 | 2.4 | 3.0 | 16.0 | 6.6 | 20.5 | 5.5 | 432.7 | 37.7 | 110.2 | 80.3
+| knucleotide | 127.8 | 244.8 | 152.8 | 246.9 | 131.6 | 245.0 | 400.8 | 157.1 | *2.2* | 2.2 | 168.2 | 250.9 | 168.5 | 246.4 | 806.3 | 154.1 | 420.7 | 359.2
+| mandelbrot | 33.2 | 32.8 | 36.3 | 34.8 | 33.4 | 33.3 | 32.5 | 33.1 | *2.2* | 37.1 | 45.5 | 39.4 | 50.9 | 33.9 | 46.8 | 44.1 | 222.5 | 232.6
+| nbody | 2.1 | 2.1 | 4.3 | 4.2 | 2.5 | 2.2 | *2.0* | 2.3 | 2.2 | 2.2 | 4.8 | 5.1 | 13.4 | 3.7 | 14.8 | 15.2 | 56.0 | 57.5
+| pidigits | 3.1 | 3.1 | 5.2 | 5.0 | 2.9 | 2.9 | *2.6* | 3.3 | 2.9 | 2.8 | 7.7 | 8.0 | 14.8 | 4.9 | 18.6 | 18.5 | 60.6 | 60.2
+| regexredux | 151.5 | 152.6 | 271.4 | 154.6 | 142.5 | 140.3 | 231.3 | 153.7 | 321.4 | *99.7* | 313.7 | 264.9 | 336.0 | 154.0 | 187.4 | 187.4 | 870.7 | 344.9
+| revcomp | 56.2 | 56.1 | 53.3 | 58.3 | 52.6 | *51.4* | 197.5 | 57.7 | 100.2 | 197.3 | 80.7 | 111.4 | 82.1 | 52.6 | 222.3 | 231.0 | 158.9 | 370.9
+| spectralnorm | 2.6 | 2.6 | 4.7 | 4.7 | 2.8 | 2.6 | 2.7 | 3.0 | *2.3* | 2.9 | 6.1 | 9.6 | 14.5 | 3.7 | 30.7 | 44.2 | 198.3 | 201.4
 |===
 
-Bei den Python-Multiprocessing-Tests ist der Wert die aggregierte PSS-Summe über den Prozessbaum (Mittel aus fünf Läufen, Einzelwerte in `rss_tree_verification.json`); alle übrigen Werte sind Peak RSS. Die Goose-Werte sind Peak RSS aus fünf Läufen.
+Bei den Python-Multiprocessing-Tests ist der Wert die aggregierte PSS-Summe über den Prozessbaum (Mittel aus fünf Läufen, Einzelwerte in `rss_tree_verification.json`); alle übrigen Werte sind Peak RSS. Die Goose-Werte sind Peak RSS.
 
 === Summen und Rang
 
 [options="header",cols="2,1,1,1,1"]
 |===
 | Variante | Summe Ø-Laufzeit [s] | Summe Peak RSS [MiB] | Schnellste Werte | Geom. Mittel Zeitfaktor
-| Rust optimiert | 3.372 | 695.9 | 6 | 1.04×
-| C# optimiert | 3.739 | 737.3 | 2 | 1.22×
-| C optimiert | 3.561 | 725.4 | 0 | 1.23×
-| C++ optimiert | 3.532 | 746.9 | 0 | 1.24×
-| Blood optimiert | 3.850 | 545.4 | 2 | 1.26×
-| Go optimiert | 4.370 | 994.4 | 0 | 1.26×
-| Rust Original | 6.161 | 747.3 | 0 | 2.97×
-| C++ Original | 6.207 | 850.1 | 0 | 3.16×
-| C Original | 7.154 | 554.8 | 0 | 3.42×
-| JavaScript optimiert | 10.564 | 2237.4 | 0 | 4.21×
-| Blood | 9.206 | 1162.6 | 0 | 4.72×
-| C# Original | 11.706 | 1764.0 | 0 | 5.28×
-| Go Original | 16.878 | 1246.0 | 0 | 7.41×
-| JavaScript Original | 26.252 | 3525.1 | 0 | 13.14×
-| Goose | 52.494 | 507.1 | 0 | 18.29×
-| Python 3.14 optimiert | 331.268 | 1767.4 | 0 | 29.73×
-| Python 3.14 Original | 481.438 | 2786.9 | 0 | 85.36×
+| Rust optimiert | 3.372 | 695.9 | 5 | 1.07×
+| C# optimiert | 3.739 | 737.3 | 2 | 1.27×
+| C optimiert | 3.561 | 725.4 | 0 | 1.27×
+| C++ optimiert | 3.532 | 746.9 | 0 | 1.29×
+| Blood optimiert | 3.850 | 545.4 | 2 | 1.30×
+| Go optimiert | 4.370 | 994.4 | 0 | 1.31×
+| Rust Original | 6.161 | 747.3 | 0 | 3.08×
+| C++ Original | 6.207 | 850.1 | 0 | 3.27×
+| C Original | 7.154 | 554.8 | 0 | 3.55×
+| Goose optimiert | 11.739 | 635.1 | 1 | 3.71×
+| JavaScript optimiert | 10.564 | 2237.4 | 0 | 4.37×
+| Blood | 9.206 | 1162.6 | 0 | 4.89×
+| C# Original | 11.706 | 1764.0 | 0 | 5.47×
+| Go Original | 16.878 | 1246.0 | 0 | 7.68×
+| JavaScript Original | 26.252 | 3525.1 | 0 | 13.62×
+| Goose | 52.494 | 507.1 | 0 | 18.96×
+| Python 3.14 optimiert | 331.268 | 1767.4 | 0 | 30.81×
+| Python 3.14 Original | 481.438 | 2786.9 | 0 | 88.49×
 |===
+
 
 Blood: unoptimierte Blood-Fassung aus Messreihe 01 (bench_results_baseline.json), Referenz; nicht in Messreihe 14 neu gemessen.
 
@@ -1876,20 +1882,20 @@ image::code_lines.svg[Heatmap der Codezeilen je Lösung (ohne Leerzeilen),width=
 Das Diagramm erzeugt `plot_code_lines.py` aus den gespeicherten Codezeilen; dunklere Zellen bedeuten
 mehr Codezeilen, die Summenzeile verwendet eine eigene Farbskala.
 
-[options="header",cols="2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1"]
+[options="header",cols="2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1"]
 |===
-| Benchmark | C Original | C optimiert | C++ Original | C++ optimiert | Rust Original | Rust optimiert | Blood | Blood optimiert | Goose | Go Original | Go optimiert | C# Original | C# optimiert | Python 3.14 Original | Python 3.14 optimiert | JavaScript Original | JavaScript optimiert
-| binarytrees | 138 | 123 | 84 | 85 | 79 | 125 | 104 | 188 | 56 | 135 | 104 | 70 | 143 | 41 | 54 | 70 | 117
-| fannkuchredux | 135 | 137 | 166 | 137 | 146 | 105 | 161 | 132 | 79 | 147 | 132 | 157 | 152 | 90 | 125 | 188 | 188
-| fasta | 195 | 138 | 249 | 138 | 270 | 118 | 184 | 100 | 89 | 187 | 115 | 147 | 104 | 172 | 88 | 200 | 153
-| knucleotide | 191 | 188 | 192 | 187 | 167 | 206 | 126 | 247 | 129 | 274 | 210 | 188 | 163 | 160 | 140 | 207 | 301
-| mandelbrot | 161 | 64 | 450 | 64 | 154 | 154 | 85 | 87 | 54 | 129 | 92 | 75 | 91 | 63 | 66 | 119 | 124
-| nbody | 171 | 171 | 194 | 194 | 206 | 206 | 111 | 117 | 123 | 143 | 172 | 180 | 162 | 96 | 236 | 140 | 177
-| pidigits | 63 | 63 | 57 | 72 | 100 | 100 | 89 | 108 | 147 | 86 | 86 | 145 | 83 | 66 | 66 | 58 | 58
-| regexredux | 172 | 178 | 365 | 178 | 302 | 302 | 110 | 158 | 59 | 82 | 144 | 137 | 179 | 218 | 218 | 60 | 205
-| revcomp | 432 | 457 | 346 | 457 | 276 | 305 | 147 | 275 | 66 | 155 | 137 | 146 | 183 | 253 | 253 | 199 | 180
-| spectralnorm | 165 | 53 | 110 | 53 | 118 | 63 | 86 | 68 | 57 | 81 | 82 | 86 | 75 | 47 | 131 | 116 | 121
-| *Summe* | *1823* | *1572* | *2213* | *1565* | *1818* | *1684* | *1203* | *1480* | *859* | *1419* | *1274* | *1331* | *1335* | *1206* | *1377* | *1357* | *1624*
+| Benchmark | C Original | C optimiert | C++ Original | C++ optimiert | Rust Original | Rust optimiert | Blood | Blood optimiert | Goose | Goose optimiert | Go Original | Go optimiert | C# Original | C# optimiert | Python 3.14 Original | Python 3.14 optimiert | JavaScript Original | JavaScript optimiert
+| binarytrees | 138 | 123 | 84 | 85 | 79 | 125 | 104 | 188 | 56 | 96 | 135 | 104 | 70 | 143 | 41 | 54 | 70 | 117
+| fannkuchredux | 135 | 137 | 166 | 137 | 146 | 105 | 161 | 132 | 79 | 135 | 147 | 132 | 157 | 152 | 90 | 125 | 188 | 188
+| fasta | 195 | 138 | 249 | 138 | 270 | 118 | 184 | 100 | 89 | 90 | 187 | 115 | 147 | 104 | 172 | 88 | 200 | 153
+| knucleotide | 191 | 188 | 192 | 187 | 167 | 206 | 126 | 247 | 129 | 128 | 274 | 210 | 188 | 163 | 160 | 140 | 207 | 301
+| mandelbrot | 161 | 64 | 450 | 64 | 154 | 154 | 85 | 87 | 54 | 81 | 129 | 92 | 75 | 91 | 63 | 66 | 119 | 124
+| nbody | 171 | 171 | 194 | 194 | 206 | 206 | 111 | 117 | 123 | 123 | 143 | 172 | 180 | 162 | 96 | 236 | 140 | 177
+| pidigits | 63 | 63 | 57 | 72 | 100 | 100 | 89 | 108 | 147 | 145 | 86 | 86 | 145 | 83 | 66 | 66 | 58 | 58
+| regexredux | 172 | 178 | 365 | 178 | 302 | 302 | 110 | 158 | 59 | 143 | 82 | 144 | 137 | 179 | 218 | 218 | 60 | 205
+| revcomp | 432 | 457 | 346 | 457 | 276 | 305 | 147 | 275 | 66 | 71 | 155 | 137 | 146 | 183 | 253 | 253 | 199 | 180
+| spectralnorm | 165 | 53 | 110 | 53 | 118 | 63 | 86 | 68 | 57 | 107 | 81 | 82 | 86 | 75 | 47 | 131 | 116 | 121
+| *Summe* | *1823* | *1572* | *2213* | *1565* | *1818* | *1684* | *1203* | *1480* | *859* | *1119* | *1419* | *1274* | *1331* | *1335* | *1206* | *1377* | *1357* | *1624*
 |===
 
 === Boxplot: unoptimierte Fassungen
@@ -1923,9 +1929,10 @@ Die Hochachse ist logarithmisch.
 
 === Boxplot: optimierte Fassungen
 
-Dieses Diagramm enthält ausschließlich die optimierten Fassungen (C, C++, Rust, Blood, Go, C#, Python, JavaScript und
-Blood; Blood ist die optimierte Fassung aus Runde 3). Goose ist eine unoptimierte Neuimplementierung und daher nur im unoptimierten Boxplot enthalten. Der Faktor bezieht sich wie beim unoptimierten Boxplot je
-Benchmark auf die schnellste unoptimierte Fassung (1× = schnellste unoptimierte Fassung, <1× = schneller als diese).
+Dieses Diagramm enthält ausschließlich die optimierten Fassungen (C, C++, Rust, Blood, Goose, Go, C#, Python und
+JavaScript; Blood optimiert und Goose optimiert sind die optimierten Fassungen). Der Faktor bezieht sich wie beim
+unoptimierten Boxplot je Benchmark auf die schnellste unoptimierte Fassung (1× = schnellste unoptimierte Fassung,
+<1× = schneller als diese).
 
 image::boxplot_optimiert.svg[Boxplot der Laufzeitfaktoren der optimierten Fassungen,width=100%]
 
@@ -1940,6 +1947,7 @@ Die Hochachse ist logarithmisch; die Werte können unter 1× liegen.
 | C++ optimiert | 0.01× | 0.47× | 0.75× | 1.02× | 1.07× | 0.43×
 | Rust optimiert | 0.01× | 0.44× | 0.66× | 0.97× | 1.00× | 0.36×
 | Blood optimiert | 0.01× | 0.45× | 0.79× | 1.06× | 1.16× | 0.44×
+| Goose optimiert | 0.01× | 0.81× | 1.33× | 4.33× | 11.90× | 1.25×
 | Go optimiert | 0.01× | 0.49× | 0.89× | 1.13× | 1.48× | 0.44×
 | C# optimiert | 0.01× | 0.41× | 0.81× | 1.06× | 1.20× | 0.43×
 | Python optimiert | 0.10× | 1.61× | 22.92× | 78.08× | 278.13× | 10.36×

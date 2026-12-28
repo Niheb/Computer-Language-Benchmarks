@@ -283,6 +283,33 @@
         "spectralnorm": "goose/spectralnorm.goose"
       }
     },
+    "goose_opt": {
+      "total": 1119,
+      "benchmarks": {
+        "binarytrees": 96,
+        "fannkuchredux": 135,
+        "fasta": 90,
+        "knucleotide": 128,
+        "mandelbrot": 81,
+        "nbody": 123,
+        "pidigits": 145,
+        "regexredux": 143,
+        "revcomp": 71,
+        "spectralnorm": 107
+      },
+      "files": {
+        "binarytrees": "goose_opt/binarytrees.goose",
+        "fannkuchredux": "goose_opt/fannkuchredux.goose",
+        "fasta": "goose_opt/fasta.goose",
+        "knucleotide": "goose_opt/knucleotide.goose",
+        "mandelbrot": "goose_opt/mandelbrot.goose",
+        "nbody": "goose_opt/nbody.goose",
+        "pidigits": "goose_opt/pidigits.goose",
+        "regexredux": "goose_opt/regexredux.goose",
+        "revcomp": "goose_opt/revcomp.goose",
+        "spectralnorm": "goose_opt/spectralnorm.goose"
+      }
+    },
     "csharp": {
       "total": 1331,
       "benchmarks": {

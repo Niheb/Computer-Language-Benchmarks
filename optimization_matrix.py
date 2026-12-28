@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parent
 BENCH = ["binarytrees", "fannkuchredux", "fasta", "knucleotide", "mandelbrot",
          "nbody", "pidigits", "regexredux", "revcomp", "spectralnorm"]
 ORIGINALS = ["c", "cpp", "rust", "go", "csharp", "python_jit", "javascript", "goose"]
-OPT = ["c_opt", "cpp_opt", "rust_opt", "go_opt", "csharp_opt", "python_opt", "javascript_opt", "blood"]
+OPT = ["c_opt", "cpp_opt", "rust_opt", "go_opt", "csharp_opt", "python_opt", "javascript_opt", "blood", "goose_opt"]
 FALLBACK = {
     ("c_opt", "nbody"), ("c_opt", "pidigits"),
     ("rust_opt", "mandelbrot"), ("rust_opt", "nbody"),
@@ -16,6 +16,7 @@ FALLBACK = {
     ("go_opt", "pidigits"),
     ("python_opt", "pidigits"), ("python_opt", "regexredux"), ("python_opt", "revcomp"),
     ("javascript_opt", "fannkuchredux"), ("javascript_opt", "pidigits"),
+    ("goose_opt", "nbody"),
 }
 SPECIFIC_BENCH = {"fasta", "knucleotide"}
 LABELS = {"original": "Original", "general": "allgemein",
@@ -42,11 +43,11 @@ def build_matrix():
 
 def adoc_table(matrix):
     cols = ["c", "c_opt", "cpp", "cpp_opt", "rust", "rust_opt", "blood_orig", "blood",
-            "goose", "go", "go_opt", "csharp", "csharp_opt", "python_jit", "python_opt",
+            "goose", "goose_opt", "go", "go_opt", "csharp", "csharp_opt", "python_jit", "python_opt",
             "javascript", "javascript_opt"]
     names = {"c": "C O", "c_opt": "C opt", "cpp": "C++ O", "cpp_opt": "C++ opt",
              "rust": "Rust O", "rust_opt": "Rust opt", "blood_orig": "Blood", "blood": "Blood opt",
-             "goose": "Goose", "go": "Go O", "go_opt": "Go opt", "csharp": "C# O", "csharp_opt": "C# opt",
+             "goose": "Goose", "goose_opt": "Goose opt", "go": "Go O", "go_opt": "Go opt", "csharp": "C# O", "csharp_opt": "C# opt",
              "python_jit": "Py JIT", "python_opt": "Py opt", "javascript": "JS O", "javascript_opt": "JS opt"}
     lines = ["[options=\"header\",cols=\"2," + ",".join(["1"] * len(cols)) + "\"]", "|===",
              "| Benchmark | " + " | ".join(names[c] for c in cols)]

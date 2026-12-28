@@ -28,7 +28,7 @@ BENCHMARKS = {
     "spectralnorm": (["5500"], None),
 }
 VARIANTS = ["c", "c_opt", "cpp", "cpp_opt", "rust", "rust_opt",
-            "go", "go_opt", "blood", "goose", "csharp", "csharp_opt",
+            "go", "go_opt", "blood", "goose", "goose_opt", "csharp", "csharp_opt",
             "python_jit", "python_opt", "javascript", "javascript_opt"]
 SLOW_PY = {"binarytrees", "fannkuchredux", "mandelbrot", "nbody", "spectralnorm"}
 ENV = dict(os.environ, LC_ALL="C", LANG="C")

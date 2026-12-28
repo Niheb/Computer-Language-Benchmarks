@@ -15,7 +15,7 @@ def run(cmd, cwd=ROOT):
 
 def build():
     scripts = ["build_c.sh", "build_c_opt.sh", "build_c_clang.sh", "build_c_clang_opt.sh",
-               "build_cpp.sh", "build_cpp_opt.sh", "build_go.sh", "build_go_opt.sh", "build_goose.sh",
+               "build_cpp.sh", "build_cpp_opt.sh", "build_go.sh", "build_go_opt.sh", "build_goose.sh", "build_goose_opt.sh",
                "build_csharp.sh", "build_csharp_opt.sh", "build_python.sh", "build_python_opt.sh",
                "build_javascript.sh", "build_javascript_opt.sh"]
     for s in scripts:

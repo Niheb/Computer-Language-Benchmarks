@@ -1,18 +1,18 @@
 {
-  "generated_at": "2026-12-28T05:18:28+01:00",
-  "git_commit": "74861c6b3f0c9b8cb278cdefb9958ca636a70e60",
+  "generated_at": "2026-12-28T05:33:24+01:00",
+  "git_commit": "1f53fb4f80d3153029302e890c0cf81a3f169acb",
   "worktree_dirty": true,
   "environment": {
     "cpu_model": "AMD Ryzen 5 5500",
     "cpu_count": 12,
-    "cpu_mhz": 3373.573,
+    "cpu_mhz": 3316.359,
     "boost": "1",
-    "cpu_temp_c": 49.375,
+    "cpu_temp_c": 60.75,
     "governor": "powersave",
     "loadavg": [
-      0.46875,
-      0.765625,
-      1.64501953125
+      1.5830078125,
+      1.63623046875,
+      1.42919921875
     ],
     "affinity": [
       0,
@@ -30,12 +30,12 @@
     ],
     "affinity_requested": null,
     "kernel": "7.4.0-6-cachyos",
-    "timestamp": "2026-12-28T05:18:28+0100",
-    "startup_overhead_true_s": 0.000498452,
+    "timestamp": "2026-12-28T05:33:24+0100",
+    "startup_overhead_true_s": 0.000449447,
     "startup_overhead_by_runtime_s": {
-      "compiled": 0.000498452,
-      "python_jit": 0.009059003,
-      "node": 0.020555551
+      "compiled": 0.000449447,
+      "python_jit": 0.008798979,
+      "node": 0.021237064
     },
     "cgroup_memory_peak_supported": false
   },
@@ -46,6 +46,7 @@
     "rust_opt": "rustc 1.101.0 (4fe83d837 2026-12-22) (Arch Linux rust 1:1.101.0-1) | cargo 1.101.0 (6b5fa4792 2026-12-16) (Arch Linux rust 1:1.101.0-1)",
     "blood": "blood 0.0.25 (store vintage #e480e909)",
     "goose": "goose v2026.6 (runtime 7dae532b125a)",
+    "goose_opt": "goose v2026.6 (runtime 7dae532b125a) | clang version 23.1.7\nTarget: x86_64-pc-linux-gnu\nThread model: posix\nInstalledDir: /usr/bin -O3 -march=native",
     "go": "go version go1.27.5-X:nodwarf5 linux/amd64",
     "go_opt": "go version go1.27.5-X:nodwarf5 linux/amd64",
     "cpp": "g++ (GCC) 16.2.1 20261122",
@@ -135,8 +136,8 @@
     },
     {
       "file": "bench_results_python_js_opt.json",
-      "bytes": 251550,
-      "sha256": "3f541a3ebb5553db901e9ae231d5034a1988950c7204e76c16ef8c60ac0a94cd"
+      "bytes": 267546,
+      "sha256": "52604580b6dd480018f953a6e6cfb3fb257f3ec2504e3dc946f67307591d63b9"
     },
     {
       "file": "bench_results_rustopt.json",
@@ -155,18 +156,18 @@
     },
     {
       "file": "optimization_matrix.json",
-      "bytes": 4882,
-      "sha256": "fbdeb20e139e07f1b0e4b2a88b70a7c127f34519e68bb4893a31c175c3287ff3"
+      "bytes": 5185,
+      "sha256": "146fd789a28ce55bd68e694761dd1996af69485a3ee4d465f7744592e48388b4"
     },
     {
       "file": "code_lines.json",
-      "bytes": 13994,
-      "sha256": "23aad3f4d65684283db588ecb1e5319abcc8b9cd7a3427410e27916e4cbfb673"
+      "bytes": 14857,
+      "sha256": "dab93e0e7dd5e91179fee5c63e4b56672418c76db591685b5e9a06a0033e0e91"
     },
     {
       "file": "output_verification.json",
-      "bytes": 28252,
-      "sha256": "d1f9fb6875542b38f8550547846ea3903604a9212e8c5ffeff538522dcca327c"
+      "bytes": 30026,
+      "sha256": "ee0f0065e498275aae781d184a5b3cd9619a6c73819825b283dceee1d24a3917"
     },
     {
       "file": "jit_verification.json",

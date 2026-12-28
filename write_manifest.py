@@ -39,7 +39,7 @@ def git_commit():
 
 
 def main():
-    variants = ["c", "c_opt", "rust", "rust_opt", "blood", "goose", "go", "go_opt", "cpp", "cpp_opt",
+    variants = ["c", "c_opt", "rust", "rust_opt", "blood", "goose", "goose_opt", "go", "go_opt", "cpp", "cpp_opt",
                 "csharp", "csharp_opt", "python_jit", "python_opt", "javascript", "javascript_opt"]
     tools = {v: bench_cache.tool_version(v) for v in variants}
     tools["clang"] = cmd_out(["clang", "--version"])
@@ -84,13 +84,13 @@ def main():
              "[options=\"header\",cols=\"2,3\"]", "|===",
              "| Werkzeug/Variante | Version"]
     for k, v in data["tools"].items():
-        lines.append(f"| {k} | {bt}{v}{bt} |")
+        lines.append(f"| {k} | {bt}{str(v).replace(chr(124), chr(92)+chr(124))}{bt} |")
     lines += ["|===", "",
               "[options=\"header\",cols=\"2,3\"]", "|===",
               "| Bibliothek | Version"]
     for k, v in data["libraries"].items():
         if v:
-            lines.append(f"| {k} | {bt}{v}{bt} |")
+            lines.append(f"| {k} | {bt}{str(v).replace(chr(124), chr(92)+chr(124))}{bt} |")
     lines += ["|===", "",
               f"Historische Messreihen: {data['historical_series_note']}", "",
               "Rohdaten-Snapshots (SHA-256):", "",
