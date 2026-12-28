@@ -20,6 +20,8 @@ class BenchCommonTest(unittest.TestCase):
         self.assertAlmostEqual(s["median"], 0.5)
         self.assertLess(s["ci95_low"], s["mean"])
         self.assertGreater(s["ci95_high"], s["mean"])
+        self.assertIn("bootstrap_ci95_low", s)
+        self.assertLess(s["bootstrap_ci95_low"], s["mean"])
         self.assertAlmostEqual(s["relative_spread"], 1.5)
 
     def test_environment(self):
@@ -28,6 +30,9 @@ class BenchCommonTest(unittest.TestCase):
         self.assertIn("loadavg", env)
         self.assertIn("timestamp", env)
         self.assertIn("startup_overhead_true_s", env)
+        self.assertIn("startup_overhead_by_runtime_s", env)
+        self.assertIn("affinity", env)
+        self.assertIn("cgroup_memory_peak_supported", env)
 
     def test_compare_hash(self):
         import verify_outputs

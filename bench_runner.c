@@ -29,6 +29,8 @@ int main(int argc, char **argv) {
     clock_gettime(CLOCK_MONOTONIC, &t1);
     double dt = (t1.tv_sec - t0.tv_sec) + (t1.tv_nsec - t0.tv_nsec) / 1e9;
     int code = WIFEXITED(status) ? WEXITSTATUS(status) : 128 + WTERMSIG(status);
-    printf("%.9f %ld %d\n", dt, ru.ru_maxrss, code);
+    double cpu_user = ru.ru_utime.tv_sec + ru.ru_utime.tv_usec / 1e6;
+    double cpu_sys = ru.ru_stime.tv_sec + ru.ru_stime.tv_usec / 1e6;
+    printf("%.9f %ld %d %.6f %.6f\n", dt, ru.ru_maxrss, code, cpu_user, cpu_sys);
     return 0;
 }

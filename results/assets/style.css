@@ -90,3 +90,25 @@ figure.chart .chart-host[data-chart="boxplot"] { max-width: none; margin: 0; }
 
 /* Alle Diagramme auf Viewport-Hoehe begrenzen (ohne Scrollen sichtbar). */
 figure.chart .chart-host svg { max-height: 74vh; }
+
+.toolbar { display:flex; flex-wrap:wrap; gap:.7rem 1rem; align-items:center; background:var(--panel);
+  border:1px solid var(--line); border-radius:10px; padding:.6rem .8rem; margin:.8rem 0 1.1rem; }
+.toolbar label { font-size:.86rem; color:var(--text); display:flex; align-items:center; gap:.35rem; }
+.toolbar select, .toolbar button { font:inherit; font-size:.86rem; padding:.28rem .55rem; border:1px solid var(--line);
+  border-radius:7px; background:#fff; color:var(--text); cursor:pointer; }
+.tag { display:inline-block; font-size:.68rem; font-weight:600; padding:.05rem .35rem; border-radius:5px;
+  margin-left:.3rem; vertical-align:middle; border:1px solid transparent; }
+.tag-general { background:#e8f1fb; color:#2c5d8f; border-color:#c6dbef; }
+.tag-benchmark_specific { background:#fff1d6; color:#8a5a00; border-color:#f0d39a; }
+.tag-fallback { background:#fde8e8; color:#9b2c2c; border-color:#f1b5b5; }
+.fallback-cell { background:repeating-linear-gradient(135deg, rgba(228,87,86,.06) 0 5px, transparent 5px 10px); }
+.dim-fallback .fallback-cell { opacity:.35; }
+body.hide-ci .ci { display:none; }
+.chart-controls { display:flex; flex-wrap:wrap; gap:.6rem 1rem; align-items:center; margin:.5rem 0; font-size:.86rem; }
+.chart-controls select { font:inherit; padding:.25rem .5rem; border:1px solid var(--line); border-radius:7px; background:#fff; }
+th[data-sort-dir] { color:var(--accent, #2c5d8f); }
+.matrix-table td, .matrix-table th { text-align:center; }
+.matrix-table td:first-child, .matrix-table th:first-child { text-align:left; }
+.cat-o { color:#555; } .cat-a { color:#2c5d8f; font-weight:600; }
+.cat-b { color:#8a5a00; font-weight:600; } .cat-f { color:#9b2c2c; font-weight:600; }
+.status-ok { color:#216e39; font-weight:600; }

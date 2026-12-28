@@ -521,6 +521,226 @@
          { "font-size": 10.5, fill: "#5d6d7e" });
   }
 
+  /* ---------- 7. Einzelwerte (Streudiagramm) ---------- */
+  function runScatter(host, data, benchmark, metric) {
+    const rawKey = metric === "rss" ? "rssRaw" : "timingsRaw";
+    const raw = data[rawKey];
+    const vs = data.variants;
+    if (!raw || !raw[vs[0]] || !raw[vs[0]][benchmark]) { host.textContent = "Keine Einzelwerte verfügbar"; return; }
+    const all = [];
+    for (const v of vs) (raw[v][benchmark] || []).forEach(x => all.push(x));
+    if (!all.length) { host.textContent = "Keine Einzelwerte"; return; }
+    const lo = Math.min.apply(null, all), hi = Math.max.apply(null, all);
+    const d0 = lo * 0.8, d1 = hi * 1.25;
+    const W = 1250, left = 130, right = 30, top = 40, rowH = 30;
+    const H = top + vs.length * rowH + 54;
+    const svg = svgRoot(host, W, H, "Einzelwerte " + benchmark);
+    text(svg, W / 2, 23, "Einzelwerte " + benchmark + " – " + (metric === "rss" ? "Peak RSS/PSS [MiB]" : "Laufzeit [s]") + " (log)",
+         { "text-anchor": "middle", "font-size": 17, "font-weight": 700, fill: "#1b2733" });
+    const x = logScale(Math.max(d0, 1e-6), d1, left, W - right);
+    let ticks = LOG_TICKS.filter(t => t >= d0 && t <= d1);
+    if (ticks.length < 3) ticks = LOG_TICKS.filter(t => t >= d0 / 5 && t <= d1 * 5);
+    ticks.forEach(t => {
+      const tx = x(t);
+      el("line", { x1: tx, x2: tx, y1: top, y2: H - 40, stroke: "#e1e5ea", "stroke-width": 1 }, svg);
+      text(svg, tx, H - 22, tickStr(t), { "text-anchor": "middle", "font-size": 10.5, fill: "#5d6d7e" });
+    });
+    vs.forEach((v, i) => {
+      const cy = top + i * rowH + rowH / 2;
+      text(svg, left - 10, cy, SHORT[v], { "text-anchor": "end", "dominant-baseline": "middle", "font-size": 11, fill: "#1b2733" });
+      const xs = raw[v][benchmark] || [];
+      const mean = xs.reduce((a, b) => a + b, 0) / (xs.length || 1);
+      el("line", { x1: x(mean), x2: x(mean), y1: cy - 8, y2: cy + 8, stroke: COLORS[v], "stroke-width": 2.2 }, svg);
+      xs.forEach((val, k) => {
+        const jitter = ((k % 5) - 2) * 1.6;
+        const c = el("circle", { cx: x(val), cy: cy + jitter, r: 3.2, fill: COLORS[v],
+                                 stroke: "#333", "stroke-width": 0.5, opacity: 0.85 }, svg);
+        tip(c, LABEL[v] + " – Lauf " + (k + 1) + ": " + g4(val, 4) + (metric === "rss" ? " MiB" : " s"));
+      });
+    });
+  }
+
+  /* ---------- 8. Skalierung über Eingabegrößen ---------- */
+  function scalingChart(host, metric) {
+    const sc = S.scaling;
+    if (!sc) { host.textContent = "Keine Skalierungsdaten vorhanden"; return; }
+    const benches = S.benchmarks;
+    const vs = sc.variants;
+    const defaults = ["c_opt", "rust_opt", "blood", "csharp_opt", "python_jit", "python_opt", "javascript_opt"];
+    if (!host._active) host._active = new Set(defaults.filter(v => vs.indexOf(v) >= 0));
+    const active = host._active;
+    const isTime = metric !== "rss";
+    const W = 1500, cols = 2, rows = Math.ceil(benches.length / cols);
+    const marginL = 80, marginR = 24, gapX = 70, panelTop = 42, panelH = 240, gapY = 18;
+    const H = panelTop + rows * (panelH + gapY) + 92;
+    const svg = svgRoot(host, W, H, "Skalierung über Eingabegrößen");
+    text(svg, W / 2, 23, (isTime ? "Skalierung der Laufzeit" : "Skalierung des Speichers") + " über Eingabegrößen (log-log)",
+         { "text-anchor": "middle", "font-size": 18, "font-weight": 700, fill: "#1b2733" });
+    const panelW = (W - marginL - marginR - gapX * (cols - 1)) / cols;
+    const allVals = [];
+    benches.forEach(b => {
+      const bench = sc.benchmarks[b];
+      if (!bench) return;
+      bench.points.forEach(pt => vs.forEach(v => {
+        if (!active.has(v)) return;
+        const xs = isTime ? pt.timings[v] : pt.rss_kb[v];
+        if (xs && xs.length) allVals.push((isTime ? xs : xs.map(x => x / 1024.0)).reduce((a, c) => a + c, 0) / xs.length);
+      }));
+    });
+    if (!allVals.length) { host.textContent = "Keine aktiven Varianten"; return; }
+    const lo = Math.min.apply(null, allVals), hi = Math.max.apply(null, allVals);
+    benches.forEach((b, idx) => {
+      const bench = sc.benchmarks[b];
+      if (!bench) return;
+      const col = idx % cols, row = Math.floor(idx / cols);
+      const px = marginL + col * (panelW + gapX);
+      const py = panelTop + row * (panelH + gapY);
+      const g = el("g", null, svg);
+      text(g, px, py + 14, b, { "font-size": 14.5, "font-weight": 700, fill: "#1b2733" });
+      const sizes = bench.points.map(p => p.size);
+      const slo = Math.min.apply(null, sizes), shi = Math.max.apply(null, sizes);
+      const x = logScale(slo, shi, px, px + panelW - 10);
+      const y = logScale(lo * 0.8, hi * 1.25, py + panelH - 28, py + 30);
+      sizes.forEach(n => {
+        const tx = x(n);
+        el("line", { x1: tx, x2: tx, y1: py + 30, y2: py + panelH - 28, stroke: "#e1e5ea", "stroke-width": 1 }, g);
+        text(g, tx, py + panelH - 12, String(n), { "text-anchor": "middle", "font-size": 9.5, fill: "#5d6d7e" });
+      });
+      vs.forEach(v => {
+        if (!active.has(v)) return;
+        const pts = [];
+        bench.points.forEach(pt => {
+          const xs = isTime ? pt.timings[v] : pt.rss_kb[v];
+          if (!xs || !xs.length) return;
+          const val = (isTime ? xs : xs.map(x => x / 1024.0)).reduce((a, c) => a + c, 0) / xs.length;
+          pts.push({ n: pt.size, v: val });
+        });
+        if (!pts.length) return;
+        const d = pts.map((p, i) => (i ? "L" : "M") + x(p.n).toFixed(1) + "," + y(p.v).toFixed(1)).join(" ");
+        el("path", { d: d, fill: "none", stroke: COLORS[v], "stroke-width": 2 }, g);
+        pts.forEach(p => {
+          const c = el("circle", { cx: x(p.n), cy: y(p.v), r: 3.2, fill: COLORS[v], stroke: "#333", "stroke-width": 0.5 }, g);
+          tip(c, b + " – " + LABEL[v] + "\ngröße " + p.n + ": " + g4(p.v, 4) + (isTime ? " s" : " MiB"));
+        });
+      });
+      el("line", { x1: px, x2: px + panelW - 10, y1: py + panelH - 28, y2: py + panelH - 28, stroke: "#8a97a6", "stroke-width": 1 }, g);
+    });
+    // Klickbare Legende
+    const legY = H - 74, colsL = 5, colW = 280, legX0 = (W - colsL * colW) / 2;
+    vs.forEach((v, i) => {
+      const lg = el("g", { cursor: "pointer", opacity: active.has(v) ? 1 : 0.35 }, svg);
+      const cx = legX0 + (i % colsL) * colW, cy = legY + Math.floor(i / colsL) * 22;
+      el("line", { x1: cx, x2: cx + 24, y1: cy, y2: cy, stroke: COLORS[v], "stroke-width": 2.6 }, lg);
+      text(lg, cx + 30, cy, LABEL[v], { "dominant-baseline": "middle", "font-size": 11, fill: "#1b2733" });
+      lg.addEventListener("click", () => {
+        if (active.has(v)) active.delete(v); else active.add(v);
+        scalingChart(host, metric);
+      });
+    });
+  }
+
+  /* ---------- Tabellen-Werkzeuge: Sortierung, Filter, CI, CSV ---------- */
+  function parseSortValue(text) {
+    const s = String(text).replace(/\u00d7/g, "").replace(/±.*$/, "").replace(/\s+/g, "").replace(",", ".");
+    if (s === "" || s === "–" || s === "-") return { num: -Infinity, str: "" };
+    const n = Number(s);
+    if (!Number.isNaN(n)) return { num: n, str: s };
+    return { num: NaN, str: String(text).toLowerCase() };
+  }
+  function initSortableTables() {
+    document.querySelectorAll(".table-wrap table").forEach(table => {
+      const thead = table.querySelector("thead");
+      const tbody = table.querySelector("tbody");
+      if (!thead || !tbody) return;
+      const ths = Array.from(thead.querySelectorAll("th"));
+      ths.forEach((th, idx) => {
+        if (th.colSpan > 1) return;
+        th.style.cursor = "pointer";
+        th.title = "Klicken zum Sortieren";
+        th.addEventListener("click", () => {
+          const rows = Array.from(tbody.querySelectorAll("tr"));
+          if (!rows.length) return;
+          const dir = th.dataset.sortDir === "asc" ? "desc" : "asc";
+          ths.forEach(x => delete x.dataset.sortDir);
+          th.dataset.sortDir = dir;
+          rows.sort((a, b) => {
+            const ca = a.children[idx], cb = b.children[idx];
+            if (!ca || !cb) return 0;
+            const pa = parseSortValue(ca.textContent), pb = parseSortValue(cb.textContent);
+            let cmp;
+            if (!Number.isNaN(pa.num) && !Number.isNaN(pb.num)) cmp = pa.num - pb.num;
+            else cmp = pa.str.localeCompare(pb.str, "de");
+            return dir === "asc" ? cmp : -cmp;
+          });
+          rows.forEach(r => tbody.appendChild(r));
+        });
+      });
+    });
+  }
+  function initTools() {
+    initSortableTables();
+    const filter = document.getElementById("bench-filter");
+    if (filter) {
+      const apply = () => {
+        const val = filter.value;
+        document.querySelectorAll("tr[data-benchmark-category]").forEach(tr => {
+          const cat = tr.getAttribute("data-benchmark-category");
+          tr.style.display = (val === "all" || cat === val) ? "" : "none";
+        });
+      };
+      filter.addEventListener("change", apply);
+    }
+    const ciBox = document.getElementById("toggle-ci");
+    if (ciBox) {
+      const applyCi = () => document.body.classList.toggle("hide-ci", !ciBox.checked);
+      ciBox.addEventListener("change", applyCi); applyCi();
+    }
+    const fbBox = document.getElementById("toggle-fallback");
+    if (fbBox) {
+      const applyFb = () => document.body.classList.toggle("dim-fallback", !fbBox.checked);
+      fbBox.addEventListener("change", applyFb); applyFb();
+    }
+    const csvBtn = document.getElementById("csv-export");
+    if (csvBtn) {
+      csvBtn.addEventListener("click", () => {
+        const num = Number(csvBtn.getAttribute("data-series"));
+        const ser = S.series.filter(s => s.num === num)[0];
+        if (!ser) return;
+        const lines = ["benchmark,variant,runs_timing_s,timing_mean_s,timing_median_s,rss_runs_mib,rss_mean_mib,rss_median_mib"];
+        const med = xs => { const a = xs.slice().sort((x, y) => x - y); const m = Math.floor(a.length / 2); return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2; };
+        const mean = xs => xs.reduce((a, b) => a + b, 0) / xs.length;
+        BENCH.forEach(b => ser.variants.forEach(v => {
+          const ts = (ser.timingsRaw && ser.timingsRaw[v] && ser.timingsRaw[v][b]) || [];
+          const rs = (ser.rssRaw && ser.rssRaw[v] && ser.rssRaw[v][b]) || [];
+          if (!ts.length && !rs.length) return;
+          lines.push([b, v, ts.map(x => Number(x.toPrecision(6))).join(";"), mean(ts).toPrecision(6),
+                      med(ts).toPrecision(6), rs.map(x => Number(x.toPrecision(6))).join(";"),
+                      mean(rs).toPrecision(6), med(rs).toPrecision(6)].join(","));
+        }));
+        const blob = new Blob([lines.join("\n") + "\n"], { type: "text/csv;charset=utf-8" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "messreihe-" + String(num).padStart(2, "0") + ".csv";
+        document.body.appendChild(a); a.click(); a.remove();
+        URL.revokeObjectURL(a.href);
+      });
+    }
+    const scatterSel = document.getElementById("scatter-bench");
+    if (scatterSel) {
+      const host = document.querySelector('[data-chart="run-scatter"]');
+      if (host) {
+        const redraw = () => { host.setAttribute("data-benchmark", scatterSel.value); runScatter(host, S.series.filter(s => s.num === Number(scatterSel.getAttribute("data-series")))[0], scatterSel.value, scatterSel.getAttribute("data-metric") || "time"); };
+        scatterSel.addEventListener("change", redraw);
+        redraw();
+      }
+    }
+    const scalingMetric = document.getElementById("scaling-metric");
+    if (scalingMetric) {
+      const host = document.querySelector('[data-chart="scaling"]');
+      if (host) scalingMetric.addEventListener("change", () => { host.setAttribute("data-metric", scalingMetric.value); scalingChart(host, scalingMetric.value); });
+    }
+  }
+
   /* ---------- Start ---------- */
   function renderAll() {
     document.querySelectorAll("[data-chart]").forEach(host => {
@@ -535,12 +755,15 @@
         else if (kind === "development") development(host, data, metric);
         else if (kind === "boxplot") finalBoxplot(host, S.series[S.series.length - 1], host.getAttribute("data-set"));
         else if (kind === "code-lines") codeLines(host, data);
+        else if (kind === "run-scatter") runScatter(host, data, host.getAttribute("data-benchmark") || "binarytrees", host.getAttribute("data-metric") || "time");
+        else if (kind === "scaling") scalingChart(host, metric);
       } catch (err) {
         host.textContent = "Diagramm konnte nicht gezeichnet werden: " + err;
         if (window.console) console.error(err);
       }
     });
   }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", renderAll);
-  else renderAll();
+  function initAll() { renderAll(); initTools(); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initAll);
+  else initAll();
 })();

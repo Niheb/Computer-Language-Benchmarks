@@ -107,6 +107,20 @@ SERIES = [
 BENCH = ["binarytrees", "fannkuchredux", "fasta", "knucleotide", "mandelbrot",
          "nbody", "pidigits", "regexredux", "revcomp", "spectralnorm"]
 
+def _load_json(name, default=None):
+    path = ROOT / name
+    if path.exists():
+        try:
+            return json.loads(path.read_text())
+        except Exception:
+            return default
+    return default
+
+SCALING = _load_json("scaling_results.json")
+COMPILER = _load_json("compiler_comparison.json")
+MANIFEST = _load_json("measurement_manifest.json")
+MATRIX = _load_json("optimization_matrix.json", {})
+
 BASELINE = json.loads((ROOT / "bench_results_baseline.json").read_text())
 BLOOD_ORIG = {
     "timings": BASELINE["means"]["timings"]["blood"],
@@ -209,6 +223,30 @@ footer.site { border-top:1px solid var(--line); padding:1.2rem 0 2rem; color:var
 CSS += "\n/* Diagramme nutzen dieselbe Breite wie die Tabellen (Inhaltsspalte). */\nfigure.chart, figure.chart.narrow { width:auto; max-width:none; margin:1rem 0 1.4rem;\n               border:1px solid var(--line); border-radius:10px; padding:.7rem; }\n"
 CSS += "\n/* Boxplots nutzen ebenfalls die volle Inhaltsbreite. */\nfigure.chart .chart-host[data-chart=\"boxplot\"] { max-width: none; margin: 0; }\n"
 CSS += "\n/* Alle Diagramme auf Viewport-Hoehe begrenzen (ohne Scrollen sichtbar). */\nfigure.chart .chart-host svg { max-height: 74vh; }\n"
+CSS += """
+.toolbar { display:flex; flex-wrap:wrap; gap:.7rem 1rem; align-items:center; background:var(--panel);
+  border:1px solid var(--line); border-radius:10px; padding:.6rem .8rem; margin:.8rem 0 1.1rem; }
+.toolbar label { font-size:.86rem; color:var(--text); display:flex; align-items:center; gap:.35rem; }
+.toolbar select, .toolbar button { font:inherit; font-size:.86rem; padding:.28rem .55rem; border:1px solid var(--line);
+  border-radius:7px; background:#fff; color:var(--text); cursor:pointer; }
+.tag { display:inline-block; font-size:.68rem; font-weight:600; padding:.05rem .35rem; border-radius:5px;
+  margin-left:.3rem; vertical-align:middle; border:1px solid transparent; }
+.tag-general { background:#e8f1fb; color:#2c5d8f; border-color:#c6dbef; }
+.tag-benchmark_specific { background:#fff1d6; color:#8a5a00; border-color:#f0d39a; }
+.tag-fallback { background:#fde8e8; color:#9b2c2c; border-color:#f1b5b5; }
+.fallback-cell { background:repeating-linear-gradient(135deg, rgba(228,87,86,.06) 0 5px, transparent 5px 10px); }
+.dim-fallback .fallback-cell { opacity:.35; }
+body.hide-ci .ci { display:none; }
+.chart-controls { display:flex; flex-wrap:wrap; gap:.6rem 1rem; align-items:center; margin:.5rem 0; font-size:.86rem; }
+.chart-controls select { font:inherit; padding:.25rem .5rem; border:1px solid var(--line); border-radius:7px; background:#fff; }
+th[data-sort-dir] { color:var(--accent, #2c5d8f); }
+.matrix-table td, .matrix-table th { text-align:center; }
+.matrix-table td:first-child, .matrix-table th:first-child { text-align:left; }
+.cat-o { color:#555; } .cat-a { color:#2c5d8f; font-weight:600; }
+.cat-b { color:#8a5a00; font-weight:600; } .cat-f { color:#9b2c2c; font-weight:600; }
+.status-ok { color:#216e39; font-weight:600; }
+"""
+
 
 
 def series_stats(d):
@@ -292,8 +330,8 @@ def code_lines_table(vs, cl):
     head = "".join(th_variant(v) for v in vs)
     body = []
     for n in BENCH:
-        cells = "".join(f'<td class="num">{cl[v]["benchmarks"].get(n, "–")}</td>' for v in vs)
-        body.append(f"<tr><td>{E(n)}</td>{cells}</tr>")
+        cells = "".join(f'<td class="num{cell_class(v, n)}">{cl[v]["benchmarks"].get(n, "–")}</td>' for v in vs)
+        body.append(f'<tr data-benchmark="{E(n)}" data-benchmark-category="{bench_category(n)}"><td>{bench_label(n)}</td>{cells}</tr>')
     totals = "".join(f'<td class="num"><strong>{cl[v]["total"]}</strong></td>' for v in vs)
     body.append(f'<tr><td><strong>Summe</strong></td>{totals}</tr>')
     return (f'<div class="table-wrap"><table><thead><tr><th>Benchmark</th>{head}</tr></thead>'
@@ -351,6 +389,30 @@ def best_boxplot_data(d, baseline):
 # ---------- HTML ----------
 
 E = html.escape
+
+
+def bench_category(n):
+    return "benchmark_specific" if n in ("fasta", "knucleotide") else "general"
+
+
+def bench_label(n):
+    cat = bench_category(n)
+    txt = "benchmark-spezifisch" if cat == "benchmark_specific" else "allgemein"
+    return f'{E(n)} <span class="tag tag-{cat}">{txt}</span>'
+
+
+def cell_fallback(v, n):
+    if not MATRIX:
+        return False
+    return MATRIX.get(n, {}).get(v) == "fallback"
+
+
+def cell_class(v, n):
+    return " fallback-cell" if cell_fallback(v, n) else ""
+
+
+def short_hash(h):
+    return (h or "unbekannt")[:12]
 
 
 
@@ -485,12 +547,30 @@ def build_series_page(series, all_series, outdir):
 </div>"""
 
     run_label = "5 Läufe je Programm (2 Tests: 15)" if is_latest else "5 Läufe je Programm"
+    toolchain_chip = ("Toolchain: aktuelles Manifest" if is_latest
+                      else "Toolchain: historisch (nicht je Serie archiviert)")
     chips = f"""<div class="chips"><span class="chip">Stand: {series["date"]}</span>
 <span class="chip">Datei: <code>{E(series["file"])}</code></span>
 <span class="chip">Rohdaten: <a href="assets/data/{E(series["file"])}">JSON</a></span>
-<span class="chip">{run_label}</span><span class="chip">10 Benchmarks</span></div>"""
+<span class="chip">{run_label}</span><span class="chip">10 Benchmarks</span>
+<span class="chip">{toolchain_chip}</span></div>"""
 
     badges = '<div class="badges" style="margin-top:.5rem">' + "".join(badge(v) for v in vs) + "</div>"
+    toolbar = f"""<div class="toolbar" aria-label="Tabellenwerkzeuge">
+<label>Benchmark-Filter
+<select id="bench-filter">
+<option value="all">Alle Benchmarks</option>
+<option value="general">Nur allgemeine Benchmarks</option>
+<option value="benchmark_specific">Nur benchmark-spezifisch</option>
+</select></label>
+<label><input type="checkbox" id="toggle-ci" checked> 95-%-CI anzeigen</label>
+<label><input type="checkbox" id="toggle-fallback" checked> Fallbacks markieren</label>
+<button type="button" id="csv-export" data-series="{num}">CSV exportieren</button>
+</div>
+<p class="muted small">Spalten lassen sich durch Klick auf den Tabellenkopf sortieren. Benchmark-spezifische Verfahren sind
+als <span class="tag tag-benchmark_specific">benchmark-spezifisch</span> markiert; <span class="tag tag-general">allgemein</span>
+steht für übergreifende Optimierungen. Fallback-Zellen sind schraffiert.</p>"""
+    scatter_options = "".join(f'<option value="{E(n)}">{E(n)}</option>' for n in BENCH)
 
     # Summary table rows
     order = [v for v in SITE_ORDER if v in vs] if is_latest else sorted(vs, key=lambda v: st[v]["geo"])
@@ -521,10 +601,23 @@ def build_series_page(series, all_series, outdir):
                 ci = ""
                 if sst and sst.get("n", 1) > 1:
                     half = sst["ci95_high"] - sst["mean"]
-                    ci = f'<br><span class="muted small">±{half:.4f}</span>' if stats_key == "timings" else f'<br><span class="muted small">±{half:.1f}</span>'
-                cells.append(f'<td class="num{" best" if x == best else ""}">{fmt(x)}{ci}</td>')
-            body.append(f"<tr><td>{E(n)}</td>{''.join(cells)}</tr>")
-        return f'<div class="table-wrap"><table><thead><tr><th>Benchmark</th>{head}</tr></thead><tbody>{"".join(body)}</tbody></table></div>'
+                    ci = f'<br><span class="muted small ci">±{half:.4f}</span>' if stats_key == "timings" else f'<br><span class="muted small ci">±{half:.1f}</span>'
+                tips = []
+                if cell_fallback(v, n):
+                    tips.append("Fallback/unveränderte Quelle")
+                if sst:
+                    if stats_key == "timings":
+                        tips.append(f"Median: {sst['median']:.4f} s")
+                        if "bootstrap_ci95_low" in sst:
+                            tips.append(f"Bootstrap-95-%-CI: {sst['bootstrap_ci95_low']:.4f}–{sst['bootstrap_ci95_high']:.4f} s")
+                    else:
+                        tips.append(f"Median: {sst['median']:.1f} MiB")
+                        if "bootstrap_ci95_low" in sst:
+                            tips.append(f"Bootstrap-95-%-CI: {sst['bootstrap_ci95_low']:.1f}–{sst['bootstrap_ci95_high']:.1f} MiB")
+                tip_attr = (' title="' + "; ".join(tips) + '"') if tips else ""
+                cells.append(f'<td class="num{" best" if x == best else ""}{cell_class(v, n)}"{tip_attr}>{fmt(x)}{ci}</td>')
+            body.append(f'<tr data-benchmark="{E(n)}" data-benchmark-category="{bench_category(n)}"><td>{bench_label(n)}</td>{''.join(cells)}</tr>')
+        return f'<div class="table-wrap"><table class="sortable"><thead><tr><th>Benchmark</th>{head}</tr></thead><tbody>{"".join(body)}</tbody></table></div>'
 
     # Individual runs table (min–max and mean per cell)
     def runs_table(raw, fmt):
@@ -534,10 +627,11 @@ def build_series_page(series, all_series, outdir):
             cells = []
             for v in vs:
                 xs = raw[v][n]
-                cells.append(f'<td class="num">{fmt(statistics.mean(xs))}<br><span class="muted small">'
-                             f'{fmt(min(xs))}–{fmt(max(xs))}</span></td>')
-            body.append(f"<tr><td>{E(n)}</td>{''.join(cells)}</tr>")
-        return f'<div class="table-wrap"><table><thead><tr><th>Benchmark</th>{head}</tr></thead><tbody>{"".join(body)}</tbody></table></div>'
+                cells.append(f'<td class="num{cell_class(v, n)}">{fmt(statistics.mean(xs))}<br><span class="muted small">'
+                             f'{fmt(min(xs))}–{fmt(max(xs))}</span><br><span class="muted small">'
+                             f'Median {fmt(statistics.median(xs))}</span></td>')
+            body.append(f'<tr data-benchmark="{E(n)}" data-benchmark-category="{bench_category(n)}"><td>{bench_label(n)}</td>{''.join(cells)}</tr>')
+        return f'<div class="table-wrap"><table class="sortable"><thead><tr><th>Benchmark</th>{head}</tr></thead><tbody>{"".join(body)}</tbody></table></div>'
 
     ft = lambda x: f"{x:.4f}"
     fr = lambda x: f"{x:.1f}"
@@ -564,6 +658,7 @@ Die untere Zeile zeigt die Summe je Variante (inkl. Blood Original).</figcaption
 {cards}
 {badges}
 {chips}
+{toolbar}
 
 <section>
 <h2>Summen und Rang</h2>
@@ -605,11 +700,162 @@ Die untere Zeile zeigt die Summe je Variante (inkl. Blood Original).</figcaption
 {runs_table({v: {n: [kb / 1024.0 for kb in data["rss_kb"][v][n]] for n in BENCH} for v in vs}, fr)}
 </details>
 </section>
+
+<section id="einzelwerte">
+<h2>Streudiagramm der Einzelwerte</h2>
+<div class="chart-controls"><label>Benchmark <select id="scatter-bench" data-series="{num}" data-metric="time">{scatter_options}</select></label></div>
+<figure class="chart"><div class="chart-host" data-chart="run-scatter" data-series="{num}" data-benchmark="binarytrees" data-metric="time"></div>
+<figcaption>Jeder Punkt ist ein Einzellauf; der senkrechte Strich markiert den Mittelwert (logarithmische Achse).</figcaption></figure>
+</section>
 {code_section}
 {nav}
 </main>"""
     (OUT / slug).write_text(page(f"Messreihe {num:02d}: {series['title']}", body), encoding="utf-8")
     return slug
+
+
+
+
+SCALING_SHOW = [("c_opt", "C opt"), ("cpp_opt", "C++ opt"), ("rust_opt", "Rust opt"),
+                ("blood", "Blood opt"), ("csharp_opt", "C# opt"), ("python_jit", "Python JIT"),
+                ("python_opt", "Python opt"), ("javascript_opt", "JS opt")]
+
+
+def _mean_vals(vals):
+    return sum(vals) / len(vals) if vals else None
+
+
+def scaling_html():
+    if not SCALING:
+        return ""
+    rows = []
+    for b in BENCH:
+        bench = SCALING.get("benchmarks", {}).get(b)
+        if not bench:
+            continue
+        pts = bench["points"]
+        if not pts:
+            continue
+        last = pts[-1]
+        cells = []
+        for v, _ in SCALING_SHOW:
+            val = _mean_vals(last.get("timings", {}).get(v, []))
+            cells.append("–" if val is None else f"{val:.4f}")
+        rows.append(
+            f'<tr data-benchmark="{E(b)}" data-benchmark-category="{bench_category(b)}">'
+            f'<td>{bench_label(b)}</td><td>{bench["sizes"][0]}–{bench["sizes"][-1]}</td>'
+            + "".join(f'<td class="num">{x}</td>' for x in cells) + "</tr>")
+    head = "".join(f'<th class="num">{E(lbl)} groß [s]</th>' for _, lbl in SCALING_SHOW)
+    table = (f'<details><summary>Laufzeit bei der größten Eingabegröße je Benchmark (Mittel aus '
+             f'{SCALING.get("runs", "?")} Läufen)</summary>'
+             f'<div class="table-wrap"><table class="sortable"><thead><tr><th>Benchmark</th><th class="num">Größen</th>'
+             f'{head}</tr></thead><tbody>{"".join(rows)}</tbody></table></div></details>')
+    return f'''<section id="skalierung">
+<h2>Skalierung über Eingabegrößen</h2>
+<p>Zusätzlich zu den Standardgrößen wurden ausgewählte Benchmarks mit mehreren Eingabegrößen gemessen
+({SCALING.get("runs", "?")} Läufe je Größe und Variante, Aufwärmlauf). Die interaktive Darstellung zeigt
+Laufzeit bzw. Speicher logarithmisch über der Eingabegröße; Varianten lassen sich über die Legende ein- und ausblenden.</p>
+<div class="chart-controls"><label>Metrik
+<select id="scaling-metric"><option value="time">Laufzeit [s]</option><option value="rss">Peak RSS/PSS [MiB]</option></select>
+</label></div>
+<figure class="chart"><div class="chart-host" data-chart="scaling" data-metric="time"></div>
+<figcaption>Skalierung über Eingabegrößen (log-log); Standardauswahl zeigt je Sprache eine optimierte Fassung sowie Python JIT.
+Instruktionszahlen (perf) und CPU-Zeiten stehen in den Rohdaten.</figcaption></figure>
+{table}
+<p class="muted small">Rohdaten: <a href="assets/data/scaling_results.json"><code>scaling_results.json</code></a>.
+Die Standard-Messreihe oben nutzt unveränderte Standardgrößen; die Skalierung ist eine ergänzende Messung.</p>
+</section>'''
+
+
+def compiler_html():
+    if not COMPILER:
+        return ""
+    rows = []
+    for b in BENCH:
+        g = COMPILER["means"]["timings"]["c"][b]
+        cl = COMPILER["means"]["timings"]["c_clang"][b]
+        go = COMPILER["means"]["timings"]["c_opt"][b]
+        clo = COMPILER["means"]["timings"]["c_clang_opt"][b]
+        rows.append(
+            f'<tr data-benchmark="{E(b)}" data-benchmark-category="{bench_category(b)}">'
+            f'<td>{bench_label(b)}</td><td class="num">{g:.4f}</td><td class="num">{cl:.4f}</td>'
+            f'<td class="num">{cl / g:.2f}×</td><td class="num">{go:.4f}</td>'
+            f'<td class="num">{clo:.4f}</td><td class="num">{clo / go:.2f}×</td></tr>')
+    img = ('<figure class="chart"><img src="assets/compiler_comparison.svg" alt="Compilervergleich GCC vs. Clang" '
+           'style="width:100%;height:auto"></figure>' if (OUT / "assets" / "compiler_comparison.svg").exists() else "")
+    return f'''<section id="compiler">
+<h2>Compilervergleich: GCC vs. Clang</h2>
+<p>Ergänzende Messung derselben C-Quellen (Original in <code>c/</code>, optimiert in <code>c_opt/</code>)
+mit GCC 16.2.1 und Clang 23.1.7 unter sonst gleichen Flags (<code>build_c_clang.sh</code>,
+<code>build_c_clang_opt.sh</code>; unoptimiertes <code>mandelbrot</code> mit <code>-fgnu89-inline</code> für Clang).
+Werte sind Ø-Laufzeiten aus 5 Läufen; <code>Clang/GCC &lt; 1</code> bedeutet Clang schneller.</p>
+{img}
+<div class="table-wrap"><table class="sortable"><thead><tr><th>Benchmark</th>
+<th class="num">C Orig GCC [s]</th><th class="num">C Orig Clang [s]</th><th class="num">Clang/GCC</th>
+<th class="num">C opt GCC [s]</th><th class="num">C opt Clang [s]</th><th class="num">Clang/GCC</th></tr></thead>
+<tbody>{"".join(rows)}</tbody></table></div>
+<p class="muted small">Rohdaten: <a href="assets/data/compiler_comparison.json"><code>compiler_comparison.json</code></a>.</p>
+</section>'''
+
+
+def matrix_html():
+    if not MATRIX:
+        return ""
+    cols = ["c", "c_opt", "cpp", "cpp_opt", "rust", "rust_opt", "blood_orig", "blood",
+            "go", "go_opt", "csharp", "csharp_opt", "python_jit", "python_opt",
+            "javascript", "javascript_opt"]
+    letters = {"original": ("O", "cat-o"), "general": ("A", "cat-a"),
+               "benchmark_specific": ("B", "cat-b"), "fallback": ("F", "cat-f")}
+    head = "".join(f'<th title="{E(LABEL.get(v, v))}">{E(SHORT.get(v, v))}</th>' for v in cols)
+    rows = []
+    for b in BENCH:
+        cells = "".join(
+            f'<td class="{letters.get(MATRIX.get(b, {}).get(v, "original"), ("O", "cat-o"))[1]}" '
+            f'title="{E(LABEL.get(v, v))}: {MATRIX.get(b, {}).get(v, "original")}">'
+            f'{letters.get(MATRIX.get(b, {}).get(v, "original"), ("O", "cat-o"))[0]}</td>' for v in cols)
+        rows.append(f'<tr><td>{bench_label(b)}</td>{cells}</tr>')
+    return f'''<section id="matrix">
+<h2>Optimierungsmatrix je Benchmark und Variante</h2>
+<p>Klassifikation jeder Zelle: <span class="cat-o">O</span> = Original/unoptimiert,
+<span class="cat-a">A</span> = allgemeine Optimierung, <span class="cat-b">B</span> = benchmark-spezifisch
+(<code>fasta</code>, <code>knucleotide</code>), <span class="cat-f">F</span> = Fallback/unveränderte Quelle.
+Die Einordnung ist auch in den Benchmark-Tabellen markiert.</p>
+<div class="table-wrap"><table class="matrix-table"><thead><tr><th>Benchmark</th>{head}</tr></thead>
+<tbody>{"".join(rows)}</tbody></table></div>
+<p class="muted small">Quelle: <a href="assets/data/optimization_matrix.json"><code>optimization_matrix.json</code></a>.</p>
+</section>'''
+
+
+def manifest_html():
+    if not MANIFEST:
+        return ""
+    env = MANIFEST.get("environment", {})
+    tool_rows = "".join(f'<tr><td>{E(k)}</td><td style="text-align:left"><code>{E(str(v))}</code></td></tr>'
+                        for k, v in MANIFEST.get("tools", {}).items())
+    lib_rows = "".join(f'<tr><td>{E(k)}</td><td><code>{E(str(v))}</code></td></tr>'
+                       for k, v in MANIFEST.get("libraries", {}).items() if v)
+    file_rows = "".join(f'<tr><td>{E(f["file"])}</td><td class="num">{f["bytes"]}</td>'
+                        f'<td style="text-align:left"><code>{E(f["sha256"])}</code></td></tr>'
+                        for f in MANIFEST.get("data_files", []))
+    return f'''<section id="manifest">
+<h2>Reproduzierbarkeit und Manifest</h2>
+<p>Git-Commit: <code>{E(str(MANIFEST.get("git_commit")))}</code> · erzeugt: {E(str(MANIFEST.get("generated_at")))}
+· CPU: {E(str(env.get("cpu_model")))} · Kernel: {E(str(env.get("kernel")))}
+· Governor: {E(str(env.get("governor")))} · Boost: {E(str(env.get("boost")))}</p>
+<p class="muted small">{E(str(MANIFEST.get("historical_series_note", "")))}</p>
+<details><summary>Toolchain- und Bibliotheksversionen</summary>
+<div class="table-wrap"><table><thead><tr><th>Werkzeug/Variante</th><th style="text-align:left">Version</th></tr></thead>
+<tbody>{tool_rows}</tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>Bibliothek</th><th>Version</th></tr></thead>
+<tbody>{lib_rows}</tbody></table></div>
+</details>
+<details><summary>Rohdaten-Snapshots und SHA-256-Prüfsummen</summary>
+<div class="table-wrap"><table><thead><tr><th>Datei</th><th class="num">Bytes</th><th style="text-align:left">SHA-256</th></tr></thead>
+<tbody>{file_rows}</tbody></table></div>
+</details>
+<p class="muted small">Vollständiges Manifest: <a href="assets/data/measurement_manifest.json"><code>measurement_manifest.json</code></a>.
+Ein-Kommando-Ablauf: <code>make bench</code> bzw. <code>python3 bench_pipeline.py --all</code>.</p>
+</section>'''
 
 
 def build_index(series):
@@ -710,6 +956,9 @@ Die untere Zeile zeigt die Summe je Variante.</figcaption></figure>
 <p class="muted small">Summe je Variante: siehe Spalte „Codezeilen (Summe)“ in der Tabelle zum Gesamtstand.
 Jede Messreihen-Seite zeigt ihre eigenen, im Ergebnis-JSON gespeicherten Codezeilen.</p>
 </section>
+{scaling_html()}
+{compiler_html()}
+{matrix_html()}
 
 <section id="entwicklung">
 <h2>Entwicklung über alle Messreihen</h2>
@@ -730,6 +979,8 @@ Streuung der Messungen.</p>
 </div>
 </section>
 
+{manifest_html()}
+
 <section id="methodik">
 <h2>Messumgebung und Methodik</h2>
 <ul>
@@ -741,6 +992,11 @@ Streuung der Messungen.</p>
 <li><strong>Eingaben:</strong> <code>knucleotide</code> mit <code>fasta 25000000</code>, <code>regexredux</code> mit <code>fasta 5000000</code>, <code>revcomp</code> mit <code>fasta 10000000</code>; übrige Benchmarks mit ihren Standardargumenten (21, 12, 25000000, 16000, 50000000, 10000, 5500)</li>
 <li><strong>Prüfung:</strong> Die Ausgaben werden per SHA-256 byteweise verglichen; bei neuen Messläufen erfasst der Aufwärmlauf den Hash direkt und speichert ihn unter <code>output_sha256</code> / <code>output_verified</code>, Referenzprüfsummen in <code>output_verification.json</code> (<code>verify_outputs.py</code> für manuelle Vollprüfungen). Ausnahme: das unoptimierte C++ <code>mandelbrot</code> rundet die Höhe auf ein Vielfaches der Thread-Anzahl.</li>
 <li><strong>Streuung:</strong> Je Programm 5 Läufe, Mittelwert; alle Einzelwerte stehen in den Rohdaten-JSONs. Die 95-%-Konfidenzintervalle (Mittelwert ± 1,96·s/√n) werden aus den Einzelwerten berechnet und im Ergebnis-JSON unter <code>stats</code> gespeichert; auf der Website erscheinen sie als Fehlerbalken in den Benchmark-Diagrammen und als ±-Angaben in den Mittelwerttabellen. Auffällige Ausreißer wurden nach einem Aufwärmlauf automatisch nachgemessen; zwei weiterhin stark streuende Tests (<code>c_opt/spectralnorm</code>, <code>cpp/binarytrees</code>) wurden mit 15 Läufen gemessen. Kleine Unterschiede unter etwa 5 % sind angesichts der beobachteten Streuung nicht als gesichert zu werten. Bei den Multiprocessing-Varianten der Python-Programme wurde der Speicher als aggregierte PSS-Summe über den gesamten Prozessbaum gemessen (fünf Läufe je Test, <code>python_support/measure_tree_rss.py</code>).</li>
+<li><strong>Bootstrap &amp; Regressionen:</strong> Zusätzlich zum analytischen 95-%-CI (Mittelwert ± 1,96·s/√n) wird ein Bootstrap-95-%-CI (1000 Resamples) unter <code>stats</code> gespeichert. <code>compare_results.py</code> vergleicht zwei Ergebnis-JSONs je Variante/Benchmark und markiert Regressionen bzw. Verbesserungen außerhalb des 95-%-Bootstrap-CI und oberhalb einer prozentualen Schwelle.</li>
+<li><strong>Messumgebung/CPU-Zeit:</strong> CPU-Modell, Temperatur, MHz, Boost, Governor, Last, Kernel, Affinität und Startaufwand je Laufzeitumgebung werden unter <code>environment</code> erfasst; optional lässt sich die CPU-Affinität über <code>BENCH_CPU_AFFINITY</code> (taskset) setzen. <code>bench_runner</code> liefert zusätzlich User-/System-CPU-Zeit (getrusage), <code>measure_instructions()</code> nutzt <code>perf stat</code> für Instruktionszahlen. Tests unter 50 ms werden automatisch bis auf 15 Läufe verlängert. cgroup-v2-<code>memory.peak</code> wird erkannt, ist in dieser Umgebung aber nicht freigegeben; daher bleibt die PSS-Prozessbaum-Messung der Fallback.</li>
+<li><strong>Skalierung und Compilervergleich:</strong> <code>run_scaling.py</code> misst ausgewählte Benchmarks über mehrere Eingabegrößen (Skalierungskurven auf der Startseite und <code>scaling_results.json</code>); <code>run_compiler_comparison.py</code> vergleicht GCC und Clang für C Original/optimiert (<code>compiler_comparison.json</code>).</li>
+<li><strong>Web-Werkzeuge:</strong> Tabellen sind sortierbar; Benchmark-Filter (allgemein/benchmark-spezifisch), CI-Schalter, Fallback-Markierung, CSV-Export, Streudiagramm der Einzelwerte, interaktive Skalierungskurven, Optimierungsmatrix und Manifest-Tabelle sind integriert. Die Matrix (<code>optimization_matrix.json</code>) markiert jede Zelle als Original, allgemein, benchmark-spezifisch oder Fallback.</li>
+<li><strong>Reproduzierbarkeit:</strong> <code>make bench</code> bzw. <code>bench_pipeline.py --all</code> orchestriert bauen, messen, verifizieren, JIT/Scaling/Compiler-Messungen, Website, Bericht und Manifest (<code>measurement_manifest.json</code> mit Git-Commit, Toolchain-/Bibliotheksversionen und SHA-256 der Rohdaten).</li>
 <li><strong>Einordnung der Optimierungen:</strong> Einige optimierte Varianten sind unveränderte Quellen/Fallbacks oder nutzen nur Build-Flags (u. a. C <code>nbody</code>/<code>pidigits</code>, Rust <code>mandelbrot</code>/<code>nbody</code>, C++ <code>nbody</code>, Go <code>pidigits</code>, Python <code>pidigits</code>/<code>regexredux</code>/<code>revcomp</code>, JavaScript <code>fannkuchredux</code>/<code>pidigits</code>). Die LCG-Perioden- und Single-Pass-Verfahren in <code>fasta</code>/<code>knucleotide</code> sind auf die Benchmark-Eingaben zugeschnitten (byteweise identische Ausgaben, keine allgemeine Beschleunigung).</li>
 <li><strong>C#-Locale:</strong> C# wird mit <code>LC_ALL=C</code> gestartet, damit es Dezimalpunkte statt Kommas ausgibt.</li>
 <li><strong>Python (JIT):</strong> CPython 3.14.7 (uv-Build) mit <code>PYTHON_JIT=1</code> und <code>-OO</code>. <code>python_support/run_fork.py</code> stellt <code>multiprocessing</code> auf <code>fork</code> um, wie es unter Python 3.13 der Fall war; Python 3.14 würde sonst <code>forkserver</code> verwenden, womit die Programme nicht laufen.</li>
@@ -865,9 +1121,13 @@ def dump_site_data(series):
             "time": {v: {b: T(d, v, b) for b in BENCH} for v in vs},
             "rss": {v: {b: R(d, v, b) for b in BENCH} for v in vs},
             "ci95": {"time": ci_map("timings"), "rss": ci_map("rss_mib")},
+            "timingsRaw": {v: {b: list(d["timings"][v][b]) for b in BENCH} for v in vs},
+            "rssRaw": {v: {b: [x / 1024.0 for x in d["rss_kb"][v][b]] for b in BENCH} for v in vs},
             "codeLines": {v: {b: cl[v]["benchmarks"][b] for b in BENCH} for v in vs},
         })
     out["bestBoxplot"] = best_boxplot_data(series[-1]["data"], baseline)
+    out["scaling"] = SCALING
+    out["matrix"] = MATRIX
     (OUT / "assets" / "site-data.js").write_text(
         "window.BENCH_SITE = " + json.dumps(out, ensure_ascii=False) + ";\n", encoding="utf-8")
 
@@ -883,6 +1143,16 @@ def main():
     # Rohdaten-Kopien
     for f in sorted(ROOT.glob("bench_results*.json")):
         shutil.copy2(f, DATA / f.name)
+    for name in ("scaling_results.json", "compiler_comparison.json", "measurement_manifest.json",
+                 "optimization_matrix.json", "code_lines.json", "jit_verification.json",
+                 "output_verification.json", "rss_tree_verification.json"):
+        f = ROOT / name
+        if f.exists():
+            shutil.copy2(f, DATA / f.name)
+    for svg in ("compiler_comparison.svg", "scaling.svg"):
+        f = ROOT / svg
+        if f.exists():
+            shutil.copy2(f, OUT / "assets" / svg)
 
     dump_site_data(series)
 

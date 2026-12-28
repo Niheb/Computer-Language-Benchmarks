@@ -1,0 +1,71 @@
+[options="header",cols="2,3"]
+|===
+| Feld | Wert
+| Git-Commit | `0fabe8bc55df8e382a3910ba32472c01c6209f3a` 
+| Erzeugt | 2026-12-28T04:50:27+01:00 
+| CPU | AMD Ryzen 5 5500 (12 Threads, Governor powersave, Boost 1, 65.125 °C) 
+| Kernel | 7.4.0-6-cachyos 
+|===
+
+[options="header",cols="2,3"]
+|===
+| Werkzeug/Variante | Version
+| c | `gcc (GCC) 16.2.1 20261122` 
+| c_opt | `gcc (GCC) 16.2.1 20261122` 
+| rust | `rustc 1.101.0 (4fe83d837 2026-12-22) (Arch Linux rust 1:1.101.0-1) | cargo 1.101.0 (6b5fa4792 2026-12-16) (Arch Linux rust 1:1.101.0-1)` 
+| rust_opt | `rustc 1.101.0 (4fe83d837 2026-12-22) (Arch Linux rust 1:1.101.0-1) | cargo 1.101.0 (6b5fa4792 2026-12-16) (Arch Linux rust 1:1.101.0-1)` 
+| blood | `blood 0.0.25 (store vintage #e480e909)` 
+| go | `go version go1.27.5-X:nodwarf5 linux/amd64` 
+| go_opt | `go version go1.27.5-X:nodwarf5 linux/amd64` 
+| cpp | `g++ (GCC) 16.2.1 20261122` 
+| cpp_opt | `g++ (GCC) 16.2.1 20261122` 
+| csharp | `dotnet 10.0.404` 
+| csharp_opt | `dotnet 10.0.404` 
+| python_jit | `python3.14 3.14.7 (main, Aug  7 2026, 02:26:00) [Clang 22.1.3 ] | jit_available=True` 
+| python_opt | `python3.14 3.14.7 (main, Aug  7 2026, 02:26:00) [Clang 22.1.3 ] | jit_available=True` 
+| javascript | `node v26.15.0` 
+| javascript_opt | `node v26.15.0` 
+| clang | `clang version 23.1.7` 
+|===
+
+[options="header",cols="2,3"]
+|===
+| Bibliothek | Version
+| glibc | `glibc 2.44` 
+| gmp | `6.3.0` 
+| pcre2 | `10.50` 
+| boost | `1.93.0` 
+| apr | `1.7.6` 
+| onetbb | `2023.3.0` 
+| mpzjs | `0.7.1` 
+|===
+
+Historische Messreihen: Serien 01-13 wurden mit frueheren Toolchain-/Bibliotheksstaenden gemessen; die exakten Versionen dieser historischen Laeufe wurden nicht separat archiviert. Dieses Manifest beschreibt den aktuellen Stand (Serie 14 sowie Scaling-/Compiler-Messungen).
+
+Rohdaten-Snapshots (SHA-256):
+
+[options="header",cols="3,1,4"]
+|===
+| Datei | Bytes | SHA-256
+| `bench_results.json` | 8242 | `ec71b979591507206c19bb30c2cd84f3cc4cef82277099631de45200e21dc868` 
+| `bench_results_all.json` | 15123 | `5dd52972aed2ab50abb712c1c3902c92b93a5051af5d7a88dd09f76571231843` 
+| `bench_results_alle_opt.json` | 32345 | `3e4f5de2c4df9ed503283a8c0173fd4b9d1d5136edade118d31e548fb3939a6b` 
+| `bench_results_baseline.json` | 8261 | `01e3db8b334082559c1e84920200d8405021d3ee40701ce9a178d6931576edd8` 
+| `bench_results_copt.json` | 18539 | `48f37203eaacd31b78d90ce5b71fe0c7cb596e878faa22ad8fdb678f04313365` 
+| `bench_results_csharp.json` | 35766 | `13557a1d426683ea7f72d36c4ab6cd67dbd92dc86d584c4ddba4fe1e6d035db4` 
+| `bench_results_csharp_opt.json` | 39213 | `fcc2bac4ffb6c25b538327203b6e46b5769a966c3764b4f7a80c40f851bc69d4` 
+| `bench_results_fair.json` | 11713 | `64b5d02905ee3d299a53a8ce1aec99a016697b992b80ee109e0dd7db9a08624b` 
+| `bench_results_final.json` | 18559 | `764ad594bfa7246c5500a6d88f2a88050c5fc368e16ee0786345da00c2a35c09` 
+| `bench_results_go_cpp.json` | 25430 | `36f7b8a101b8cc48b0aec2e6e5e133d8e886a8da97cdd45d7f08951ead17b7bb` 
+| `bench_results_opt1.json` | 8249 | `b3c18d24400a397bf75663ff948146241ffb1bf104082abfaf6f995b3b198a88` 
+| `bench_results_opt2.json` | 8242 | `ec71b979591507206c19bb30c2cd84f3cc4cef82277099631de45200e21dc868` 
+| `bench_results_python_js.json` | 62305 | `bf9f1faab61b125e0572e97070d452c6c27fb48f1e2de00fe3db51b9163c450f` 
+| `bench_results_python_js_opt.json` | 226092 | `fa3cf5b0323e874dd21ea7201f84d3371355a47933f7f8401c380209e2ba25de` 
+| `bench_results_rustopt.json` | 11714 | `023897f03faf7f4f825e4cb4467f42653caaa74d6ae47254eb9efbdec085c85d` 
+| `scaling_results.json` | 214979 | `56ade4ee3e034aaa8ebbc4365603e5ddf2e313ffabbcb7ae0c4670ebe5491660` 
+| `compiler_comparison.json` | 55303 | `a25e882fe42a7b044cee5ae23fec01511ce5bcdae9ac7d8e8b7251fd1d1d824d` 
+| `code_lines.json` | 13179 | `0f7b5284712aeec20da6ac7418eefb4cd1d71d6cf1279496db156796415b781b` 
+| `output_verification.json` | 26516 | `62f3302884fd04ef8857577e06da417fd76740c1f42f7518a40526ecbe2a3c8c` 
+| `jit_verification.json` | 2123 | `1c83334b6abb9269eb6fe32a0b003fe650c21af698c63170c455b55432619bb9` 
+| `rss_tree_verification.json` | 6599 | `1365a5e4678975e1826bd98767f34c643af59e5d138f7362d7e6584ec0d4408e` 
+|===

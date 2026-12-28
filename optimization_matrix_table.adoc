@@ -1,0 +1,16 @@
+[options="header",cols="2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1"]
+|===
+| Benchmark | C O | C opt | C++ O | C++ opt | Rust O | Rust opt | Blood O | Blood opt | Go O | Go opt | C# O | C# opt | Py JIT | Py opt | JS O | JS opt
+| binarytrees | O | A | O | A | O | A | O | A | O | A | O | A | O | A | O | A
+| fannkuchredux | O | A | O | A | O | A | O | A | O | A | O | A | O | A | O | F
+| fasta | O | B | O | B | O | B | O | B | O | B | O | B | O | B | O | B
+| knucleotide | O | B | O | B | O | B | O | B | O | B | O | B | O | B | O | B
+| mandelbrot | O | A | O | A | O | F | O | A | O | A | O | A | O | A | O | A
+| nbody | O | F | O | F | O | F | O | A | O | A | O | A | O | A | O | A
+| pidigits | O | F | O | A | O | A | O | A | O | F | O | A | O | F | O | F
+| regexredux | O | A | O | A | O | A | O | A | O | A | O | A | O | F | O | A
+| revcomp | O | A | O | A | O | A | O | A | O | A | O | A | O | F | O | A
+| spectralnorm | O | A | O | A | O | A | O | A | O | A | O | A | O | A | O | A
+|===
+
+Legende: O = Original/unoptimiert, A = allgemeine Optimierung, B = benchmark-spezifisch, F = Fallback/unveränderte Quelle.

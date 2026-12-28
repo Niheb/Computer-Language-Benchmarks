@@ -148,10 +148,22 @@ python3 run_bench_all.py [out.json] [--force]
 benchmark/variant; editing a build script or upgrading a compiler/interpreter or a used library re-runs the affected
 variant. An unchanged run finishes without executing any benchmark.
 
+## Scaling, compiler comparison, regression checks and reproducibility
+
+- `run_scaling.py` – measures selected benchmarks over several input sizes (3 runs per size and variant, one warmup, rotating variant order) and writes `scaling_results.json` including raw timings, RSS, CPU user/sys times and optional `perf stat` instruction counts at the smallest size. `plot_scaling.py` creates `scaling.svg` and `scaling_table.adoc` for the report.
+- `build_c_clang.sh` / `build_c_clang_opt.sh` – build the C original/optimized sources additionally with Clang (unoptimized `mandelbrot` uses `-fgnu89-inline`); `run_compiler_comparison.py` compares GCC vs Clang for `c`, `c_clang`, `c_opt` and `c_clang_opt` and writes `compiler_comparison.json`; `plot_compiler.py` creates `compiler_comparison.svg` and `compiler_table.adoc`.
+- `compare_results.py old.json new.json [--metric timings|rss_mib|both] [--threshold 5] [--fail-on-regression]` – compares two result files per variant/benchmark using bootstrap 95 % CIs for the mean difference and flags regressions/improvements outside the CI. `bench_common.compute_stats` additionally stores `bootstrap_ci95_low/high`.
+- `optimization_matrix.py` – classifies every benchmark × variant cell as Original, general optimization, benchmark-specific (`fasta`, `knucleotide`) or fallback and writes `optimization_matrix.json` plus `optimization_matrix_table.adoc`. The website uses it for badges, fallback shading and filtering.
+- `write_manifest.py` – writes `measurement_manifest.json` and `manifest_table.adoc` with git commit, environment, tool/library versions, SHA-256 of raw data snapshots and a note that exact toolchain versions of historical series 01–13 were not archived separately.
+- `bench_pipeline.py` and `Makefile` – one-command flow: `make bench` (or `python3 bench_pipeline.py --all`) runs build, measurement, output verification, JIT check, scaling, compiler comparison, report, website, manifest and unit tests; single stages are available via `make build|measure|verify|jit|scaling|compiler|site|report|manifest|test`.
+- `tests/` – unit tests for `bench_common` and `compare_results` (`python3 -m unittest discover -s tests`).
+
+`bench_common` additionally records CPU user/sys time from `bench_runner` (getrusage), environment data including CPU temperature, MHz, boost, affinity and per-runtime startup overhead, extends tests faster than 50 ms automatically to 15 runs, offers `measure_instructions()` via `perf stat` and detects cgroup-v2 `memory.peak` (not delegated in this environment, so PSS polling remains the fallback). `BENCH_CPU_AFFINITY` can pin runs via `taskset`.
+
 ## Results website and code-line statistics
 
 - `code_lines.py` – counts non-blank source lines per benchmark and variant (comments count, blank lines do not; shared helper files, build wrappers and external libraries are excluded) and writes `code_lines.json`; fallbacks use the actually built file. `run_bench_all.py`, `run_bench.py` and `run_bench_rustopt.py` compute these counts on every measurement run and store them in each result JSON under `code_lines` (older result files were backfilled from the current sources).
-- `build_results_site.py` – builds the static site in `results/` from all `bench_results_*.json` and `code_lines.json`; writes `results/assets/site-data.js`. The overview and every series page include the code-line heatmap and table, the summary table has a code-line column.
+- `build_results_site.py` – builds the static site in `results/` from all `bench_results_*.json`, `code_lines.json`, optional `scaling_results.json`, `compiler_comparison.json`, `optimization_matrix.json` and `measurement_manifest.json`; writes `results/assets/site-data.js`. Tables are client-side sortable; series pages offer benchmark filter, CI toggle, fallback shading, CSV export and a single-run scatter chart; the overview includes scaling curves, compiler comparison, optimization matrix and manifest.
 - `site_charts.js` – browser-side chart renderer (plain JavaScript/SVG, no external library); copied to `results/assets/charts.js`
 - `results/` – generated website: overview, one page per measurement series, sources/repositories section, raw data copies in `assets/data/`
 - `plot_code_lines.py` – generates the code-line heatmap `code_lines.svg` for the report from the stored `code_lines` of the overall standings
@@ -159,7 +171,7 @@ variant. An unchanged run finishes without executing any benchmark.
 - `python_support/check_jit.py` – verifies that Python was started with `PYTHON_JIT=1` and that JIT code pages are created (CPython is built with `--enable-experimental-jit=yes-off`)
 - `python_support/verify_jit_benchmarks.py` – checks per optimized Python benchmark whether a JIT code page appears during execution; results in `jit_verification.json` (all benchmarks with full benchmark arguments; 9/10 programs yes, `knucleotide` no)
 - `python_support/measure_tree_rss.py` – measures aggregate PSS over the process tree for Python multiprocessing benchmarks (`--runs 5`, five runs per test); results in `rss_tree_verification.json` and are used for the RSS values of those tests
-- `benchmark_results.adoc` / `benchmark_results.html` – report (currently Rev. 15.7) including the code-line heatmap/table and notes on RSS/PSS measurement, measurement spread, JIT verification and benchmark-specific optimizations
+- `benchmark_results.adoc` / `benchmark_results.html` – report (currently Rev. 16.0) including the code-line heatmap/table and notes on RSS/PSS measurement, measurement spread, JIT verification and benchmark-specific optimizations
 
 ## Repositories and recovered sources
 

@@ -48,5 +48,330 @@
       true,
       true
     ]
+  },
+  {
+    "variant": "python_jit",
+    "benchmark": "fasta",
+    "seconds": 83.763,
+    "returncode": 0,
+    "peak_pss_kb": 443051.0,
+    "peak_rss_sum_kb": 508336,
+    "max_processes": 5,
+    "jit_code_page_seen": true,
+    "runs": 5,
+    "runs_pss_kb": [
+      443102,
+      448645,
+      439396,
+      444544,
+      439568
+    ],
+    "runs_jit_code_page_seen": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "variant": "python_jit",
+    "benchmark": "knucleotide",
+    "seconds": 80.7,
+    "returncode": 0,
+    "peak_pss_kb": 825626.2,
+    "peak_rss_sum_kb": 2483624,
+    "max_processes": 13,
+    "jit_code_page_seen": true,
+    "runs": 5,
+    "runs_pss_kb": [
+      825932,
+      824962,
+      825804,
+      826622,
+      824811
+    ],
+    "runs_jit_code_page_seen": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "variant": "python_jit",
+    "benchmark": "mandelbrot",
+    "seconds": 342.392,
+    "returncode": 0,
+    "peak_pss_kb": 47920.8,
+    "peak_rss_sum_kb": 213068,
+    "max_processes": 13,
+    "jit_code_page_seen": true,
+    "runs": 5,
+    "runs_pss_kb": [
+      47886,
+      47860,
+      48049,
+      47799,
+      48010
+    ],
+    "runs_jit_code_page_seen": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "variant": "python_jit",
+    "benchmark": "regexredux",
+    "seconds": 4.163,
+    "returncode": 0,
+    "peak_pss_kb": 191866.8,
+    "peak_rss_sum_kb": 693256,
+    "max_processes": 13,
+    "jit_code_page_seen": true,
+    "runs": 5,
+    "runs_pss_kb": [
+      191482,
+      191887,
+      192187,
+      191719,
+      192059
+    ],
+    "runs_jit_code_page_seen": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "variant": "python_jit",
+    "benchmark": "revcomp",
+    "seconds": 1.77,
+    "returncode": 0,
+    "peak_pss_kb": 227664.2,
+    "peak_rss_sum_kb": 289692,
+    "max_processes": 3,
+    "jit_code_page_seen": true,
+    "runs": 5,
+    "runs_pss_kb": [
+      224469,
+      241180,
+      224862,
+      223789,
+      224021
+    ],
+    "runs_jit_code_page_seen": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "variant": "python_jit",
+    "benchmark": "spectralnorm",
+    "seconds": 200.279,
+    "returncode": 0,
+    "peak_pss_kb": 31411.2,
+    "peak_rss_sum_kb": 82240,
+    "max_processes": 5,
+    "jit_code_page_seen": false,
+    "runs": 5,
+    "runs_pss_kb": [
+      31414,
+      31400,
+      31402,
+      31449,
+      31391
+    ],
+    "runs_jit_code_page_seen": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "variant": "python_opt",
+    "benchmark": "binarytrees",
+    "seconds": 58.115,
+    "returncode": 0,
+    "peak_pss_kb": 1003014.0,
+    "peak_rss_sum_kb": 1124816,
+    "max_processes": 13,
+    "jit_code_page_seen": false,
+    "runs": 5,
+    "runs_pss_kb": [
+      1007764,
+      1002879,
+      998902,
+      997768,
+      1007757
+    ],
+    "runs_jit_code_page_seen": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "variant": "python_opt",
+    "benchmark": "fannkuchredux",
+    "seconds": 463.413,
+    "returncode": 0,
+    "peak_pss_kb": 56878.0,
+    "peak_rss_sum_kb": 217616,
+    "max_processes": 13,
+    "jit_code_page_seen": true,
+    "runs": 5,
+    "runs_pss_kb": [
+      56850,
+      56631,
+      56568,
+      57300,
+      57041
+    ],
+    "runs_jit_code_page_seen": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "variant": "python_opt",
+    "benchmark": "knucleotide",
+    "seconds": 4.37,
+    "returncode": 0,
+    "peak_pss_kb": 157760.2,
+    "peak_rss_sum_kb": 1783364,
+    "max_processes": 13,
+    "jit_code_page_seen": false,
+    "runs": 5,
+    "runs_pss_kb": [
+      157932,
+      157770,
+      157662,
+      157805,
+      157632
+    ],
+    "runs_jit_code_page_seen": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "variant": "python_opt",
+    "benchmark": "mandelbrot",
+    "seconds": 285.779,
+    "returncode": 0,
+    "peak_pss_kb": 45184.8,
+    "peak_rss_sum_kb": 212080,
+    "max_processes": 13,
+    "jit_code_page_seen": true,
+    "runs": 5,
+    "runs_pss_kb": [
+      45099,
+      45161,
+      45240,
+      45127,
+      45297
+    ],
+    "runs_jit_code_page_seen": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "variant": "python_opt",
+    "benchmark": "regexredux",
+    "seconds": 4.101,
+    "returncode": 0,
+    "peak_pss_kb": 191944.8,
+    "peak_rss_sum_kb": 642576,
+    "max_processes": 13,
+    "jit_code_page_seen": true,
+    "runs": 5,
+    "runs_pss_kb": [
+      192237,
+      191471,
+      192199,
+      191564,
+      192253
+    ],
+    "runs_jit_code_page_seen": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "variant": "python_opt",
+    "benchmark": "revcomp",
+    "seconds": 1.672,
+    "returncode": 0,
+    "peak_pss_kb": 236564.4,
+    "peak_rss_sum_kb": 311732,
+    "max_processes": 3,
+    "jit_code_page_seen": true,
+    "runs": 5,
+    "runs_pss_kb": [
+      263436,
+      228812,
+      227651,
+      238339,
+      224584
+    ],
+    "runs_jit_code_page_seen": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "variant": "python_opt",
+    "benchmark": "spectralnorm",
+    "seconds": 59.398,
+    "returncode": 0,
+    "peak_pss_kb": 45248.2,
+    "peak_rss_sum_kb": 208092,
+    "max_processes": 13,
+    "jit_code_page_seen": true,
+    "runs": 5,
+    "runs_pss_kb": [
+      45199,
+      45147,
+      45327,
+      45290,
+      45278
+    ],
+    "runs_jit_code_page_seen": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
   }
 ]

@@ -2,6 +2,7 @@
 """Gemeinsame Mess-Helfer fuer run_bench_all.py, run_bench.py und run_bench_rustopt.py."""
 import os
 import platform
+import random
 import statistics
 import subprocess
 import time
@@ -21,11 +22,19 @@ ENV = dict(os.environ, LC_ALL="C", LANG="C")
 RUNS = 5
 MAX_RUNS = 15
 SPREAD_LIMIT = 1.25
+SHORT_RUN_THRESHOLD = 0.05
+SHORT_RUNS = 15
+PYTHON_JIT = "/home/niheb/.local/bin/python3.14"
 
 
-def run_once(version, name, args, stdin_file, out_file=None):
+def _affinity_prefix():
+    aff = ENV.get("BENCH_CPU_AFFINITY")
+    return ["taskset", "-c", aff] if aff else []
+
+
+def run_once_metrics(version, name, args, stdin_file, out_file=None):
     exe = ROOT / "build" / version / name
-    cmd = [str(RUNNER), str(exe)] + list(args)
+    cmd = _affinity_prefix() + [str(RUNNER), str(exe)] + list(args)
     stdin_path = (ROOT / stdin_file) if stdin_file else None
     env = dict(ENV)
     if out_file is not None:
@@ -46,7 +55,55 @@ def run_once(version, name, args, stdin_file, out_file=None):
     code = int(parts[2])
     if code != 0:
         raise SystemExit(f"FAIL target {version}/{name}: exit={code} stderr={proc.stderr[:300]}")
-    return dt, rss_kb
+    out = {"seconds": dt, "rss_kb": rss_kb, "user_s": None, "sys_s": None}
+    if len(parts) >= 5:
+        out["user_s"] = float(parts[3])
+        out["sys_s"] = float(parts[4])
+    return out
+
+
+def run_once(version, name, args, stdin_file, out_file=None):
+    m = run_once_metrics(version, name, args, stdin_file, out_file)
+    return m["seconds"], m["rss_kb"]
+
+
+def measure_instructions(version, name, args, stdin_file):
+    """Misst Instruktionen einmalig mit perf stat (None wenn perf nicht verfuegbar)."""
+    exe = ROOT / "build" / version / name
+    stdin_path = (ROOT / stdin_file) if stdin_file else None
+    fh = open(stdin_path, "rb") if stdin_path else subprocess.DEVNULL
+    try:
+        proc = subprocess.run(["perf", "stat", "-x,", "-e", "instructions:u", "--",
+                               str(exe)] + list(args), stdin=fh, stdout=subprocess.DEVNULL,
+                              stderr=subprocess.PIPE, text=True, env=ENV)
+    except Exception:
+        return None
+    finally:
+        if stdin_path:
+            fh.close()
+    for line in proc.stderr.splitlines():
+        parts = line.strip().split(",")
+        if len(parts) >= 3 and parts[2] == "instructions:u":
+            try:
+                return int(parts[0])
+            except ValueError:
+                return None
+    return None
+
+
+def bootstrap_ci(values, n_boot=1000, seed=12345, alpha=0.05):
+    n = len(values)
+    if n < 2:
+        mean = values[0] if values else 0.0
+        return mean, mean
+    rng = random.Random(seed)
+    means = []
+    for _ in range(n_boot):
+        means.append(sum(values[rng.randrange(n)] for _ in range(n)) / n)
+    means.sort()
+    lo = means[int((alpha / 2) * n_boot)]
+    hi = means[min(n_boot - 1, int((1 - alpha / 2) * n_boot))]
+    return lo, hi
 
 
 def compute_stats(values):
@@ -59,8 +116,10 @@ def compute_stats(values):
     else:
         sd = ci = 0.0
         med = values[0]
+    blo, bhi = bootstrap_ci(values)
     return {
         "n": n, "mean": mean, "stdev": sd, "ci95_low": mean - ci, "ci95_high": mean + ci,
+        "bootstrap_ci95_low": blo, "bootstrap_ci95_high": bhi,
         "median": med, "min": min(values), "max": max(values),
         "relative_spread": max(values) / min(values) if min(values) > 0 else None,
     }
@@ -108,6 +167,31 @@ def collect_environment():
         startup = statistics.median(samples)
     except Exception:
         pass
+    # Startaufwand je Laufzeitumgebung (Median aus 3 Aufrufen ueber bench_runner)
+    def cmd_startup(cmd, extra_env=None):
+        vals = []
+        env = dict(ENV)
+        if extra_env:
+            env.update(extra_env)
+        for _ in range(3):
+            try:
+                pr = subprocess.run([str(RUNNER)] + cmd, stdin=subprocess.DEVNULL,
+                                    stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+                                    text=True, timeout=5, env=env)
+                vals.append(float(pr.stdout.split()[0]))
+            except Exception:
+                pass
+        return statistics.median(vals) if vals else None
+    py_bin = PYTHON_JIT if Path(PYTHON_JIT).exists() else "python3"
+    startup_by_runtime = {
+        "compiled": startup,
+        "python_jit": cmd_startup([py_bin, "-OO", "-c", "pass"], {"PYTHON_JIT": "1"}),
+        "node": cmd_startup(["node", "-e", "0"]),
+    }
+    try:
+        affinity = sorted(os.sched_getaffinity(0))
+    except Exception:
+        affinity = None
     return {
         "cpu_model": model,
         "cpu_count": os.cpu_count(),
@@ -116,9 +200,13 @@ def collect_environment():
         "cpu_temp_c": temp_c,
         "governor": cpu,
         "loadavg": list(os.getloadavg()),
+        "affinity": affinity,
+        "affinity_requested": ENV.get("BENCH_CPU_AFFINITY"),
         "kernel": platform.release(),
         "timestamp": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
         "startup_overhead_true_s": startup,
+        "startup_overhead_by_runtime_s": startup_by_runtime,
+        "cgroup_memory_peak_supported": Path("/sys/fs/cgroup/memory.peak").exists(),
     }
 
 
@@ -147,6 +235,8 @@ def run_suite(VERSIONS, BENCHMARKS, argv, default_out="bench_results_final.json"
         "versions": VERSIONS,
         "timings": {v: {b[0]: [] for b in BENCHMARKS} for v in VERSIONS},
         "rss_kb": {v: {b[0]: [] for b in BENCHMARKS} for v in VERSIONS},
+        "cpu_user_s": {v: {b[0]: [] for b in BENCHMARKS} for v in VERSIONS},
+        "cpu_sys_s": {v: {b[0]: [] for b in BENCHMARKS} for v in VERSIONS},
         "fingerprints": fingerprints,
         "status": {v: {} for v in VERSIONS},
         "meta": {},
@@ -249,9 +339,13 @@ def run_suite(VERSIONS, BENCHMARKS, argv, default_out="bench_results_final.json"
             for version in order:
                 if (version, name) not in pending:
                     continue
-                dt, rss_kb = run_once(version, name, args, stdin_file)
+                m = run_once_metrics(version, name, args, stdin_file)
+                dt, rss_kb = m["seconds"], m["rss_kb"]
                 results["timings"][version][name].append(dt)
                 results["rss_kb"][version][name].append(rss_kb)
+                if m.get("user_s") is not None:
+                    results["cpu_user_s"][version][name].append(m["user_s"])
+                    results["cpu_sys_s"][version][name].append(m["sys_s"])
                 if len(results["timings"][version][name]) == RUNS:
                     results["status"][version][name] = "measured"
                 save()
@@ -270,12 +364,43 @@ def run_suite(VERSIONS, BENCHMARKS, argv, default_out="bench_results_final.json"
             break
         for v, name in noisy:
             args, stdin_file = next((a, s) for n, a, s, d in BENCHMARKS if n == name)
-            dt, rss_kb = run_once(v, name, args, stdin_file)
+            m = run_once_metrics(v, name, args, stdin_file)
+            dt, rss_kb = m["seconds"], m["rss_kb"]
             results["timings"][v][name].append(dt)
             results["rss_kb"][v][name].append(rss_kb)
+            if m.get("user_s") is not None:
+                results["cpu_user_s"][v][name].append(m["user_s"])
+                results["cpu_sys_s"][v][name].append(m["sys_s"])
             save()
             ts = results["timings"][v][name]
             print(f"extra {run+1}/{MAX_RUNS} {name:14s} {v:5s} {dt:8.4f}s spread={max(ts)/min(ts):.2f}", flush=True)
+
+    # Sehr kurze Benchmarks (< 50 ms) automatisch bis auf 15 Laeufe verlaengern
+    for run in range(MAX_RUNS):
+        short = []
+        for v in VERSIONS:
+            for name, *_ in BENCHMARKS:
+                if (v, name) in pending:
+                    ts = results["timings"][v][name]
+                    if len(ts) < SHORT_RUNS and min(ts) > 0 and sum(ts) / len(ts) < SHORT_RUN_THRESHOLD:
+                        short.append((v, name))
+        if not short:
+            break
+        for v, name in short:
+            args, stdin_file = next((a, s) for n, a, s, d in BENCHMARKS if n == name)
+            m = run_once_metrics(v, name, args, stdin_file)
+            dt, rss_kb = m["seconds"], m["rss_kb"]
+            results["timings"][v][name].append(dt)
+            results["rss_kb"][v][name].append(rss_kb)
+            if m.get("user_s") is not None:
+                results["cpu_user_s"][v][name].append(m["user_s"])
+                results["cpu_sys_s"][v][name].append(m["sys_s"])
+            save()
+            ts = results["timings"][v][name]
+            print(f"short {len(ts)}/{SHORT_RUNS} {name:14s} {v:5s} {dt:8.4f}s", flush=True)
+
+    results["environment_end"] = collect_environment()
+    save()
 
     print("--- MEANS ---")
     for name, *_ in BENCHMARKS:

@@ -1,22 +1,22 @@
 {
   "binarytrees": {
     "args": [
-      "18"
+      "21"
     ],
     "stdin": null,
-    "full_benchmark_args": false,
-    "seconds": 1.254,
+    "full_benchmark_args": true,
+    "seconds": 11.502,
     "returncode": 0,
     "processes_seen": 13,
     "jit_code_page_seen": true
   },
   "fannkuchredux": {
     "args": [
-      "10"
+      "12"
     ],
     "stdin": null,
-    "full_benchmark_args": false,
-    "seconds": 0.638,
+    "full_benchmark_args": true,
+    "seconds": 90.843,
     "returncode": 0,
     "processes_seen": 13,
     "jit_code_page_seen": true
@@ -36,18 +36,18 @@
     "args": [],
     "stdin": "bench_inputs/fasta25000000.txt",
     "full_benchmark_args": true,
-    "seconds": 0.829,
+    "seconds": 0.837,
     "returncode": 0,
     "processes_seen": 13,
     "jit_code_page_seen": false
   },
   "mandelbrot": {
     "args": [
-      "2000"
+      "16000"
     ],
     "stdin": null,
-    "full_benchmark_args": false,
-    "seconds": 0.958,
+    "full_benchmark_args": true,
+    "seconds": 57.946,
     "returncode": 0,
     "processes_seen": 13,
     "jit_code_page_seen": true
@@ -58,8 +58,8 @@
     ],
     "stdin": null,
     "full_benchmark_args": true,
-    "seconds": 60.01,
-    "returncode": -9,
+    "seconds": 154.739,
+    "returncode": 0,
     "processes_seen": 1,
     "jit_code_page_seen": true
   },
@@ -69,7 +69,7 @@
     ],
     "stdin": null,
     "full_benchmark_args": true,
-    "seconds": 0.657,
+    "seconds": 0.678,
     "returncode": 0,
     "processes_seen": 1,
     "jit_code_page_seen": true
@@ -78,7 +78,7 @@
     "args": [],
     "stdin": "bench_inputs/fasta5000000.txt",
     "full_benchmark_args": true,
-    "seconds": 0.801,
+    "seconds": 0.818,
     "returncode": 0,
     "processes_seen": 13,
     "jit_code_page_seen": true
@@ -87,18 +87,18 @@
     "args": [],
     "stdin": "bench_inputs/fasta10000000.txt",
     "full_benchmark_args": true,
-    "seconds": 0.328,
+    "seconds": 0.307,
     "returncode": 0,
     "processes_seen": 3,
     "jit_code_page_seen": true
   },
   "spectralnorm": {
     "args": [
-      "2000"
+      "5500"
     ],
     "stdin": null,
-    "full_benchmark_args": false,
-    "seconds": 1.655,
+    "full_benchmark_args": true,
+    "seconds": 11.766,
     "returncode": 0,
     "processes_seen": 13,
     "jit_code_page_seen": true

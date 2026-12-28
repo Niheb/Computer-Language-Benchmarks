@@ -1,6 +1,6 @@
 = Benchmark-Vergleich: C, C++, Rust, Go, Blood, C#, Python und JavaScript
 :date: 2026-12-28
-:revnumber: 15.7
+:revnumber: 16.0
 :data-uri:
 :toc:
 :toc-title: Inhalt
@@ -54,6 +54,23 @@ Der aktuelle Stand steht im <<gesamt15,Gesamtstand mit allen 15 Varianten>>.
   in den Rohdaten-JSONs. Auffällige Ausreißer wurden nach einem Aufwärmlauf automatisch nachgemessen; zwei
   weiterhin stark streuende Tests (c_opt/spectralnorm, cpp/binarytrees) wurden mit 15 Läufen gemessen. Kleine
   Unterschiede unter etwa 5 % sind angesichts der beobachteten Streuung nicht als gesichert zu werten.
+  Zusätzlich wird ein Bootstrap-95-%-CI (1000 Resamples) unter `stats` gespeichert; `compare_results.py`
+  vergleicht zwei Ergebnis-JSONs je Variante/Benchmark und markiert Regressionen/Verbesserungen außerhalb
+  des 95-%-Bootstrap-CI und oberhalb einer prozentualen Schwelle.
+* Messumgebung und CPU-Zeit: `bench_runner` liefert neben Wall-Clock und Peak-RSS auch User-/System-CPU-Zeit
+  (getrusage); `measure_instructions()` nutzt `perf stat` für Instruktionszahlen (in der Skalierungsmessung).
+  CPU-Modell, Temperatur, MHz, Boost, Governor, Last, Kernel, Affinität und Startaufwand je Laufzeitumgebung
+  stehen unter `environment`; `BENCH_CPU_AFFINITY` kann Läufe per `taskset` pinnen. Tests unter 50 ms
+  werden automatisch bis auf 15 Läufe verlängert. cgroup-v2-`memory.peak` wird erkannt, ist in dieser Umgebung
+  aber nicht freigegeben; die PSS-Prozessbaum-Messung bleibt daher der Fallback.
+* Skalierung, Compilervergleich und Matrix: `run_scaling.py` misst ausgewählte Benchmarks über mehrere
+  Eingabegrößen (3 Läufe, Aufwärmlauf, rotierende Reihenfolge); `run_compiler_comparison.py` vergleicht GCC und
+  Clang für C Original/optimiert; `optimization_matrix.py` klassifiziert jede Zelle als Original, allgemein,
+  benchmark-spezifisch oder Fallback. Website und Bericht stellen die Ergebnisse dar.
+* Reproduzierbarkeit: `bench_pipeline.py` bzw. `make bench` orchestriert Bau, Messung, Verifikation, JIT-,
+  Skalierungs- und Compiler-Messung, Website, Bericht und Manifest. `measurement_manifest.json` hält Git-Commit,
+  Toolchain-/Bibliotheksversionen, Umgebung und SHA-256 der Rohdaten-Snapshots fest; die exakten Toolchain-Versionen
+  der historischen Messreihen 01–13 wurden nicht separat archiviert und sind auf den Serienseiten als historisch markiert.
 * `stdout` und `stderr` nach `/dev/null`; `stdin` bei den FASTA-Benchmarks aus den unten genannten Dateien
   (`knucleotide`: `fasta 25000000`, `regexredux`: `fasta 5000000`, `revcomp`: `fasta 10000000`)
 * Die Ausgaben der Varianten werden byteweise per SHA-256 verglichen. Bei neuen Messläufen schreibt der
@@ -1758,22 +1775,24 @@ identisch.
 | spectralnorm | 0.1603 | 0.0884 | 0.1557 | 0.0831 | 0.1387 | *0.0585* | 0.2140 | 0.0633| 0.3737 | 0.0635 | 0.2047 | 0.0605 | 39.8471 | 11.5820 | 0.3750 | 0.3454 
 |===
 
-=== Speicher (Ø Peak RSS in MiB)
+=== Speicher (Ø Peak RSS bzw. PSS in MiB)
 
 [options="header",cols="2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1"]
 |===
-| Benchmark | C Original | C optimiert | C++ Original | C++ optimiert | Rust Original | Rust optimiert | Blood Original | Blood optimiert| Go Original | Go optimiert | C# Original | C# optimiert | Python 3.14 Original | Python 3.14 optimiert | JavaScript Original | JavaScript optimiert 
-| binarytrees | 174.5 | 226.5 | 312.5 | 228.6 | 373.3 | 212.2 | 287.6 | *129.0*| 597.6 | 288.9 | 1049.6 | 228.9 | 992.7 | 984.1 | 1245.6 | 349.3 
-| fannkuchredux | *1.9* | 2.1 | 4.7 | 4.5 | 2.6 | 2.5 | 2.5 | 2.9| 5.6 | 9.5 | 13.7 | 3.9 | 37.6 | 55.9 | 181.5 | 181.2 
-| fasta | *1.8* | 2.7 | 4.8 | 5.2 | 3.1 | 3.4 | 3.0 | 3.4| 16.0 | 6.6 | 20.5 | 5.5 | 435.4 | 37.7 | 110.2 | 80.3 
-| knucleotide | *127.8* | 244.8 | 152.8 | 246.9 | 131.6 | 245.0 | 400.8 | 157.1| 168.2 | 250.9 | 168.5 | 246.4 | 807.3 | 154.0 | 420.7 | 359.2 
-| mandelbrot | 33.2 | 32.8 | 36.3 | 34.8 | 33.4 | 33.3 | *32.5* | 33.1| 45.5 | 39.4 | 50.9 | 33.9 | 46.8 | 44.0 | 222.5 | 232.6 
-| nbody | 2.1 | 2.1 | 4.3 | 4.2 | 2.5 | 2.2 | *2.0* | 2.3| 4.8 | 5.1 | 13.4 | 3.7 | 14.8 | 15.2 | 56.0 | 57.5 
-| pidigits | 3.1 | 3.1 | 5.2 | 5.0 | 2.9 | 2.9 | *2.6* | 3.3| 7.7 | 8.0 | 14.8 | 4.9 | 18.6 | 18.5 | 60.6 | 60.2 
-| regexredux | 151.5 | 152.6 | 271.4 | 154.6 | 142.5 | *140.3* | 231.3 | 153.7| 313.7 | 264.9 | 336.0 | 154.0 | 187.8 | 187.7 | 870.7 | 344.9 
-| revcomp | 56.2 | 56.1 | 53.3 | 58.3 | 52.6 | *51.4* | 197.5 | 57.7| 80.7 | 111.4 | 82.1 | 52.6 | 223.0 | 254.8 | 158.9 | 370.9 
-| spectralnorm | *2.6* | 2.6 | 4.7 | 4.7 | 2.8 | 2.6 | 2.7 | 3.0| 6.1 | 9.6 | 14.5 | 3.7 | 30.7 | 43.9 | 198.3 | 201.4 
+| Benchmark | C Original | C optimiert | C++ Original | C++ optimiert | Rust Original | Rust optimiert | Blood Original | Blood optimiert | Go Original | Go optimiert | C# Original | C# optimiert | Python 3.14 Original | Python 3.14 optimiert | JavaScript Original | JavaScript optimiert 
+| binarytrees | 174.5 | 226.5 | 312.5 | 228.6 | 373.3 | 212.2 | 287.6 | *129.0* | 597.6 | 288.9 | 1049.6 | 228.9 | 991.7 | 979.5 | 1245.6 | 349.3 
+| fannkuchredux | *1.9* | 2.1 | 4.7 | 4.5 | 2.6 | 2.5 | 2.5 | 2.9 | 5.6 | 9.5 | 13.7 | 3.9 | 35.8 | 55.5 | 181.5 | 181.2 
+| fasta | *1.8* | 2.7 | 4.8 | 5.2 | 3.1 | 3.4 | 3.0 | 3.4 | 16.0 | 6.6 | 20.5 | 5.5 | 432.7 | 37.7 | 110.2 | 80.3 
+| knucleotide | *127.8* | 244.8 | 152.8 | 246.9 | 131.6 | 245.0 | 400.8 | 157.1 | 168.2 | 250.9 | 168.5 | 246.4 | 806.3 | 154.1 | 420.7 | 359.2 
+| mandelbrot | 33.2 | 32.8 | 36.3 | 34.8 | 33.4 | 33.3 | *32.5* | 33.1 | 45.5 | 39.4 | 50.9 | 33.9 | 46.8 | 44.1 | 222.5 | 232.6 
+| nbody | 2.1 | 2.1 | 4.3 | 4.2 | 2.5 | 2.2 | *2.0* | 2.3 | 4.8 | 5.1 | 13.4 | 3.7 | 14.8 | 15.2 | 56.0 | 57.5 
+| pidigits | 3.1 | 3.1 | 5.2 | 5.0 | 2.9 | 2.9 | *2.6* | 3.3 | 7.7 | 8.0 | 14.8 | 4.9 | 18.6 | 18.5 | 60.6 | 60.2 
+| regexredux | 151.5 | 152.6 | 271.4 | 154.6 | 142.5 | *140.3* | 231.3 | 153.7 | 313.7 | 264.9 | 336.0 | 154.0 | 187.4 | 187.4 | 870.7 | 344.9 
+| revcomp | 56.2 | 56.1 | 53.3 | 58.3 | 52.6 | *51.4* | 197.5 | 57.7 | 80.7 | 111.4 | 82.1 | 52.6 | 222.3 | 231.0 | 158.9 | 370.9 
+| spectralnorm | *2.6* | 2.6 | 4.7 | 4.7 | 2.8 | 2.6 | 2.7 | 3.0 | 6.1 | 9.6 | 14.5 | 3.7 | 30.7 | 44.2 | 198.3 | 201.4 
 |===
+
+Bei den Python-Multiprocessing-Tests ist der Wert die aggregierte PSS-Summe über den Prozessbaum (Mittel aus fünf Läufen, Einzelwerte in `rss_tree_verification.json`); alle übrigen Werte sind Peak RSS.
 
 === Summen und Rang
 
@@ -1794,10 +1813,9 @@ identisch.
 | C# Original | 11.706 | 1764.0 | 0 | 5.28×
 | Go Original | 16.878 | 1246.0 | 0 | 7.41×
 | JavaScript Original | 26.252 | 3525.1 | 0 | 13.14×
-| Python 3.14 optimiert | 331.268 | 1796.1 | 0 | 29.73×
-| Python 3.14 Original | 481.438 | 2794.6 | 0 | 85.36×
+| Python 3.14 optimiert | 331.268 | 1767.4 | 0 | 29.73×
+| Python 3.14 Original | 481.438 | 2786.9 | 0 | 85.36×
 |===
-
 Blood Original: unoptimierte Blood-Fassung aus Messreihe 01 (bench_results_baseline.json), Referenz; nicht in Messreihe 14 neu gemessen.
 
 Blood Original ist die unoptimierte Blood-Fassung aus Messreihe 01 (bench_results_baseline.json), Referenz; nicht in Messreihe 14 neu gemessen.
@@ -1819,7 +1837,7 @@ Blood Original ist die unoptimierte Blood-Fassung aus Messreihe 01 (bench_result
   Rust `mandelbrot`/`nbody`, C++ `nbody`, Go `pidigits`, Python `pidigits`/`regexredux`/`revcomp`,
   JavaScript `fannkuchredux`/`pidigits`). Die LCG-Perioden- und Single-Pass-Verfahren in `fasta`/`knucleotide`
   sind auf die Benchmark-Eingaben zugeschnitten; die Ausgaben sind dafür byteweise identisch, aber keine allgemeine
-  Beschleunigung. Bei Python-Multiprocessing wurde der Speicher als aggregierte PSS-Summe über den Prozessbaum gemessen.
+  Beschleunigung. Bei Python-Multiprocessing wurde der Speicher als aggregierte PSS-Summe über den Prozessbaum gemessen (fünf Läufe je Test).
 === Bewertung der Optimierungen
 
 [options="header",cols="1,2,4"]
@@ -1916,6 +1934,49 @@ Die Hochachse ist logarithmisch; die Werte können unter 1× liegen.
 |===
 
 Beide Diagramme erzeugt `plot_boxplot.py` aus `bench_results_python_js_opt.json` und für die unoptimierte Blood-Fassung aus `bench_results_baseline.json`.
+
+== Skalierung über Eingabegrößen
+
+Zusätzlich zu den Standardgrößen wurden ausgewählte Benchmarks mit mehreren Eingabegrößen gemessen
+(`run_scaling.py`, 3 Läufe je Größe und Variante, Aufwärmlauf, rotierende Reihenfolge). Die Skalierung zeigt,
+ob Vorteile über Eingabegrößen stabil bleiben; Rohdaten inklusive CPU-Zeiten und `perf`-Instruktionszahlen
+stehen in `scaling_results.json`.
+
+image::scaling.svg[Skalierung der Laufzeit über Eingabegrößen,width=100%]
+
+include::scaling_table.adoc[]
+
+== Compilervergleich GCC vs. Clang
+
+Ergänzend wurden dieselben C-Quellen (Original und optimiert) auch mit Clang 23.1.7 gebaut
+(`build_c_clang.sh`, `build_c_clang_opt.sh`) und mit GCC 16.2.1 verglichen (`run_compiler_comparison.py`).
+Werte sind Ø-Laufzeiten aus 5 Läufen; `Clang/GCC < 1` bedeutet Clang schneller.
+
+image::compiler_comparison.svg[Compilervergleich GCC vs. Clang,width=100%]
+
+include::compiler_table.adoc[]
+
+== Optimierungsmatrix
+
+Klassifikation jeder Zelle (Benchmark × Variante): O = Original/unoptimiert, A = allgemeine Optimierung,
+B = benchmark-spezifisch (`fasta`, `knucleotide`), F = Fallback/unveränderte Quelle. Die Zuordnung steht
+zusätzlich als `optimization_matrix.json` bereit und wird auf der Website für Markierungen und Filter genutzt.
+
+include::optimization_matrix_table.adoc[]
+
+== Reproduzierbarkeit und Manifest
+
+Der Ablauf ist als `make bench` bzw. `python3 bench_pipeline.py --all` zusammengefasst (bauen, messen,
+verifizieren, JIT prüfen, Skalierung, Compilervergleich, Bericht, Website, Manifest, Tests). Das Manifest hält
+Git-Commit, Umgebung, Toolchain-/Bibliotheksversionen und SHA-256-Prüfsummen der Rohdaten fest.
+
+include::manifest_table.adoc[]
+
+== Website-Funktionen
+
+Die Startseite und die Messreihen-Seiten bieten zusätzlich: sortierbare Tabellen, Benchmark-Filter
+(allgemein/benchmark-spezifisch), CI-Schalter, Fallback-Markierung, CSV-Export, Streudiagramm der Einzelwerte,
+interaktive Skalierungskurven, Compilervergleich, Optimierungsmatrix und Manifest-Tabelle.
 
 == Einzelmessungen
 
