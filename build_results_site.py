@@ -133,7 +133,7 @@ BLOOD_ORIG = {
     "rss_runs_mib": {b: [kb / 1024.0 for kb in BASELINE["rss_kb"]["blood"][b]] for b in BENCH},
     "code_lines": BASELINE["code_lines"]["blood"],
 }
-LABEL["blood_orig"] = "Blood Original"
+LABEL["blood_orig"] = "Blood"
 COLORS["blood_orig"] = "#f4b6b4"
 
 CODE_LINES = code_lines.compute()["variants"]
@@ -254,7 +254,7 @@ th[data-sort-dir] { color:var(--accent, #2c5d8f); }
 
 
 def series_stats(d):
-    """Liefert stats aus dem JSON und ergaenzt fehlende Eintraege (z. B. Blood Original) aus den Rohwerten."""
+    """Liefert stats aus dem JSON und ergaenzt fehlende Eintraege (z. B. Blood (unoptimiert)) aus den Rohwerten."""
     st = d.get("stats") or {}
     out = {"timings": {}, "rss_mib": {}}
     for kind in ("timings", "rss_mib"):
@@ -359,7 +359,7 @@ def best_boxplot_data(d, baseline):
         return T(d, v, b)
     versions = [g[0] for g in groups]
     names = [g[3] for g in groups]
-    labels = [(g[3] + "\nOriginal") if g[1] == g[2] else (g[3] + "\nOriginal/opt.") for g in groups]
+    labels = [(g[3] + "\nOriginal") if g[1] == g[2] else (g[3] + "\nbeste Fassung") if g[0] == "blood" else (g[3] + "\nOriginal/opt.") for g in groups]
     colors = [COLORS[g[2]] for g in groups]
     factors = {v: {} for v in versions}
     times = {v: {} for v in versions}
@@ -377,10 +377,11 @@ def best_boxplot_data(d, baseline):
         unopt_best = min(time_of(orig, b) for key, orig, opt, name in groups)
         for key, orig, opt, name in groups:
             tval, variant, kind = chosen[key]
-            vlabel = "Blood Original" if variant == "blood_orig" else LABEL[variant]
+            vlabel = LABEL[variant]
             factors[key][b] = tval / unopt_best
             times[key][b] = tval
-            choice[key][b] = vlabel + " (" + kind + ")"
+            kind_label = "unoptimiert" if variant == "blood_orig" else kind
+            choice[key][b] = vlabel + " (" + kind_label + ")"
     return {
         "versions": versions, "names": names, "labels": labels, "colors": colors,
         "factors": factors, "times": times, "choice": choice,
@@ -547,7 +548,7 @@ def build_series_page(series, all_series, outdir):
     best_time_v = min(vs, key=lambda v: st[v]["tsum"])
     best_mem_v = min(vs, key=lambda v: st[v]["rsum"])
     cards = f"""<div class="cards">
-<div class="card"><div class="label">Varianten</div><div class="value">{len([v for v in vs if v != "blood_orig"])}</div><div class="note">je 5 Läufe, 10 Benchmarks{" + Blood Original (Referenz)" if is_latest else ""}</div></div>
+<div class="card"><div class="label">Varianten</div><div class="value">{len([v for v in vs if v != "blood_orig"])}</div><div class="note">je 5 Läufe, 10 Benchmarks{" + Blood (unoptimiert, Referenz)" if is_latest else ""}</div></div>
 <div class="card"><div class="label">Schnellste Variante (geom. Mittel)</div><div class="value">{E(LABEL[best_v])}</div><div class="note">Faktor {st[best_v]["geo"]:.2f}× zur schnellsten je Benchmark</div></div>
 <div class="card"><div class="label">Kleinste Summe Ø-Laufzeit</div><div class="value">{st[best_time_v]["tsum"]:.3f} s</div><div class="note">{E(LABEL[best_time_v])}</div></div>
 <div class="card"><div class="label">Kleinste Summe Peak RSS</div><div class="value">{st[best_mem_v]["rsum"]:.1f} MiB</div><div class="note">{E(LABEL[best_mem_v])}</div></div>
@@ -587,7 +588,7 @@ steht für übergreifende Optimierungen. Fallback-Zellen sind schraffiert.</p>""
                     f"<td>{st[v]['wins']}</td><td>{st[v]['geo']:.2f}×</td></tr>")
     bo_note = ""
     if is_latest:
-        bo_note = ('<p class="muted small">Blood Original: unoptimierte Blood-Fassung aus Messreihe 01 '
+        bo_note = ('<p class="muted small">Blood (unoptimiert): Fassung aus Messreihe 01 '
                    '(<code>bench_results_baseline.json</code>), Referenz; nicht in dieser Messreihe neu gemessen.</p>')
     sum_table = f"""<div class="table-wrap"><table>
 <thead><tr><th>Variante</th><th class="num">Summe Ø-Laufzeit [s]</th><th class="num">Summe Ø-Peak-RSS [MiB]</th>
@@ -656,7 +657,7 @@ Leerzeilen nicht. Gemeinsame Hilfsdateien, Build-Wrapper und externe Bibliotheke
 {cl_note}</p>
 <figure class="chart"><div class="chart-host" data-chart="code-lines" data-series="{num}"></div>
 <figcaption>Codezeilen (ohne Leerzeilen) je Benchmark und Variante; dunklere Zellen bedeuten mehr Zeilen.
-Die untere Zeile zeigt die Summe je Variante (inkl. Blood Original).</figcaption></figure>
+Die untere Zeile zeigt die Summe je Variante (inkl. Blood).</figcaption></figure>
 {code_lines_table(vs, cl)}
 </section>"""
     body = f"""{head}
@@ -894,7 +895,7 @@ def build_index(series):
 <th class="num">Schnellste Werte</th><th class="num">Geom. Mittel Zeitfaktor</th>
 <th class="num">Codezeilen (Summe)</th></tr></thead>
 <tbody>{frows}</tbody></table></div>
-<p class="muted small">Blood Original: unoptimierte Blood-Fassung aus Messreihe 01 (<code>bench_results_baseline.json</code>), Referenz; nicht in Messreihe {last_num} neu gemessen. Blood steht für die optimierte Fassung.</p>"""
+<p class="muted small">Blood (unoptimiert): Fassung aus Messreihe 01 (<code>bench_results_baseline.json</code>), Referenz; nicht in Messreihe {last_num} neu gemessen. Blood optimiert steht für die optimierte Fassung aus Runde 3.</p>"""
 
     # series cards
     scards = []
@@ -931,7 +932,7 @@ Laufzeit und Peak RSS je Benchmark, Summen, Boxplots und die Einzelmessungen. St
 <section id="gesamtstand">
 <h2>Aktueller Gesamtstand</h2>
 <p>Messreihe {last_num} (<a href="serie-{last_num:02d}-{last["slug"]}.html">{last["title"]}</a>) enthält alle
-16 Varianten sowie Blood Original als Referenz; Goose 2026.6 ist als neue unoptimierte Sprache hinzugekommen. Blood steht dabei für die optimierte Fassung aus Runde 3.</p>
+16 Varianten sowie Blood (unoptimiert) als Referenz; Goose 2026.6 ist als neue unoptimierte Sprache hinzugekommen. Blood optimiert steht für die optimierte Fassung aus Runde 3.</p>
 {cards}
 {final_table}
 <figure class="chart"><div class="chart-host" data-chart="boxplot" data-set="unoptimized"></div>
@@ -1064,7 +1065,7 @@ Streuung der Messungen.</p>
 def dump_site_data(series):
     """Schreibt window.BENCH_SITE fuer den JS-Renderer."""
     labels = dict(LABEL)
-    labels["blood_orig"] = "Blood Original"
+    labels["blood_orig"] = "Blood"
     colors = dict(COLORS)
     colors["blood_orig"] = "#f4b6b4"
     baseline = json.loads((ROOT / "bench_results_baseline.json").read_text())
@@ -1093,7 +1094,7 @@ def dump_site_data(series):
         "boxplots": {
             "unoptimized": {
                 "versions": ["c", "cpp", "rust", "blood_orig", "goose", "go", "csharp", "python_jit", "javascript"],
-                "labels": ["C\nOriginal", "C++\nOriginal", "Rust\nOriginal", "Blood\nOriginal", "Goose\nOriginal", "Go\nOriginal", "C#\nOriginal", "Python\nJIT", "JavaScript\nNode.js"],
+                "labels": ["C\nOriginal", "C++\nOriginal", "Rust\nOriginal", "Blood", "Goose\nOriginal", "Go\nOriginal", "C#\nOriginal", "Python\nJIT", "JavaScript\nNode.js"],
                 "title": "Laufzeitunterschiede: unoptimierte Fassungen",
                 "ylabel": "Laufzeit im Verhältnis zur schnellsten unoptimierten Variante (logarithmisch)",
                 "labelFrom": 10.0,

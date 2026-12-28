@@ -29,7 +29,7 @@ LABELS = {
     "cpp": "C++ Original", "cpp_opt": "C++ optimiert",
     "rust": "Rust Original", "rust_opt": "Rust optimiert",
     "go": "Go Original", "go_opt": "Go optimiert",
-    "blood": "Blood optimiert", "blood_orig": "Blood Original",
+    "blood": "Blood optimiert", "blood_orig": "Blood",
     "goose": "Goose",
     "csharp": "C# Original", "csharp_opt": "C# optimiert",
     "python_jit": "Python Original", "python_opt": "Python optimiert",

@@ -1,9 +1,9 @@
 [options="header",cols="2,3"]
 |===
 | Feld | Wert
-| Git-Commit | `a67849ab252aa55a671d1f479961f8c2d6a7c3e1` 
-| Erzeugt | 2026-12-28T05:15:40+01:00 
-| CPU | AMD Ryzen 5 5500 (12 Threads, Governor powersave, Boost 1, 47.625 °C) 
+| Git-Commit | `74861c6b3f0c9b8cb278cdefb9958ca636a70e60` 
+| Erzeugt | 2026-12-28T05:18:28+01:00 
+| CPU | AMD Ryzen 5 5500 (12 Threads, Governor powersave, Boost 1, 49.375 °C) 
 | Kernel | 7.4.0-6-cachyos 
 |===
 

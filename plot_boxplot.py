@@ -21,7 +21,7 @@ LABELS = {"c": "C\nOriginal", "c_opt": "C\noptimiert", "rust": "Rust\nOriginal",
           "rust_opt": "Rust\noptimiert", "blood": "Blood\noptimiert",
           "go": "Go\nOriginal", "cpp": "C++\nOriginal",
           "go_opt": "Go\noptimiert", "cpp_opt": "C++\noptimiert",
-          "csharp": "C#\nOriginal", "csharp_opt": "C#\noptimiert", "blood_orig": "Blood\nOriginal",
+          "csharp": "C#\nOriginal", "csharp_opt": "C#\noptimiert", "blood_orig": "Blood",
           "goose": "Goose\nOriginal",
           "python_jit": "Python\nJIT", "javascript": "JavaScript\nNode.js",
           "python_opt": "Python\noptimiert", "javascript_opt": "JavaScript\noptimiert"}
