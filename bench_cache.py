@@ -41,6 +41,8 @@ def _files_for(variant, bench):
                 "rust_opt/Cargo.toml", "rust_opt/Cargo.lock"]
     if variant == "blood":
         return [f"blood/{bench}.blood", "blood/common.blood", "blood/package.blood", "blood/package.lock"]
+    if variant == "goose":
+        return [f"goose/{bench}.goose", "build_goose.sh"]
     if variant == "go":
         return [f"go/{bench}-*.go", "go/go.mod", "go/go.sum", "build_go.sh"]
     if variant == "go_opt":
@@ -105,6 +107,8 @@ def _tool_version_cached(variant):
                     "import sys; print(sys.version.replace(chr(10), ' ')); "
                     "print('jit_available=' + str(getattr(sys, '_jit', None) and sys._jit.is_available()))"])
         return Path(py).resolve().name + " " + out.replace("\n", " | ")
+    if variant == "goose":
+        return _run(["goose", "--version"])
     if variant in ("javascript", "javascript_opt"):
         return "node " + _run(["node", "--version"])
     raise KeyError(variant)

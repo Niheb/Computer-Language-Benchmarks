@@ -17,7 +17,7 @@ BENCH = ["binarytrees", "fannkuchredux", "fasta", "knucleotide", "mandelbrot",
          "nbody", "pidigits", "regexredux", "revcomp", "spectralnorm"]
 
 VARIANTS = ["c", "c_opt", "cpp", "cpp_opt", "rust", "rust_opt",
-            "go", "go_opt", "blood", "csharp", "csharp_opt",
+            "go", "go_opt", "blood", "goose", "csharp", "csharp_opt",
             "python_jit", "python_opt", "javascript", "javascript_opt"]
 
 ORIG_DIR = {"c": "c", "cpp": "cpp", "rust": "rust", "go": "go",
@@ -56,6 +56,8 @@ def source_file(variant, bench):
         return sorted((ROOT / "go").glob(f"{bench}-*.go"))[0]
     if variant == "blood":
         return ROOT / "blood" / f"{bench}.blood"
+    if variant == "goose":
+        return ROOT / "goose" / f"{bench}.goose"
     if variant == "blood_orig":
         return ROOT / "blood_orig" / f"{bench}.blood"
     raise KeyError(variant)

@@ -2,7 +2,7 @@
 import sys
 import bench_common
 
-VERSIONS = ["c", "c_opt", "rust", "rust_opt", "blood", "go", "go_opt", "cpp", "cpp_opt", "csharp", "csharp_opt", "python_jit", "python_opt", "javascript", "javascript_opt"]
+VERSIONS = ["c", "c_opt", "rust", "rust_opt", "blood", "goose", "go", "go_opt", "cpp", "cpp_opt", "csharp", "csharp_opt", "python_jit", "python_opt", "javascript", "javascript_opt"]
 BENCHMARKS = [
     ("binarytrees", ["21"], None, "21"),
     ("fannkuchredux", ["12"], None, "12"),

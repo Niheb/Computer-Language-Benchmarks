@@ -19,6 +19,7 @@ naming scheme (`<benchmark>.<compiler>-<n>.<ext>`).
 - `cpp/`, `go/`, `csharp/` – C++, Go and C# programs (`.cpp`, `.go`, `.cs`)
 - `python/` – Python 3 programs (`.py`), measured as variant `python_jit` (CPython 3.14 with experimental JIT); `javascript/` – JavaScript/Node.js programs (`.js`), measured as `javascript`
 - `python_opt/`, `javascript_opt/` – optimized versions (variants `python_opt` and `javascript_opt`); changes and fallbacks are listed in `python_opt/README.md` and `javascript_opt/README.md`
+- `goose/` – die zehn Benchmarks, neu in Goose 2026.6 geschrieben (Variante `goose`, unoptimierte Original-Implementierung; Build mit `build_goose.sh` nach `build/goose/`; Details in `goose/README.md`)
 - `*.notes.txt` – original build command (MAKE), compiler version and command line from the source page
 - License: [3-Clause BSD](https://benchmarksgame-team.pages.debian.net/benchmarksgame/license.html)
 
@@ -121,6 +122,7 @@ Extra dependencies from the original MAKE commands:
 - `build_python.sh` – wrappers for the Python programs (`python/`) in `build/python_jit/` (CPython 3.14 via uv, `PYTHON_JIT=1`, `-OO`, `python_support/run_fork.py` forces `fork`)
 - `build_javascript.sh` – wrappers for the Node.js programs (`javascript/`) in `build/javascript/` (`javascript/package.json` uses `mpzjs` 0.7.1; needs libgmp)
 - `build_python_opt.sh` / `build_javascript_opt.sh` – wrappers for the optimized versions in `python_opt/` and `javascript_opt/` (built to `build/python_opt/` and `build/javascript_opt/`; measured as variants `python_opt` and `javascript_opt`)
+- `build_goose.sh` – baut die Goose-Programme (`goose/*.goose`) mit `goose build --cc gcc` nach `build/goose/` (Variante `goose`)
 
 ## Incremental measurements
 
@@ -171,7 +173,7 @@ variant. An unchanged run finishes without executing any benchmark.
 - `python_support/check_jit.py` – verifies that Python was started with `PYTHON_JIT=1` and that JIT code pages are created (CPython is built with `--enable-experimental-jit=yes-off`)
 - `python_support/verify_jit_benchmarks.py` – checks per optimized Python benchmark whether a JIT code page appears during execution; results in `jit_verification.json` (all benchmarks with full benchmark arguments; 9/10 programs yes, `knucleotide` no)
 - `python_support/measure_tree_rss.py` – measures aggregate PSS over the process tree for Python multiprocessing benchmarks (`--runs 5`, five runs per test); results in `rss_tree_verification.json` and are used for the RSS values of those tests
-- `benchmark_results.adoc` / `benchmark_results.html` – report (currently Rev. 16.0) including the code-line heatmap/table and notes on RSS/PSS measurement, measurement spread, JIT verification and benchmark-specific optimizations
+- `benchmark_results.adoc` / `benchmark_results.html` – report (currently Rev. 16.1) including the code-line heatmap/table and notes on RSS/PSS measurement, measurement spread, JIT verification and benchmark-specific optimizations
 
 ## Repositories and recovered sources
 

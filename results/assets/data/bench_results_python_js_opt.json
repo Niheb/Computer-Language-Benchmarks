@@ -6,6 +6,7 @@
     "rust",
     "rust_opt",
     "blood",
+    "goose",
     "go",
     "go_opt",
     "cpp",
@@ -386,6 +387,78 @@
         0.063385861,
         0.062019457,
         0.061928025
+      ]
+    },
+    "goose": {
+      "binarytrees": [
+        1.988132201,
+        1.988289135,
+        1.972732156,
+        2.000672821,
+        1.971021212
+      ],
+      "fannkuchredux": [
+        21.819487515,
+        21.86420123,
+        21.957798646,
+        21.943395422,
+        21.826004959
+      ],
+      "fasta": [
+        0.92755421,
+        0.926640086,
+        0.935193217,
+        0.932093393,
+        0.926932837
+      ],
+      "knucleotide": [
+        1.216164715,
+        1.223340989,
+        1.220494732,
+        1.226090013,
+        1.207257962
+      ],
+      "mandelbrot": [
+        13.68074583,
+        13.676217207,
+        13.667739895,
+        13.715608839,
+        13.672845584
+      ],
+      "nbody": [
+        3.056820463,
+        3.052386886,
+        3.038041713,
+        3.044850661,
+        3.032352927
+      ],
+      "pidigits": [
+        6.73850765,
+        6.736868853,
+        6.724926841,
+        6.741183806,
+        6.744974764
+      ],
+      "regexredux": [
+        1.43680462,
+        1.448099544,
+        1.44431351,
+        1.439996094,
+        1.440995721
+      ],
+      "revcomp": [
+        0.234703646,
+        0.238411651,
+        0.235787898,
+        0.234369856,
+        0.234567291
+      ],
+      "spectralnorm": [
+        1.35350489,
+        1.328456522,
+        1.33052107,
+        1.327695785,
+        1.344349969
       ]
     },
     "go": {
@@ -1490,6 +1563,78 @@
         3080
       ]
     },
+    "goose": {
+      "binarytrees": [
+        70832,
+        70952,
+        70948,
+        70976,
+        70916
+      ],
+      "fannkuchredux": [
+        2052,
+        2144,
+        2232,
+        2116,
+        2260
+      ],
+      "fasta": [
+        2356,
+        2404,
+        2384,
+        2476,
+        2488
+      ],
+      "knucleotide": [
+        2292,
+        2104,
+        2124,
+        2404,
+        2132
+      ],
+      "mandelbrot": [
+        2356,
+        2420,
+        2252,
+        2240,
+        2176
+      ],
+      "nbody": [
+        2260,
+        2152,
+        2124,
+        2260,
+        2248
+      ],
+      "pidigits": [
+        3144,
+        3180,
+        3120,
+        2756,
+        2836
+      ],
+      "regexredux": [
+        329092,
+        329108,
+        328976,
+        329116,
+        329160
+      ],
+      "revcomp": [
+        102620,
+        102652,
+        102596,
+        102668,
+        102580
+      ],
+      "spectralnorm": [
+        2276,
+        2360,
+        2388,
+        2360,
+        2496
+      ]
+    },
     "go": {
       "binarytrees": [
         593088,
@@ -2221,6 +2366,514 @@
       ]
     }
   },
+  "cpu_user_s": {
+    "c": {
+      "binarytrees": [],
+      "fannkuchredux": [],
+      "fasta": [],
+      "knucleotide": [],
+      "mandelbrot": [],
+      "nbody": [],
+      "pidigits": [],
+      "regexredux": [],
+      "revcomp": [],
+      "spectralnorm": []
+    },
+    "c_opt": {
+      "binarytrees": [],
+      "fannkuchredux": [],
+      "fasta": [],
+      "knucleotide": [],
+      "mandelbrot": [],
+      "nbody": [],
+      "pidigits": [],
+      "regexredux": [],
+      "revcomp": [],
+      "spectralnorm": []
+    },
+    "rust": {
+      "binarytrees": [],
+      "fannkuchredux": [],
+      "fasta": [],
+      "knucleotide": [],
+      "mandelbrot": [],
+      "nbody": [],
+      "pidigits": [],
+      "regexredux": [],
+      "revcomp": [],
+      "spectralnorm": []
+    },
+    "rust_opt": {
+      "binarytrees": [],
+      "fannkuchredux": [],
+      "fasta": [],
+      "knucleotide": [],
+      "mandelbrot": [],
+      "nbody": [],
+      "pidigits": [],
+      "regexredux": [],
+      "revcomp": [],
+      "spectralnorm": []
+    },
+    "blood": {
+      "binarytrees": [],
+      "fannkuchredux": [],
+      "fasta": [],
+      "knucleotide": [],
+      "mandelbrot": [],
+      "nbody": [],
+      "pidigits": [],
+      "regexredux": [],
+      "revcomp": [],
+      "spectralnorm": []
+    },
+    "goose": {
+      "binarytrees": [
+        1.974774,
+        1.972448,
+        1.965657,
+        1.993001,
+        1.959399
+      ],
+      "fannkuchredux": [
+        21.742078,
+        21.785352,
+        21.884383,
+        21.873128,
+        21.762271
+      ],
+      "fasta": [
+        0.922134,
+        0.915433,
+        0.925344,
+        0.927748,
+        0.922513
+      ],
+      "knucleotide": [
+        1.184668,
+        1.191558,
+        1.187337,
+        1.196186,
+        1.173078
+      ],
+      "mandelbrot": [
+        13.629887,
+        13.62938,
+        13.634011,
+        13.659826,
+        13.635418
+      ],
+      "nbody": [
+        3.044817,
+        3.038266,
+        3.027482,
+        3.035789,
+        3.020698
+      ],
+      "pidigits": [
+        6.709864,
+        6.707643,
+        6.701634,
+        6.716624,
+        6.716827
+      ],
+      "regexredux": [
+        1.413043,
+        1.417932,
+        1.418707,
+        1.413959,
+        1.416429
+      ],
+      "revcomp": [
+        0.221694,
+        0.221644,
+        0.217543,
+        0.213756,
+        0.214661
+      ],
+      "spectralnorm": [
+        1.337976,
+        1.32235,
+        1.323388,
+        1.322155,
+        1.339238
+      ]
+    },
+    "go": {
+      "binarytrees": [],
+      "fannkuchredux": [],
+      "fasta": [],
+      "knucleotide": [],
+      "mandelbrot": [],
+      "nbody": [],
+      "pidigits": [],
+      "regexredux": [],
+      "revcomp": [],
+      "spectralnorm": []
+    },
+    "go_opt": {
+      "binarytrees": [],
+      "fannkuchredux": [],
+      "fasta": [],
+      "knucleotide": [],
+      "mandelbrot": [],
+      "nbody": [],
+      "pidigits": [],
+      "regexredux": [],
+      "revcomp": [],
+      "spectralnorm": []
+    },
+    "cpp": {
+      "binarytrees": [],
+      "fannkuchredux": [],
+      "fasta": [],
+      "knucleotide": [],
+      "mandelbrot": [],
+      "nbody": [],
+      "pidigits": [],
+      "regexredux": [],
+      "revcomp": [],
+      "spectralnorm": []
+    },
+    "cpp_opt": {
+      "binarytrees": [],
+      "fannkuchredux": [],
+      "fasta": [],
+      "knucleotide": [],
+      "mandelbrot": [],
+      "nbody": [],
+      "pidigits": [],
+      "regexredux": [],
+      "revcomp": [],
+      "spectralnorm": []
+    },
+    "csharp": {
+      "binarytrees": [],
+      "fannkuchredux": [],
+      "fasta": [],
+      "knucleotide": [],
+      "mandelbrot": [],
+      "nbody": [],
+      "pidigits": [],
+      "regexredux": [],
+      "revcomp": [],
+      "spectralnorm": []
+    },
+    "csharp_opt": {
+      "binarytrees": [],
+      "fannkuchredux": [],
+      "fasta": [],
+      "knucleotide": [],
+      "mandelbrot": [],
+      "nbody": [],
+      "pidigits": [],
+      "regexredux": [],
+      "revcomp": [],
+      "spectralnorm": []
+    },
+    "python_jit": {
+      "binarytrees": [],
+      "fannkuchredux": [],
+      "fasta": [],
+      "knucleotide": [],
+      "mandelbrot": [],
+      "nbody": [],
+      "pidigits": [],
+      "regexredux": [],
+      "revcomp": [],
+      "spectralnorm": []
+    },
+    "python_opt": {
+      "binarytrees": [],
+      "fannkuchredux": [],
+      "fasta": [],
+      "knucleotide": [],
+      "mandelbrot": [],
+      "nbody": [],
+      "pidigits": [],
+      "regexredux": [],
+      "revcomp": [],
+      "spectralnorm": []
+    },
+    "javascript": {
+      "binarytrees": [],
+      "fannkuchredux": [],
+      "fasta": [],
+      "knucleotide": [],
+      "mandelbrot": [],
+      "nbody": [],
+      "pidigits": [],
+      "regexredux": [],
+      "revcomp": [],
+      "spectralnorm": []
+    },
+    "javascript_opt": {
+      "binarytrees": [],
+      "fannkuchredux": [],
+      "fasta": [],
+      "knucleotide": [],
+      "mandelbrot": [],
+      "nbody": [],
+      "pidigits": [],
+      "regexredux": [],
+      "revcomp": [],
+      "spectralnorm": []
+    }
+  },
+  "cpu_sys_s": {
+    "c": {
+      "binarytrees": [],
+      "fannkuchredux": [],
+      "fasta": [],
+      "knucleotide": [],
+      "mandelbrot": [],
+      "nbody": [],
+      "pidigits": [],
+      "regexredux": [],
+      "revcomp": [],
+      "spectralnorm": []
+    },
+    "c_opt": {
+      "binarytrees": [],
+      "fannkuchredux": [],
+      "fasta": [],
+      "knucleotide": [],
+      "mandelbrot": [],
+      "nbody": [],
+      "pidigits": [],
+      "regexredux": [],
+      "revcomp": [],
+      "spectralnorm": []
+    },
+    "rust": {
+      "binarytrees": [],
+      "fannkuchredux": [],
+      "fasta": [],
+      "knucleotide": [],
+      "mandelbrot": [],
+      "nbody": [],
+      "pidigits": [],
+      "regexredux": [],
+      "revcomp": [],
+      "spectralnorm": []
+    },
+    "rust_opt": {
+      "binarytrees": [],
+      "fannkuchredux": [],
+      "fasta": [],
+      "knucleotide": [],
+      "mandelbrot": [],
+      "nbody": [],
+      "pidigits": [],
+      "regexredux": [],
+      "revcomp": [],
+      "spectralnorm": []
+    },
+    "blood": {
+      "binarytrees": [],
+      "fannkuchredux": [],
+      "fasta": [],
+      "knucleotide": [],
+      "mandelbrot": [],
+      "nbody": [],
+      "pidigits": [],
+      "regexredux": [],
+      "revcomp": [],
+      "spectralnorm": []
+    },
+    "goose": {
+      "binarytrees": [
+        0.004946,
+        0.004041,
+        0.001991,
+        0.001935,
+        0.003265
+      ],
+      "fannkuchredux": [
+        0.001207,
+        0.000596,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fasta": [
+        0.001997,
+        0.007968,
+        0.004971,
+        0.000999,
+        0.001996
+      ],
+      "knucleotide": [
+        0.026183,
+        0.02642,
+        0.029035,
+        0.023923,
+        0.028843
+      ],
+      "mandelbrot": [
+        0.0,
+        0.000163,
+        0.0,
+        0.001215,
+        0.000155
+      ],
+      "nbody": [
+        0.0,
+        0.000983,
+        0.0,
+        0.000273,
+        0.0
+      ],
+      "pidigits": [
+        0.003977,
+        0.000997,
+        0.000998,
+        0.000997,
+        0.0
+      ],
+      "regexredux": [
+        0.019894,
+        0.02392,
+        0.018149,
+        0.019185,
+        0.017498
+      ],
+      "revcomp": [
+        0.011989,
+        0.014977,
+        0.016987,
+        0.019324,
+        0.018976
+      ],
+      "spectralnorm": [
+        0.000992,
+        0.000999,
+        0.001994,
+        0.000991,
+        0.000994
+      ]
+    },
+    "go": {
+      "binarytrees": [],
+      "fannkuchredux": [],
+      "fasta": [],
+      "knucleotide": [],
+      "mandelbrot": [],
+      "nbody": [],
+      "pidigits": [],
+      "regexredux": [],
+      "revcomp": [],
+      "spectralnorm": []
+    },
+    "go_opt": {
+      "binarytrees": [],
+      "fannkuchredux": [],
+      "fasta": [],
+      "knucleotide": [],
+      "mandelbrot": [],
+      "nbody": [],
+      "pidigits": [],
+      "regexredux": [],
+      "revcomp": [],
+      "spectralnorm": []
+    },
+    "cpp": {
+      "binarytrees": [],
+      "fannkuchredux": [],
+      "fasta": [],
+      "knucleotide": [],
+      "mandelbrot": [],
+      "nbody": [],
+      "pidigits": [],
+      "regexredux": [],
+      "revcomp": [],
+      "spectralnorm": []
+    },
+    "cpp_opt": {
+      "binarytrees": [],
+      "fannkuchredux": [],
+      "fasta": [],
+      "knucleotide": [],
+      "mandelbrot": [],
+      "nbody": [],
+      "pidigits": [],
+      "regexredux": [],
+      "revcomp": [],
+      "spectralnorm": []
+    },
+    "csharp": {
+      "binarytrees": [],
+      "fannkuchredux": [],
+      "fasta": [],
+      "knucleotide": [],
+      "mandelbrot": [],
+      "nbody": [],
+      "pidigits": [],
+      "regexredux": [],
+      "revcomp": [],
+      "spectralnorm": []
+    },
+    "csharp_opt": {
+      "binarytrees": [],
+      "fannkuchredux": [],
+      "fasta": [],
+      "knucleotide": [],
+      "mandelbrot": [],
+      "nbody": [],
+      "pidigits": [],
+      "regexredux": [],
+      "revcomp": [],
+      "spectralnorm": []
+    },
+    "python_jit": {
+      "binarytrees": [],
+      "fannkuchredux": [],
+      "fasta": [],
+      "knucleotide": [],
+      "mandelbrot": [],
+      "nbody": [],
+      "pidigits": [],
+      "regexredux": [],
+      "revcomp": [],
+      "spectralnorm": []
+    },
+    "python_opt": {
+      "binarytrees": [],
+      "fannkuchredux": [],
+      "fasta": [],
+      "knucleotide": [],
+      "mandelbrot": [],
+      "nbody": [],
+      "pidigits": [],
+      "regexredux": [],
+      "revcomp": [],
+      "spectralnorm": []
+    },
+    "javascript": {
+      "binarytrees": [],
+      "fannkuchredux": [],
+      "fasta": [],
+      "knucleotide": [],
+      "mandelbrot": [],
+      "nbody": [],
+      "pidigits": [],
+      "regexredux": [],
+      "revcomp": [],
+      "spectralnorm": []
+    },
+    "javascript_opt": {
+      "binarytrees": [],
+      "fannkuchredux": [],
+      "fasta": [],
+      "knucleotide": [],
+      "mandelbrot": [],
+      "nbody": [],
+      "pidigits": [],
+      "regexredux": [],
+      "revcomp": [],
+      "spectralnorm": []
+    }
+  },
   "fingerprints": {
     "c": {
       "binarytrees": "a5f0d2a67abe2aff9afeb1042bfaec10091d4075716e5c838a93467b096ab726",
@@ -2281,6 +2934,18 @@
       "regexredux": "bfa9ba22379a1fbc9cca882b121e9fad6bf6b7b753e3e6330d4e88448e2f592e",
       "revcomp": "14137329c0290c4691c2a5910e24615b31699580fad14962a2f292ed955c12bd",
       "spectralnorm": "cba74cada1c4d09af84c702eefc7160c14b200399d3c654f448ebdd9dd9e8259"
+    },
+    "goose": {
+      "binarytrees": "a252467d5d4f54a201a98f191bae090f6feffa398cca4c42af267a89d45da313",
+      "fannkuchredux": "2ae2d3fec9b62d30f36b2996e0a037dacbec3915ca78eab90ee66af2af6a806f",
+      "fasta": "ea0b502be6a4400d70a352467fb34d40543b65959b0c2f72b99b2a8da26266bf",
+      "knucleotide": "e76f58a67158c3092ae807d496335f0b6c0eb04fa83ab8b61178b79f3bfc4896",
+      "mandelbrot": "076e2d95a1b785e5ea5e7df3b12f9090c2b972410bfe45cbe359f8f1f649ea78",
+      "nbody": "8b49a1e06008d0f8d32dc6cbe2229ed48715a9ed65910e2d707679c11c09a75c",
+      "pidigits": "7f0f52c8cd30369e50216d6cba81f02c88bb258a927932975f85e9e5d11285f3",
+      "regexredux": "e63c2cfd5337f031dca5f4d99348204bb2b49d933792221f0e32d6fdc4a17890",
+      "revcomp": "c3144a959f915abc323adab2f3ee0e1fd072f014f07115ef9bf071cc1e576531",
+      "spectralnorm": "77d70dd402c1f7f9deef39cf992aa3ac37fdab8ef4326c77251f2e34477ea19b"
     },
     "go": {
       "binarytrees": "87325d64140da87fa4a6869c09a35e681022efb8db2d1a0f2c498e4e842c23d8",
@@ -2463,6 +3128,18 @@
       "regexredux": "cached",
       "revcomp": "cached",
       "spectralnorm": "cached"
+    },
+    "goose": {
+      "binarytrees": "measured",
+      "fannkuchredux": "measured",
+      "fasta": "measured",
+      "knucleotide": "measured",
+      "mandelbrot": "measured",
+      "nbody": "measured",
+      "pidigits": "measured",
+      "regexredux": "measured",
+      "revcomp": "measured",
+      "spectralnorm": "measured"
     },
     "go": {
       "binarytrees": "cached",
@@ -2711,6 +3388,18 @@
       "regexredux": 158,
       "revcomp": 275,
       "spectralnorm": 68
+    },
+    "goose": {
+      "binarytrees": 56,
+      "fannkuchredux": 79,
+      "fasta": 89,
+      "knucleotide": 129,
+      "mandelbrot": 54,
+      "nbody": 123,
+      "pidigits": 147,
+      "regexredux": 59,
+      "revcomp": 66,
+      "spectralnorm": 57
     },
     "go": {
       "binarytrees": 135,
@@ -3014,6 +3703,18 @@
       "regexredux": "a37e6da1d43b332d5c0f4fc25b76090e9095d4c97c25f1a7186385e87706e4af",
       "revcomp": "927140f479a933bdd77038894bf987ab2ec4bc707b9bda2d737bae09a714a5b6",
       "spectralnorm": "f9d5b5e3eb7657cf1bbba4cc856651864df9cd9fd9a6be9b9bc5fcbb67150deb"
+    },
+    "goose": {
+      "binarytrees": "341de11a51feab3d8122b4b5d6a68b038a2d14434aa9bc2372f39300bf5f48e1",
+      "fannkuchredux": "4265a65135c506a68d90d6474003fb9030b7ee244a06c046bd89b3932a28ce20",
+      "fasta": "3fcf4f78104c8a65ef210fe1d469f4e473456c791225f2f1f9114f4986aa09fa",
+      "knucleotide": "f8c042fe770dda8f870b967605ea40ca2e353f2bdf92e89a327209dd31d445c7",
+      "mandelbrot": "609262469ee6a0262ccd03932e557f745c9e7b997ad17835a02a0232a64807be",
+      "nbody": "3e6c9ef9d26cfe312a4cd8e1b81b3f671b88fbce84de543e8c23c206a942504d",
+      "pidigits": "bdfa7b6c756d96492f472f97aee9cc139bee954d271eacedfd7ace5d2875f06c",
+      "regexredux": "a37e6da1d43b332d5c0f4fc25b76090e9095d4c97c25f1a7186385e87706e4af",
+      "revcomp": "927140f479a933bdd77038894bf987ab2ec4bc707b9bda2d737bae09a714a5b6",
+      "spectralnorm": "f9d5b5e3eb7657cf1bbba4cc856651864df9cd9fd9a6be9b9bc5fcbb67150deb"
     }
   },
   "output_verified": {
@@ -3196,19 +3897,143 @@
       "regexredux": true,
       "revcomp": true,
       "spectralnorm": true
+    },
+    "goose": {
+      "binarytrees": true,
+      "fannkuchredux": true,
+      "fasta": true,
+      "knucleotide": true,
+      "mandelbrot": true,
+      "nbody": true,
+      "pidigits": true,
+      "regexredux": true,
+      "revcomp": true,
+      "spectralnorm": true
     }
   },
+  "rss_parent_kb": {
+    "python_jit": {
+      "binarytrees": [
+        281848,
+        281400,
+        281360,
+        281484,
+        281548
+      ],
+      "fannkuchredux": [
+        19112,
+        18752,
+        19000,
+        19184,
+        18852
+      ],
+      "fasta": [
+        289296,
+        289704,
+        290132,
+        289916,
+        289964
+      ],
+      "knucleotide": [
+        263508,
+        263972,
+        262820,
+        264744,
+        263868
+      ],
+      "mandelbrot": [
+        19992,
+        20332,
+        20312,
+        20140,
+        20576
+      ],
+      "regexredux": [
+        172216,
+        172280,
+        172140,
+        172276,
+        172128
+      ],
+      "revcomp": [
+        163480,
+        164312,
+        164216,
+        166668,
+        166060
+      ],
+      "spectralnorm": [
+        20960,
+        20964,
+        20756,
+        20992,
+        21024
+      ]
+    },
+    "python_opt": {
+      "binarytrees": [
+        281392,
+        281412,
+        281220,
+        281740,
+        281716
+      ],
+      "fannkuchredux": [
+        18880,
+        18868,
+        19104,
+        19128,
+        18968
+      ],
+      "knucleotide": [
+        140980,
+        140796,
+        141000,
+        140944,
+        140988
+      ],
+      "mandelbrot": [
+        20124,
+        20008,
+        19948,
+        20488,
+        20192
+      ],
+      "regexredux": [
+        172276,
+        172208,
+        172060,
+        172212,
+        172276
+      ],
+      "revcomp": [
+        165332,
+        165048,
+        163584,
+        163768,
+        163908
+      ],
+      "spectralnorm": [
+        20332,
+        20436,
+        20360,
+        20592,
+        20404
+      ]
+    }
+  },
+  "rss_method": "Python-Multiprocessing-Tests: aggregierte PSS-Summe ueber den Prozessbaum, 5 Laeufe je Test (Einzelwerte in rss_kb, Details in rss_tree_verification.json); uebrige Tests: Peak-RSS aus 5 Laeufen (wait4/ru_maxrss).",
   "environment": {
     "cpu_model": "AMD Ryzen 5 5500",
     "cpu_count": 12,
-    "cpu_mhz": 2391.429,
+    "cpu_mhz": 3389.676,
     "boost": "1",
-    "cpu_temp_c": 75.75,
+    "cpu_temp_c": 51.375,
     "governor": "powersave",
     "loadavg": [
-      3.802734375,
-      8.1923828125,
-      10.6181640625
+      0.72509765625,
+      0.8671875,
+      2.388671875
     ],
     "affinity": [
       0,
@@ -3226,12 +4051,12 @@
     ],
     "affinity_requested": null,
     "kernel": "7.4.0-6-cachyos",
-    "timestamp": "2026-12-28T04:30:15+0100",
-    "startup_overhead_true_s": 0.0005234,
+    "timestamp": "2026-12-28T05:08:07+0100",
+    "startup_overhead_true_s": 0.000562003,
     "startup_overhead_by_runtime_s": {
-      "compiled": 0.0005234,
-      "python_jit": 0.009203859,
-      "node": 0.021119616
+      "compiled": 0.000562003,
+      "python_jit": 0.009141793,
+      "node": 0.020848603
     },
     "cgroup_memory_peak_supported": false
   },
@@ -3296,6 +4121,18 @@
         "regexredux": 0.5783523112,
         "revcomp": 0.0282621532,
         "spectralnorm": 0.06328304879999999
+      },
+      "goose": {
+        "binarytrees": 1.984169505,
+        "fannkuchredux": 21.8821775544,
+        "fasta": 0.9296827486,
+        "knucleotide": 1.2186696822,
+        "mandelbrot": 13.682631470999999,
+        "nbody": 3.04489053,
+        "pidigits": 6.7372923828,
+        "regexredux": 1.4420418978,
+        "revcomp": 0.23556806840000002,
+        "spectralnorm": 1.3369056472
       },
       "go": {
         "binarytrees": 3.185334569,
@@ -3478,6 +4315,18 @@
         "regexredux": 153.7140625,
         "revcomp": 57.690625,
         "spectralnorm": 3.003125
+      },
+      "goose": {
+        "binarytrees": 69.2625,
+        "fannkuchredux": 2.11015625,
+        "fasta": 2.36484375,
+        "knucleotide": 2.159375,
+        "mandelbrot": 2.23515625,
+        "nbody": 2.15703125,
+        "pidigits": 2.93671875,
+        "regexredux": 321.37734375,
+        "revcomp": 100.21796875,
+        "spectralnorm": 2.3203125
       },
       "go": {
         "binarytrees": 597.61640625,
@@ -4261,6 +5110,138 @@
           "min": 0.061928025,
           "max": 0.066010935,
           "relative_spread": 1.0659299242951799
+        }
+      },
+      "goose": {
+        "binarytrees": {
+          "n": 5,
+          "mean": 1.984169505,
+          "stdev": 0.012336169491406484,
+          "ci95_low": 1.9733563756826202,
+          "ci95_high": 1.9949826343173795,
+          "bootstrap_ci95_low": 1.9751277874,
+          "bootstrap_ci95_high": 1.9932112226,
+          "median": 1.988132201,
+          "min": 1.971021212,
+          "max": 2.000672821,
+          "relative_spread": 1.0150437797520773
+        },
+        "fannkuchredux": {
+          "n": 5,
+          "mean": 21.8821775544,
+          "stdev": 0.06495137904838244,
+          "ci95_low": 21.82524516047646,
+          "ci95_high": 21.939109948323537,
+          "bootstrap_ci95_low": 21.8310372356,
+          "bootstrap_ci95_high": 21.9304372284,
+          "median": 21.86420123,
+          "min": 21.819487515,
+          "max": 21.957798646,
+          "relative_spread": 1.006338880824076
+        },
+        "fasta": {
+          "n": 5,
+          "mean": 0.9296827486,
+          "stdev": 0.0037923262810441805,
+          "ci95_low": 0.9263586280519487,
+          "ci95_high": 0.9330068691480513,
+          "bootstrap_ci95_low": 0.9269985613999999,
+          "bootstrap_ci95_high": 0.9329211762,
+          "median": 0.92755421,
+          "min": 0.926640086,
+          "max": 0.935193217,
+          "relative_spread": 1.0092302622444502
+        },
+        "knucleotide": {
+          "n": 5,
+          "mean": 1.2186696822,
+          "stdev": 0.007360629079260182,
+          "ci95_low": 1.2122178063444722,
+          "ci95_high": 1.225121558055528,
+          "bootstrap_ci95_low": 1.2126020138,
+          "bootstrap_ci95_high": 1.2238519006000002,
+          "median": 1.220494732,
+          "min": 1.207257962,
+          "max": 1.226090013,
+          "relative_spread": 1.0155990282050424
+        },
+        "mandelbrot": {
+          "n": 5,
+          "mean": 13.682631470999999,
+          "stdev": 0.019037645895636144,
+          "ci95_low": 13.665944238621147,
+          "ci95_high": 13.69931870337885,
+          "bootstrap_ci95_low": 13.671477633,
+          "bootstrap_ci95_high": 13.6998521862,
+          "median": 13.676217207,
+          "min": 13.667739895,
+          "max": 13.715608839,
+          "relative_spread": 1.0035023306243567
+        },
+        "nbody": {
+          "n": 5,
+          "mean": 3.04489053,
+          "stdev": 0.010032671970685197,
+          "ci95_low": 3.036096505283216,
+          "ci95_high": 3.053684554716784,
+          "bootstrap_ci95_low": 3.0373520205999998,
+          "bootstrap_ci95_high": 3.0526530718,
+          "median": 3.044850661,
+          "min": 3.032352927,
+          "max": 3.056820463,
+          "relative_spread": 1.0080688285925237
+        },
+        "pidigits": {
+          "n": 5,
+          "mean": 6.7372923828,
+          "stdev": 0.007561828999819344,
+          "ci95_low": 6.730664147438293,
+          "ci95_high": 6.743920618161707,
+          "bootstrap_ci95_low": 6.7308943958,
+          "bootstrap_ci95_high": 6.742164957999999,
+          "median": 6.73850765,
+          "min": 6.724926841,
+          "max": 6.744974764,
+          "relative_spread": 1.002981136222594
+        },
+        "regexredux": {
+          "n": 5,
+          "mean": 1.4420418978,
+          "stdev": 0.0043175275711594555,
+          "ci95_low": 1.4382574180236138,
+          "ci95_high": 1.4458263775763862,
+          "bootstrap_ci95_low": 1.4389194297999999,
+          "bootstrap_ci95_high": 1.4457216471999998,
+          "median": 1.440995721,
+          "min": 1.43680462,
+          "max": 1.448099544,
+          "relative_spread": 1.0078611412037357
+        },
+        "revcomp": {
+          "n": 5,
+          "mean": 0.23556806840000002,
+          "stdev": 0.0016821698414209874,
+          "ci95_low": 0.23409358152287402,
+          "ci95_high": 0.23704255527712603,
+          "bootstrap_ci95_low": 0.234515588,
+          "bootstrap_ci95_high": 0.2370785414,
+          "median": 0.234703646,
+          "min": 0.234369856,
+          "max": 0.238411651,
+          "relative_spread": 1.017245370496793
+        },
+        "spectralnorm": {
+          "n": 5,
+          "mean": 1.3369056472,
+          "stdev": 0.011488308110926626,
+          "ci95_low": 1.3268357011500624,
+          "ci95_high": 1.3469755932499377,
+          "bootstrap_ci95_low": 1.3287172842000001,
+          "bootstrap_ci95_high": 1.3466642322,
+          "median": 1.33052107,
+          "min": 1.327695785,
+          "max": 1.35350489,
+          "relative_spread": 1.0194390200613614
         }
       },
       "go": {
@@ -6245,6 +7226,138 @@
           "relative_spread": 1.0425531914893618
         }
       },
+      "goose": {
+        "binarytrees": {
+          "n": 5,
+          "mean": 69.2625,
+          "stdev": 0.05478506921227489,
+          "ci95_low": 69.21447876954701,
+          "ci95_high": 69.31052123045299,
+          "bootstrap_ci95_low": 69.21640625,
+          "bootstrap_ci95_high": 69.296875,
+          "median": 69.28515625,
+          "min": 69.171875,
+          "max": 69.3125,
+          "relative_spread": 1.002032979444319
+        },
+        "fannkuchredux": {
+          "n": 5,
+          "mean": 2.11015625,
+          "stdev": 0.08320404195504116,
+          "ci95_low": 2.0372246916248273,
+          "ci95_high": 2.183087808375173,
+          "bootstrap_ci95_low": 2.046875,
+          "bootstrap_ci95_high": 2.1734375,
+          "median": 2.09375,
+          "min": 2.00390625,
+          "max": 2.20703125,
+          "relative_spread": 1.101364522417154
+        },
+        "fasta": {
+          "n": 5,
+          "mean": 2.36484375,
+          "stdev": 0.05651251676205237,
+          "ci95_low": 2.315308345008658,
+          "ci95_high": 2.414379154991342,
+          "bootstrap_ci95_low": 2.31953125,
+          "bootstrap_ci95_high": 2.40703125,
+          "median": 2.34765625,
+          "min": 2.30078125,
+          "max": 2.4296875,
+          "relative_spread": 1.0560271646859083
+        },
+        "knucleotide": {
+          "n": 5,
+          "mean": 2.159375,
+          "stdev": 0.12832492024641978,
+          "ci95_low": 2.0468932480077324,
+          "ci95_high": 2.271856751992267,
+          "bootstrap_ci95_low": 2.06796875,
+          "bootstrap_ci95_high": 2.2671875,
+          "median": 2.08203125,
+          "min": 2.0546875,
+          "max": 2.34765625,
+          "relative_spread": 1.1425855513307985
+        },
+        "mandelbrot": {
+          "n": 5,
+          "mean": 2.23515625,
+          "stdev": 0.09541970149604195,
+          "ci95_low": 2.151517193936348,
+          "ci95_high": 2.3187953060636524,
+          "bootstrap_ci95_low": 2.1671875,
+          "bootstrap_ci95_high": 2.31328125,
+          "median": 2.19921875,
+          "min": 2.125,
+          "max": 2.36328125,
+          "relative_spread": 1.1121323529411764
+        },
+        "nbody": {
+          "n": 5,
+          "mean": 2.15703125,
+          "stdev": 0.06403152833638871,
+          "ci95_low": 2.1009051407751596,
+          "ci95_high": 2.213157359224841,
+          "bootstrap_ci95_low": 2.10625,
+          "bootstrap_ci95_high": 2.2046875,
+          "median": 2.1953125,
+          "min": 2.07421875,
+          "max": 2.20703125,
+          "relative_spread": 1.064030131826742
+        },
+        "pidigits": {
+          "n": 5,
+          "mean": 2.93671875,
+          "stdev": 0.19143414975235284,
+          "ci95_low": 2.768919319352035,
+          "ci95_high": 3.1045181806479647,
+          "bootstrap_ci95_low": 2.7828125,
+          "bootstrap_ci95_high": 3.0796875,
+          "median": 3.046875,
+          "min": 2.69140625,
+          "max": 3.10546875,
+          "relative_spread": 1.1538461538461537
+        },
+        "regexredux": {
+          "n": 5,
+          "mean": 321.37734375,
+          "stdev": 0.06712615295215606,
+          "ci95_low": 321.31850508270094,
+          "ci95_high": 321.4361824172991,
+          "bootstrap_ci95_low": 321.3171875,
+          "bootstrap_ci95_high": 321.421875,
+          "median": 321.39453125,
+          "min": 321.265625,
+          "max": 321.4453125,
+          "relative_spread": 1.0005593113175428
+        },
+        "revcomp": {
+          "n": 5,
+          "mean": 100.21796875,
+          "stdev": 0.03605618987254477,
+          "ci95_low": 100.18636410610665,
+          "ci95_high": 100.24957339389334,
+          "bootstrap_ci95_low": 100.18984375,
+          "bootstrap_ci95_high": 100.24609375,
+          "median": 100.21484375,
+          "min": 100.17578125,
+          "max": 100.26171875,
+          "relative_spread": 1.0008578670306103
+        },
+        "spectralnorm": {
+          "n": 5,
+          "mean": 2.3203125,
+          "stdev": 0.07729046459925538,
+          "ci95_low": 2.2525644207202613,
+          "ci95_high": 2.3880605792797387,
+          "bootstrap_ci95_low": 2.2609375,
+          "bootstrap_ci95_high": 2.37421875,
+          "median": 2.3046875,
+          "min": 2.22265625,
+          "max": 2.4375,
+          "relative_spread": 1.0966608084358525
+        }
+      },
       "go": {
         "binarytrees": {
           "n": 5,
@@ -7567,116 +8680,41 @@
       }
     }
   },
-  "rss_parent_kb": {
-    "python_jit": {
-      "binarytrees": [
-        281848,
-        281400,
-        281360,
-        281484,
-        281548
-      ],
-      "fannkuchredux": [
-        19112,
-        18752,
-        19000,
-        19184,
-        18852
-      ],
-      "fasta": [
-        289296,
-        289704,
-        290132,
-        289916,
-        289964
-      ],
-      "knucleotide": [
-        263508,
-        263972,
-        262820,
-        264744,
-        263868
-      ],
-      "mandelbrot": [
-        19992,
-        20332,
-        20312,
-        20140,
-        20576
-      ],
-      "regexredux": [
-        172216,
-        172280,
-        172140,
-        172276,
-        172128
-      ],
-      "revcomp": [
-        163480,
-        164312,
-        164216,
-        166668,
-        166060
-      ],
-      "spectralnorm": [
-        20960,
-        20964,
-        20756,
-        20992,
-        21024
-      ]
+  "environment_end": {
+    "cpu_model": "AMD Ryzen 5 5500",
+    "cpu_count": 12,
+    "cpu_mhz": 2391.429,
+    "boost": "1",
+    "cpu_temp_c": 65.25,
+    "governor": "powersave",
+    "loadavg": [
+      1.5048828125,
+      1.17919921875,
+      2.046875
+    ],
+    "affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "affinity_requested": null,
+    "kernel": "7.4.0-6-cachyos",
+    "timestamp": "2026-12-28T05:13:48+0100",
+    "startup_overhead_true_s": 0.000577041,
+    "startup_overhead_by_runtime_s": {
+      "compiled": 0.000577041,
+      "python_jit": 0.008924267,
+      "node": 0.026592025
     },
-    "python_opt": {
-      "binarytrees": [
-        281392,
-        281412,
-        281220,
-        281740,
-        281716
-      ],
-      "fannkuchredux": [
-        18880,
-        18868,
-        19104,
-        19128,
-        18968
-      ],
-      "knucleotide": [
-        140980,
-        140796,
-        141000,
-        140944,
-        140988
-      ],
-      "mandelbrot": [
-        20124,
-        20008,
-        19948,
-        20488,
-        20192
-      ],
-      "regexredux": [
-        172276,
-        172208,
-        172060,
-        172212,
-        172276
-      ],
-      "revcomp": [
-        165332,
-        165048,
-        163584,
-        163768,
-        163908
-      ],
-      "spectralnorm": [
-        20332,
-        20436,
-        20360,
-        20592,
-        20404
-      ]
-    }
-  },
-  "rss_method": "Python-Multiprocessing-Tests: aggregierte PSS-Summe ueber den Prozessbaum, 5 Laeufe je Test (Einzelwerte in rss_kb, Details in rss_tree_verification.json); uebrige Tests: Peak-RSS aus 5 Laeufen (wait4/ru_maxrss)."
+    "cgroup_memory_peak_supported": false
+  }
 }

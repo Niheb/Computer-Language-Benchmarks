@@ -256,6 +256,33 @@
         "spectralnorm": "blood/spectralnorm.blood"
       }
     },
+    "goose": {
+      "total": 859,
+      "benchmarks": {
+        "binarytrees": 56,
+        "fannkuchredux": 79,
+        "fasta": 89,
+        "knucleotide": 129,
+        "mandelbrot": 54,
+        "nbody": 123,
+        "pidigits": 147,
+        "regexredux": 59,
+        "revcomp": 66,
+        "spectralnorm": 57
+      },
+      "files": {
+        "binarytrees": "goose/binarytrees.goose",
+        "fannkuchredux": "goose/fannkuchredux.goose",
+        "fasta": "goose/fasta.goose",
+        "knucleotide": "goose/knucleotide.goose",
+        "mandelbrot": "goose/mandelbrot.goose",
+        "nbody": "goose/nbody.goose",
+        "pidigits": "goose/pidigits.goose",
+        "regexredux": "goose/regexredux.goose",
+        "revcomp": "goose/revcomp.goose",
+        "spectralnorm": "goose/spectralnorm.goose"
+      }
+    },
     "csharp": {
       "total": 1331,
       "benchmarks": {

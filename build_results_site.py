@@ -25,12 +25,12 @@ OUT = ROOT / "results"
 DATA = OUT / "assets" / "data"
 
 VARIANTS = ["c", "c_opt", "cpp", "cpp_opt", "rust", "rust_opt",
-            "blood", "go", "go_opt", "csharp", "csharp_opt",
+            "blood", "goose", "go", "go_opt", "csharp", "csharp_opt",
             "python_jit", "python_opt", "javascript", "javascript_opt"]
 SITE_ORDER = ["c", "c_opt", "cpp", "cpp_opt", "rust", "rust_opt",
-              "blood_orig", "blood", "go", "go_opt", "csharp", "csharp_opt",
+              "blood_orig", "blood", "goose", "go", "go_opt", "csharp", "csharp_opt",
               "python_jit", "python_opt", "javascript", "javascript_opt"]
-ORIGINALS = {"c", "cpp", "rust", "go", "csharp", "python_jit", "javascript"}
+ORIGINALS = {"c", "cpp", "rust", "go", "csharp", "python_jit", "javascript", "goose"}
 LABEL = {
     "c": "C Original", "c_opt": "C optimiert",
     "cpp": "C++ Original", "cpp_opt": "C++ optimiert",
@@ -39,11 +39,13 @@ LABEL = {
     "blood": "Blood optimiert", "csharp": "C# Original", "csharp_opt": "C# optimiert",
     "python_jit": "Python 3.14 (JIT)", "python_opt": "Python 3.14 (JIT, optimiert)",
     "javascript": "JavaScript (Node.js)", "javascript_opt": "JavaScript (Node.js, optimiert)",
+    "goose": "Goose 2026.6",
 }
 SHORT = {
     "c": "C orig", "c_opt": "C opt", "cpp": "C++ orig", "cpp_opt": "C++ opt",
     "rust": "Rust orig", "rust_opt": "Rust opt", "go": "Go orig", "go_opt": "Go opt",
-    "blood": "Blood opt", "blood_orig": "Blood orig", "csharp": "C# orig", "csharp_opt": "C# opt",
+    "blood": "Blood opt", "blood_orig": "Blood orig", "goose": "Goose",
+    "csharp": "C# orig", "csharp_opt": "C# opt",
     "python_jit": "Python JIT", "python_opt": "Python opt",
     "javascript": "JavaScript", "javascript_opt": "JS opt",
 }
@@ -53,11 +55,13 @@ COLORS = {
     "blood": "#e45756", "csharp": "#e8e8a0", "csharp_opt": "#bcbd22",
     "python_jit": "#4f9d9a", "python_opt": "#1f7a73",
     "javascript": "#e0a83a", "javascript_opt": "#b8791a",
+    "goose": "#a05195",
 }
 BOX_LABEL = {"c": "C\nOriginal", "c_opt": "C\noptimiert", "cpp": "C++\nOriginal",
              "cpp_opt": "C++\noptimiert", "rust": "Rust\nOriginal", "rust_opt": "Rust\noptimiert",
              "go": "Go\nOriginal", "go_opt": "Go\noptimiert", "blood": "Blood\noptimiert",
-             "csharp": "C#\nOriginal", "csharp_opt": "C#\noptimiert"}
+             "csharp": "C#\nOriginal", "csharp_opt": "C#\noptimiert",
+             "goose": "Goose\nOriginal"}
 
 SERIES = [
     dict(num=1, slug="ausgangsmessung", file="bench_results_baseline.json",
@@ -101,7 +105,7 @@ SERIES = [
          desc="Python 3.14 mit aktiviertem experimentellem JIT (<code>PYTHON_JIT=1</code>, Quellen in <code>python/</code>) und JavaScript mit Node.js (Quellen in <code>javascript/</code>, <code>mpzjs</code> für <code>pidigits</code>) kommen als unveränderte Benchmarks-Game-Programme hinzu. Zwischenstand mit 13 Varianten."),
     dict(num=14, slug="python-javascript-optimierung", file="bench_results_python_js_opt.json",
          short="Py/JS opt", title="Optimierung der Python- und JavaScript-Programme – Gesamtstand",
-         desc="Die optimierten Fassungen <code>python_opt/</code> und <code>javascript_opt/</code> kommen hinzu. Unveränderte Tests wurden aus Messreihe 13 übernommen (inkrementelle Messung mit <code>bench_cache.py</code>); nach Profiling wurden <code>csharp_opt/mandelbrot</code>, <code>fasta</code> und <code>knucleotide</code> in C, C++, Rust, Go, C#, Blood, JavaScript und Python überarbeitet und neu gemessen. Aktueller Gesamtstand mit 15 Varianten und Grundlage der beiden getrennten Boxplots."),
+         desc="Die optimierten Fassungen <code>python_opt/</code> und <code>javascript_opt/</code> kommen hinzu. Unveränderte Tests wurden aus Messreihe 13 übernommen (inkrementelle Messung mit <code>bench_cache.py</code>); nach Profiling wurden <code>csharp_opt/mandelbrot</code>, <code>fasta</code> und <code>knucleotide</code> in C, C++, Rust, Go, C#, Blood, JavaScript und Python überarbeitet und neu gemessen. Aktueller Gesamtstand mit 16 Varianten (inkl. Goose) und Grundlage der beiden getrennten Boxplots."),
 ]
 
 BENCH = ["binarytrees", "fannkuchredux", "fasta", "knucleotide", "mandelbrot",
@@ -343,6 +347,7 @@ def best_boxplot_data(d, baseline):
         ("cpp", "cpp", "cpp_opt", "C++"),
         ("rust", "rust", "rust_opt", "Rust"),
         ("blood", "blood_orig", "blood", "Blood"),
+        ("goose", "goose", "goose", "Goose"),
         ("go", "go", "go_opt", "Go"),
         ("csharp", "csharp", "csharp_opt", "C#"),
         ("python", "python_jit", "python_opt", "Python"),
@@ -354,7 +359,7 @@ def best_boxplot_data(d, baseline):
         return T(d, v, b)
     versions = [g[0] for g in groups]
     names = [g[3] for g in groups]
-    labels = [g[3] + "\nOriginal/opt." for g in groups]
+    labels = [(g[3] + "\nOriginal") if g[1] == g[2] else (g[3] + "\nOriginal/opt.") for g in groups]
     colors = [COLORS[g[2]] for g in groups]
     factors = {v: {} for v in versions}
     times = {v: {} for v in versions}
@@ -482,6 +487,7 @@ COMPILERS = [
     ("rustc", "1.101.0 (4fe83d837, 2026-12-22), LLVM 23.1.7", "alle Rust-Programme"),
     ("Cargo", "1.101.0 (6b5fa4792, 2026-12-16)", "Bau der Rust-Programme"),
     ("Blood", "0.0.25 (Store-Vintage #e480e909)", "alle Blood-Programme"),
+    ("Goose", "v2026.6 (runtime 7dae532b125a)", "alle Goose-Programme (goose/)"),
     ("clang / LLVM", "23.1.7", "Code-Erzeugung für Blood"),
     ("Python", "3.14.7 (uv-Build, Clang 22.1.3; experimentelles JIT)", "alle Python-Programme (<code>PYTHON_JIT=1</code>, <code>-OO</code>)"),
     ("Node.js", "v26.15.0", "alle JavaScript-Programme"),
@@ -492,6 +498,7 @@ BUILD = [
     ("Rust Original", "<code>opt-level=3</code>, <code>codegen-units=1</code>, <code>lto=false</code>, <code>-C target-cpu=native</code>"),
     ("Rust optimiert", "<code>opt-level=3</code>, <code>codegen-units=1</code>, <code>lto=&quot;fat&quot;</code>, <code>panic=&quot;abort&quot;</code>, <code>-C target-cpu=native</code>"),
     ("Blood", "<code>blood build --release --opt 3</code>, <code>BLOOD_CPU=native</code>"),
+    ("Goose", "<code>goose build --cc gcc</code> (<code>build_goose.sh</code>); Quellen in <code>goose/</code>, unoptimiert"),
     ("C++", "Flags aus <code>cpp/*.notes.txt</code> mit <code>-march=native</code> statt <code>-march=ivybridge</code> (<code>build_cpp.sh</code>)"),
     ("Go", "<code>go build</code>, <code>GOAMD64=v3</code>, <code>CGO_ENABLED=1</code> (<code>build_go.sh</code>)"),
     ("C++ optimiert", "wie C++, zusätzlich <code>-flto -std=c++20</code>; <code>mandelbrot</code> mit <code>-mno-fma -fno-finite-math-only -fopenmp</code> (<code>build_cpp_opt.sh</code>)"),
@@ -924,7 +931,7 @@ Laufzeit und Peak RSS je Benchmark, Summen, Boxplots und die Einzelmessungen. St
 <section id="gesamtstand">
 <h2>Aktueller Gesamtstand</h2>
 <p>Messreihe {last_num} (<a href="serie-{last_num:02d}-{last["slug"]}.html">{last["title"]}</a>) enthält alle
-15 Varianten sowie Blood Original als Referenz. Blood steht dabei für die optimierte Fassung aus Runde 3.</p>
+16 Varianten sowie Blood Original als Referenz; Goose 2026.6 ist als neue unoptimierte Sprache hinzugekommen. Blood steht dabei für die optimierte Fassung aus Runde 3.</p>
 {cards}
 {final_table}
 <figure class="chart"><div class="chart-host" data-chart="boxplot" data-set="unoptimized"></div>
@@ -999,6 +1006,7 @@ Streuung der Messungen.</p>
 <li><strong>Reproduzierbarkeit:</strong> <code>make bench</code> bzw. <code>bench_pipeline.py --all</code> orchestriert bauen, messen, verifizieren, JIT/Scaling/Compiler-Messungen, Website, Bericht und Manifest (<code>measurement_manifest.json</code> mit Git-Commit, Toolchain-/Bibliotheksversionen und SHA-256 der Rohdaten).</li>
 <li><strong>Einordnung der Optimierungen:</strong> Einige optimierte Varianten sind unveränderte Quellen/Fallbacks oder nutzen nur Build-Flags (u. a. C <code>nbody</code>/<code>pidigits</code>, Rust <code>mandelbrot</code>/<code>nbody</code>, C++ <code>nbody</code>, Go <code>pidigits</code>, Python <code>pidigits</code>/<code>regexredux</code>/<code>revcomp</code>, JavaScript <code>fannkuchredux</code>/<code>pidigits</code>). Die LCG-Perioden- und Single-Pass-Verfahren in <code>fasta</code>/<code>knucleotide</code> sind auf die Benchmark-Eingaben zugeschnitten (byteweise identische Ausgaben, keine allgemeine Beschleunigung).</li>
 <li><strong>C#-Locale:</strong> C# wird mit <code>LC_ALL=C</code> gestartet, damit es Dezimalpunkte statt Kommas ausgibt.</li>
+<li><strong>Goose 2026.6:</strong> Die zehn Benchmark-Programme wurden neu in Goose geschrieben (<code>goose/</code>, Compiler v2026.6) und mit <code>goose build --cc gcc</code> gebaut (<code>build_goose.sh</code>). Die Goose-Fassungen sind unoptimierte Original-Implementierungen; ihre Ausgaben sind byteweise mit den übrigen Varianten identisch.</li>
 <li><strong>Python (JIT):</strong> CPython 3.14.7 (uv-Build) mit <code>PYTHON_JIT=1</code> und <code>-OO</code>. <code>python_support/run_fork.py</code> stellt <code>multiprocessing</code> auf <code>fork</code> um, wie es unter Python 3.13 der Fall war; Python 3.14 würde sonst <code>forkserver</code> verwenden, womit die Programme nicht laufen.</li>
 <li><strong>Python-JIT-Prüfung:</strong> Der Build ist mit <code>--enable-experimental-jit=yes-off</code> gebaut; die Wrapper setzen <code>PYTHON_JIT=1</code>. <code>python_support/check_jit.py</code> bestätigt <code>sys._jit.is_enabled() == True</code> und eine neu angelegte ausführbare JIT-Seite. <code>python_support/verify_jit_benchmarks.py</code> prüft je optimiertem Programm die JIT-Codeerzeugung (<code>jit_verification.json</code>): 9 von 10 Programme erzeugen eine JIT-Seite, <code>knucleotide</code> nicht (JIT aktiviert, aber Python-Anteil zu gering / C-Funktionen dominieren). Alle Programme liefen dafür mit den vollen Benchmark-Argumenten.</li>
 <li><strong>JavaScript:</strong> Node.js v26.15.0; <code>pidigits</code> nutzt das npm-Modul <code>mpzjs</code> 0.7.1. <code>fasta-node-5.js</code> verwendet beim Schreiben in eine Pipe den Ausgabepuffer wieder (asynchrones <code>process.stdout.write</code>); mit umgeleitetem <code>stdout</code> (Datei bzw. <code>/dev/null</code> wie bei der Messung) ist die Ausgabe deterministisch und identisch zu den übrigen Varianten.</li>
@@ -1084,8 +1092,8 @@ def dump_site_data(series):
         "series": [],
         "boxplots": {
             "unoptimized": {
-                "versions": ["c", "cpp", "rust", "blood_orig", "go", "csharp", "python_jit", "javascript"],
-                "labels": ["C\nOriginal", "C++\nOriginal", "Rust\nOriginal", "Blood\nOriginal", "Go\nOriginal", "C#\nOriginal", "Python\nJIT", "JavaScript\nNode.js"],
+                "versions": ["c", "cpp", "rust", "blood_orig", "goose", "go", "csharp", "python_jit", "javascript"],
+                "labels": ["C\nOriginal", "C++\nOriginal", "Rust\nOriginal", "Blood\nOriginal", "Goose\nOriginal", "Go\nOriginal", "C#\nOriginal", "Python\nJIT", "JavaScript\nNode.js"],
                 "title": "Laufzeitunterschiede: unoptimierte Fassungen",
                 "ylabel": "Laufzeit im Verhältnis zur schnellsten unoptimierten Variante (logarithmisch)",
                 "labelFrom": 10.0,

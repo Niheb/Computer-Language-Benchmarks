@@ -22,12 +22,14 @@ LABELS = {"c": "C\nOriginal", "c_opt": "C\noptimiert", "rust": "Rust\nOriginal",
           "go": "Go\nOriginal", "cpp": "C++\nOriginal",
           "go_opt": "Go\noptimiert", "cpp_opt": "C++\noptimiert",
           "csharp": "C#\nOriginal", "csharp_opt": "C#\noptimiert", "blood_orig": "Blood\nOriginal",
+          "goose": "Goose\nOriginal",
           "python_jit": "Python\nJIT", "javascript": "JavaScript\nNode.js",
           "python_opt": "Python\noptimiert", "javascript_opt": "JavaScript\noptimiert"}
 COLORS = {"c": "#c9d4e3", "c_opt": "#4c78a8", "rust": "#f6d3b3",
           "rust_opt": "#f58518", "blood": "#e45756", "go": "#c5e3c0",
           "cpp": "#e3cfe0", "go_opt": "#54a24b", "cpp_opt": "#b279a2",
           "csharp": "#e8e8a0", "csharp_opt": "#bcbd22", "blood_orig": "#f4b6b4",
+          "goose": "#a05195",
           "python_jit": "#4f9d9a", "javascript": "#e0a83a",
           "python_opt": "#1f7a73", "javascript_opt": "#b8791a"}
 NAMES = list(data["timings"]["c"])
@@ -95,7 +97,7 @@ def make(versions, title, ylabel, filename, label_from, ticks, baseline_versions
         print(filename, v, *(f"{x:.2f}" for x in (min(f), q1, q2, q3, max(f), geo)))
 
 
-UNOPTIMIZED = ["c", "cpp", "rust", "blood_orig", "go", "csharp", "python_jit", "javascript"]
+UNOPTIMIZED = ["c", "cpp", "rust", "blood_orig", "goose", "go", "csharp", "python_jit", "javascript"]
 OPTIMIZED = ["c_opt", "cpp_opt", "rust_opt", "blood", "go_opt", "csharp_opt", "python_opt", "javascript_opt"]
 def log_ticks(values, ratio=1.5):
     top = max(values)

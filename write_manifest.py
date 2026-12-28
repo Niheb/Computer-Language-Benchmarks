@@ -39,7 +39,7 @@ def git_commit():
 
 
 def main():
-    variants = ["c", "c_opt", "rust", "rust_opt", "blood", "go", "go_opt", "cpp", "cpp_opt",
+    variants = ["c", "c_opt", "rust", "rust_opt", "blood", "goose", "go", "go_opt", "cpp", "cpp_opt",
                 "csharp", "csharp_opt", "python_jit", "python_opt", "javascript", "javascript_opt"]
     tools = {v: bench_cache.tool_version(v) for v in variants}
     tools["clang"] = cmd_out(["clang", "--version"])
@@ -51,8 +51,8 @@ def main():
             libs[name] = None
     files = []
     for pattern in ("bench_results*.json", "scaling_results.json", "compiler_comparison.json",
-                    "code_lines.json", "output_verification.json", "jit_verification.json",
-                    "rss_tree_verification.json"):
+                    "optimization_matrix.json", "code_lines.json", "output_verification.json",
+                    "jit_verification.json", "rss_tree_verification.json"):
         for p in sorted(ROOT.glob(pattern)):
             files.append({"file": p.name, "bytes": p.stat().st_size, "sha256": sha256(p)})
     env = bench_common.collect_environment()
