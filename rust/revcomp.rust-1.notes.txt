@@ -1,0 +1,18 @@
+# reverse-complement Rust program
+# URL: https://benchmarksgame-team.pages.debian.net/benchmarksgame/program/revcomp-rust-1.html
+
+NOTES:
+64-bit Ubuntu quad core
+1.84.1
+(e71f9a9a9
+2025-01-27)
+LLVM version: 19.1.5
+
+
+ Wed, 19 Feb 2025 05:44:33 GMT
+
+MAKE:
+/opt/src/rust-1.84.1/bin/rustc -C opt-level=3 -C target-cpu=ivybridge -C codegen-units=1 -L /opt/src/rust-libs --extern memchr=/opt/src/rust-libs/libmemchr-02485c7c9e3968d9.rlib revcomp.rs -o revcomp.rust_run
+rm revcomp.rs
+
+11.72 seconds to complete and log all make actions

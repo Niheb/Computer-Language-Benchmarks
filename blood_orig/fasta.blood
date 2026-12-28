@@ -1,0 +1,193 @@
+namespace blood_bench.fasta
+
+const LINE_LEN: u64 = 60u64
+const IM: u32 = 139968u32
+const LINES: u64 = 1024u64
+const BLKLEN: u64 = 60u64 * 1024u64
+
+@derive(Copy)
+struct MyRandom {
+    seed: u32
+    count: u64
+    thread_count: u64
+    next_thread_id: u64
+}
+
+@derive(Copy)
+struct MyOut {
+    thread_count: u64
+    next_thread_id: u64
+}
+
+fn make_cumprob(weights: [f32]) -> [u32; 16] {
+    let c: [u32; 16] = [2147483647u32; 16]
+    let acc: f32 = 0.0
+    let i: u64 = 0u64
+    while i < weights.len() {
+        acc += weights[i]
+        let scaled: f32 = acc * 139968.0
+        c[i] = scaled.floor().to_u32()
+        i += 1u64
+    }
+    c
+}
+
+fn pick(cumprob: [u32; 16], elements: [u8; 16], prob: u32) -> u8 {
+    let needle = std.simd.u32x4.splat(prob)
+    let m0 = (std.simd.u32x4.load_slice(cumprob, 0u64) < needle).bitmask()
+    let m1 = (std.simd.u32x4.load_slice(cumprob, 4u64) < needle).bitmask()
+    let m2 = (std.simd.u32x4.load_slice(cumprob, 8u64) < needle).bitmask()
+    let m3 = (std.simd.u32x4.load_slice(cumprob, 12u64) < needle).bitmask()
+    let idx = std.u32.popcount(m0) + std.u32.popcount(m1) + std.u32.popcount(m2) + std.u32.popcount(m3)
+    elements[idx.to_u64()]
+}
+
+fn emit_alu(seq: [u8], count: u64, mut out: std.bytes.Bytes) needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let seq_len = seq.len()
+    let pos: u64 = 0u64
+    while pos < count {
+        let rem = count - pos
+        let line_len = if rem >= LINE_LEN { LINE_LEN } else { rem }
+        let j: u64 = 0u64
+        while j < line_len {
+            out.push_byte(seq[(pos + j) % seq_len])
+            j += 1u64
+        }
+        out.push_byte(10u8)
+        pos += line_len
+        if out.len() > 65536u64 {
+            blood_bench.common.flush_bytes(mut out)?
+        }
+    }
+}
+
+fn random_worker(thread_id: u64, rng: std.sync.Shared<std.sync.Mutex<MyRandom>>, out: std.sync.Shared<std.sync.Mutex<MyOut>>, cumprob: [u32; 16], elements: [u8; 16]) needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let rng_buf = Vec.filled<u32>(BLKLEN, 0u32)
+    let out_buf = Vec.filled<u8>(BLKLEN + LINES, 0u8)
+    while true {
+        let count: u64 = 0u64
+        while true {
+            let got: i64 = std.sync.Shared.with_mutex(rng) { mut st =>
+                if st.next_thread_id != thread_id {
+                    -1i64
+                } else {
+                    st.next_thread_id = (st.next_thread_id + 1u64) % st.thread_count
+                    let to_gen = if st.count < BLKLEN { st.count } else { BLKLEN }
+                    let i: u64 = 0u64
+                    while i < to_gen {
+                        st.seed = (st.seed * 3877u32 + 29573u32) % 139968u32
+                        rng_buf[i] = st.seed
+                        i += 1u64
+                    }
+                    st.count -= to_gen
+                    to_gen.to_i64()
+                }
+            }
+            if got >= 0i64 {
+                count = got.to_u64()
+                break
+            }
+        }
+        if count == 0u64 {
+            break
+        }
+        let line_count: u64 = 0u64
+        let begin: u64 = 0u64
+        while begin < count {
+            let end = if begin + LINE_LEN < count { begin + LINE_LEN } else { count }
+            let j = begin
+            while j < end {
+                out_buf[j + line_count] = pick(cumprob, elements, rng_buf[j])
+                j += 1u64
+            }
+            out_buf[end + line_count] = 10u8
+            line_count += 1u64
+            begin += LINE_LEN
+        }
+        let total = count + line_count
+        while true {
+            let wrote: bool = std.sync.Shared.with_mutex(out) { mut st =>
+                if st.next_thread_id != thread_id {
+                    false
+                } else {
+                    st.next_thread_id = (st.next_thread_id + 1u64) % st.thread_count
+                    std.sys.Stdio.write_out(out_buf.view_of()[0u64..total])?
+                    true
+                }
+            }
+            if wrote {
+                break
+            }
+        }
+    }
+}
+
+fn run_random_section(rng: std.sync.Shared<std.sync.Mutex<MyRandom>>, thread_count: u64, cumprob: [u32; 16], elements: [u8; 16]) needs { std.tasks.Tasks, std.sys.Stdio } fails { std.sys.IoError } {
+    let out_shared = std.sync.Shared.new_mutex(MyOut { thread_count, next_thread_id: 0u64 })
+    defer std.sync.Shared.release_mutex(move out_shared)
+    scope {
+        if thread_count == 1u64 {
+            let t = fork {
+                let r = rng.share()
+                let o = out_shared.share()
+                defer std.sync.Shared.release_mutex(move r)
+                defer std.sync.Shared.release_mutex(move o)
+                random_worker(0u64, r, o, cumprob, elements)?
+            }
+            let _ = t.join()?
+        } else {
+            let t0 = fork {
+                let r = rng.share()
+                let o = out_shared.share()
+                defer std.sync.Shared.release_mutex(move r)
+                defer std.sync.Shared.release_mutex(move o)
+                random_worker(0u64, r, o, cumprob, elements)?
+            }
+            let t1 = fork {
+                let r = rng.share()
+                let o = out_shared.share()
+                defer std.sync.Shared.release_mutex(move r)
+                defer std.sync.Shared.release_mutex(move o)
+                random_worker(1u64, r, o, cumprob, elements)?
+            }
+            let r0 = t0.join()
+            let r1 = t1.join()
+            let _ = r0?
+            let _ = r1?
+        }
+    }
+}
+
+pub fn main() needs { std.sys.Stdio, std.sys.Env } fails { std.sys.IoError } {
+    let args = std.os.args()
+    let n: u64 = if args.len() > 0u64 { std.num.parse_u64(args[0].trim()) ?? 1000u64 } else { 1000u64 }
+    let width = provide { std.tasks.PoolTasks } { std.tasks.Tasks.width() }
+    let thread_count = if width > 2u64 { 2u64 } else if width == 0u64 { 1u64 } else { width }
+    let alu: [u8; 287] = b"GGCCGGGCGCGGTGGCTCACGCCTGTAATCCCAGCACTTTGGGAGGCCGAGGCGGGCGGATCACCTGAGGTCAGGAGTTCGAGACCAGCCTGGCCAACATGGTGAAACCCCGTCTCTACTAAAAATACAAAAATTAGCCGGGCGTGGTGGCGCGCGCCTGTAATCCCAGCTACTCGGGAGGCTGAGGCAGGAGAATCGCTTGAACCCGGGAGGCGGAGGTTGCAGTGAGCCGAGATCGCGCCACTGCACTCCAGCCTGGGCGACAGAGCGAGACTCCGTCTCAAAAA"
+    let iub_elements: [u8; 16] = ['a', 'c', 'g', 't', 'B', 'D', 'H', 'K', 'M', 'N', 'R', 'S', 'V', 'W', 'Y', 0u8]
+    let iub_weights: [f32; 15] = [0.27, 0.12, 0.12, 0.27, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02]
+    let hs_elements: [u8; 16] = ['a', 'c', 'g', 't', 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8]
+    let hs_weights: [f32; 4] = [0.3029549426680, 0.1979883004921, 0.1975473066391, 0.3015094502008]
+    let iub_cumprob = make_cumprob(iub_weights)
+    let hs_cumprob = make_cumprob(hs_weights)
+    let out = std.bytes.Bytes.with_capacity(131072u64)
+    out.push_str(">ONE Homo sapiens alu\n")
+    emit_alu(alu, n * 2u64, mut out)?
+    blood_bench.common.flush_bytes(mut out)?
+    out.push_str(">TWO IUB ambiguity codes\n")
+    blood_bench.common.flush_bytes(mut out)?
+    let rng = std.sync.Shared.new_mutex(MyRandom { seed: 42u32, count: n * 3u64, thread_count, next_thread_id: 0u64 })
+    defer std.sync.Shared.release_mutex(move rng)
+    provide { std.tasks.PoolTasks } {
+        run_random_section(rng, thread_count, iub_cumprob, iub_elements)?
+    }
+    std.sync.Shared.with_mutex(rng) { mut st => {
+        st.count = n * 5u64
+        st.next_thread_id = 0u64
+    }}
+    out.push_str(">THREE Homo sapiens frequency\n")
+    blood_bench.common.flush_bytes(mut out)?
+    provide { std.tasks.PoolTasks } {
+        run_random_section(rng, thread_count, hs_cumprob, hs_elements)?
+    }
+}

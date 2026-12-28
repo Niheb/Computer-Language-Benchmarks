@@ -1,0 +1,25 @@
+namespace blood_bench.common
+
+pub fn read_stdin_all() -> std.bytes.Bytes needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let out = std.bytes.Bytes.new()
+    while std.sys.Stdio.read_in(mut out)? > 0u64 {}
+    out
+}
+
+pub fn flush_bytes(mut out: std.bytes.Bytes) needs { std.sys.Stdio } fails { std.sys.IoError } {
+    if out.len() > 0u64 {
+        std.sys.Stdio.write_out(out.view_of())?
+        out.clear()
+    }
+}
+
+pub fn find_byte(data: [u8], from: u64, b: u8) -> u64 {
+    let i = from
+    while i < data.len() {
+        if data[i] == b {
+            return i
+        }
+        i += 1u64
+    }
+    data.len()
+}

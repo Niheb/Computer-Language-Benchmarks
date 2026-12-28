@@ -1,0 +1,256 @@
+namespace blood_bench.knucleotide
+
+const MAX_PREFIX: u64 = 18u64
+const K3_GGT: u32 = 62u32
+
+struct Worker {
+    c1: [u64; 4]
+    c2: [u64; 16]
+    q: [u64; 5]
+    bases: u64
+}
+
+const TARGET: [u8; 18] = [3u8, 3u8, 2u8, 0u8, 2u8, 2u8, 2u8, 2u8, 0u8, 0u8, 2u8, 2u8, 2u8, 0u8, 2u8, 0u8, 3u8, 2u8]
+
+fn match_key(k: u64) -> u8 {
+    if k == 0u64 {
+        65u8
+    } else if k == 1u64 {
+        67u8
+    } else if k == 2u64 {
+        84u8
+    } else if k == 3u64 {
+        71u8
+    } else {
+        95u8
+    }
+}
+
+@overflow(wrap)
+fn append_pct(mut out: str, v: u64, total: u64) {
+    let pct: f32 = (100u64 * v).to_f32() / total.to_f32()
+    out.push(std.text.fmt_f32_fixed_ties_even(pct, 3u64))
+}
+
+@overflow(wrap)
+fn scan(seq: [u8], start: u64, end: u64) -> Worker {
+    let w = Worker {
+        c1: [0u64; 4]
+        c2: [0u64; 16]
+        q: [0u64; 5]
+        bases: 0u64
+    }
+    let pre: [u8; 18] = [0u8; 18]
+    let npre: u64 = 0u64
+    let p = start
+    while p > 0u64 && npre < MAX_PREFIX {
+        p -= 1u64
+        pre[npre] = seq[p]
+        npre += 1u64
+    }
+    let progress: u64 = 0u64
+    let k2: u32 = 0u32
+    let k3: u32 = 0u32
+    let seen: u64 = 0u64
+    let j = npre
+    while j > 0u64 {
+        j -= 1u64
+        let c = pre[j]
+        k2 = ((k2 << 2u32) | c.to_u32()) & 15u32
+        seen += 1u64
+        if progress != 0u64 {
+            if c == TARGET[progress] {
+                progress += 1u64
+                if progress == MAX_PREFIX {
+                    progress = 0u64
+                }
+            } else {
+                progress = 0u64
+            }
+        }
+        k3 = ((k3 << 2u32) | c.to_u32()) & 63u32
+        if k3 == K3_GGT {
+            progress = 3u64
+        }
+    }
+    let idx = start
+    while idx < end {
+        let c = seq[idx]
+        w.bases += 1u64
+        w.c1[c.to_u64()] += 1u64
+        k2 = ((k2 << 2u32) | c.to_u32()) & 15u32
+        seen += 1u64
+        if seen >= 2u64 {
+            w.c2[k2.to_u64()] += 1u64
+        }
+        if progress != 0u64 {
+            if c == TARGET[progress] {
+                progress += 1u64
+                if progress == 4u64 {
+                    w.q[1u64] += 1u64
+                } else if progress == 6u64 {
+                    w.q[2u64] += 1u64
+                } else if progress == 12u64 {
+                    w.q[3u64] += 1u64
+                } else if progress == MAX_PREFIX {
+                    w.q[4u64] += 1u64
+                    progress = 0u64
+                }
+            } else {
+                progress = 0u64
+            }
+        }
+        k3 = ((k3 << 2u32) | c.to_u32()) & 63u32
+        if k3 == K3_GGT {
+            w.q[0u64] += 1u64
+            progress = 3u64
+        }
+        idx += 1u64
+    }
+    w
+}
+
+@overflow(wrap)
+fn stat(c1: [u64; 4], c2: [u64; 16], k: u64) -> str {
+    let entries = Vec.with_capacity<(u64, u64)>(16u64)
+    if k == 1u64 {
+        for key in 0..4u64 {
+            let cnt = c1[key]
+            if cnt != 0u64 {
+                entries.push((key, cnt))
+            }
+        }
+    } else {
+        for key in 0..16u64 {
+            let cnt = c2[key]
+            if cnt != 0u64 {
+                entries.push((key, cnt))
+            }
+        }
+    }
+    entries.sort_by { a, b =>
+        if a.1 != b.1 {
+            b.1.cmp(a.1)
+        } else {
+            b.0.cmp(a.0)
+        }
+    }
+    let total: u64 = 0u64
+    for e in entries {
+        total += e.1
+    }
+    let out = ""
+    for e in entries {
+        let key = e.0
+        if k == 1u64 {
+            out.push_byte(match_key(key) & 127u8)
+        } else {
+            out.push_byte(match_key(key >> 2u64) & 127u8)
+            out.push_byte(match_key(key & 3u64) & 127u8)
+        }
+        out.push(" ")
+        append_pct(mut out, e.1, total)
+        out.push("\n")
+    }
+    out.push("\n")
+    out
+}
+
+@overflow(wrap)
+fn read_sequence() -> Vec<u8> needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let buf = std.bytes.Bytes.with_capacity(1048576u64)
+    let s_vec = Vec.with_capacity<u8>(1048576u64)
+    let found = false
+    let eof = false
+    while true {
+        if found {
+            let view = buf.view_of()
+            let j: u64 = 0u64
+            while j < view.len() {
+                let b = view[j]
+                if b != 10u8 {
+                    s_vec.push(((b >> 1u8) & 3u8))
+                }
+                j += 1u64
+            }
+            buf.clear()
+        } else {
+            while true {
+                let view = buf.view_of()
+                let gt = blood_bench.common.find_byte(view, 0u64, 62u8)
+                if gt >= view.len() {
+                    buf.clear()
+                    break
+                }
+                let nl = blood_bench.common.find_byte(view, gt, 10u8)
+                if nl >= view.len() {
+                    buf.consume(gt)
+                    break
+                }
+                let is_three = nl - gt >= 6u64 && view[gt] == 62u8 && view[gt + 1u64] == 84u8 && view[gt + 2u64] == 72u8 && view[gt + 3u64] == 82u8 && view[gt + 4u64] == 69u8 && view[gt + 5u64] == 69u8
+                if is_three {
+                    found = true
+                    buf.consume(nl + 1u64)
+                    break
+                }
+                buf.consume(nl + 1u64)
+            }
+        }
+        if eof {
+            break
+        }
+        let got = std.sys.Stdio.read_in_max(mut buf, 1048576u64)?
+        if got == 0u64 {
+            eof = true
+        }
+    }
+    s_vec
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let s_vec = read_sequence()?
+    let seq = s_vec.view_of()
+    let nchunks: u64 = if seq.len() >= 64u64 { 64u64 } else { 1u64 }
+    let ids = Vec.filled<u64>(nchunks, 0u64)
+    let i: u64 = 0u64
+    while i < nchunks {
+        ids[i] = i
+        i += 1u64
+    }
+    let results = provide { std.tasks.PoolTasks } {
+        std.tasks.par_map(ids.view_of(), { chunk =>
+            let start = seq.len() * chunk / nchunks
+            let end = seq.len() * (chunk + 1u64) / nchunks
+            scan(seq, start, end)
+        })
+    }
+    let acc = Worker {
+        c1: [0u64; 4]
+        c2: [0u64; 16]
+        q: [0u64; 5]
+        bases: 0u64
+    }
+    for w in results {
+        for k in 0..4u64 {
+            acc.c1[k] += w.c1[k]
+        }
+        for k in 0..16u64 {
+            acc.c2[k] += w.c2[k]
+        }
+        for k in 0..5u64 {
+            acc.q[k] += w.q[k]
+        }
+        acc.bases += w.bases
+    }
+    let out = ""
+    out.push(stat(acc.c1, acc.c2, 1u64))
+    out.push(stat(acc.c1, acc.c2, 2u64))
+    let queries: [str; 5] = ["GGT", "GGTA", "GGTATT", "GGTATTTTAATT", "GGTATTTTAATTTATAGT"]
+    for qi in 0..5u64 {
+        std.text.push_u64(mut out, acc.q[qi])
+        out.push("\t")
+        out.push(queries[qi])
+        out.push("\n")
+    }
+    std.sys.Stdio.write_out(out)?
+}

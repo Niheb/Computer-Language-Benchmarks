@@ -1,0 +1,25 @@
+# spectral-norm C++ g++ #6 program
+# URL: https://benchmarksgame-team.pages.debian.net/benchmarksgame/program/spectralnorm-gpp-6.html
+
+
+
+NOTES:
+64-bit Ubuntu quad core
+g++ (Ubuntu 14.2.0-4ubuntu2) 14.2.0
+
+
+ Fri, 10 Jan 2025 05:06:18 GMT
+
+MAKE:
+/usr/bin/g++ -c -pipe -O3 -fomit-frame-pointer -march=ivybridge  -fopenmp spectralnorm.gpp-6.c++ -o spectralnorm.gpp-6.c++.o &&  \
+        /usr/bin/g++ spectralnorm.gpp-6.c++.o -o spectralnorm.gpp-6.gpp_run -fopenmp 
+rm spectralnorm.gpp-6.c++
+
+3.08s to complete and log all make actions
+
+COMMAND LINE:
+ ./spectralnorm.gpp-6.gpp_run 5500
+
+PROGRAM OUTPUT:
+1.274224153
+    

@@ -1,0 +1,173 @@
+namespace blood_bench.fannkuchredux
+
+fn identity_perm() -> simd<u8, 16> {
+    let a: [u8; 16] = [0u8, 1u8, 2u8, 3u8, 4u8, 5u8, 6u8, 7u8, 8u8, 9u8, 10u8, 11u8, 12u8, 13u8, 14u8, 15u8]
+    std.simd.u8x16.from_array(a)
+}
+
+fn make_rev_mask(k: u64) -> simd<u8, 16> {
+    let a: [u8; 16] = [0u8; 16]
+    let i: u64 = 0u64
+    while i < 16u64 {
+        if i <= k {
+            a[i] = (k - i).to_u8()
+        } else {
+            a[i] = i.to_u8()
+        }
+        i += 1u64
+    }
+    std.simd.u8x16.from_array(a)
+}
+
+fn make_rot_mask(k: u64) -> simd<u8, 16> {
+    let a: [u8; 16] = [0u8; 16]
+    let i: u64 = 0u64
+    while i < 16u64 {
+        if i < k {
+            a[i] = (i + 1u64).to_u8()
+        } else if i == k {
+            a[i] = 0u8
+        } else {
+            a[i] = i.to_u8()
+        }
+        i += 1u64
+    }
+    std.simd.u8x16.from_array(a)
+}
+
+fn build_rev_masks() -> Vec<simd<u8, 16>> {
+    let v = Vec.with_capacity<simd<u8, 16>>(16u64)
+    let k: u64 = 0u64
+    while k < 16u64 {
+        v.push(make_rev_mask(k))
+        k += 1u64
+    }
+    v
+}
+
+fn build_rot_masks() -> Vec<simd<u8, 16>> {
+    let v = Vec.with_capacity<simd<u8, 16>>(16u64)
+    let k: u64 = 0u64
+    while k < 16u64 {
+        v.push(make_rot_mask(k))
+        k += 1u64
+    }
+    v
+}
+
+fn rotate_array(array: simd<u8, 16>, k: u64, masks: Vec<simd<u8, 16>>) -> simd<u8, 16> {
+    let m: simd<u8, 16> = masks[k]
+    std.simd.u8x16.swizzle(array, m)
+}
+
+fn reverse_array(array: simd<u8, 16>, k: u64, masks: Vec<simd<u8, 16>>) -> simd<u8, 16> {
+    let m: simd<u8, 16> = masks[k]
+    std.simd.u8x16.swizzle(array, m)
+}
+
+fn forced_index(array: simd<u8, 16>, idx: u8) -> u8 {
+    std.simd.u8x16.lane(array, idx.to_u64())
+}
+
+fn advance_array(array_in: simd<u8, 16>, mut count: [u8; 16], rot: Vec<simd<u8, 16>>) -> simd<u8, 16> {
+    let array = array_in
+    for layer in 1..16u64 {
+        array = rotate_array(array, layer, rot)
+        count[layer] += 1u8
+        if count[layer] <= layer.to_u8() {
+            break
+        }
+        count[layer] = 0u8
+    }
+    array
+}
+
+fn work_block(outer_rc: u64, inner_rc: u64, n: u64) -> (i64, u64) {
+    let rev = build_rev_masks()
+    let rot = build_rot_masks()
+    let current = identity_perm()
+    let t: u64 = 0u64
+    while t < outer_rc {
+        current = rotate_array(current, n - 1u64, rot)
+        t += 1u64
+    }
+    let count: [u8; 16] = [0u8; 16]
+    count[n - 1u64] = outer_rc.to_u8()
+    t = 0u64
+    while t < inner_rc {
+        current = rotate_array(current, n - 2u64, rot)
+        t += 1u64
+    }
+    count[n - 2u64] = inner_rc.to_u8()
+    let checksum: i64 = 0i64
+    let max_rev: u64 = 0u64
+    while count[n - 2u64] == inner_rc.to_u8() {
+        let tmp = current
+        let rev_count: i64 = 0i64
+        let first = std.simd.u8x16.lane(tmp, 0u64)
+        if first > 0u8 {
+            let tperm = tmp
+            let f = first
+            while f > 0u8 {
+                let next = forced_index(tperm, f)
+                tperm = reverse_array(tperm, f.to_u64(), rev)
+                f = next
+                rev_count += 1i64
+            }
+            if count[1u64] == 0u8 {
+                checksum += rev_count
+            } else {
+                checksum -= rev_count
+            }
+            let rcu = rev_count.to_u64()
+            if rcu > max_rev {
+                max_rev = rcu
+            }
+        }
+        current = advance_array(current, mut count, rot)
+    }
+    (checksum, max_rev)
+}
+
+fn fannkuchredux(n: u64) -> (i64, u64) needs { std.tasks.Tasks } {
+    if n == 0u64 || n == 1u64 {
+        return (0i64, 0u64)
+    }
+    if n == 2u64 {
+        return (-1i64, 1u64)
+    }
+    let nn = if n > 16u64 { 16u64 } else { n }
+    let nblocks = nn * (nn - 1u64)
+    let items = Vec.with_capacity<u64>(nblocks)
+    let rc: u64 = 0u64
+    while rc < nn {
+        let rc2: u64 = 0u64
+        while rc2 < nn - 1u64 {
+            items.push(rc * 16u64 + rc2)
+            rc2 += 1u64
+        }
+        rc += 1u64
+    }
+    let results = std.tasks.par_map(items, { code =>
+        work_block(code / 16u64, code % 16u64, nn)
+    })
+    let checksum: i64 = 0i64
+    let max_rev: u64 = 0u64
+    for r in results {
+        checksum += r.0
+        if r.1 > max_rev {
+            max_rev = r.1
+        }
+    }
+    (checksum, max_rev)
+}
+
+pub fn main() needs { std.sys.Stdio, std.sys.Env } fails { std.sys.IoError } {
+    let args = std.os.args()
+    let n: u64 = if args.len() > 0u64 { std.num.parse_u64(args[0].trim()) ?? 7u64 } else { 7u64 }
+    let nn = if n > 16u64 { 16u64 } else { n }
+    let (checksum, max_flips) = provide { std.tasks.PoolTasks } { fannkuchredux(nn) }
+    let out = ""
+    out.push("${checksum}\nPfannkuchen(${nn}) = ${max_flips}\n")
+    std.sys.Stdio.write_out(out)?
+}

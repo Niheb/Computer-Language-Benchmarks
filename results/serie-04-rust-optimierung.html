@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Messreihe 04: Optimierung der Rust-Programme – Benchmark-Messreihen</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+<div class="kicker">Messreihe 04 von 14</div>
+<h1>Optimierung der Rust-Programme</h1>
+<p>Rust-Optimierung (u. a. <code>lto = &quot;fat&quot;</code>, <code>panic = &quot;abort&quot;</code>) im direkten Vergleich mit dem Rust-Original und Blood (Stand Runde 2).</p>
+<nav><a href="index.html">Übersicht aller Messreihen</a>
+<a href="index.html#entwicklung">Entwicklung</a>
+<a href="index.html#gesamtstand">Gesamtstand</a>
+<a href="index.html#codezeilen">Codezeilen</a>
+<a href="index.html#methodik">Methodik</a>
+<a href="index.html#quellen">Quellen</a></nav>
+</div></header>
+<main class="wrap">
+<div class="series-nav"><a href="index.html">↑ Übersicht aller Messreihen</a><span><a href="serie-03-blood-runde-2.html">← Messreihe 03: Blood Runde 2</a></span><span><a href="serie-05-fairer-endvergleich.html">Messreihe 05: Fairer Endvergleich: Rust optimiert vs. Blood Runde 3 →</a></span></div>
+<div class="cards">
+<div class="card"><div class="label">Varianten</div><div class="value">3</div><div class="note">je 5 Läufe, 10 Benchmarks</div></div>
+<div class="card"><div class="label">Schnellste Variante (geom. Mittel)</div><div class="value">Rust optimiert</div><div class="note">Faktor 1.00× zur schnellsten je Benchmark</div></div>
+<div class="card"><div class="label">Kleinste Summe Ø-Laufzeit</div><div class="value">5.329 s</div><div class="note">Rust optimiert</div></div>
+<div class="card"><div class="label">Kleinste Summe Peak RSS</div><div class="value">562.3 MiB</div><div class="note">Blood</div></div>
+</div>
+<div class="badges" style="margin-top:.5rem"><span class="badge"><span class="dot" style="background:#f6d3b3"></span>Rust Original</span><span class="badge"><span class="dot" style="background:#f58518"></span>Rust optimiert</span><span class="badge"><span class="dot" style="background:#e45756"></span>Blood</span></div>
+<div class="chips"><span class="chip">Stand: 28.12.2026</span>
+<span class="chip">Datei: <code>bench_results_rustopt.json</code></span>
+<span class="chip">Rohdaten: <a href="assets/data/bench_results_rustopt.json">JSON</a></span>
+<span class="chip">5 Läufe je Programm</span><span class="chip">10 Benchmarks</span></div>
+
+<section>
+<h2>Summen und Rang</h2>
+<figure class="chart"><div class="chart-host" data-chart="sums" data-series="4"></div>
+<figcaption>Summe der Mittelwerte über die zehn Benchmarks. Links Laufzeit in Sekunden, rechts Peak RSS in MiB.</figcaption></figure>
+<div class="table-wrap"><table>
+<thead><tr><th>Variante</th><th class="num">Summe Ø-Laufzeit [s]</th><th class="num">Summe Ø-Peak-RSS [MiB]</th>
+<th class="num">Schnellste Werte</th><th class="num">Geom. Mittel Zeitfaktor</th></tr></thead>
+<tbody><tr><td><span class="badge"><span class="dot" style="background:#f58518"></span>Rust optimiert</span></td><td>5.329</td><td>565.1</td><td>7</td><td>1.00×</td></tr><tr><td><span class="badge"><span class="dot" style="background:#f6d3b3"></span>Rust Original</span></td><td>6.028</td><td>775.8</td><td>3</td><td>1.26×</td></tr><tr><td><span class="badge"><span class="dot" style="background:#e45756"></span>Blood</span></td><td>6.217</td><td>562.3</td><td>0</td><td>1.31×</td></tr></tbody></table></div>
+<p class="muted small">Geom. Mittel Zeitfaktor: geometrisches Mittel von Ø-Laufzeit / schnellste Variante, je Benchmark in dieser Messreihe (1,00× = überall vorn). „Schnellste Werte“ zählt die Benchmarks, in denen die Variante die schnellste ist.</p>
+</section>
+
+<section>
+<h2>Laufzeit je Benchmark</h2>
+<figure class="chart"><div class="chart-host" data-chart="small-multiples" data-metric="time" data-series="4"></div>
+<figcaption>Mittelwert aus 5 Läufen in Sekunden, logarithmische Achse. Jedes Feld ist ein Benchmark.</figcaption></figure>
+<h2>Speicher je Benchmark</h2>
+<figure class="chart"><div class="chart-host" data-chart="small-multiples" data-metric="rss" data-series="4"></div>
+<figcaption>Mittlerer Peak RSS aus 5 Läufen in MiB, logarithmische Achse.</figcaption></figure>
+</section>
+
+<section>
+<h2>Boxplot der Laufzeitfaktoren</h2>
+<figure class="chart"><div class="chart-host" data-chart="series-boxplot" data-series="4" data-title="Messreihe 04: Optimierung der Rust-Programme – Laufzeitfaktor zur schnellsten Variante"></div>
+<figcaption>Jeder Punkt ist ein Benchmark; der Faktor bezieht sich auf die schnellste Variante dieser Messreihe. Der Kasten umfasst die mittlere Hälfte der Werte, der Strich darin ist der Median, die Antennen reichen bis 1,5 Kastenabstände.</figcaption></figure>
+</section>
+
+<section>
+<h2>Messwerte (Mittelwerte)</h2>
+<h3>Laufzeit (Ø in Sekunden)</h3>
+<div class="table-wrap"><table><thead><tr><th>Benchmark</th><th class="num"><span class="dot" style="background:#f6d3b3"></span>Rust Original</th><th class="num"><span class="dot" style="background:#f58518"></span>Rust optimiert</th><th class="num"><span class="dot" style="background:#e45756"></span>Blood</th></tr></thead><tbody><tr><td>binarytrees</td><td class="num">0.3882</td><td class="num best">0.3637</td><td class="num">0.4258</td></tr><tr><td>fannkuchredux</td><td class="num best">1.4709</td><td class="num">1.4762</td><td class="num">1.4989</td></tr><tr><td>fasta</td><td class="num">0.5861</td><td class="num best">0.2090</td><td class="num">0.6008</td></tr><tr><td>knucleotide</td><td class="num">1.0670</td><td class="num best">0.8401</td><td class="num">0.9782</td></tr><tr><td>mandelbrot</td><td class="num">0.1988</td><td class="num best">0.1980</td><td class="num">0.2122</td></tr><tr><td>nbody</td><td class="num best">1.2534</td><td class="num">1.2661</td><td class="num">1.3574</td></tr><tr><td>pidigits</td><td class="num best">0.3996</td><td class="num">0.3999</td><td class="num">0.4004</td></tr><tr><td>regexredux</td><td class="num">0.4967</td><td class="num best">0.4891</td><td class="num">0.5779</td></tr><tr><td>revcomp</td><td class="num">0.0311</td><td class="num best">0.0267</td><td class="num">0.0333</td></tr><tr><td>spectralnorm</td><td class="num">0.1358</td><td class="num best">0.0604</td><td class="num">0.1319</td></tr></tbody></table></div>
+<h3>Peak RSS (Ø in MiB)</h3>
+<div class="table-wrap"><table><thead><tr><th>Benchmark</th><th class="num"><span class="dot" style="background:#f6d3b3"></span>Rust Original</th><th class="num"><span class="dot" style="background:#f58518"></span>Rust optimiert</th><th class="num"><span class="dot" style="background:#e45756"></span>Blood</th></tr></thead><tbody><tr><td>binarytrees</td><td class="num">402.5</td><td class="num">192.2</td><td class="num best">129.8</td></tr><tr><td>fannkuchredux</td><td class="num">2.6</td><td class="num best">2.5</td><td class="num">2.9</td></tr><tr><td>fasta</td><td class="num">3.1</td><td class="num best">3.1</td><td class="num">3.4</td></tr><tr><td>knucleotide</td><td class="num best">132.4</td><td class="num">132.4</td><td class="num">173.2</td></tr><tr><td>mandelbrot</td><td class="num">33.4</td><td class="num">33.4</td><td class="num best">32.9</td></tr><tr><td>nbody</td><td class="num">2.5</td><td class="num best">2.2</td><td class="num">2.4</td></tr><tr><td>pidigits</td><td class="num">3.1</td><td class="num best">2.9</td><td class="num">3.3</td></tr><tr><td>regexredux</td><td class="num best">140.9</td><td class="num">142.1</td><td class="num">153.7</td></tr><tr><td>revcomp</td><td class="num">52.7</td><td class="num best">51.5</td><td class="num">57.7</td></tr><tr><td>spectralnorm</td><td class="num best">2.7</td><td class="num">2.7</td><td class="num">3.0</td></tr></tbody></table></div>
+</section>
+
+<section>
+<h2>Einzelmessungen</h2>
+<details><summary>Laufzeit: Mittelwert und Spanne (Min–Max) der 5 Läufe je Benchmark und Variante</summary>
+<div class="table-wrap"><table><thead><tr><th>Benchmark</th><th class="num"><span class="dot" style="background:#f6d3b3"></span>Rust Original</th><th class="num"><span class="dot" style="background:#f58518"></span>Rust optimiert</th><th class="num"><span class="dot" style="background:#e45756"></span>Blood</th></tr></thead><tbody><tr><td>binarytrees</td><td class="num">0.3882<br><span class="muted small">0.3635–0.4103</span></td><td class="num">0.3637<br><span class="muted small">0.3561–0.3703</span></td><td class="num">0.4258<br><span class="muted small">0.4233–0.4291</span></td></tr><tr><td>fannkuchredux</td><td class="num">1.4709<br><span class="muted small">1.4475–1.5120</span></td><td class="num">1.4762<br><span class="muted small">1.4662–1.4840</span></td><td class="num">1.4989<br><span class="muted small">1.4660–1.5577</span></td></tr><tr><td>fasta</td><td class="num">0.5861<br><span class="muted small">0.5829–0.5932</span></td><td class="num">0.2090<br><span class="muted small">0.2053–0.2102</span></td><td class="num">0.6008<br><span class="muted small">0.5954–0.6050</span></td></tr><tr><td>knucleotide</td><td class="num">1.0670<br><span class="muted small">1.0128–1.1105</span></td><td class="num">0.8401<br><span class="muted small">0.8249–0.8694</span></td><td class="num">0.9782<br><span class="muted small">0.9125–1.0975</span></td></tr><tr><td>mandelbrot</td><td class="num">0.1988<br><span class="muted small">0.1943–0.2075</span></td><td class="num">0.1980<br><span class="muted small">0.1942–0.2007</span></td><td class="num">0.2122<br><span class="muted small">0.2090–0.2153</span></td></tr><tr><td>nbody</td><td class="num">1.2534<br><span class="muted small">1.2482–1.2586</span></td><td class="num">1.2661<br><span class="muted small">1.2473–1.3103</span></td><td class="num">1.3574<br><span class="muted small">1.3493–1.3675</span></td></tr><tr><td>pidigits</td><td class="num">0.3996<br><span class="muted small">0.3968–0.4023</span></td><td class="num">0.3999<br><span class="muted small">0.3983–0.4020</span></td><td class="num">0.4004<br><span class="muted small">0.3979–0.4018</span></td></tr><tr><td>regexredux</td><td class="num">0.4967<br><span class="muted small">0.4840–0.5146</span></td><td class="num">0.4891<br><span class="muted small">0.4764–0.4983</span></td><td class="num">0.5779<br><span class="muted small">0.5628–0.5883</span></td></tr><tr><td>revcomp</td><td class="num">0.0311<br><span class="muted small">0.0304–0.0319</span></td><td class="num">0.0267<br><span class="muted small">0.0263–0.0270</span></td><td class="num">0.0333<br><span class="muted small">0.0330–0.0339</span></td></tr><tr><td>spectralnorm</td><td class="num">0.1358<br><span class="muted small">0.1337–0.1372</span></td><td class="num">0.0604<br><span class="muted small">0.0597–0.0611</span></td><td class="num">0.1319<br><span class="muted small">0.1307–0.1335</span></td></tr></tbody></table></div>
+</details>
+<details><summary>Peak RSS: Mittelwert und Spanne (Min–Max) der 5 Läufe je Benchmark und Variante in MiB</summary>
+<div class="table-wrap"><table><thead><tr><th>Benchmark</th><th class="num"><span class="dot" style="background:#f6d3b3"></span>Rust Original</th><th class="num"><span class="dot" style="background:#f58518"></span>Rust optimiert</th><th class="num"><span class="dot" style="background:#e45756"></span>Blood</th></tr></thead><tbody><tr><td>binarytrees</td><td class="num">402.5<br><span class="muted small">320.8–450.5</span></td><td class="num">192.2<br><span class="muted small">163.1–226.6</span></td><td class="num">129.8<br><span class="muted small">108.4–141.3</span></td></tr><tr><td>fannkuchredux</td><td class="num">2.6<br><span class="muted small">2.6–2.6</span></td><td class="num">2.5<br><span class="muted small">2.5–2.6</span></td><td class="num">2.9<br><span class="muted small">2.8–3.0</span></td></tr><tr><td>fasta</td><td class="num">3.1<br><span class="muted small">3.0–3.1</span></td><td class="num">3.1<br><span class="muted small">2.9–3.1</span></td><td class="num">3.4<br><span class="muted small">3.2–3.5</span></td></tr><tr><td>knucleotide</td><td class="num">132.4<br><span class="muted small">131.5–132.7</span></td><td class="num">132.4<br><span class="muted small">131.4–133.4</span></td><td class="num">173.2<br><span class="muted small">172.3–174.3</span></td></tr><tr><td>mandelbrot</td><td class="num">33.4<br><span class="muted small">33.2–33.5</span></td><td class="num">33.4<br><span class="muted small">33.3–33.5</span></td><td class="num">32.9<br><span class="muted small">32.4–33.4</span></td></tr><tr><td>nbody</td><td class="num">2.5<br><span class="muted small">2.4–2.6</span></td><td class="num">2.2<br><span class="muted small">2.2–2.3</span></td><td class="num">2.4<br><span class="muted small">2.2–2.6</span></td></tr><tr><td>pidigits</td><td class="num">3.1<br><span class="muted small">3.0–3.1</span></td><td class="num">2.9<br><span class="muted small">2.9–3.0</span></td><td class="num">3.3<br><span class="muted small">3.3–3.4</span></td></tr><tr><td>regexredux</td><td class="num">140.9<br><span class="muted small">137.1–143.4</span></td><td class="num">142.1<br><span class="muted small">139.3–145.3</span></td><td class="num">153.7<br><span class="muted small">153.6–153.8</span></td></tr><tr><td>revcomp</td><td class="num">52.7<br><span class="muted small">52.6–52.7</span></td><td class="num">51.5<br><span class="muted small">51.5–51.6</span></td><td class="num">57.7<br><span class="muted small">57.5–57.9</span></td></tr><tr><td>spectralnorm</td><td class="num">2.7<br><span class="muted small">2.6–2.8</span></td><td class="num">2.7<br><span class="muted small">2.6–2.8</span></td><td class="num">3.0<br><span class="muted small">3.0–3.1</span></td></tr></tbody></table></div>
+</details>
+</section>
+<section id="codezeilen">
+<h2>Codezeilen je Lösung (ohne Leerzeilen)</h2>
+<p>Nicht-leere Zeilen der jeweiligen Programmquelle je Benchmark und Variante; Kommentare zählen mit,
+Leerzeilen nicht. Gemeinsame Hilfsdateien, Build-Wrapper und externe Bibliotheken werden nicht mitgezählt.
+Für diese ältere Messreihe wurden die Codezeilen aus dem aktuellen Quellstand ergänzt; ab Messreihe 14 werden sie bei jedem Messlauf im Ergebnis-JSON gespeichert.</p>
+<figure class="chart"><div class="chart-host" data-chart="code-lines" data-series="4"></div>
+<figcaption>Codezeilen (ohne Leerzeilen) je Benchmark und Variante; dunklere Zellen bedeuten mehr Zeilen.
+Die untere Zeile zeigt die Summe je Variante.</figcaption></figure>
+<div class="table-wrap"><table><thead><tr><th>Benchmark</th><th class="num"><span class="dot" style="background:#f6d3b3"></span>Rust Original</th><th class="num"><span class="dot" style="background:#f58518"></span>Rust optimiert</th><th class="num"><span class="dot" style="background:#e45756"></span>Blood</th></tr></thead><tbody><tr><td>binarytrees</td><td class="num">79</td><td class="num">125</td><td class="num">188</td></tr><tr><td>fannkuchredux</td><td class="num">146</td><td class="num">105</td><td class="num">132</td></tr><tr><td>fasta</td><td class="num">270</td><td class="num">295</td><td class="num">231</td></tr><tr><td>knucleotide</td><td class="num">167</td><td class="num">199</td><td class="num">235</td></tr><tr><td>mandelbrot</td><td class="num">154</td><td class="num">154</td><td class="num">87</td></tr><tr><td>nbody</td><td class="num">206</td><td class="num">206</td><td class="num">117</td></tr><tr><td>pidigits</td><td class="num">100</td><td class="num">100</td><td class="num">108</td></tr><tr><td>regexredux</td><td class="num">302</td><td class="num">302</td><td class="num">158</td></tr><tr><td>revcomp</td><td class="num">276</td><td class="num">305</td><td class="num">275</td></tr><tr><td>spectralnorm</td><td class="num">118</td><td class="num">63</td><td class="num">68</td></tr><tr><td><strong>Summe</strong></td><td class="num"><strong>1818</strong></td><td class="num"><strong>1854</strong></td><td class="num"><strong>1599</strong></td></tr></tbody></table></div>
+</section>
+<div class="series-nav"><a href="index.html">↑ Übersicht aller Messreihen</a><span><a href="serie-03-blood-runde-2.html">← Messreihe 03: Blood Runde 2</a></span><span><a href="serie-05-fairer-endvergleich.html">Messreihe 05: Fairer Endvergleich: Rust optimiert vs. Blood Runde 3 →</a></span></div>
+</main>
+<footer class="site"><div class="wrap">
+Erzeugt von <code>build_results_site.py</code> aus den Rohdaten in <code>results/assets/data/</code>.
+Messumgebung: AMD Ryzen 5 5500, Linux 7.4.0-6-cachyos x86_64.
+</div></footer>
+<script src="assets/site-data.js"></script>
+<script src="assets/charts.js"></script>
+</body>
+</html>

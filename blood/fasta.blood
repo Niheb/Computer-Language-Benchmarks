@@ -1,0 +1,108 @@
+namespace blood_bench.fasta
+
+const LINE_LEN: u64 = 60u64
+const IM: u64 = 139968u64
+const IA: u64 = 3877u64
+const IC: u64 = 29573u64
+const SEED: u32 = 42u32
+
+@overflow(wrap)
+fn make_cumprob(weights: [f32]) -> [u32; 16] {
+    let c: [u32; 16] = [2147483647u32; 16]
+    let acc: f32 = 0.0
+    let i: u64 = 0u64
+    while i < weights.len() {
+        acc += weights[i]
+        let scaled: f32 = acc * 139968.0
+        c[i] = scaled.floor().to_u32()
+        i += 1u64
+    }
+    c
+}
+
+@overflow(wrap)
+fn pick(cumprob: [u32; 16], elements: [u8; 16], prob: u32) -> u8 {
+    let needle = std.simd.u32x8.splat(prob)
+    let m0 = (std.simd.u32x8.load_slice(cumprob, 0u64) < needle).bitmask()
+    let m1 = (std.simd.u32x8.load_slice(cumprob, 8u64) < needle).bitmask()
+    let idx = std.u32.popcount(m0 | (m1 << 8u32))
+    elements[idx.to_u64()]
+}
+
+fn gcd(a: u64, b: u64) -> u64 {
+    if b == 0u64 { a } else { gcd(b, a % b) }
+}
+
+@overflow(wrap)
+fn gen_period(cumprob: [u32; 16], elements: [u8; 16], start_seed: u32) -> Vec<u8> {
+    let period = Vec.with_capacity<u8>(IM)
+    let s = start_seed.to_u64()
+    let i: u64 = 0u64
+    while i < IM {
+        s = (s * IA + IC) % IM
+        period.push(pick(cumprob, elements, s.to_u32()))
+        i += 1u64
+    }
+    period
+}
+
+@overflow(wrap)
+fn advance_seed(seed: u32, steps: u64) -> u32 {
+    let n = steps % IM
+    let s = seed.to_u64()
+    let i: u64 = 0u64
+    while i < n {
+        s = (s * IA + IC) % IM
+        i += 1u64
+    }
+    s.to_u32()
+}
+
+@overflow(wrap)
+fn emit_cycle(seq: [u8], count: u64) needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let lines = seq.len() / gcd(seq.len(), LINE_LEN)
+    let buf_size = lines * (LINE_LEN + 1u64)
+    let buf = Vec.filled<u8>(buf_size, 10u8)
+    let pos: u64 = 0u64
+    for i in 0..lines {
+        for j in 0..LINE_LEN {
+            buf[i * (LINE_LEN + 1u64) + j] = seq[pos % seq.len()]
+            pos += 1u64
+        }
+    }
+    let left = count + count / LINE_LEN
+    while left >= buf_size {
+        std.sys.Stdio.write_out(buf.view_of())?
+        left -= buf_size
+    }
+    if count % LINE_LEN != 0u64 {
+        buf[left] = 10u8
+        left += 1u64
+    }
+    std.sys.Stdio.write_out(buf.view_of()[0u64..left])?
+}
+
+pub fn main() needs { std.sys.Stdio, std.sys.Env } fails { std.sys.IoError } {
+    let args = std.os.args()
+    let n: u64 = if args.len() > 0u64 { std.num.parse_u64(args[0].trim()) ?? 1000u64 } else { 1000u64 }
+    let alu: [u8; 287] = b"GGCCGGGCGCGGTGGCTCACGCCTGTAATCCCAGCACTTTGGGAGGCCGAGGCGGGCGGATCACCTGAGGTCAGGAGTTCGAGACCAGCCTGGCCAACATGGTGAAACCCCGTCTCTACTAAAAATACAAAAATTAGCCGGGCGTGGTGGCGCGCGCCTGTAATCCCAGCTACTCGGGAGGCTGAGGCAGGAGAATCGCTTGAACCCGGGAGGCGGAGGTTGCAGTGAGCCGAGATCGCGCCACTGCACTCCAGCCTGGGCGACAGAGCGAGACTCCGTCTCAAAAA"
+    let iub_elements: [u8; 16] = ['a', 'c', 'g', 't', 'B', 'D', 'H', 'K', 'M', 'N', 'R', 'S', 'V', 'W', 'Y', 0u8]
+    let iub_weights: [f32; 15] = [0.27, 0.12, 0.12, 0.27, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02]
+    let hs_elements: [u8; 16] = ['a', 'c', 'g', 't', 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8]
+    let hs_weights: [f32; 4] = [0.3029549426680, 0.1979883004921, 0.1975473066391, 0.3015094502008]
+    let iub_cumprob = make_cumprob(iub_weights)
+    let hs_cumprob = make_cumprob(hs_weights)
+    let period_iub = gen_period(iub_cumprob, iub_elements, SEED)
+    let seed2 = advance_seed(SEED, n * 3u64)
+    let period_hs = gen_period(hs_cumprob, hs_elements, seed2)
+    let out = std.bytes.Bytes.with_capacity(131072u64)
+    out.push_str(">ONE Homo sapiens alu\n")
+    blood_bench.common.flush_bytes(mut out)?
+    emit_cycle(alu, n * 2u64)?
+    out.push_str(">TWO IUB ambiguity codes\n")
+    blood_bench.common.flush_bytes(mut out)?
+    emit_cycle(period_iub.view_of(), n * 3u64)?
+    out.push_str(">THREE Homo sapiens frequency\n")
+    blood_bench.common.flush_bytes(mut out)?
+    emit_cycle(period_hs.view_of(), n * 5u64)?
+}

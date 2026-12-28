@@ -1,0 +1,22 @@
+Herkunft der unoptimierten Blood-Quellen
+========================================
+
+Diese Dateien sind der Stand der Ausgangsmessung (bench_results_baseline.json,
+Messreihe 01), bevor Blood in den Runden 1-3 optimiert wurde. Die Optimierungen
+hatten die Dateien in ../blood/ überschrieben; eine Sicherung existierte nicht mehr.
+
+Rekonstruiert wurden sie aus dem Sitzungsprotokoll (OpenCode-Sitzung
+ses_d49702324ffdd0oysprGcpbFYB) durch Nachspielen aller Schreib- und
+Bearbeitungsschritte vom Anlegen des Projekts bis zur Ausgangsmessung
+(27.12.2026, 08:21-08:39 UTC).
+
+package.lock wurde mit "blood pkg lock" neu erzeugt (Abhängigkeit regex).
+
+Geprüft:
+* blood check: ok
+* alle zehn Programme lassen sich mit BLOOD_CPU=native blood build
+  --release --opt 3 bauen
+* Ausgaben byteweise identisch zu Rust
+* Laufzeiten und Peak RSS der rekonstruierten Binaries entsprechen der
+  Ausgangsmessung (z. B. binarytrees 0.548 s / 269 MiB, knucleotide 3.18 s /
+  401 MiB, revcomp 0.160 s / 198 MiB)

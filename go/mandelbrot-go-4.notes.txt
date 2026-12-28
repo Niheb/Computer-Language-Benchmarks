@@ -1,0 +1,23 @@
+# mandelbrot Go #4 program
+# URL: https://benchmarksgame-team.pages.debian.net/benchmarksgame/program/mandelbrot-go-4.html
+
+
+
+NOTES:
+64-bit Ubuntu quad core
+go version go1.23.1 linux/amd64
+GOAMD64=v2
+
+
+ Sat, 11 Jan 2025 03:14:38 GMT
+
+MAKE:
+/opt/src/go1.23.1/go/bin/go build -o mandelbrot.go-4.go_run mandelbrot.go-4.go
+
+5.49s to complete and log all make actions
+
+COMMAND LINE:
+ ./mandelbrot.go-4.go_run 16000
+
+(BINARY) PROGRAM OUTPUT NOT SHOWN
+    

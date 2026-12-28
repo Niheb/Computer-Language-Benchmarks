@@ -1,0 +1,25 @@
+# fannkuch-redux Go #3 program
+# URL: https://benchmarksgame-team.pages.debian.net/benchmarksgame/program/fannkuchredux-go-3.html
+
+
+
+NOTES:
+64-bit Ubuntu quad core
+go version go1.23.1 linux/amd64
+GOAMD64=v2
+
+
+ Fri, 10 Jan 2025 21:48:24 GMT
+
+MAKE:
+/opt/src/go1.23.1/go/bin/go build -o fannkuchredux.go-3.go_run fannkuchredux.go-3.go
+
+5.31s to complete and log all make actions
+
+COMMAND LINE:
+ ./fannkuchredux.go-3.go_run 12
+
+PROGRAM OUTPUT:
+3968050
+Pfannkuchen(12) = 65
+    

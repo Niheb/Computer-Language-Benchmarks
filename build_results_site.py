@@ -1,0 +1,808 @@
+#!/usr/bin/env python3
+"""Erzeugt die statische Website results/ aus allen Messreihen (bench_results_*.json).
+
+Ausgaben:
+  results/index.html
+  results/serie-NN-<slug>.html
+  results/assets/style.css
+  results/assets/charts.js      (Renderer, Kopie von site_charts.js)
+  results/assets/site-data.js   (Messdaten fuer die Diagramme)
+  results/assets/data/*.json    (Kopien der Rohdaten)
+"""
+import datetime
+import html
+import json
+import math
+import shutil
+import statistics
+from pathlib import Path
+
+import code_lines
+
+ROOT = Path(__file__).resolve().parent
+OUT = ROOT / "results"
+DATA = OUT / "assets" / "data"
+
+VARIANTS = ["c", "c_opt", "cpp", "cpp_opt", "rust", "rust_opt",
+            "go", "go_opt", "blood", "csharp", "csharp_opt",
+            "python_jit", "python_opt", "javascript", "javascript_opt"]
+ORIGINALS = {"c", "cpp", "rust", "go", "csharp", "python_jit", "javascript"}
+LABEL = {
+    "c": "C Original", "c_opt": "C optimiert",
+    "cpp": "C++ Original", "cpp_opt": "C++ optimiert",
+    "rust": "Rust Original", "rust_opt": "Rust optimiert",
+    "go": "Go Original", "go_opt": "Go optimiert",
+    "blood": "Blood", "csharp": "C# Original", "csharp_opt": "C# optimiert",
+    "python_jit": "Python 3.14 (JIT)", "python_opt": "Python 3.14 (JIT, optimiert)",
+    "javascript": "JavaScript (Node.js)", "javascript_opt": "JavaScript (Node.js, optimiert)",
+}
+SHORT = {
+    "c": "C orig", "c_opt": "C opt", "cpp": "C++ orig", "cpp_opt": "C++ opt",
+    "rust": "Rust orig", "rust_opt": "Rust opt", "go": "Go orig", "go_opt": "Go opt",
+    "blood": "Blood", "csharp": "C# orig", "csharp_opt": "C# opt",
+    "python_jit": "Python JIT", "python_opt": "Python opt",
+    "javascript": "JavaScript", "javascript_opt": "JS opt",
+}
+COLORS = {
+    "c": "#c9d4e3", "c_opt": "#4c78a8", "cpp": "#e3cfe0", "cpp_opt": "#b279a2",
+    "rust": "#f6d3b3", "rust_opt": "#f58518", "go": "#c5e3c0", "go_opt": "#54a24b",
+    "blood": "#e45756", "csharp": "#e8e8a0", "csharp_opt": "#bcbd22",
+    "python_jit": "#4f9d9a", "python_opt": "#1f7a73",
+    "javascript": "#e0a83a", "javascript_opt": "#b8791a",
+}
+BOX_LABEL = {"c": "C\nOriginal", "c_opt": "C\noptimiert", "cpp": "C++\nOriginal",
+             "cpp_opt": "C++\noptimiert", "rust": "Rust\nOriginal", "rust_opt": "Rust\noptimiert",
+             "go": "Go\nOriginal", "go_opt": "Go\noptimiert", "blood": "Blood\noptimiert",
+             "csharp": "C#\nOriginal", "csharp_opt": "C#\noptimiert"}
+
+SERIES = [
+    dict(num=1, slug="ausgangsmessung", file="bench_results_baseline.json",
+         short="Ausgang", title="Ausgangsmessung (vor Optimierung)",
+         desc="Erste gemeinsame Messreihe: Rust-Original und Blood vor jeder Optimierung. Sie dient als Bezug für die Blood-Runden. Die Quellen dieser unoptimierten Blood-Fassung liegen rekonstruiert in <code>blood_orig/</code> (Herkunft und Prüfung: <code>blood_orig/HERKUNFT.txt</code>)."),
+    dict(num=2, slug="blood-runde-1", file="bench_results_opt1.json",
+         short="Blood R1", title="Blood Runde 1",
+         desc="Blood nach der ersten Optimierungsrunde (u. a. <code>@overflow(wrap)</code>, kompakte u32-Knoten, SIMD in <code>revcomp</code>), verglichen mit dem Rust-Original."),
+    dict(num=3, slug="blood-runde-2", file="bench_results_opt2.json",
+         short="Blood R2", title="Blood Runde 2",
+         desc="Zweiter Optimierungsdurchgang der Blood-Programme, weiterhin gegen das Rust-Original gemessen. <code>bench_results.json</code> ist eine byteweise identische Kopie dieser Datei."),
+    dict(num=4, slug="rust-optimierung", file="bench_results_rustopt.json",
+         short="Rust-Opt", title="Optimierung der Rust-Programme",
+         desc="Rust-Optimierung (u. a. <code>lto = &quot;fat&quot;</code>, <code>panic = &quot;abort&quot;</code>) im direkten Vergleich mit dem Rust-Original und Blood (Stand Runde 2)."),
+    dict(num=5, slug="fairer-endvergleich", file="bench_results_fair.json",
+         short="Fair", title="Fairer Endvergleich: Rust optimiert vs. Blood Runde 3",
+         desc="Blood Runde 3 übernimmt die Rust-Technik (<code>fasta</code>, <code>spectralnorm</code>, <code>revcomp</code>). Gemessen werden Rust-Original, optimiertes Rust und Blood Runde 3."),
+    dict(num=6, slug="erweiterung-c", file="bench_results_all.json",
+         short="+C", title="Erweiterung: unoptimiertes C",
+         desc="Zusätzlich wird das C-Original (GCC 16.2.1) mitgemessen; Vergleich mit Rust-Original, optimiertem Rust und Blood."),
+    dict(num=7, slug="c-optimierung", file="bench_results_copt.json",
+         short="C-Opt", title="Optimierung der C-Programme",
+         desc="Das optimierte C (<code>c_opt/</code>, u. a. mit <code>-flto</code>) kommt hinzu; alle fünf Varianten in einer gemeinsamen Messreihe."),
+    dict(num=8, slug="c-vorsprung-uebertragen", file="bench_results_final.json",
+         short="C-Übertrag", title="Übertragung der C-Vorsprünge",
+         desc="Die Vorsprünge von C bei <code>binarytrees</code> und <code>fannkuchredux</code> werden auf Rust und Blood übertragen; danach gemeinsame Messung von C, C optimiert, Rust, Rust optimiert und Blood."),
+    dict(num=9, slug="erweiterung-go-cpp", file="bench_results_go_cpp.json",
+         short="+Go/C++", title="Erweiterung: Go und C++ (unoptimiert)",
+         desc="Die schnellsten Go- und C++-Programme des Benchmarks Game werden zusätzlich unoptimiert mitgemessen."),
+    dict(num=10, slug="go-cpp-optimierung", file="bench_results_alle_opt.json",
+         short="Go/C++-Opt", title="Optimierung der Go- und C++-Programme",
+         desc="Optimierte Go- (<code>go_opt/</code>) und C++-Fassungen (<code>cpp_opt/</code>) kommen hinzu; Messreihe mit neun Varianten (ohne C#)."),
+    dict(num=11, slug="erweiterung-csharp", file="bench_results_csharp.json",
+         short="+C#", title="Erweiterung: C# (unoptimiert)",
+         desc="Die C#-Programme (Native AOT, .NET 10) werden unoptimiert mitgemessen; zehn Varianten in einer Messreihe."),
+    dict(num=12, slug="csharp-optimierung", file="bench_results_csharp_opt.json",
+         short="C#-Opt", title="Optimierung der C#-Programme – Gesamtstand",
+         desc="Die optimierten C#-Fassungen (<code>csharp_opt/</code>) vervollständigen die Messreihe. Zwischenstand mit elf Varianten."),
+    dict(num=13, slug="erweiterung-python-javascript", file="bench_results_python_js.json",
+         short="+Python/JS", title="Erweiterung: Python (mit JIT) und JavaScript (Node.js)",
+         desc="Python 3.14 mit aktiviertem experimentellem JIT (<code>PYTHON_JIT=1</code>, Quellen in <code>python/</code>) und JavaScript mit Node.js (Quellen in <code>javascript/</code>, <code>mpzjs</code> für <code>pidigits</code>) kommen als unveränderte Benchmarks-Game-Programme hinzu. Zwischenstand mit 13 Varianten."),
+    dict(num=14, slug="python-javascript-optimierung", file="bench_results_python_js_opt.json",
+         short="Py/JS opt", title="Optimierung der Python- und JavaScript-Programme – Gesamtstand",
+         desc="Die optimierten Fassungen <code>python_opt/</code> und <code>javascript_opt/</code> kommen hinzu. Unveränderte Tests wurden aus Messreihe 13 übernommen (inkrementelle Messung mit <code>bench_cache.py</code>); nach Profiling wurden <code>csharp_opt/mandelbrot</code>, <code>fasta</code> und <code>knucleotide</code> in C, C++, Rust, Go, C#, Blood, JavaScript und Python überarbeitet und neu gemessen. Aktueller Gesamtstand mit 15 Varianten und Grundlage der beiden getrennten Boxplots."),
+]
+
+BENCH = ["binarytrees", "fannkuchredux", "fasta", "knucleotide", "mandelbrot",
+         "nbody", "pidigits", "regexredux", "revcomp", "spectralnorm"]
+
+CODE_LINES = code_lines.compute()["variants"]
+
+CSS = """
+:root { --bg:#f2f5f9; --panel:#ffffff; --ink:#1b2733; --muted:#5d6d7e; --line:#dbe2ea;
+        --accent:#245a96; --accent-dark:#17324f; --best:#0b6b2e; --code:#eef2f7; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+       color:var(--ink); background:var(--bg); line-height:1.55; font-size:16px; }
+a { color:var(--accent); text-decoration:none; }
+a:hover { text-decoration:underline; }
+code { background:var(--code); padding:.05em .3em; border-radius:4px; font-size:.9em;
+       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+header.site { background:linear-gradient(135deg,#17324f 0%,#245a96 70%,#2f74bb 100%); color:#fff; padding:1.7rem 0 1.5rem; }
+header.site .wrap { display:flex; flex-direction:column; gap:.35rem; }
+header.site .kicker { text-transform:uppercase; letter-spacing:.08em; font-size:.76rem; opacity:.82; }
+header.site h1 { margin:0; font-size:1.9rem; line-height:1.2; }
+header.site p { margin:0; opacity:.92; max-width:70ch; }
+header.site code { background:rgba(255,255,255,.18); color:#fff; }
+header.site nav { margin-top:.7rem; display:flex; flex-wrap:wrap; gap:.4rem 1.2rem; font-size:.92rem; }
+header.site nav a { color:#fff; border-bottom:1px solid rgba(255,255,255,.45); }
+header.site nav a:hover { text-decoration:none; border-bottom-color:#fff; }
+.wrap { max-width:1520px; margin:0 auto; padding:0 1.5rem; }
+main.wrap { padding-top:1.6rem; padding-bottom:2.5rem; }
+section { margin:2.1rem 0; }
+h2 { font-size:1.35rem; margin:0 0 .7rem; color:var(--accent-dark); border-bottom:2px solid var(--line); padding-bottom:.3rem; }
+h3 { font-size:1.06rem; margin:1.4rem 0 .5rem; color:var(--accent-dark); }
+p.lead { font-size:1.05rem; }
+.muted { color:var(--muted); }
+.small { font-size:.86rem; }
+.cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:.9rem; margin:.9rem 0; }
+.card { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:.9rem 1rem;
+        box-shadow:0 1px 2px rgba(20,40,70,.05); }
+.card .label { font-size:.78rem; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); }
+.card .value { font-size:1.45rem; font-weight:700; margin:.15rem 0; color:var(--accent-dark); }
+.card .note { font-size:.85rem; color:var(--muted); }
+.series-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:.9rem; }
+.series-card { display:flex; flex-direction:column; gap:.45rem; background:var(--panel); border:1px solid var(--line);
+               border-radius:10px; padding:.9rem 1rem; box-shadow:0 1px 2px rgba(20,40,70,.05); }
+.series-card h3 { margin:0; font-size:1rem; }
+.series-card h3 a { color:var(--accent-dark); }
+.series-card .num { display:inline-block; background:var(--accent); color:#fff; border-radius:6px; font-size:.76rem;
+                    padding:.05rem .42rem; margin-right:.35rem; vertical-align:.08em; }
+.series-card p { margin:0; font-size:.88rem; color:var(--muted); }
+.series-card .meta { font-size:.8rem; color:var(--muted); }
+.badges { display:flex; flex-wrap:wrap; gap:.3rem; }
+.badge { display:inline-flex; align-items:center; gap:.32rem; font-size:.76rem; background:#f7f9fb; border:1px solid var(--line);
+         border-radius:999px; padding:.05rem .48rem .05rem .34rem; white-space:nowrap; }
+.dot { width:.68rem; height:.68rem; border-radius:50%; border:1px solid rgba(0,0,0,.25); display:inline-block; }
+figure.chart { margin:1rem 0 1.4rem; background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:.7rem;
+               box-shadow:0 1px 2px rgba(20,40,70,.05); }
+figure.chart img { display:block; width:100%; height:auto; }
+.chart-host { width:100%; }
+.chart-host svg { display:block; width:100%; height:auto; font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+.chart-host svg text { user-select:none; }
+.chart-tooltip { position:fixed; z-index:1000; pointer-events:none; opacity:0; transition:opacity .08s;
+  background:#1b2733; color:#fff; padding:.4rem .6rem; border-radius:6px; font-size:.8rem; line-height:1.35;
+  white-space:pre-line; max-width:340px; box-shadow:0 2px 8px rgba(0,0,0,.25); }
+figure.chart.narrow { max-width:920px; margin-left:auto; margin-right:auto; }
+figure.chart figcaption { font-size:.86rem; color:var(--muted); padding:.45rem .25rem .1rem; }
+.table-wrap { overflow-x:auto; background:var(--panel); border:1px solid var(--line); border-radius:10px; margin:.8rem 0 1.3rem; }
+table { border-collapse:collapse; width:100%; font-size:.86rem; font-variant-numeric:tabular-nums; }
+th, td { padding:.38rem .55rem; border-bottom:1px solid var(--line); text-align:right; white-space:nowrap; }
+th:first-child, td:first-child { text-align:left; position:sticky; left:0; background:var(--panel); z-index:1; }
+thead th { background:#edf2f8; font-weight:600; color:var(--accent-dark); position:sticky; top:0; z-index:2; }
+thead th:first-child { z-index:3; }
+tbody tr:nth-child(even) td { background:#fafbfd; }
+tbody tr:nth-child(even) td:first-child { background:#fafbfd; }
+tbody tr:last-child td { border-bottom:none; }
+td.best, th.best { font-weight:700; color:var(--best); }
+td.num, th.num { text-align:right; }
+th .dot { margin-right:.25rem; vertical-align:-.02em; }
+.chips { display:flex; flex-wrap:wrap; gap:.45rem; margin:.5rem 0 0; }
+.chip { font-size:.82rem; background:var(--panel); border:1px solid var(--line); border-radius:999px; padding:.12rem .65rem; color:var(--muted); }
+.series-nav { display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap; margin:.4rem 0 1.2rem; font-size:.9rem; }
+.note { background:#fff8e6; border:1px solid #f0dca8; border-radius:8px; padding:.6rem .85rem; font-size:.9rem; }
+.grid2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(420px,1fr)); gap:1rem; align-items:start; }
+details { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:.6rem .85rem; margin:.8rem 0; }
+details summary { cursor:pointer; font-weight:600; color:var(--accent-dark); }
+details[open] summary { margin-bottom:.6rem; }
+.tag { display:inline-block; font-size:.72rem; border-radius:4px; padding:.01rem .35rem; background:#eef2f7; color:var(--muted); margin-left:.35rem; vertical-align:.08em; }
+footer.site { border-top:1px solid var(--line); padding:1.2rem 0 2rem; color:var(--muted); font-size:.84rem; }
+@media (max-width:700px) { header.site h1 { font-size:1.45rem; } .grid2 { grid-template-columns:1fr; } }
+@media print { header.site { background:#fff; color:#000; border-bottom:2px solid #000; } header.site nav, .series-nav { display:none; }
+               body { background:#fff; } figure.chart, .card, .series-card { box-shadow:none; } }
+"""
+
+
+CSS += "\n/* Diagramme nutzen dieselbe Breite wie die Tabellen (Inhaltsspalte). */\nfigure.chart, figure.chart.narrow { width:auto; max-width:none; margin:1rem 0 1.4rem;\n               border:1px solid var(--line); border-radius:10px; padding:.7rem; }\n"
+CSS += "\n/* Boxplots nutzen ebenfalls die volle Inhaltsbreite. */\nfigure.chart .chart-host[data-chart=\"boxplot\"] { max-width: none; margin: 0; }\n"
+CSS += "\n/* Alle Diagramme auf Viewport-Hoehe begrenzen (ohne Scrollen sichtbar). */\nfigure.chart .chart-host svg { max-height: 74vh; }\n"
+
+def load_series():
+    for s in SERIES:
+        s["data"] = json.loads((ROOT / s["file"]).read_text())
+        s["data"]["versions"] = [v for v in VARIANTS if v in s["data"]["versions"]]
+        s["date"] = datetime.datetime.fromtimestamp((ROOT / s["file"]).stat().st_mtime).strftime("%d.%m.%Y")
+    return SERIES
+
+
+def T(data, v, n):
+    return data["means"]["timings"][v][n]
+
+
+def R(data, v, n):
+    return data["means"]["rss_mib"][v][n]
+
+
+def geo(xs):
+    return math.exp(sum(math.log(x) for x in xs) / len(xs))
+
+
+def stats(data):
+    vs = data["versions"]
+    out = {}
+    for v in vs:
+        ts = [T(data, v, n) for n in BENCH]
+        rs = [R(data, v, n) for n in BENCH]
+        factors = [T(data, v, n) / min(T(data, w, n) for w in vs) for n in BENCH]
+        out[v] = dict(tsum=sum(ts), rsum=sum(rs), geo=geo(factors), wins=sum(
+            1 for n in BENCH if T(data, v, n) == min(T(data, w, n) for w in vs)))
+    return out
+
+
+def series_code_lines(data):
+    """Codezeilen aus dem jeweiligen Ergebnis-JSON (Fallback: aktueller Quellstand)."""
+    raw = data.get("code_lines") or {}
+    out = {}
+    for v in data["versions"]:
+        per = raw.get(v) or CODE_LINES[v]["benchmarks"]
+        vals = {b: int(per[b]) for b in BENCH if b in per}
+        out[v] = {"benchmarks": vals, "total": sum(vals.values())}
+    return out
+
+
+def code_lines_table(vs, cl):
+    head = "".join(th_variant(v) for v in vs)
+    body = []
+    for n in BENCH:
+        cells = "".join(f'<td class="num">{cl[v]["benchmarks"].get(n, "–")}</td>' for v in vs)
+        body.append(f"<tr><td>{E(n)}</td>{cells}</tr>")
+    totals = "".join(f'<td class="num"><strong>{cl[v]["total"]}</strong></td>' for v in vs)
+    body.append(f"<tr><td><strong>Summe</strong></td>{totals}</tr>")
+    return (f'<div class="table-wrap"><table><thead><tr><th>Benchmark</th>{head}</tr></thead>'
+            f'<tbody>{"".join(body)}</tbody></table></div>')
+
+def best_boxplot_data(d, baseline):
+    groups = [
+        ("c", "c", "c_opt", "C"),
+        ("cpp", "cpp", "cpp_opt", "C++"),
+        ("rust", "rust", "rust_opt", "Rust"),
+        ("go", "go", "go_opt", "Go"),
+        ("csharp", "csharp", "csharp_opt", "C#"),
+        ("python", "python_jit", "python_opt", "Python"),
+        ("javascript", "javascript", "javascript_opt", "JavaScript"),
+        ("blood", "blood_orig", "blood", "Blood"),
+    ]
+    def time_of(v, b):
+        if v == "blood_orig":
+            return baseline["means"]["timings"]["blood"][b]
+        return T(d, v, b)
+    versions = [g[0] for g in groups]
+    names = [g[3] for g in groups]
+    labels = [g[3] + "\nOriginal/opt." for g in groups]
+    colors = [COLORS[g[2]] for g in groups]
+    factors = {v: {} for v in versions}
+    times = {v: {} for v in versions}
+    choice = {v: {} for v in versions}
+    for b in BENCH:
+        chosen = {}
+        for key, orig, opt, name in groups:
+            to, tn = time_of(orig, b), time_of(opt, b)
+            if to <= tn:
+                chosen[key] = (to, orig, "Original")
+            else:
+                chosen[key] = (tn, opt, "optimiert")
+        # Gemeinsamer Bezug wie im unoptimierten Boxplot: schnellste
+        # unoptimierte Fassung je Benchmark (1x); <1x ist schneller.
+        unopt_best = min(time_of(orig, b) for key, orig, opt, name in groups)
+        for key, orig, opt, name in groups:
+            tval, variant, kind = chosen[key]
+            vlabel = "Blood Original" if variant == "blood_orig" else LABEL[variant]
+            factors[key][b] = tval / unopt_best
+            times[key][b] = tval
+            choice[key][b] = vlabel + " (" + kind + ")"
+    return {
+        "versions": versions, "names": names, "labels": labels, "colors": colors,
+        "factors": factors, "times": times, "choice": choice,
+        "title": "Laufzeitunterschiede: schnellste Fassung je Sprache (relativ zur schnellsten unoptimierten)",
+        "ylabel": "Laufzeit im Verhältnis zur schnellsten unoptimierten Fassung je Benchmark (logarithmisch)",
+        "labelFrom": 10.0,
+        "ticks": [0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50, 100, 200, 500],
+    }
+
+
+# ---------- HTML ----------
+
+E = html.escape
+
+
+def badge(v):
+    return (f'<span class="badge"><span class="dot" style="background:{COLORS[v]}"></span>'
+            f'{E(LABEL[v])}</span>')
+
+
+def th_variant(v, extra=""):
+    return (f'<th class="num{extra}"><span class="dot" style="background:{COLORS[v]}"></span>'
+            f'{E(LABEL[v])}</th>')
+
+
+def page(title, body, prefix=""):
+    return f"""<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{E(title)} – Benchmark-Messreihen</title>
+<link rel="stylesheet" href="{prefix}assets/style.css">
+</head>
+<body>
+{body}
+<footer class="site"><div class="wrap">
+Erzeugt von <code>build_results_site.py</code> aus den Rohdaten in <code>results/assets/data/</code>.
+Messumgebung: AMD Ryzen 5 5500, Linux 7.4.0-6-cachyos x86_64.
+</div></footer>
+<script src="{prefix}assets/site-data.js"></script>
+<script src="{prefix}assets/charts.js"></script>
+</body>
+</html>
+"""
+
+
+def site_header(kicker, title, subtitle, prefix=""):
+    return f"""<header class="site"><div class="wrap">
+<div class="kicker">{kicker}</div>
+<h1>{title}</h1>
+<p>{subtitle}</p>
+<nav><a href="{prefix}index.html">Übersicht aller Messreihen</a>
+<a href="{prefix}index.html#entwicklung">Entwicklung</a>
+<a href="{prefix}index.html#gesamtstand">Gesamtstand</a>
+<a href="{prefix}index.html#codezeilen">Codezeilen</a>
+<a href="{prefix}index.html#methodik">Methodik</a>
+<a href="{prefix}index.html#quellen">Quellen</a></nav>
+</div></header>"""
+
+
+COMPILERS = [
+    ("GCC", "16.2.1 20261122", "alle C-Programme (Original und optimiert)"),
+    ("g++", "16.2.1 20261122", "alle C++-Programme"),
+    ("Go", "go 1.27.5 linux/amd64", "alle Go-Programme"),
+    (".NET SDK", "10.0.404", "alle C#-Programme (Native AOT)"),
+    ("rustc", "1.101.0 (4fe83d837, 2026-12-22), LLVM 23.1.7", "alle Rust-Programme"),
+    ("Cargo", "1.101.0 (6b5fa4792, 2026-12-16)", "Bau der Rust-Programme"),
+    ("Blood", "0.0.25 (Store-Vintage #e480e909)", "alle Blood-Programme"),
+    ("clang / LLVM", "23.1.7", "Code-Erzeugung für Blood"),
+    ("Python", "3.14.7 (uv-Build, Clang 22.1.3; experimentelles JIT)", "alle Python-Programme (<code>PYTHON_JIT=1</code>, <code>-OO</code>)"),
+    ("Node.js", "v26.15.0", "alle JavaScript-Programme"),
+]
+BUILD = [
+    ("C Original", "<code>gcc -pipe -Wall -O3 -fomit-frame-pointer -march=native</code>, je Programm Zusätze aus <code>build_c.sh</code>"),
+    ("C optimiert", "wie C Original, zusätzlich <code>-flto</code> (<code>build_c_opt.sh</code>)"),
+    ("Rust Original", "<code>opt-level=3</code>, <code>codegen-units=1</code>, <code>lto=false</code>, <code>-C target-cpu=native</code>"),
+    ("Rust optimiert", "<code>opt-level=3</code>, <code>codegen-units=1</code>, <code>lto=&quot;fat&quot;</code>, <code>panic=&quot;abort&quot;</code>, <code>-C target-cpu=native</code>"),
+    ("Blood", "<code>blood build --release --opt 3</code>, <code>BLOOD_CPU=native</code>"),
+    ("C++", "Flags aus <code>cpp/*.notes.txt</code> mit <code>-march=native</code> statt <code>-march=ivybridge</code> (<code>build_cpp.sh</code>)"),
+    ("Go", "<code>go build</code>, <code>GOAMD64=v3</code>, <code>CGO_ENABLED=1</code> (<code>build_go.sh</code>)"),
+    ("C++ optimiert", "wie C++, zusätzlich <code>-flto -std=c++20</code>; <code>mandelbrot</code> mit <code>-mno-fma -fno-finite-math-only -fopenmp</code> (<code>build_cpp_opt.sh</code>)"),
+    ("Go optimiert", "wie Go, zusätzlich <code>GOEXPERIMENT=simd</code> (<code>build_go_opt.sh</code>)"),
+    ("C#", "<code>dotnet publish -r linux-x64 -c Release</code> mit <code>PublishAot</code>, <code>OptimizationPreference=Speed</code>, <code>IlcInstructionSet=native</code>, <code>net10.0</code> (<code>build_csharp.sh</code>)"),
+    ("C# optimiert", "wie C#, aber ohne Server- und Hintergrund-GC, mit <code>InvariantGlobalization</code> (<code>build_csharp_opt.sh</code>)"),
+    ("Python (JIT)", "<code>PYTHON_JIT=1 python3.14 -OO</code> über <code>python_support/run_fork.py</code> (setzt <code>multiprocessing</code> auf <code>fork</code> wie unter Python 3.13; Python 3.14 nutzt sonst <code>forkserver</code>); Wrapper aus <code>build_python.sh</code>"),
+    ("JavaScript", "<code>node</code> mit den Quellen aus <code>javascript/</code>; Wrapper aus <code>build_javascript.sh</code>; npm-Modul <code>mpzjs</code> 0.7.1"),
+    ("Python optimiert", "<code>python_opt/</code> mit demselben Aufruf wie Python (JIT); Wrapper aus <code>build_python_opt.sh</code>"),
+    ("JavaScript optimiert", "<code>javascript_opt/</code> mit Node.js; Wrapper aus <code>build_javascript_opt.sh</code>"),
+]
+LIBS = [
+    ("glibc", "2.44", "alle Programme"), ("PCRE2", "10.50", "<code>regexredux</code>"),
+    ("GMP", "6.3.0", "<code>pidigits</code> (C und Blood vom System, Rust über <code>rug</code> 1.31.0 / <code>gmp-mpfr-sys</code> 1.7.2)"),
+    ("APR", "1.7.6", "<code>binarytrees</code> (nur C Original)"),
+    ("rayon", "1.12.0", "parallele Rust-Programme"),
+    ("oneTBB", "2023.3.0", "<code>binarytrees</code> (C++)"),
+    ("Boost", "1.93.0", "<code>binarytrees</code>, <code>fasta</code>, <code>regexredux</code> (C++)"),
+    ("go-pcre", "1.0.0", "<code>regexredux</code> (Go, Modul <code>github.com/GRbit/go-pcre</code>)"),
+    ("Microsoft.Experimental.Collections", "corefxlab-Archivstand", "<code>DictionarySlim</code> für <code>knucleotide</code> (C#), Quellen in <code>csharp_support/</code>"),
+    ("mpzjs", "0.7.1", "<code>pidigits</code> (JavaScript, Node.js; bindet libgmp ein)"),
+]
+
+
+def build_series_page(series, all_series, outdir):
+    num = series["num"]
+    data = series["data"]
+    vs = data["versions"]
+    st = stats(data)
+    prefix = ""
+    slug = f"serie-{num:02d}-{series['slug']}.html"
+
+    prev_link = next_link = ""
+    if num > 1:
+        p = all_series[num - 2]
+        prev_link = f'<a href="serie-{p["num"]:02d}-{p["slug"]}.html">← Messreihe {p["num"]:02d}: {p["title"]}</a>'
+    if num < len(all_series):
+        n = all_series[num]
+        next_link = f'<a href="serie-{n["num"]:02d}-{n["slug"]}.html">Messreihe {n["num"]:02d}: {n["title"]} →</a>'
+    head = site_header(f"Messreihe {num:02d} von {len(all_series):02d}", E(series["title"]), series["desc"])
+    nav = f'<div class="series-nav"><a href="index.html">↑ Übersicht aller Messreihen</a><span>{prev_link}</span><span>{next_link}</span></div>'
+
+    # Cards
+    best_v = min(vs, key=lambda v: st[v]["geo"])
+    best_time_v = min(vs, key=lambda v: st[v]["tsum"])
+    best_mem_v = min(vs, key=lambda v: st[v]["rsum"])
+    cards = f"""<div class="cards">
+<div class="card"><div class="label">Varianten</div><div class="value">{len(vs)}</div><div class="note">je 5 Läufe, 10 Benchmarks</div></div>
+<div class="card"><div class="label">Schnellste Variante (geom. Mittel)</div><div class="value">{E(LABEL[best_v])}</div><div class="note">Faktor {st[best_v]["geo"]:.2f}× zur schnellsten je Benchmark</div></div>
+<div class="card"><div class="label">Kleinste Summe Ø-Laufzeit</div><div class="value">{st[best_time_v]["tsum"]:.3f} s</div><div class="note">{E(LABEL[best_time_v])}</div></div>
+<div class="card"><div class="label">Kleinste Summe Peak RSS</div><div class="value">{st[best_mem_v]["rsum"]:.1f} MiB</div><div class="note">{E(LABEL[best_mem_v])}</div></div>
+</div>"""
+
+    chips = f"""<div class="chips"><span class="chip">Stand: {series["date"]}</span>
+<span class="chip">Datei: <code>{E(series["file"])}</code></span>
+<span class="chip">Rohdaten: <a href="assets/data/{E(series["file"])}">JSON</a></span>
+<span class="chip">5 Läufe je Programm</span><span class="chip">10 Benchmarks</span></div>"""
+
+    badges = '<div class="badges" style="margin-top:.5rem">' + "".join(badge(v) for v in vs) + "</div>"
+
+    # Summary table rows
+    order = sorted(vs, key=lambda v: st[v]["geo"])
+    rows = []
+    for v in order:
+        rows.append(f"<tr><td>{badge(v)}</td><td>{st[v]['tsum']:.3f}</td><td>{st[v]['rsum']:.1f}</td>"
+                    f"<td>{st[v]['wins']}</td><td>{st[v]['geo']:.2f}×</td></tr>")
+    sum_table = f"""<div class="table-wrap"><table>
+<thead><tr><th>Variante</th><th class="num">Summe Ø-Laufzeit [s]</th><th class="num">Summe Ø-Peak-RSS [MiB]</th>
+<th class="num">Schnellste Werte</th><th class="num">Geom. Mittel Zeitfaktor</th></tr></thead>
+<tbody>{''.join(rows)}</tbody></table></div>"""
+
+    # Mean tables
+    def means_table(getter, fmt):
+        head = "".join(th_variant(v) for v in vs)
+        body = []
+        for n in BENCH:
+            vals = [getter(data, v, n) for v in vs]
+            best = min(vals)
+            cells = "".join(
+                f'<td class="num{" best" if x == best else ""}">{fmt(x)}</td>' for x in vals)
+            body.append(f"<tr><td>{E(n)}</td>{cells}</tr>")
+        return f'<div class="table-wrap"><table><thead><tr><th>Benchmark</th>{head}</tr></thead><tbody>{"".join(body)}</tbody></table></div>'
+
+    # Individual runs table (min–max and mean per cell)
+    def runs_table(raw, fmt):
+        head = "".join(th_variant(v) for v in vs)
+        body = []
+        for n in BENCH:
+            cells = []
+            for v in vs:
+                xs = raw[v][n]
+                cells.append(f'<td class="num">{fmt(statistics.mean(xs))}<br><span class="muted small">'
+                             f'{fmt(min(xs))}–{fmt(max(xs))}</span></td>')
+            body.append(f"<tr><td>{E(n)}</td>{''.join(cells)}</tr>")
+        return f'<div class="table-wrap"><table><thead><tr><th>Benchmark</th>{head}</tr></thead><tbody>{"".join(body)}</tbody></table></div>'
+
+    ft = lambda x: f"{x:.4f}"
+    fr = lambda x: f"{x:.1f}"
+    cl = series_code_lines(data)
+    if data.get("code_lines_source") == "backfilled_current_sources":
+        cl_note = ("Für diese ältere Messreihe wurden die Codezeilen aus dem aktuellen Quellstand ergänzt; "
+                   "ab Messreihe 14 werden sie bei jedem Messlauf im Ergebnis-JSON gespeichert.")
+    else:
+        cl_note = ("Die Codezeilen werden bei jedem Messlauf ermittelt und im Ergebnis-JSON gespeichert "
+                   "(Schlüssel <code>code_lines</code>).")
+    code_section = f"""<section id="codezeilen">
+<h2>Codezeilen je Lösung (ohne Leerzeilen)</h2>
+<p>Nicht-leere Zeilen der jeweiligen Programmquelle je Benchmark und Variante; Kommentare zählen mit,
+Leerzeilen nicht. Gemeinsame Hilfsdateien, Build-Wrapper und externe Bibliotheken werden nicht mitgezählt.
+{cl_note}</p>
+<figure class="chart"><div class="chart-host" data-chart="code-lines" data-series="{num}"></div>
+<figcaption>Codezeilen (ohne Leerzeilen) je Benchmark und Variante; dunklere Zellen bedeuten mehr Zeilen.
+Die untere Zeile zeigt die Summe je Variante.</figcaption></figure>
+{code_lines_table(vs, cl)}
+</section>"""
+    body = f"""{head}
+<main class="wrap">
+{nav}
+{cards}
+{badges}
+{chips}
+
+<section>
+<h2>Summen und Rang</h2>
+<figure class="chart"><div class="chart-host" data-chart="sums" data-series="{num}"></div>
+<figcaption>Summe der Mittelwerte über die zehn Benchmarks. Links Laufzeit in Sekunden, rechts Peak RSS in MiB.</figcaption></figure>
+{sum_table}
+<p class="muted small">Geom. Mittel Zeitfaktor: geometrisches Mittel von Ø-Laufzeit / schnellste Variante, je Benchmark in dieser Messreihe (1,00× = überall vorn). „Schnellste Werte“ zählt die Benchmarks, in denen die Variante die schnellste ist.</p>
+</section>
+
+<section>
+<h2>Laufzeit je Benchmark</h2>
+<figure class="chart"><div class="chart-host" data-chart="small-multiples" data-metric="time" data-series="{num}"></div>
+<figcaption>Mittelwert aus 5 Läufen in Sekunden, logarithmische Achse. Jedes Feld ist ein Benchmark.</figcaption></figure>
+<h2>Speicher je Benchmark</h2>
+<figure class="chart"><div class="chart-host" data-chart="small-multiples" data-metric="rss" data-series="{num}"></div>
+<figcaption>Mittlerer Peak RSS aus 5 Läufen in MiB, logarithmische Achse.</figcaption></figure>
+</section>
+
+<section>
+<h2>Boxplot der Laufzeitfaktoren</h2>
+<figure class="chart"><div class="chart-host" data-chart="series-boxplot" data-series="{num}" data-title="Messreihe {num:02d}: {E(series["title"])} – Laufzeitfaktor zur schnellsten Variante"></div>
+<figcaption>Jeder Punkt ist ein Benchmark; der Faktor bezieht sich auf die schnellste Variante dieser Messreihe. Der Kasten umfasst die mittlere Hälfte der Werte, der Strich darin ist der Median, die Antennen reichen bis 1,5 Kastenabstände.</figcaption></figure>
+</section>
+
+<section>
+<h2>Messwerte (Mittelwerte)</h2>
+<h3>Laufzeit (Ø in Sekunden)</h3>
+{means_table(T, ft)}
+<h3>Peak RSS (Ø in MiB)</h3>
+{means_table(R, fr)}
+</section>
+
+<section>
+<h2>Einzelmessungen</h2>
+<details><summary>Laufzeit: Mittelwert und Spanne (Min–Max) der 5 Läufe je Benchmark und Variante</summary>
+{runs_table(data["timings"], ft)}
+</details>
+<details><summary>Peak RSS: Mittelwert und Spanne (Min–Max) der 5 Läufe je Benchmark und Variante in MiB</summary>
+{runs_table({v: {n: [kb / 1024.0 for kb in data["rss_kb"][v][n]] for n in BENCH} for v in vs}, fr)}
+</details>
+</section>
+{code_section}
+{nav}
+</main>"""
+    (OUT / slug).write_text(page(f"Messreihe {num:02d}: {series['title']}", body), encoding="utf-8")
+    return slug
+
+
+def build_index(series):
+    last = series[-1]
+    last_num = last["num"]
+    d = last["data"]
+    st = stats(d)
+    vs = d["versions"]
+    # final cards
+    best_opt = min(vs, key=lambda v: st[v]["geo"])
+    c_before = next(s for s in series if s["file"] == "bench_results_csharp.json")
+    sb = stats(c_before["data"])
+    cards = f"""<div class="cards">
+<div class="card"><div class="label">Schnellste Variante im Gesamtstand</div><div class="value">{E(LABEL[best_opt])}</div><div class="note">geom. Mittel {st[best_opt]["geo"]:.2f}× zur schnellsten je Benchmark</div></div>
+<div class="card"><div class="label">Python 3.14 optimiert</div><div class="value">{st["python_opt"]["tsum"]:.2f} s</div><div class="note">{st["python_opt"]["geo"]:.2f}× · vorher {st["python_jit"]["tsum"]:.2f} s</div></div>
+<div class="card"><div class="label">JavaScript optimiert</div><div class="value">{st["javascript_opt"]["tsum"]:.2f} s</div><div class="note">{st["javascript_opt"]["geo"]:.2f}× · vorher {st["javascript"]["tsum"]:.2f} s</div></div>
+<div class="card"><div class="label">C# optimiert</div><div class="value">{st["csharp_opt"]["geo"]:.2f}×</div><div class="note">vorher {sb["csharp"]["geo"]:.2f}× (unoptimiert)</div></div>
+</div>"""
+
+    # final table (all variants sums and rank, sorted by geo)
+    order = sorted(vs, key=lambda v: st[v]["geo"])
+    cl_last = series_code_lines(d)
+    frows = "".join(
+        f"<tr><td>{badge(v)}</td><td>{st[v]['tsum']:.3f}</td><td>{st[v]['rsum']:.1f}</td>"
+        f"<td>{st[v]['wins']}</td><td>{st[v]['geo']:.2f}×</td>"
+        f"<td>{cl_last[v]['total']}</td></tr>" for v in order)
+    final_table = f"""<div class="table-wrap"><table>
+<thead><tr><th>Variante</th><th class="num">Summe Ø-Laufzeit [s]</th><th class="num">Summe Ø-Peak-RSS [MiB]</th>
+<th class="num">Schnellste Werte</th><th class="num">Geom. Mittel Zeitfaktor</th>
+<th class="num">Codezeilen (Summe)</th></tr></thead>
+<tbody>{frows}</tbody></table></div>"""
+
+    # series cards
+    scards = []
+    for s in series:
+        data = s["data"]
+        svs = data["versions"]
+        ss = stats(data)
+        bv = min(svs, key=lambda v: ss[v]["geo"])
+        scards.append(f"""<article class="series-card">
+<h3><span class="num">{s["num"]:02d}</span><a href="serie-{s["num"]:02d}-{s["slug"]}.html">{s["title"]}</a></h3>
+<p>{s["desc"]}</p>
+<div class="badges">{"".join(badge(v) for v in svs)}</div>
+<div class="meta">Stand {s["date"]} · Schnellste (geom. Mittel): <strong>{E(LABEL[bv])}</strong> ({ss[bv]["geo"]:.2f}×) · Summe Ø-Zeit {ss[bv]["tsum"]:.3f} s · <a href="serie-{s["num"]:02d}-{s["slug"]}.html">Zur Messreihe →</a></div>
+</article>""")
+
+    comp_rows = "".join(f"<tr><td>{E(a)}</td><td>{E(b)}</td><td style='text-align:left'>{E(c)}</td></tr>" for a, b, c in COMPILERS)
+    build_rows = "".join(f"<tr><td>{E(a)}</td><td style='text-align:left'>{b}</td></tr>" for a, b in BUILD)
+    lib_rows = "".join(f"<tr><td>{E(a)}</td><td>{E(b)}</td><td style='text-align:left'>{c}</td></tr>" for a, b, c in LIBS)
+    data_links = []
+    for s in series:
+        data_links.append(f'<li><a href="assets/data/{E(s["file"])}"><code>{E(s["file"])}</code></a> – Messreihe {s["num"]:02d}: {s["title"]}</li>')
+    data_links.append('<li><a href="assets/data/bench_results.json"><code>bench_results.json</code></a> – byteweise identisch mit <code>bench_results_opt2.json</code> (Blood Runde 2)</li>')
+
+    head = site_header("Benchmark-Vergleich · Alle Messreihen",
+                       "C, C++, Rust, Go, Blood, C#, Python und JavaScript im Benchmark-Vergleich",
+                       "Zehn Benchmarks aus dem Computer Language Benchmarks Game auf einem AMD Ryzen 5 5500 – "
+                       "alle Messreihen von der Ausgangsmessung bis zum optimierten Gesamtstand, mit Diagrammen und Rohdaten.")
+    body = f"""{head}
+<main class="wrap">
+<p class="lead">Diese Seite fasst <strong>alle {len(series)} Messreihen</strong> des Projekts zusammen. Jede Messreihe wurde
+mit denselben zehn Benchmarks, fünf Läufen je Programm und rotierender Reihenfolge gemessen. Die Detailseiten zeigen
+Laufzeit und Peak RSS je Benchmark, Summen, Boxplots und die Einzelmessungen. Stand: {series[-1]["date"]}.</p>
+
+<section id="gesamtstand">
+<h2>Aktueller Gesamtstand</h2>
+<p>Messreihe {last_num} (<a href="serie-{last_num:02d}-{last["slug"]}.html">{last["title"]}</a>) enthält alle
+{len(vs)} Varianten. Blood steht dabei für die optimierte Fassung aus Runde 3.</p>
+{cards}
+{final_table}
+<figure class="chart"><div class="chart-host" data-chart="boxplot" data-set="unoptimized"></div>
+<figcaption><strong>Boxplot: nur unoptimierte Fassungen</strong> (C, C++, Rust, Go, C#, Python mit JIT, JavaScript/Node.js, Blood unoptimiert). Bezug: 1× = schnellste unoptimierte Variante je Benchmark.</figcaption></figure>
+<figure class="chart"><div class="chart-host" data-chart="boxplot" data-set="optimized"></div>
+<figcaption><strong>Boxplot: nur optimierte Fassungen</strong> (C, C++, Rust, Go, C#, Python, JavaScript, Blood). Bezug wie im oberen Boxplot: 1× = schnellste unoptimierte Fassung je Benchmark; Werte unter 1× sind schneller als diese.</figcaption></figure>
+<figure class="chart"><div class="chart-host" data-chart="boxplot" data-set="best"></div>
+<figcaption><strong>Boxplot: schnellste Fassung je Sprache</strong> – je Sprache und Benchmark wird die schnellere
+Fassung aus Original und optimiert gewählt (Blood-Original aus der Ausgangsmessung). Bezug: 1× = schnellste unoptimierte
+Fassung je Benchmark (wie im oberen Boxplot); Werte unter 1× sind schneller als diese. Tooltips nennen die gewählte Fassung.</figcaption></figure>
+<p class="note">Die ersten beiden Boxplots sind nach Fassungen getrennt (oben nur unoptimierte, Mitte nur optimierte
+Fassungen) und nutzen denselben Bezug: 1× = schnellste unoptimierte Fassung je Benchmark; Werte unter 1× sind schneller
+als diese. Der dritte Boxplot kombiniert je Sprache und Benchmark die schnellere der beiden Fassungen (ebenfalls mit
+diesem Bezug). Die unoptimierte Blood-Fassung stammt aus der Ausgangsmessung (Messreihe 01,
+<code>bench_results_baseline.json</code>); alle übrigen Werte stammen aus Messreihe {last_num}.</p>
+<p><a href="serie-{last_num:02d}-{last["slug"]}.html">Zur vollständigen Messreihe {last_num} mit allen Tabellen und Diagrammen →</a></p>
+</section>
+
+<section id="codezeilen">
+<h2>Codezeilen je Lösung (ohne Leerzeilen)</h2>
+<p>Nicht-leere Zeilen der jeweiligen Programmquelle je Benchmark und Variante; Kommentare zählen mit,
+Leerzeilen nicht. Gemeinsame Hilfsdateien, Build-Wrapper und externe Bibliotheken werden nicht mitgezählt.
+Die Zeilen werden bei jedem Messlauf ermittelt und im jeweiligen Ergebnis-JSON gespeichert
+(<code>code_lines</code>); die Tabelle zeigt den Stand der aktuellen Messreihe {last_num}.</p>
+<figure class="chart"><div class="chart-host" data-chart="code-lines" data-series="{last_num}"></div>
+<figcaption>Codezeilen (ohne Leerzeilen) je Benchmark und Variante; dunklere Zellen bedeuten mehr Zeilen.
+Die untere Zeile zeigt die Summe je Variante.</figcaption></figure>
+{code_lines_table(vs, cl_last)}
+<p class="muted small">Summe je Variante: siehe Spalte „Codezeilen (Summe)“ in der Tabelle zum Gesamtstand.
+Jede Messreihen-Seite zeigt ihre eigenen, im Ergebnis-JSON gespeicherten Codezeilen.</p>
+</section>
+
+<section id="entwicklung">
+<h2>Entwicklung über alle Messreihen</h2>
+<p>Summe der Mittelwerte über die zehn Benchmarks je Messreihe. Varianten erscheinen erst ab der Messreihe, in der sie
+erstmals mitgemessen wurden; durchgezogene Linien sind optimierte Fassungen, gestrichelte die Originale bzw. Blood.
+Die Messreihen wurden nacheinander auf derselben Maschine erstellt; kleine Sprünge zwischen Reihen liegen auch an der
+Streuung der Messungen.</p>
+<figure class="chart"><div class="chart-host" data-chart="development" data-metric="time"></div>
+<figcaption>Summe der Ø-Laufzeiten in Sekunden je Messreihe (logarithmische y-Achse: unten feinere Abstufungen, nach oben größere Sprünge).</figcaption></figure>
+<figure class="chart"><div class="chart-host" data-chart="development" data-metric="rss"></div>
+<figcaption>Summe des Ø-Peak-RSS in MiB je Messreihe (logarithmische y-Achse: unten feinere Abstufungen, nach oben größere Sprünge).</figcaption></figure>
+</section>
+
+<section id="messreihen">
+<h2>Alle Messreihen</h2>
+<div class="series-grid">
+{"".join(scards)}
+</div>
+</section>
+
+<section id="methodik">
+<h2>Messumgebung und Methodik</h2>
+<ul>
+<li><strong>CPU:</strong> AMD Ryzen 5 5500, 6 Kerne / 12 Threads</li>
+<li><strong>System:</strong> Linux 7.4.0-6-cachyos x86_64</li>
+<li><strong>Laufzeit:</strong> Wall-Clock-Zeit; <strong>Speicher:</strong> Peak RSS (<code>wait4</code> / <code>ru_maxrss</code>, in MiB)</li>
+<li><strong>Umfang:</strong> je Programm 5 Läufe je Messreihe, Reihenfolge der Varianten rotierend; <code>stdout</code> und <code>stderr</code> nach <code>/dev/null</code></li>
+<li><strong>Codezeilen:</strong> Nicht-leere Zeilen der jeweiligen Programmquelle (Kommentare zählen mit, Leerzeilen nicht); gemeinsame Hilfsdateien, Build-Wrapper und externe Bibliotheken werden nicht gezählt; ältere Messreihen wurden aus dem heutigen Quellstand ergänzt und sind daher keine historisch exakte LOC-Messung. Fallbacks nutzen die tatsächlich gebaute Datei (z. B. C++ <code>nbody</code> aus <code>cpp/</code>, Go <code>pidigits</code> aus <code>go/</code>). Die Messskripte (<code>run_bench_all.py</code>, <code>run_bench.py</code>, <code>run_bench_rustopt.py</code>) ermitteln die Codezeilen bei jedem Lauf und speichern sie im Ergebnis-JSON unter <code>code_lines</code>; für Messreihen vor Einführung wurden sie aus dem aktuellen Quellstand ergänzt.</li>
+<li><strong>Eingaben:</strong> <code>knucleotide</code> mit <code>fasta 25000000</code>, <code>regexredux</code> mit <code>fasta 5000000</code>, <code>revcomp</code> mit <code>fasta 10000000</code>; übrige Benchmarks mit ihren Standardargumenten (21, 12, 25000000, 16000, 50000000, 10000, 5500)</li>
+<li><strong>Prüfung:</strong> Die Ausgaben werden mit <code>verify_outputs.py</code> per SHA-256 byteweise verglichen; Prüfsummen in <code>output_verification.json</code>. Ausnahme: das unoptimierte C++ <code>mandelbrot</code> rundet die Höhe auf ein Vielfaches der Thread-Anzahl.</li>
+<li><strong>Streuung:</strong> Je Programm 5 Läufe, Mittelwert; alle Einzelwerte stehen in den Rohdaten-JSONs. Auffällige Ausreißer wurden nach einem Aufwärmlauf neu gemessen. Es gibt keine Konfidenzintervalle; kleine Unterschiede unter etwa 5 % sind nicht als gesichert zu werten. Bei Python-Multiprocessing ist der RSS das Maximum des direkt gestarteten Prozesses, nicht die Summe der Kindprozesse (untere Schranke).</li>
+<li><strong>Einordnung der Optimierungen:</strong> Einige optimierte Varianten sind unveränderte Quellen/Fallbacks oder nutzen nur Build-Flags (u. a. C <code>nbody</code>/<code>pidigits</code>, Rust <code>mandelbrot</code>/<code>nbody</code>, C++ <code>nbody</code>, Go <code>pidigits</code>, Python <code>pidigits</code>/<code>regexredux</code>/<code>revcomp</code>, JavaScript <code>fannkuchredux</code>/<code>pidigits</code>). Die LCG-Perioden- und Single-Pass-Verfahren in <code>fasta</code>/<code>knucleotide</code> sind auf die Benchmark-Eingaben zugeschnitten (byteweise identische Ausgaben, keine allgemeine Beschleunigung).</li>
+<li><strong>C#-Locale:</strong> C# wird mit <code>LC_ALL=C</code> gestartet, damit es Dezimalpunkte statt Kommas ausgibt.</li>
+<li><strong>Python (JIT):</strong> CPython 3.14.7 (uv-Build) mit <code>PYTHON_JIT=1</code> und <code>-OO</code>. <code>python_support/run_fork.py</code> stellt <code>multiprocessing</code> auf <code>fork</code> um, wie es unter Python 3.13 der Fall war; Python 3.14 würde sonst <code>forkserver</code> verwenden, womit die Programme nicht laufen.</li>
+<li><strong>Python-JIT-Prüfung:</strong> Der Build ist mit <code>--enable-experimental-jit=yes-off</code> gebaut; die Wrapper setzen <code>PYTHON_JIT=1</code>. <code>python_support/check_jit.py</code> bestätigt <code>sys._jit.is_enabled() == True</code> und eine neu angelegte ausführbare JIT-Seite; <code>sys._jit.is_active()</code> ist nur eine Momentaufnahme und wird nicht pro Benchmark erhoben.</li>
+<li><strong>JavaScript:</strong> Node.js v26.15.0; <code>pidigits</code> nutzt das npm-Modul <code>mpzjs</code> 0.7.1. <code>fasta-node-5.js</code> verwendet beim Schreiben in eine Pipe den Ausgabepuffer wieder (asynchrones <code>process.stdout.write</code>); mit umgeleitetem <code>stdout</code> (Datei bzw. <code>/dev/null</code> wie bei der Messung) ist die Ausgabe deterministisch und identisch zu den übrigen Varianten.</li>
+<li><strong>Inkrementelle Messung:</strong> Die Messskripte (<code>run_bench_all.py</code>, <code>bench_cache.py</code>) messen einen Test nur neu, wenn sich Quellcode, Compiler-/Interpreter-Version oder die Version einer verwendeten Bibliothek geändert hat; sonst übernehmen sie die bisherigen Werte. Von den 130 Tests aus Messreihe 13 gingen 109 unverändert ein, 21 wurden wegen Quellcode-/Build-Änderungen neu gemessen; dazu kamen die 20 Tests der neuen Varianten <code>python_opt</code> und <code>javascript_opt</code>.</li>
+<li><strong>PGO</strong> wurde bei keiner Variante verwendet.</li>
+</ul>
+<h3>Compiler und Werkzeuge</h3>
+<div class="table-wrap"><table><thead><tr><th>Werkzeug</th><th class="num">Version</th><th style="text-align:left">Verwendung</th></tr></thead><tbody>{comp_rows}</tbody></table></div>
+<details><summary>Build-Einstellungen der Varianten</summary>
+<div class="table-wrap"><table><thead><tr><th>Variante</th><th style="text-align:left">Einstellungen</th></tr></thead><tbody>{build_rows}</tbody></table></div>
+</details>
+<details><summary>Bibliotheken</summary>
+<div class="table-wrap"><table><thead><tr><th>Bibliothek</th><th>Version</th><th style="text-align:left">Verwendung</th></tr></thead><tbody>{lib_rows}</tbody></table></div>
+</details>
+</section>
+
+<section id="quellen">
+<h2>Quellen und Repositories</h2>
+<ul>
+<li><a href="../rust_repo/README.md"><code>rust_repo/</code></a> – eigenständiges Git-Repository mit den Rust-Programmen:
+  <code>original/</code> und <code>optimized/</code> als getrennte Cargo-Workspaces, dazu <code>build.sh</code>, README und
+  Lizenz. Die unveränderten Quellen liegen außerdem in <code>rust/</code>, die optimierten in <code>rust_opt/</code>.</li>
+<li><code>blood/</code> – optimierte Blood-Fassung (Runde 3);
+  <a href="../blood_orig/HERKUNFT.txt"><code>blood_orig/</code></a> – rekonstruierte unoptimierte Blood-Quellen der
+  Ausgangsmessung (zehn Benchmarks, <code>common.blood</code>, <code>package.blood</code>, <code>package.lock</code>);
+  Herkunft und Prüfung stehen in <code>blood_orig/HERKUNFT.txt</code>.</li>
+<li>Originale und optimierte Fassungen der übrigen Sprachen: <code>c/</code> und <code>c_opt/</code>,
+  <code>cpp/</code> und <code>cpp_opt/</code>, <code>go/</code> und <code>go_opt/</code>,
+  <code>rust/</code> und <code>rust_opt/</code>, <code>csharp/</code> und <code>csharp_opt/</code>;
+  Bau-Skripte <code>build_*.sh</code> im Projektordner.</li>
+<li>Python- und JavaScript-Quellen: <code>python/</code> (Python 3, Wrapper <code>build_python.sh</code>,
+  Starthelfer <code>python_support/run_fork.py</code>) und <code>javascript/</code> (Node.js, Wrapper
+  <code>build_javascript.sh</code>, <code>package.json</code> mit <code>mpzjs</code>). Beide werden unverändert
+  als Benchmarks-Game-Programme gemessen. Die optimierten Fassungen liegen in <code>python_opt/</code> und
+  <code>javascript_opt/</code> (Wrapper <code>build_python_opt.sh</code> / <code>build_javascript_opt.sh</code>,
+  jeweils mit <code>README.md</code> mit den Maßnahmen und Ausnahmen).</li>
+<li>Ergebnisbericht: <a href="../benchmark_results.html"><code>benchmark_results.html</code></a>
+  (AsciiDoc-Quelle <code>benchmark_results.adoc</code>).</li>
+</ul>
+</section>
+
+<section id="rohdaten">
+<h2>Rohdaten</h2>
+<p class="small muted">Kopien aller JSON-Dateien liegen unter <code>results/assets/data/</code>.</p>
+<ul class="small">{"".join(data_links)}</ul>
+</section>
+</main>"""
+    (OUT / "index.html").write_text(page("Übersicht", body), encoding="utf-8")
+
+
+def dump_site_data(series):
+    """Schreibt window.BENCH_SITE fuer den JS-Renderer."""
+    labels = dict(LABEL)
+    labels["blood_orig"] = "Blood Original"
+    colors = dict(COLORS)
+    colors["blood_orig"] = "#f4b6b4"
+    baseline = json.loads((ROOT / "bench_results_baseline.json").read_text())
+    latest = series[-1]["data"]
+    unopt_versions = ["c", "cpp", "rust", "go", "csharp", "python_jit", "javascript"]
+    unopt_best = {}
+    for b in BENCH:
+        cands = [T(latest, v, b) for v in unopt_versions]
+        cands.append(baseline["means"]["timings"]["blood"][b])
+        unopt_best[b] = min(cands)
+    opt_versions = ["c_opt", "cpp_opt", "rust_opt", "go_opt", "csharp_opt",
+                    "python_opt", "javascript_opt", "blood"]
+    opt_factors = {v: {b: T(latest, v, b) / unopt_best[b] for b in BENCH} for v in opt_versions}
+    out = {
+        "benchmarks": BENCH,
+        "variants": VARIANTS,
+        "labels": labels,
+        "short": SHORT,
+        "colors": colors,
+        "originals": sorted(ORIGINALS),
+        "bloodOriginal": {
+            "file": "bench_results_baseline.json",
+            "time": {b: baseline["means"]["timings"]["blood"][b] for b in BENCH},
+        },
+        "series": [],
+        "boxplots": {
+            "unoptimized": {
+                "versions": ["c", "cpp", "rust", "go", "csharp", "python_jit", "javascript", "blood_orig"],
+                "labels": ["C\nOriginal", "C++\nOriginal", "Rust\nOriginal", "Go\nOriginal", "C#\nOriginal", "Python\nJIT", "JavaScript\nNode.js", "Blood\nOriginal"],
+                "title": "Laufzeitunterschiede: unoptimierte Fassungen",
+                "ylabel": "Laufzeit im Verhältnis zur schnellsten unoptimierten Variante (logarithmisch)",
+                "labelFrom": 10.0,
+                "ticks": [1, 1.5, 3, 6, 12, 24, 48, 96, 192, 384, 768],
+            },
+            "optimized": {
+                "versions": ["c_opt", "cpp_opt", "rust_opt", "go_opt", "csharp_opt", "python_opt", "javascript_opt", "blood"],
+                "labels": ["C\noptimiert", "C++\noptimiert", "Rust\noptimiert", "Go\noptimiert", "C#\noptimiert", "Python\noptimiert", "JavaScript\noptimiert", "Blood\noptimiert"],
+                "title": "Laufzeitunterschiede: optimierte Fassungen (relativ zur schnellsten unoptimierten)",
+                "ylabel": "Laufzeit im Verhältnis zur schnellsten unoptimierten Fassung je Benchmark (logarithmisch)",
+                "labelFrom": 10.0,
+                "ticks": [0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50, 100, 200, 500],
+                "factors": opt_factors,
+            },
+        },
+    }
+    for s in series:
+        d = s["data"]
+        vs = d["versions"]
+        cl = series_code_lines(d)
+        out["series"].append({
+            "num": s["num"], "slug": s["slug"], "title": s["title"], "short": s["short"],
+            "date": s["date"], "file": s["file"], "variants": vs,
+            "time": {v: {b: T(d, v, b) for b in BENCH} for v in vs},
+            "rss": {v: {b: R(d, v, b) for b in BENCH} for v in vs},
+            "codeLines": {v: {b: cl[v]["benchmarks"][b] for b in BENCH} for v in vs},
+        })
+    out["bestBoxplot"] = best_boxplot_data(series[-1]["data"], baseline)
+    (OUT / "assets" / "site-data.js").write_text(
+        "window.BENCH_SITE = " + json.dumps(out, ensure_ascii=False) + ";\n", encoding="utf-8")
+
+
+def main():
+    if OUT.exists():
+        shutil.rmtree(OUT)
+    DATA.mkdir(parents=True)
+    (OUT / "assets" / "style.css").write_text(CSS.strip() + "\n", encoding="utf-8")
+    shutil.copy2(ROOT / "site_charts.js", OUT / "assets" / "charts.js")
+    series = load_series()
+
+    # Rohdaten-Kopien
+    for f in sorted(ROOT.glob("bench_results*.json")):
+        shutil.copy2(f, DATA / f.name)
+
+    dump_site_data(series)
+
+    for s in series:
+        build_series_page(s, series, OUT)
+    build_index(series)
+    print("Website geschrieben nach", OUT)
+    for p in sorted(OUT.rglob("*")):
+        if p.is_file():
+            print(f"  {p.relative_to(OUT)}  ({p.stat().st_size} Bytes)")
+
+
+if __name__ == "__main__":
+    main()

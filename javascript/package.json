@@ -1,0 +1,5 @@
+{
+  "name": "benchmarksgame-javascript",
+  "private": true,
+  "dependencies": { "mpzjs": "^0.7.1" }
+}

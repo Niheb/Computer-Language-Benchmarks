@@ -1,0 +1,18 @@
+# pidigits C gcc #2 program
+# URL: https://benchmarksgame-team.pages.debian.net/benchmarksgame/program/pidigits-gcc-2.html
+
+NOTES:
+64-bit Ubuntu quad core
+gcc (Ubuntu 14.2.0-4ubuntu2) 14.2.0
+
+
+ Mon, 27 Jan 2025 05:23:59 GMT
+
+MAKE:
+/usr/bin/gcc -pipe -Wall -O3 -fomit-frame-pointer -march=ivybridge  pidigits.gcc-2.c -o pidigits.gcc-2.gcc_run -lgmp
+rm pidigits.gcc-2.c
+
+2.25s to complete and log all make actions
+
+COMMAND LINE:
+ ./pidigits.gcc-2.gcc_run 10000

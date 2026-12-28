@@ -1,0 +1,143 @@
+namespace blood_bench.fannkuchredux
+
+// Rechenkern wie fannkuchredux.gcc-6 (contributed by Ilya Kurdyukov).
+
+struct Tables {
+    masks_shift: [simd<u8, 16>; 16]
+    factorials: [u64; 17]
+}
+
+fn ramp16() -> simd<u8, 16> {
+    std.simd.u8x16.from_array([0u8, 1u8, 2u8, 3u8, 4u8, 5u8, 6u8, 7u8, 8u8, 9u8, 10u8, 11u8, 12u8, 13u8, 14u8, 15u8])
+}
+
+fn tables() -> Tables {
+    let ramp = ramp16()
+    let masks: [simd<u8, 16>; 16] = [ramp; 16]
+    let factorials: [u64; 17] = [1u64; 17]
+    let old = ramp
+    for i in 0..16u64 {
+        // Die ersten i + 1 Elemente um eins nach links rotieren, aufbauend auf den vorigen.
+        let step: [u8; 16] = [0u8; 16]
+        for j in 0..16u64 {
+            step[j] = if j < i { (j + 1u64).to_u8() } else if j == i { 0u8 } else { j.to_u8() }
+        }
+        old = std.simd.u8x16.swizzle(old, std.simd.u8x16.from_array(step))
+        masks[i] = old
+        factorials[i + 1u64] = factorials[i] * (i + 1u64)
+    }
+    Tables { masks_shift: masks, factorials }
+}
+
+struct State {
+    current: simd<u8, 16>
+    count: simd<u8, 16>
+    checksum: i64
+    max_flips: u32
+}
+
+@inline(always)
+@overflow(wrap)
+fn permutation(mut s: State, masks: [simd<u8, 16>; 16], ramp: simd<u8, 16>, sign: i64) {
+    let zero = std.simd.u8x16.splat(0u8)
+    let high = std.simd.u8x16.splat(128u8)
+    let v2 = s.current
+    let first = s.current.lane(0u64)
+    let v0 = std.simd.u8x16.wrapping_sub(s.count, ramp)
+    let i = std.u32.trailing_zeros((v0 >= high).bitmask())
+    let iv = std.simd.u8x16.splat(i.to_u8())
+    let v1 = std.simd.u8x16.select(iv > ramp, zero, s.count)
+    s.count = std.simd.u8x16.wrapping_add(v1, std.simd.u8x16.select(iv == ramp, std.simd.u8x16.splat(1u8), zero))
+    s.current = std.simd.u8x16.swizzle(s.current, masks[(i & 15u32).to_u64()])
+    if first != 0u8 {
+        let flips: u32 = 0u32
+        let v3 = std.simd.u8x16.swizzle(v2, zero)
+        while true {
+            let d = std.simd.u8x16.wrapping_sub(v3, ramp)
+            v3 = std.simd.u8x16.swizzle(v2, v3)
+            let idx = std.simd.u8x16.select(d >= high, ramp, d)
+            v2 = std.simd.u8x16.swizzle(v2, idx)
+            flips += 1u32
+            if v3.lane(0u64) == 0u8 {
+                break
+            }
+        }
+        s.checksum += sign * flips.to_i64()
+        if flips > s.max_flips {
+            s.max_flips = flips
+        }
+    }
+}
+
+@overflow(wrap)
+fn block(t: Tables, n: u64, block_start: u64, block_size: u64) -> (i64, u32) {
+    let ramp = ramp16()
+    let zero = std.simd.u8x16.splat(0u8)
+    let high = std.simd.u8x16.splat(128u8)
+    // count = [d, count[0..15]]: um eine Stelle schieben und d vorn einsetzen.
+    let shift = std.simd.u8x16.from_array([128u8, 0u8, 1u8, 2u8, 3u8, 4u8, 5u8, 6u8, 7u8, 8u8, 9u8, 10u8, 11u8, 12u8, 13u8, 14u8])
+    let s = State { current: ramp, count: zero, checksum: 0i64, max_flips: 0u32 }
+
+    let j = block_start
+    let mask = std.simd.u8x16.wrapping_sub(ramp, std.simd.u8x16.splat(n.to_u8()))
+    let i = n
+    while i > 0u64 {
+        i -= 1u64
+        let d = j / t.factorials[i]
+        j -= d * t.factorials[i]
+        let v2 = std.simd.u8x16.splat(d.to_u8())
+        s.count = std.simd.u8x16.select(ramp == zero, v2, std.simd.u8x16.swizzle(s.count, shift))
+        let v1 = std.simd.u8x16.wrapping_add(ramp, v2)
+        let sum = std.simd.u8x16.wrapping_add(mask, v2)
+        let v0 = std.simd.u8x16.select(sum >= high, v1, sum)
+        let moved = std.simd.u8x16.swizzle(s.current, v0)
+        s.current = std.simd.u8x16.select(mask >= high, moved, s.current)
+        mask = std.simd.u8x16.wrapping_add(mask, std.simd.u8x16.splat(1u8))
+    }
+
+    let left = block_size
+    while true {
+        permutation(mut s, t.masks_shift, ramp, 1i64)
+        if left == 1u64 {
+            break
+        }
+        permutation(mut s, t.masks_shift, ramp, -1i64)
+        left -= 2u64
+        if left == 0u64 {
+            break
+        }
+    }
+    (s.checksum, s.max_flips)
+}
+
+@overflow(wrap)
+fn fannkuchredux(n: u64) -> (i64, u32) needs { std.tasks.Tasks } {
+    let t = tables()
+    // n*(n-1) Blöcke der Größe (n-2)!, die ab n = 4 immer gerade ist.
+    let blocks: u64 = if n >= 4u64 { n * (n - 1u64) } else { 1u64 }
+    let size = t.factorials[n] / blocks
+    let ids = Vec.with_capacity<u64>(blocks)
+    for b in 0..blocks {
+        ids.push(b)
+    }
+    let parts = std.tasks.par_map_dynamic(ids.view_of(), 1u64, { b => block(t, n, b * size, size) })
+    let checksum: i64 = 0i64
+    let max_flips: u32 = 0u32
+    for p in parts {
+        checksum += p.0
+        if p.1 > max_flips {
+            max_flips = p.1
+        }
+    }
+    (checksum, max_flips)
+}
+
+pub fn main() needs { std.sys.Stdio, std.sys.Env } fails { std.sys.IoError } {
+    let args = std.os.args()
+    let n: u64 = if args.len() > 0u64 { std.num.parse_u64(args[0].trim()) ?? 7u64 } else { 7u64 }
+    let nn = if n > 16u64 { 16u64 } else { n }
+    let (checksum, max_flips) = provide { std.tasks.PoolTasks } { fannkuchredux(nn) }
+    let out = ""
+    out.push("${checksum}\nPfannkuchen(${nn}) = ${max_flips}\n")
+    std.sys.Stdio.write_out(out)?
+}
