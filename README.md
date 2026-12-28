@@ -142,6 +142,8 @@ exactly. Fingerprints and per-test status (`cached` / `measured`) are stored in 
 python3 run_bench_all.py [out.json] [--force]
 ~~~
 
+`run_bench_all.py` performs one unweighted warmup run per new test, extends tests with `max/min > 1.25` up to 15 runs, stores mean/median/stdev/95%-CI under `stats`, and automatically calls `verify_outputs.py` for benchmarks with pending tests (`--no-warmup` / `--no-verify-outputs` disable these). `python_support/measure_tree_rss.py --runs 5` measures aggregate PSS over the process tree for Python multiprocessing tests (`--runs` defaults to 5).
+
 `--force` ignores the cache and measures every test again. Changing one benchmark's source only re-runs that
 benchmark/variant; editing a build script or upgrading a compiler/interpreter or a used library re-runs the affected
 variant. An unchanged run finishes without executing any benchmark.
@@ -157,7 +159,7 @@ variant. An unchanged run finishes without executing any benchmark.
 - `python_support/check_jit.py` – verifies that Python was started with `PYTHON_JIT=1` and that JIT code pages are created (CPython is built with `--enable-experimental-jit=yes-off`)
 - `python_support/verify_jit_benchmarks.py` – checks per optimized Python benchmark whether a JIT code page appears during execution; results in `jit_verification.json` (9/10 programs yes, `knucleotide` no)
 - `python_support/measure_tree_rss.py` – measures aggregate PSS over the process tree for Python multiprocessing benchmarks; results in `rss_tree_verification.json` and are used for the RSS values of those tests
-- `benchmark_results.adoc` / `benchmark_results.html` – report (currently Rev. 15.5) including the code-line heatmap/table and notes on RSS/PSS measurement, measurement spread, JIT verification and benchmark-specific optimizations
+- `benchmark_results.adoc` / `benchmark_results.html` – report (currently Rev. 15.6) including the code-line heatmap/table and notes on RSS/PSS measurement, measurement spread, JIT verification and benchmark-specific optimizations
 
 ## Repositories and recovered sources
 

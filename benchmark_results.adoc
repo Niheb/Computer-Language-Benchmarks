@@ -1,6 +1,6 @@
 = Benchmark-Vergleich: C, C++, Rust, Go, Blood, C#, Python und JavaScript
 :date: 2026-12-28
-:revnumber: 15.5
+:revnumber: 15.6
 :data-uri:
 :toc:
 :toc-title: Inhalt
@@ -69,7 +69,11 @@ Der aktuelle Stand steht im <<gesamt15,Gesamtstand mit allen 15 Varianten>>.
   anonyme ausführbare JIT-Seite entsteht (`jit_verification.json`): bei 9 von 10 Programmen ja, bei
   `knucleotide` nein (JIT aktiviert, Python-Anteil dort zu gering / von C-Funktionen dominiert). Langsame
   Programme liefen dafür mit reduzierten Argumenten.
-* Die Messskripte (`run_bench_all.py`, `bench_cache.py`) arbeiten inkrementell: Ein Test (Variante × Benchmark)
+* Die Messskripte (`run_bench_all.py`, `bench_cache.py`) führen vor den gewerteten Läufen einen Aufwärmlauf je neuem Test aus,
+  messen Tests mit `max/min > 1,25` automatisch bis zu 15-mal nach und schreiben Mittelwert, Median, Standardabweichung
+  und 95-%-Intervall unter `stats` in das Ergebnis-JSON. Nach der Messung werden die Ausgaben der geänderten
+  Benchmarks automatisch über `verify_outputs.py` geprüft (`--no-warmup` / `--no-verify-outputs` schalten das ab).
+  Die Messskripte (`run_bench_all.py`, `bench_cache.py`) arbeiten inkrementell: Ein Test (Variante × Benchmark)
   wird nur dann neu gemessen, wenn sich sein Fingerabdruck aus Quellcode, Compiler-/Interpreter-Version und Versionen
   der verwendeten Bibliotheken ändert; sonst werden die bisherigen Messwerte übernommen. Von den 130 Tests aus
   Messreihe 13 gingen 109 unverändert ein, 21 wurden wegen Quellcode-/Build-Änderungen neu gemessen; dazu kamen die

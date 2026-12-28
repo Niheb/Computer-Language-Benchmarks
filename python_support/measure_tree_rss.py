@@ -97,15 +97,29 @@ def measure(variant, name, args, stdin_file):
 
 
 def main():
-    if len(sys.argv) >= 3:
-        variant, name = sys.argv[1], sys.argv[2]
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    runs = 5
+    if "--runs" in sys.argv:
+        runs = int(sys.argv[sys.argv.index("--runs") + 1])
+        args = [a for a in args if a != str(runs)]
+    def measure_many(spec):
+        per = [measure(*spec) for _ in range(runs)]
+        first = dict(per[0])
+        pss = [x["peak_pss_kb"] for x in per]
+        first["runs"] = runs
+        first["runs_pss_kb"] = pss
+        first["peak_pss_kb"] = sum(pss) / len(pss)
+        first["peak_rss_sum_kb"] = max(x["peak_rss_sum_kb"] for x in per)
+        first["seconds"] = round(sum(x["seconds"] for x in per), 3)
+        return first
+    if len(args) >= 2:
+        variant, name = args[0], args[1]
         spec = next(t for t in TESTS if t[0] == variant and t[1] == name)
-        r = measure(*spec)
-        print(json.dumps(r))
+        print(json.dumps(measure_many(spec)))
         return
     out = []
     for spec in TESTS:
-        r = measure(*spec)
+        r = measure_many(spec)
         out.append(r)
         print(json.dumps(r), flush=True)
         Path(ROOT / "rss_tree_verification.json").write_text(json.dumps(out, indent=2) + "\n")

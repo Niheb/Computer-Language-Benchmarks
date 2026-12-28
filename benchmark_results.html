@@ -438,7 +438,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <div id="header">
 <h1>Benchmark-Vergleich: C, C++, Rust, Go, Blood, C#, Python und JavaScript</h1>
 <div class="details">
-<span id="revnumber">version 15.5</span>
+<span id="revnumber">version 15.6</span>
 </div>
 <div id="toc" class="toc">
 <div id="toctitle">Inhalt</div>
@@ -737,7 +737,11 @@ anonyme ausführbare JIT-Seite entsteht (<code>jit_verification.json</code>): be
 Programme liefen dafür mit reduzierten Argumenten.</p>
 </li>
 <li>
-<p>Die Messskripte (<code>run_bench_all.py</code>, <code>bench_cache.py</code>) arbeiten inkrementell: Ein Test (Variante × Benchmark)
+<p>Die Messskripte (<code>run_bench_all.py</code>, <code>bench_cache.py</code>) führen vor den gewerteten Läufen einen Aufwärmlauf je neuem Test aus,
+messen Tests mit <code>max/min &gt; 1,25</code> automatisch bis zu 15-mal nach und schreiben Mittelwert, Median, Standardabweichung
+und 95-%-Intervall unter <code>stats</code> in das Ergebnis-JSON. Nach der Messung werden die Ausgaben der geänderten
+Benchmarks automatisch über <code>verify_outputs.py</code> geprüft (<code>--no-warmup</code> / <code>--no-verify-outputs</code> schalten das ab).
+Die Messskripte (<code>run_bench_all.py</code>, <code>bench_cache.py</code>) arbeiten inkrementell: Ein Test (Variante × Benchmark)
 wird nur dann neu gemessen, wenn sich sein Fingerabdruck aus Quellcode, Compiler-/Interpreter-Version und Versionen
 der verwendeten Bibliotheken ändert; sonst werden die bisherigen Messwerte übernommen. Von den 130 Tests aus
 Messreihe 13 gingen 109 unverändert ein, 21 wurden wegen Quellcode-/Build-Änderungen neu gemessen; dazu kamen die
@@ -10241,8 +10245,8 @@ Maßnahmen in den dortigen <code>README.md</code>).</p>
 </div>
 <div id="footer">
 <div id="footer-text">
-Version 15.5<br>
-Last updated 2026-12-28 03:31:45 +0100
+Version 15.6<br>
+Last updated 2026-12-28 03:45:21 +0100
 </div>
 </div>
 </body>
