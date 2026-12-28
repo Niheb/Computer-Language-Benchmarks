@@ -26,20 +26,24 @@ DATA = OUT / "assets" / "data"
 VARIANTS = ["c", "c_opt", "cpp", "cpp_opt", "rust", "rust_opt",
             "go", "go_opt", "blood", "csharp", "csharp_opt",
             "python_jit", "python_opt", "javascript", "javascript_opt"]
+SITE_ORDER = ["c", "c_opt", "cpp", "cpp_opt", "rust", "rust_opt",
+              "go", "go_opt", "csharp", "csharp_opt",
+              "python_jit", "python_opt", "javascript", "javascript_opt",
+              "blood_orig", "blood"]
 ORIGINALS = {"c", "cpp", "rust", "go", "csharp", "python_jit", "javascript"}
 LABEL = {
     "c": "C Original", "c_opt": "C optimiert",
     "cpp": "C++ Original", "cpp_opt": "C++ optimiert",
     "rust": "Rust Original", "rust_opt": "Rust optimiert",
     "go": "Go Original", "go_opt": "Go optimiert",
-    "blood": "Blood", "csharp": "C# Original", "csharp_opt": "C# optimiert",
+    "blood": "Blood optimiert", "csharp": "C# Original", "csharp_opt": "C# optimiert",
     "python_jit": "Python 3.14 (JIT)", "python_opt": "Python 3.14 (JIT, optimiert)",
     "javascript": "JavaScript (Node.js)", "javascript_opt": "JavaScript (Node.js, optimiert)",
 }
 SHORT = {
     "c": "C orig", "c_opt": "C opt", "cpp": "C++ orig", "cpp_opt": "C++ opt",
     "rust": "Rust orig", "rust_opt": "Rust opt", "go": "Go orig", "go_opt": "Go opt",
-    "blood": "Blood", "csharp": "C# orig", "csharp_opt": "C# opt",
+    "blood": "Blood opt", "blood_orig": "Blood orig", "csharp": "C# orig", "csharp_opt": "C# opt",
     "python_jit": "Python JIT", "python_opt": "Python opt",
     "javascript": "JavaScript", "javascript_opt": "JS opt",
 }
@@ -102,6 +106,17 @@ SERIES = [
 
 BENCH = ["binarytrees", "fannkuchredux", "fasta", "knucleotide", "mandelbrot",
          "nbody", "pidigits", "regexredux", "revcomp", "spectralnorm"]
+
+BASELINE = json.loads((ROOT / "bench_results_baseline.json").read_text())
+BLOOD_ORIG = {
+    "timings": BASELINE["means"]["timings"]["blood"],
+    "rss_mib": BASELINE["means"]["rss_mib"]["blood"],
+    "timings_runs": BASELINE["timings"]["blood"],
+    "rss_runs_mib": {b: [kb / 1024.0 for kb in BASELINE["rss_kb"]["blood"][b]] for b in BENCH},
+    "code_lines": BASELINE["code_lines"]["blood"],
+}
+LABEL["blood_orig"] = "Blood Original"
+COLORS["blood_orig"] = "#f4b6b4"
 
 CODE_LINES = code_lines.compute()["variants"]
 
@@ -196,9 +211,25 @@ CSS += "\n/* Boxplots nutzen ebenfalls die volle Inhaltsbreite. */\nfigure.chart
 CSS += "\n/* Alle Diagramme auf Viewport-Hoehe begrenzen (ohne Scrollen sichtbar). */\nfigure.chart .chart-host svg { max-height: 74vh; }\n"
 
 def load_series():
+    baseline = json.loads((ROOT / "bench_results_baseline.json").read_text())
     for s in SERIES:
-        s["data"] = json.loads((ROOT / s["file"]).read_text())
-        s["data"]["versions"] = [v for v in VARIANTS if v in s["data"]["versions"]]
+        data = json.loads((ROOT / s["file"]).read_text())
+        if s["file"] == "bench_results_baseline.json":
+            for box in (data["timings"], data["rss_kb"], data["means"]["timings"],
+                        data["means"]["rss_mib"], data.get("code_lines", {})):
+                if "blood" in box:
+                    box["blood_orig"] = box.pop("blood")
+            data["versions"] = ["rust", "blood_orig"]
+        if s["file"] == "bench_results_python_js_opt.json":
+            data["timings"]["blood_orig"] = baseline["timings"]["blood"]
+            data["rss_kb"]["blood_orig"] = baseline["rss_kb"]["blood"]
+            data["means"]["timings"]["blood_orig"] = baseline["means"]["timings"]["blood"]
+            data["means"]["rss_mib"]["blood_orig"] = baseline["means"]["rss_mib"]["blood"]
+            data["code_lines"]["blood_orig"] = baseline["code_lines"]["blood"]
+            data["versions"] = [v for v in SITE_ORDER if v in data["versions"] or v == "blood_orig"]
+        else:
+            data["versions"] = [v for v in VARIANTS if v in data["versions"]]
+        s["data"] = data
         s["date"] = datetime.datetime.fromtimestamp((ROOT / s["file"]).stat().st_mtime).strftime("%d.%m.%Y")
     return SERIES
 
@@ -245,7 +276,7 @@ def code_lines_table(vs, cl):
         cells = "".join(f'<td class="num">{cl[v]["benchmarks"].get(n, "–")}</td>' for v in vs)
         body.append(f"<tr><td>{E(n)}</td>{cells}</tr>")
     totals = "".join(f'<td class="num"><strong>{cl[v]["total"]}</strong></td>' for v in vs)
-    body.append(f"<tr><td><strong>Summe</strong></td>{totals}</tr>")
+    body.append(f'<tr><td><strong>Summe</strong></td>{totals}</tr>')
     return (f'<div class="table-wrap"><table><thead><tr><th>Benchmark</th>{head}</tr></thead>'
             f'<tbody>{"".join(body)}</tbody></table></div>')
 
@@ -301,6 +332,19 @@ def best_boxplot_data(d, baseline):
 # ---------- HTML ----------
 
 E = html.escape
+
+
+
+def blood_orig_stats(d):
+    vs = d["versions"]
+    ts = [BLOOD_ORIG["timings"][b] for b in BENCH]
+    rs = [BLOOD_ORIG["rss_mib"][b] for b in BENCH]
+    best = {b: min(T(d, v, b) for v in vs) for b in BENCH}
+    factors = [BLOOD_ORIG["timings"][b] / best[b] for b in BENCH]
+    wins = sum(1 for b in BENCH if BLOOD_ORIG["timings"][b] == best[b])
+    return {"tsum": sum(ts), "rsum": sum(rs), "wins": wins,
+            "geo": math.exp(sum(math.log(x) for x in factors) / len(factors)),
+            "total_lines": sum(BLOOD_ORIG["code_lines"][b] for b in BENCH)}
 
 
 def badge(v):
@@ -395,6 +439,7 @@ def build_series_page(series, all_series, outdir):
     num = series["num"]
     data = series["data"]
     vs = data["versions"]
+    is_latest = num == all_series[-1]["num"]
     st = stats(data)
     prefix = ""
     slug = f"serie-{num:02d}-{series['slug']}.html"
@@ -414,29 +459,34 @@ def build_series_page(series, all_series, outdir):
     best_time_v = min(vs, key=lambda v: st[v]["tsum"])
     best_mem_v = min(vs, key=lambda v: st[v]["rsum"])
     cards = f"""<div class="cards">
-<div class="card"><div class="label">Varianten</div><div class="value">{len(vs)}</div><div class="note">je 5 Läufe, 10 Benchmarks</div></div>
+<div class="card"><div class="label">Varianten</div><div class="value">{len([v for v in vs if v != "blood_orig"])}</div><div class="note">je 5 Läufe, 10 Benchmarks{" + Blood Original (Referenz)" if is_latest else ""}</div></div>
 <div class="card"><div class="label">Schnellste Variante (geom. Mittel)</div><div class="value">{E(LABEL[best_v])}</div><div class="note">Faktor {st[best_v]["geo"]:.2f}× zur schnellsten je Benchmark</div></div>
 <div class="card"><div class="label">Kleinste Summe Ø-Laufzeit</div><div class="value">{st[best_time_v]["tsum"]:.3f} s</div><div class="note">{E(LABEL[best_time_v])}</div></div>
 <div class="card"><div class="label">Kleinste Summe Peak RSS</div><div class="value">{st[best_mem_v]["rsum"]:.1f} MiB</div><div class="note">{E(LABEL[best_mem_v])}</div></div>
 </div>"""
 
+    run_label = "5 Läufe je Programm (2 Tests: 15)" if is_latest else "5 Läufe je Programm"
     chips = f"""<div class="chips"><span class="chip">Stand: {series["date"]}</span>
 <span class="chip">Datei: <code>{E(series["file"])}</code></span>
 <span class="chip">Rohdaten: <a href="assets/data/{E(series["file"])}">JSON</a></span>
-<span class="chip">5 Läufe je Programm</span><span class="chip">10 Benchmarks</span></div>"""
+<span class="chip">{run_label}</span><span class="chip">10 Benchmarks</span></div>"""
 
     badges = '<div class="badges" style="margin-top:.5rem">' + "".join(badge(v) for v in vs) + "</div>"
 
     # Summary table rows
-    order = sorted(vs, key=lambda v: st[v]["geo"])
+    order = [v for v in SITE_ORDER if v in vs] if is_latest else sorted(vs, key=lambda v: st[v]["geo"])
     rows = []
     for v in order:
         rows.append(f"<tr><td>{badge(v)}</td><td>{st[v]['tsum']:.3f}</td><td>{st[v]['rsum']:.1f}</td>"
                     f"<td>{st[v]['wins']}</td><td>{st[v]['geo']:.2f}×</td></tr>")
+    bo_note = ""
+    if is_latest:
+        bo_note = ('<p class="muted small">Blood Original: unoptimierte Blood-Fassung aus Messreihe 01 '
+                   '(<code>bench_results_baseline.json</code>), Referenz; nicht in dieser Messreihe neu gemessen.</p>')
     sum_table = f"""<div class="table-wrap"><table>
 <thead><tr><th>Variante</th><th class="num">Summe Ø-Laufzeit [s]</th><th class="num">Summe Ø-Peak-RSS [MiB]</th>
 <th class="num">Schnellste Werte</th><th class="num">Geom. Mittel Zeitfaktor</th></tr></thead>
-<tbody>{''.join(rows)}</tbody></table></div>"""
+<tbody>{''.join(rows)}</tbody></table></div>{bo_note}"""
 
     # Mean tables
     def means_table(getter, fmt):
@@ -479,7 +529,7 @@ Leerzeilen nicht. Gemeinsame Hilfsdateien, Build-Wrapper und externe Bibliotheke
 {cl_note}</p>
 <figure class="chart"><div class="chart-host" data-chart="code-lines" data-series="{num}"></div>
 <figcaption>Codezeilen (ohne Leerzeilen) je Benchmark und Variante; dunklere Zellen bedeuten mehr Zeilen.
-Die untere Zeile zeigt die Summe je Variante.</figcaption></figure>
+Die untere Zeile zeigt die Summe je Variante (inkl. Blood Original).</figcaption></figure>
 {code_lines_table(vs, cl)}
 </section>"""
     body = f"""{head}
@@ -564,7 +614,8 @@ def build_index(series):
 <thead><tr><th>Variante</th><th class="num">Summe Ø-Laufzeit [s]</th><th class="num">Summe Ø-Peak-RSS [MiB]</th>
 <th class="num">Schnellste Werte</th><th class="num">Geom. Mittel Zeitfaktor</th>
 <th class="num">Codezeilen (Summe)</th></tr></thead>
-<tbody>{frows}</tbody></table></div>"""
+<tbody>{frows}</tbody></table></div>
+<p class="muted small">Blood Original: unoptimierte Blood-Fassung aus Messreihe 01 (<code>bench_results_baseline.json</code>), Referenz; nicht in Messreihe {last_num} neu gemessen. Blood steht für die optimierte Fassung.</p>"""
 
     # series cards
     scards = []
@@ -601,7 +652,7 @@ Laufzeit und Peak RSS je Benchmark, Summen, Boxplots und die Einzelmessungen. St
 <section id="gesamtstand">
 <h2>Aktueller Gesamtstand</h2>
 <p>Messreihe {last_num} (<a href="serie-{last_num:02d}-{last["slug"]}.html">{last["title"]}</a>) enthält alle
-{len(vs)} Varianten. Blood steht dabei für die optimierte Fassung aus Runde 3.</p>
+15 Varianten sowie Blood Original als Referenz. Blood steht dabei für die optimierte Fassung aus Runde 3.</p>
 {cards}
 {final_table}
 <figure class="chart"><div class="chart-host" data-chart="boxplot" data-set="unoptimized"></div>
@@ -663,11 +714,11 @@ Streuung der Messungen.</p>
 <li><strong>Codezeilen:</strong> Nicht-leere Zeilen der jeweiligen Programmquelle (Kommentare zählen mit, Leerzeilen nicht); gemeinsame Hilfsdateien, Build-Wrapper und externe Bibliotheken werden nicht gezählt; ältere Messreihen wurden aus dem heutigen Quellstand ergänzt und sind daher keine historisch exakte LOC-Messung. Fallbacks nutzen die tatsächlich gebaute Datei (z. B. C++ <code>nbody</code> aus <code>cpp/</code>, Go <code>pidigits</code> aus <code>go/</code>). Die Messskripte (<code>run_bench_all.py</code>, <code>run_bench.py</code>, <code>run_bench_rustopt.py</code>) ermitteln die Codezeilen bei jedem Lauf und speichern sie im Ergebnis-JSON unter <code>code_lines</code>; für Messreihen vor Einführung wurden sie aus dem aktuellen Quellstand ergänzt.</li>
 <li><strong>Eingaben:</strong> <code>knucleotide</code> mit <code>fasta 25000000</code>, <code>regexredux</code> mit <code>fasta 5000000</code>, <code>revcomp</code> mit <code>fasta 10000000</code>; übrige Benchmarks mit ihren Standardargumenten (21, 12, 25000000, 16000, 50000000, 10000, 5500)</li>
 <li><strong>Prüfung:</strong> Die Ausgaben werden mit <code>verify_outputs.py</code> per SHA-256 byteweise verglichen; Prüfsummen in <code>output_verification.json</code>. Ausnahme: das unoptimierte C++ <code>mandelbrot</code> rundet die Höhe auf ein Vielfaches der Thread-Anzahl.</li>
-<li><strong>Streuung:</strong> Je Programm 5 Läufe, Mittelwert; alle Einzelwerte stehen in den Rohdaten-JSONs. Auffällige Ausreißer wurden nach einem Aufwärmlauf neu gemessen. Es gibt keine Konfidenzintervalle; kleine Unterschiede unter etwa 5 % sind nicht als gesichert zu werten. Bei Python-Multiprocessing ist der RSS das Maximum des direkt gestarteten Prozesses, nicht die Summe der Kindprozesse (untere Schranke).</li>
+<li><strong>Streuung:</strong> Je Programm 5 Läufe, Mittelwert; alle Einzelwerte stehen in den Rohdaten-JSONs. Auffällige Ausreißer wurden nach einem Aufwärmlauf neu gemessen; zwei weiterhin stark streuende Tests (<code>c_opt/spectralnorm</code>, <code>cpp/binarytrees</code>) wurden mit 15 Läufen gemessen. Es gibt keine Konfidenzintervalle; kleine Unterschiede unter etwa 5 % sind nicht als gesichert zu werten. Bei den Multiprocessing-Varianten der Python-Programme wurde der Speicher als aggregierte PSS-Summe über den gesamten Prozessbaum gemessen (ein zusätzlicher Lauf je Test, <code>python_support/measure_tree_rss.py</code>).</li>
 <li><strong>Einordnung der Optimierungen:</strong> Einige optimierte Varianten sind unveränderte Quellen/Fallbacks oder nutzen nur Build-Flags (u. a. C <code>nbody</code>/<code>pidigits</code>, Rust <code>mandelbrot</code>/<code>nbody</code>, C++ <code>nbody</code>, Go <code>pidigits</code>, Python <code>pidigits</code>/<code>regexredux</code>/<code>revcomp</code>, JavaScript <code>fannkuchredux</code>/<code>pidigits</code>). Die LCG-Perioden- und Single-Pass-Verfahren in <code>fasta</code>/<code>knucleotide</code> sind auf die Benchmark-Eingaben zugeschnitten (byteweise identische Ausgaben, keine allgemeine Beschleunigung).</li>
 <li><strong>C#-Locale:</strong> C# wird mit <code>LC_ALL=C</code> gestartet, damit es Dezimalpunkte statt Kommas ausgibt.</li>
 <li><strong>Python (JIT):</strong> CPython 3.14.7 (uv-Build) mit <code>PYTHON_JIT=1</code> und <code>-OO</code>. <code>python_support/run_fork.py</code> stellt <code>multiprocessing</code> auf <code>fork</code> um, wie es unter Python 3.13 der Fall war; Python 3.14 würde sonst <code>forkserver</code> verwenden, womit die Programme nicht laufen.</li>
-<li><strong>Python-JIT-Prüfung:</strong> Der Build ist mit <code>--enable-experimental-jit=yes-off</code> gebaut; die Wrapper setzen <code>PYTHON_JIT=1</code>. <code>python_support/check_jit.py</code> bestätigt <code>sys._jit.is_enabled() == True</code> und eine neu angelegte ausführbare JIT-Seite; <code>sys._jit.is_active()</code> ist nur eine Momentaufnahme und wird nicht pro Benchmark erhoben.</li>
+<li><strong>Python-JIT-Prüfung:</strong> Der Build ist mit <code>--enable-experimental-jit=yes-off</code> gebaut; die Wrapper setzen <code>PYTHON_JIT=1</code>. <code>python_support/check_jit.py</code> bestätigt <code>sys._jit.is_enabled() == True</code> und eine neu angelegte ausführbare JIT-Seite. <code>python_support/verify_jit_benchmarks.py</code> prüft je optimiertem Programm die JIT-Codeerzeugung (<code>jit_verification.json</code>): 9 von 10 Programme erzeugen eine JIT-Seite, <code>knucleotide</code> nicht (JIT aktiviert, aber Python-Anteil zu gering / C-Funktionen dominieren); langsame Programme mit reduzierten Argumenten.</li>
 <li><strong>JavaScript:</strong> Node.js v26.15.0; <code>pidigits</code> nutzt das npm-Modul <code>mpzjs</code> 0.7.1. <code>fasta-node-5.js</code> verwendet beim Schreiben in eine Pipe den Ausgabepuffer wieder (asynchrones <code>process.stdout.write</code>); mit umgeleitetem <code>stdout</code> (Datei bzw. <code>/dev/null</code> wie bei der Messung) ist die Ausgabe deterministisch und identisch zu den übrigen Varianten.</li>
 <li><strong>Inkrementelle Messung:</strong> Die Messskripte (<code>run_bench_all.py</code>, <code>bench_cache.py</code>) messen einen Test nur neu, wenn sich Quellcode, Compiler-/Interpreter-Version oder die Version einer verwendeten Bibliothek geändert hat; sonst übernehmen sie die bisherigen Werte. Von den 130 Tests aus Messreihe 13 gingen 109 unverändert ein, 21 wurden wegen Quellcode-/Build-Änderungen neu gemessen; dazu kamen die 20 Tests der neuen Varianten <code>python_opt</code> und <code>javascript_opt</code>.</li>
 <li><strong>PGO</strong> wurde bei keiner Variante verwendet.</li>
@@ -735,11 +786,11 @@ def dump_site_data(series):
     opt_factors = {v: {b: T(latest, v, b) / unopt_best[b] for b in BENCH} for v in opt_versions}
     out = {
         "benchmarks": BENCH,
-        "variants": VARIANTS,
+        "variants": VARIANTS + ["blood_orig"],
         "labels": labels,
         "short": SHORT,
         "colors": colors,
-        "originals": sorted(ORIGINALS),
+        "originals": sorted(ORIGINALS | {"blood_orig"}),
         "bloodOriginal": {
             "file": "bench_results_baseline.json",
             "time": {b: baseline["means"]["timings"]["blood"][b] for b in BENCH},

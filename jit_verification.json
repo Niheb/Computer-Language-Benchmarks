@@ -1,0 +1,106 @@
+{
+  "binarytrees": {
+    "args": [
+      "18"
+    ],
+    "stdin": null,
+    "full_benchmark_args": false,
+    "seconds": 1.254,
+    "returncode": 0,
+    "processes_seen": 13,
+    "jit_code_page_seen": true
+  },
+  "fannkuchredux": {
+    "args": [
+      "10"
+    ],
+    "stdin": null,
+    "full_benchmark_args": false,
+    "seconds": 0.638,
+    "returncode": 0,
+    "processes_seen": 13,
+    "jit_code_page_seen": true
+  },
+  "fasta": {
+    "args": [
+      "25000000"
+    ],
+    "stdin": null,
+    "full_benchmark_args": true,
+    "seconds": 0.062,
+    "returncode": 0,
+    "processes_seen": 1,
+    "jit_code_page_seen": true
+  },
+  "knucleotide": {
+    "args": [],
+    "stdin": "bench_inputs/fasta25000000.txt",
+    "full_benchmark_args": true,
+    "seconds": 0.829,
+    "returncode": 0,
+    "processes_seen": 13,
+    "jit_code_page_seen": false
+  },
+  "mandelbrot": {
+    "args": [
+      "2000"
+    ],
+    "stdin": null,
+    "full_benchmark_args": false,
+    "seconds": 0.958,
+    "returncode": 0,
+    "processes_seen": 13,
+    "jit_code_page_seen": true
+  },
+  "nbody": {
+    "args": [
+      "1000000"
+    ],
+    "stdin": null,
+    "full_benchmark_args": false,
+    "seconds": 3.119,
+    "returncode": 0,
+    "processes_seen": 1,
+    "jit_code_page_seen": true
+  },
+  "pidigits": {
+    "args": [
+      "10000"
+    ],
+    "stdin": null,
+    "full_benchmark_args": true,
+    "seconds": 0.657,
+    "returncode": 0,
+    "processes_seen": 1,
+    "jit_code_page_seen": true
+  },
+  "regexredux": {
+    "args": [],
+    "stdin": "bench_inputs/fasta5000000.txt",
+    "full_benchmark_args": true,
+    "seconds": 0.801,
+    "returncode": 0,
+    "processes_seen": 13,
+    "jit_code_page_seen": true
+  },
+  "revcomp": {
+    "args": [],
+    "stdin": "bench_inputs/fasta10000000.txt",
+    "full_benchmark_args": true,
+    "seconds": 0.328,
+    "returncode": 0,
+    "processes_seen": 3,
+    "jit_code_page_seen": true
+  },
+  "spectralnorm": {
+    "args": [
+      "2000"
+    ],
+    "stdin": null,
+    "full_benchmark_args": false,
+    "seconds": 1.655,
+    "returncode": 0,
+    "processes_seen": 13,
+    "jit_code_page_seen": true
+  }
+}

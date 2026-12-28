@@ -155,7 +155,9 @@ variant. An unchanged run finishes without executing any benchmark.
 - `plot_code_lines.py` – generates the code-line heatmap `code_lines.svg` for the report from the stored `code_lines` of the overall standings
 - `verify_outputs.py` – checks byte-identical output of variants per benchmark via SHA-256 (stdout redirected to a temp file, including the pipe-sensitive unoptimized JS fasta) and stores hashes in `output_verification.json`; supports `--skip-slow-python` and `--force`
 - `python_support/check_jit.py` – verifies that Python was started with `PYTHON_JIT=1` and that JIT code pages are created (CPython is built with `--enable-experimental-jit=yes-off`)
-- `benchmark_results.adoc` / `benchmark_results.html` – report (currently Rev. 15.0) including the code-line heatmap/table and the limitingnotes on RSS/multiprocessing, measurement spread and benchmark-specific optimizations
+- `python_support/verify_jit_benchmarks.py` – checks per optimized Python benchmark whether a JIT code page appears during execution; results in `jit_verification.json` (9/10 programs yes, `knucleotide` no)
+- `python_support/measure_tree_rss.py` – measures aggregate PSS over the process tree for Python multiprocessing benchmarks; results in `rss_tree_verification.json` and are used for the RSS values of those tests
+- `benchmark_results.adoc` / `benchmark_results.html` – report (currently Rev. 15.5) including the code-line heatmap/table and notes on RSS/PSS measurement, measurement spread, JIT verification and benchmark-specific optimizations
 
 ## Repositories and recovered sources
 

@@ -16,18 +16,22 @@ from matplotlib.colors import Normalize
 
 ROOT = Path(__file__).resolve().parent
 data = json.loads((ROOT / "bench_results_python_js_opt.json").read_text())
+baseline = json.loads((ROOT / "bench_results_baseline.json").read_text())
 lines = data["code_lines"]
+lines["blood_orig"] = baseline["code_lines"]["blood"]
 BENCH = ["binarytrees", "fannkuchredux", "fasta", "knucleotide", "mandelbrot",
          "nbody", "pidigits", "regexredux", "revcomp", "spectralnorm"]
 VARIANTS = ["c", "c_opt", "cpp", "cpp_opt", "rust", "rust_opt",
-            "go", "go_opt", "blood", "csharp", "csharp_opt",
-            "python_jit", "python_opt", "javascript", "javascript_opt"]
+            "go", "go_opt", "csharp", "csharp_opt",
+            "python_jit", "python_opt", "javascript", "javascript_opt",
+            "blood_orig", "blood"]
 LABELS = {
     "c": "C Original", "c_opt": "C optimiert",
     "cpp": "C++ Original", "cpp_opt": "C++ optimiert",
     "rust": "Rust Original", "rust_opt": "Rust optimiert",
     "go": "Go Original", "go_opt": "Go optimiert",
-    "blood": "Blood", "csharp": "C# Original", "csharp_opt": "C# optimiert",
+    "blood": "Blood optimiert", "blood_orig": "Blood Original",
+    "csharp": "C# Original", "csharp_opt": "C# optimiert",
     "python_jit": "Python Original", "python_opt": "Python optimiert",
     "javascript": "JavaScript Original", "javascript_opt": "JavaScript optimiert",
 }
@@ -50,7 +54,7 @@ for i, b in enumerate(BENCH):
         color = cmap(0.12 + 0.76 * t)
         ax.add_patch(plt.Rectangle((j - 0.5, y - 0.5), 1, 1, facecolor=color,
                                    edgecolor="white", linewidth=1.0))
-        ax.text(j, y, str(val), ha="center", va="center", fontsize=8.6,
+        ax.text(j, y, str(val), ha="center", va="center", fontsize=8.2,
                 color="white" if t > 0.55 else "#1b2733")
 
 # Summenzeile
@@ -68,7 +72,7 @@ for j, v in enumerate(VARIANTS):
 
 for j, v in enumerate(VARIANTS):
     ax.text(j - 0.42, len(BENCH) - 0.62, LABELS[v], rotation=40, ha="left",
-            va="bottom", fontsize=8.4, color="#1b2733", rotation_mode="anchor")
+            va="bottom", fontsize=8.0, color="#1b2733", rotation_mode="anchor")
 
 ax.set_xlim(-0.5, len(VARIANTS) + 0.25)
 ax.set_ylim(sy - 0.6, len(BENCH) + 0.7)

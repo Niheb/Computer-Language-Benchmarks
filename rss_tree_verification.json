@@ -1,0 +1,137 @@
+[
+  {
+    "variant": "python_jit",
+    "benchmark": "binarytrees",
+    "seconds": 11.628,
+    "returncode": 0,
+    "peak_pss_kb": 1016511,
+    "peak_rss_sum_kb": 1131376,
+    "max_processes": 13
+  },
+  {
+    "variant": "python_jit",
+    "benchmark": "fannkuchredux",
+    "seconds": 95.559,
+    "returncode": 0,
+    "peak_pss_kb": 38495,
+    "peak_rss_sum_kb": 203288,
+    "max_processes": 13
+  },
+  {
+    "variant": "python_jit",
+    "benchmark": "fasta",
+    "seconds": 16.579,
+    "returncode": 0,
+    "peak_pss_kb": 445872,
+    "peak_rss_sum_kb": 504552,
+    "max_processes": 5
+  },
+  {
+    "variant": "python_jit",
+    "benchmark": "knucleotide",
+    "seconds": 16.336,
+    "returncode": 0,
+    "peak_pss_kb": 826651,
+    "peak_rss_sum_kb": 2483540,
+    "max_processes": 13
+  },
+  {
+    "variant": "python_jit",
+    "benchmark": "mandelbrot",
+    "seconds": 66.335,
+    "returncode": 0,
+    "peak_pss_kb": 47906,
+    "peak_rss_sum_kb": 213140,
+    "max_processes": 13
+  },
+  {
+    "variant": "python_jit",
+    "benchmark": "regexredux",
+    "seconds": 0.799,
+    "returncode": 0,
+    "peak_pss_kb": 192268,
+    "peak_rss_sum_kb": 617552,
+    "max_processes": 13
+  },
+  {
+    "variant": "python_jit",
+    "benchmark": "revcomp",
+    "seconds": 0.366,
+    "returncode": 0,
+    "peak_pss_kb": 228347,
+    "peak_rss_sum_kb": 276836,
+    "max_processes": 3
+  },
+  {
+    "variant": "python_jit",
+    "benchmark": "spectralnorm",
+    "seconds": 39.198,
+    "returncode": 0,
+    "peak_pss_kb": 31388,
+    "peak_rss_sum_kb": 82160,
+    "max_processes": 5
+  },
+  {
+    "variant": "python_opt",
+    "benchmark": "binarytrees",
+    "seconds": 11.439,
+    "returncode": 0,
+    "peak_pss_kb": 1007767,
+    "peak_rss_sum_kb": 1124780,
+    "max_processes": 13
+  },
+  {
+    "variant": "python_opt",
+    "benchmark": "fannkuchredux",
+    "seconds": 90.774,
+    "returncode": 0,
+    "peak_pss_kb": 57288,
+    "peak_rss_sum_kb": 217528,
+    "max_processes": 13
+  },
+  {
+    "variant": "python_opt",
+    "benchmark": "knucleotide",
+    "seconds": 0.893,
+    "returncode": 0,
+    "peak_pss_kb": 157719,
+    "peak_rss_sum_kb": 1783408,
+    "max_processes": 13
+  },
+  {
+    "variant": "python_opt",
+    "benchmark": "mandelbrot",
+    "seconds": 56.534,
+    "returncode": 0,
+    "peak_pss_kb": 45078,
+    "peak_rss_sum_kb": 211908,
+    "max_processes": 13
+  },
+  {
+    "variant": "python_opt",
+    "benchmark": "regexredux",
+    "seconds": 0.854,
+    "returncode": 0,
+    "peak_pss_kb": 192239,
+    "peak_rss_sum_kb": 634676,
+    "max_processes": 13
+  },
+  {
+    "variant": "python_opt",
+    "benchmark": "revcomp",
+    "seconds": 0.318,
+    "returncode": 0,
+    "peak_pss_kb": 260866,
+    "peak_rss_sum_kb": 308960,
+    "max_processes": 3
+  },
+  {
+    "variant": "python_opt",
+    "benchmark": "spectralnorm",
+    "seconds": 11.758,
+    "returncode": 0,
+    "peak_pss_kb": 44998,
+    "peak_rss_sum_kb": 207908,
+    "max_processes": 13
+  }
+]
