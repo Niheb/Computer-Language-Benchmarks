@@ -941,7 +941,7 @@ Laufzeit und Peak RSS je Benchmark, Summen, Boxplots und die Einzelmessungen. St
 <figcaption><strong>Boxplot: nur optimierte Fassungen</strong> (C, C++, Rust, Go, C#, Python, JavaScript, Blood). Bezug wie im oberen Boxplot: 1× = schnellste unoptimierte Fassung je Benchmark; Werte unter 1× sind schneller als diese.</figcaption></figure>
 <figure class="chart"><div class="chart-host" data-chart="boxplot" data-set="best"></div>
 <figcaption><strong>Boxplot: schnellste Fassung je Sprache</strong> – je Sprache und Benchmark wird die schnellere
-Fassung aus Original und optimiert gewählt (Blood-Original aus der Ausgangsmessung). Bezug: 1× = schnellste unoptimierte
+Fassung aus Original und optimiert gewählt (Blood (unoptimiert) aus der Ausgangsmessung). Bezug: 1× = schnellste unoptimierte
 Fassung je Benchmark (wie im oberen Boxplot); Werte unter 1× sind schneller als diese. Tooltips nennen die gewählte Fassung.</figcaption></figure>
 <p class="note">Die ersten beiden Boxplots sind nach Fassungen getrennt (oben nur unoptimierte, Mitte nur optimierte
 Fassungen) und nutzen denselben Bezug: 1× = schnellste unoptimierte Fassung je Benchmark; Werte unter 1× sind schneller
