@@ -44,7 +44,7 @@ LABEL = {
 SHORT = {
     "c": "C orig", "c_opt": "C opt", "cpp": "C++ orig", "cpp_opt": "C++ opt",
     "rust": "Rust orig", "rust_opt": "Rust opt", "go": "Go orig", "go_opt": "Go opt",
-    "blood": "Blood opt", "blood_orig": "Blood orig", "goose": "Goose",
+    "blood": "Blood opt", "blood_orig": "Blood", "goose": "Goose",
     "csharp": "C# orig", "csharp_opt": "C# opt",
     "python_jit": "Python JIT", "python_opt": "Python opt",
     "javascript": "JavaScript", "javascript_opt": "JS opt",
