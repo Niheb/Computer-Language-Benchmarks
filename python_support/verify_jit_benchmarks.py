@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Prüft je optimiertem Python-Benchmark, ob während der Ausführung eine
 ausführbare anonyme JIT-Speicherseite entsteht (Prozess + Kindprozesse).
-Langsame Benchmarks laufen mit reduzierten Argumenten; das Ergebnis wird in
+Alle Benchmarks laufen mit den vollen Benchmark-Argumenten; das Ergebnis wird in
 jit_verification.json festgehalten."""
 import json
 import os
@@ -11,17 +11,20 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 BENCH = {
-    "binarytrees": (["18"], None, False),
-    "fannkuchredux": (["10"], None, False),
+    "binarytrees": (["21"], None, True),
+    "fannkuchredux": (["12"], None, True),
     "fasta": (["25000000"], None, True),
     "knucleotide": ([], "bench_inputs/fasta25000000.txt", True),
-    "mandelbrot": (["2000"], None, False),
-    "nbody": (["1000000"], None, False),
+    "mandelbrot": (["16000"], None, True),
+    "nbody": (["50000000"], None, True),
     "pidigits": (["10000"], None, True),
     "regexredux": ([], "bench_inputs/fasta5000000.txt", True),
     "revcomp": ([], "bench_inputs/fasta10000000.txt", True),
-    "spectralnorm": (["2000"], None, False),
+    "spectralnorm": (["5500"], None, True),
 }
+selected = [a for a in __import__("sys").argv[1:] if not a.startswith("--")]
+if selected:
+    BENCH = {k: v for k, v in BENCH.items() if k in selected}
 ENV = dict(os.environ, LC_ALL="C", PYTHON_JIT="1")
 
 
@@ -64,7 +67,13 @@ def has_anon_exec(pid):
 
 
 def main():
+    out_path = ROOT / "jit_verification.json"
     out = {}
+    if out_path.exists():
+        try:
+            out = json.loads(out_path.read_text())
+        except Exception:
+            out = {}
     for name, (args, stdin_file, full) in BENCH.items():
         exe = ROOT / "build" / "python_opt" / name
         fh = open(ROOT / stdin_file, "rb") if stdin_file else subprocess.DEVNULL
@@ -78,7 +87,7 @@ def main():
                 pids.add(p)
                 if has_anon_exec(p):
                     seen_jit = True
-            if time.perf_counter() - t0 > 60:
+            if time.perf_counter() - t0 > 600:
                 proc.kill()
                 break
             time.sleep(0.01)
@@ -90,7 +99,7 @@ def main():
                      "seconds": round(dt, 3), "returncode": proc.returncode,
                      "processes_seen": len(pids), "jit_code_page_seen": seen_jit}
         print(name, out[name], flush=True)
-    (ROOT / "jit_verification.json").write_text(json.dumps(out, indent=2) + "\n")
+    out_path.write_text(json.dumps(out, indent=2) + "\n")
 
 
 if __name__ == "__main__":

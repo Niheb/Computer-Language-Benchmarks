@@ -1,0 +1,293 @@
+#!/usr/bin/env python3
+"""Gemeinsame Mess-Helfer fuer run_bench_all.py, run_bench.py und run_bench_rustopt.py."""
+import os
+import platform
+import statistics
+import subprocess
+import time
+import json
+import hashlib
+import tempfile
+import sys
+from pathlib import Path
+
+import bench_cache
+import code_lines
+import verify_outputs
+
+ROOT = Path(__file__).resolve().parent
+RUNNER = ROOT / "bench_runner"
+ENV = dict(os.environ, LC_ALL="C", LANG="C")
+RUNS = 5
+MAX_RUNS = 15
+SPREAD_LIMIT = 1.25
+
+
+def run_once(version, name, args, stdin_file, out_file=None):
+    exe = ROOT / "build" / version / name
+    cmd = [str(RUNNER), str(exe)] + list(args)
+    stdin_path = (ROOT / stdin_file) if stdin_file else None
+    env = dict(ENV)
+    if out_file is not None:
+        env["BENCH_STDOUT_FILE"] = str(out_file)
+    fh = open(stdin_path, "rb") if stdin_path else subprocess.DEVNULL
+    t0 = time.perf_counter()
+    try:
+        proc = subprocess.run(cmd, stdin=fh, stdout=subprocess.PIPE,
+                              stderr=subprocess.PIPE, text=True, env=env)
+    finally:
+        if stdin_path:
+            fh.close()
+    parts = proc.stdout.strip().split()
+    if proc.returncode != 0 or len(parts) < 3:
+        raise SystemExit(f"FAIL {version}/{name}: rc={proc.returncode} out={proc.stdout!r} err={proc.stderr!r}")
+    dt = float(parts[0])
+    rss_kb = int(parts[1])
+    code = int(parts[2])
+    if code != 0:
+        raise SystemExit(f"FAIL target {version}/{name}: exit={code} stderr={proc.stderr[:300]}")
+    return dt, rss_kb
+
+
+def compute_stats(values):
+    n = len(values)
+    mean = sum(values) / n
+    if n > 1:
+        sd = statistics.stdev(values)
+        ci = 1.96 * sd / (n ** 0.5)
+        med = statistics.median(values)
+    else:
+        sd = ci = 0.0
+        med = values[0]
+    return {
+        "n": n, "mean": mean, "stdev": sd, "ci95_low": mean - ci, "ci95_high": mean + ci,
+        "median": med, "min": min(values), "max": max(values),
+        "relative_spread": max(values) / min(values) if min(values) > 0 else None,
+    }
+
+
+def collect_environment():
+    def read(path):
+        try:
+            return Path(path).read_text().strip()
+        except OSError:
+            return None
+    cpu = read("/sys/devices/system/cpu/cpu0/cpufreq/scaling_governor")
+    model = None
+    try:
+        for line in Path("/proc/cpuinfo").read_text().splitlines():
+            if line.startswith("model name"):
+                model = line.split(":", 1)[1].strip()
+                break
+    except OSError:
+        pass
+    mhz = None
+    try:
+        for line in Path("/proc/cpuinfo").read_text().splitlines():
+            if line.startswith("cpu MHz"):
+                mhz = float(line.split(":", 1)[1].strip())
+                break
+    except Exception:
+        pass
+    boost = read("/sys/devices/system/cpu/cpufreq/boost")
+    temp_c = None
+    try:
+        for hw in sorted(Path("/sys/class/hwmon").glob("hwmon*")):
+            if (hw / "name").read_text().strip() == "k10temp":
+                temp_c = int((hw / "temp1_input").read_text().strip()) / 1000.0
+                break
+    except Exception:
+        pass
+    startup = None
+    samples = []
+    try:
+        for _ in range(3):
+            pr = subprocess.run([str(RUNNER), "/bin/true"], stdout=subprocess.PIPE,
+                                stderr=subprocess.DEVNULL, text=True, timeout=10)
+            samples.append(float(pr.stdout.split()[0]))
+        startup = statistics.median(samples)
+    except Exception:
+        pass
+    return {
+        "cpu_model": model,
+        "cpu_count": os.cpu_count(),
+        "cpu_mhz": mhz,
+        "boost": boost,
+        "cpu_temp_c": temp_c,
+        "governor": cpu,
+        "loadavg": list(os.getloadavg()),
+        "kernel": platform.release(),
+        "timestamp": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
+        "startup_overhead_true_s": startup,
+    }
+
+
+def run_suite(VERSIONS, BENCHMARKS, argv, default_out="bench_results_final.json"):
+    args_cli = argv
+    FORCE = "--force" in args_cli
+    WARMUP = "--no-warmup" not in args_cli
+    VERIFY_OUTPUTS = "--no-verify-outputs" not in args_cli
+    positional = [a for a in args_cli if not a.startswith("--")]
+    out_json = ROOT / (positional[0] if positional else default_out)
+
+    fingerprints = {
+        v: {name: bench_cache.fingerprint(v, name, ROOT) for name, *_ in BENCHMARKS}
+        for v in VERSIONS
+    }
+    cache = {} if FORCE else bench_cache.load_cache(ROOT)
+
+    previous = {}
+    if out_json.exists():
+        try:
+            previous = json.loads(out_json.read_text())
+        except Exception:
+            previous = {}
+    results = {
+        "runs": RUNS,
+        "versions": VERSIONS,
+        "timings": {v: {b[0]: [] for b in BENCHMARKS} for v in VERSIONS},
+        "rss_kb": {v: {b[0]: [] for b in BENCHMARKS} for v in VERSIONS},
+        "fingerprints": fingerprints,
+        "status": {v: {} for v in VERSIONS},
+        "meta": {},
+    }
+    _cl = code_lines.compute(variants=VERSIONS, benchmarks=[b[0] for b in BENCHMARKS])["variants"]
+    results["code_lines"] = {
+        v: {n: _cl[v]["benchmarks"][n] for n, *_ in BENCHMARKS} for v in VERSIONS
+    }
+    results["code_lines_source"] = "measured"
+
+    pending = set()
+    for name, *_ in BENCHMARKS:
+        for v in VERSIONS:
+            entry = cache.get((v, name, fingerprints[v][name]))
+            if entry and len(entry[0]) >= RUNS and len(entry[1]) >= 1:
+                results["timings"][v][name] = list(entry[0])
+                results["rss_kb"][v][name] = list(entry[1])
+                results["status"][v][name] = "cached"
+            else:
+                results["status"][v][name] = "pending"
+                pending.add((v, name))
+
+
+    OUTPUT_REF = {}
+    _ov = ROOT / "output_verification.json"
+    if _ov.exists():
+        try:
+            OUTPUT_REF = json.loads(_ov.read_text())
+        except Exception:
+            OUTPUT_REF = {}
+    results["output_sha256"] = dict(previous.get("output_sha256", {}))
+    results["output_verified"] = dict(previous.get("output_verified", {}))
+    for extra in ("rss_parent_kb", "rss_method"):
+        if extra in previous:
+            results[extra] = previous[extra]
+    results["environment"] = collect_environment()
+
+
+    def sha256_file(path):
+        h = hashlib.sha256()
+        with open(path, "rb") as fh:
+            for chunk in iter(lambda: fh.read(1 << 20), b""):
+                h.update(chunk)
+        return h.hexdigest()
+
+
+    def save():
+        means = {"timings": {v: {} for v in VERSIONS}, "rss_mib": {v: {} for v in VERSIONS}}
+        stats = {"timings": {v: {} for v in VERSIONS}, "rss_mib": {v: {} for v in VERSIONS}}
+        for name, args, stdin_file, desc in BENCHMARKS:
+            results["meta"][name] = {"args": args, "stdin": stdin_file, "desc": desc}
+            for v in VERSIONS:
+                ts = results["timings"][v][name]
+                rs = results["rss_kb"][v][name]
+                if ts:
+                    means["timings"][v][name] = sum(ts) / len(ts)
+                    stats["timings"][v][name] = compute_stats(ts)
+                if rs:
+                    rss_mib = [kb / 1024.0 for kb in rs]
+                    means["rss_mib"][v][name] = sum(rss_mib) / len(rss_mib)
+                    stats["rss_mib"][v][name] = compute_stats(rss_mib)
+        results["means"] = means
+        results["stats"] = stats
+        out_json.write_text(json.dumps(results, indent=2))
+
+
+    save()
+    cached_count = sum(1 for v in VERSIONS for n, *_ in BENCHMARKS if results["status"][v][n] == "cached")
+    print(f"[cache] {cached_count} Tests unveraendert uebernommen, {len(pending)} neu zu messen"
+          + (" (--force)" if FORCE else ""), flush=True)
+    for v in VERSIONS:
+        for name, *_ in BENCHMARKS:
+            if results["status"][v][name] != "cached":
+                print(f"[cache] neu messen: {v}/{name}", flush=True)
+
+    # Ein Aufwärmlauf je neuem Test (nicht gewertet)
+    if WARMUP and pending:
+        print(f"[warmup] {len(pending)} Tests", flush=True)
+        for v in VERSIONS:
+            for name, args, stdin_file, desc in BENCHMARKS:
+                if (v, name) in pending:
+                    if VERIFY_OUTPUTS:
+                        with tempfile.NamedTemporaryFile(dir="/tmp", delete=False) as tf:
+                            tmp = Path(tf.name)
+                        try:
+                            run_once(v, name, args, stdin_file, tmp)
+                            h = sha256_file(tmp)
+                        finally:
+                            tmp.unlink(missing_ok=True)
+                        results["output_sha256"].setdefault(v, {})[name] = h
+                        results["output_verified"].setdefault(v, {})[name] = verify_outputs.compare_hash(
+                            name, v, h, OUTPUT_REF)
+                        save()
+                    else:
+                        run_once(v, name, args, stdin_file)
+
+    for run in range(RUNS):
+        order = VERSIONS[run % len(VERSIONS):] + VERSIONS[:run % len(VERSIONS)]
+        for name, args, stdin_file, desc in BENCHMARKS:
+            for version in order:
+                if (version, name) not in pending:
+                    continue
+                dt, rss_kb = run_once(version, name, args, stdin_file)
+                results["timings"][version][name].append(dt)
+                results["rss_kb"][version][name].append(rss_kb)
+                if len(results["timings"][version][name]) == RUNS:
+                    results["status"][version][name] = "measured"
+                save()
+                print(f"run {run+1}/{RUNS} {name:14s} {version:5s} {dt:8.4f}s {rss_kb/1024.0:8.1f} MiB", flush=True)
+
+    # Ausreißerbehandlung: Tests mit max/min > SPREAD_LIMIT bis MAX_RUNS nachmessen
+    for run in range(RUNS, MAX_RUNS):
+        noisy = []
+        for v in VERSIONS:
+            for name, *_ in BENCHMARKS:
+                if (v, name) in pending:
+                    ts = results["timings"][v][name]
+                    if len(ts) < MAX_RUNS and min(ts) > 0 and max(ts) / min(ts) > SPREAD_LIMIT:
+                        noisy.append((v, name))
+        if not noisy:
+            break
+        for v, name in noisy:
+            args, stdin_file = next((a, s) for n, a, s, d in BENCHMARKS if n == name)
+            dt, rss_kb = run_once(v, name, args, stdin_file)
+            results["timings"][v][name].append(dt)
+            results["rss_kb"][v][name].append(rss_kb)
+            save()
+            ts = results["timings"][v][name]
+            print(f"extra {run+1}/{MAX_RUNS} {name:14s} {v:5s} {dt:8.4f}s spread={max(ts)/min(ts):.2f}", flush=True)
+
+    print("--- MEANS ---")
+    for name, *_ in BENCHMARKS:
+        t = results["means"]["timings"]
+        m = results["means"]["rss_mib"]
+        print(name, " ".join(f"{v}={t[v][name]:.4f}s/{m[v][name]:.1f}MiB" for v in VERSIONS))
+
+    if pending:
+        bad = [(v, b, results["output_verified"].get(v, {}).get(b))
+               for v, b in pending if results["output_verified"].get(v, {}).get(b) is False]
+        if bad:
+            print("[verify] WARNUNG: abweichende Ausgaben:", bad, flush=True)
+        else:
+            print("[verify] Ausgabe-Hashes der geänderten Tests gespeichert", flush=True)
+

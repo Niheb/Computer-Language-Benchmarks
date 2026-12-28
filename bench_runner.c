@@ -13,7 +13,12 @@ int main(int argc, char **argv) {
     clock_gettime(CLOCK_MONOTONIC, &t0);
     pid_t pid = fork();
     if (pid == 0) {
-        int fd = open("/dev/null", O_WRONLY);
+        const char *outpath = getenv("BENCH_STDOUT_FILE");
+        int fd;
+        if (outpath && *outpath)
+            fd = open(outpath, O_WRONLY | O_CREAT | O_TRUNC, 0644);
+        else
+            fd = open("/dev/null", O_WRONLY);
         if (fd >= 0) { dup2(fd, 1); dup2(fd, 2); close(fd); }
         execvp(argv[1], &argv[1]);
         _exit(127);

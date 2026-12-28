@@ -438,7 +438,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <div id="header">
 <h1>Benchmark-Vergleich: C, C++, Rust, Go, Blood, C#, Python und JavaScript</h1>
 <div class="details">
-<span id="revnumber">version 15.6</span>
+<span id="revnumber">version 15.7</span>
 </div>
 <div id="toc" class="toc">
 <div id="toctitle">Inhalt</div>
@@ -629,6 +629,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <li><a href="#_speicher_ø_peak_rss_in_mib_8">Speicher (Ø Peak RSS in MiB)</a></li>
 <li><a href="#_summen_und_rang_5">Summen und Rang</a></li>
 <li><a href="#_einordnung_10">Einordnung</a></li>
+<li><a href="#_codezeilen_je_lösung_ohne_leerzeilen">Codezeilen je Lösung (ohne Leerzeilen)</a></li>
 <li><a href="#_boxplot_unoptimierte_fassungen">Boxplot: unoptimierte Fassungen</a></li>
 <li><a href="#_boxplot_optimierte_fassungen">Boxplot: optimierte Fassungen</a></li>
 </ul>
@@ -712,9 +713,11 @@ angesichts der beobachteten Streuung nicht als gesichert zu werten.</p>
 (<code>knucleotide</code>: <code>fasta 25000000</code>, <code>regexredux</code>: <code>fasta 5000000</code>, <code>revcomp</code>: <code>fasta 10000000</code>)</p>
 </li>
 <li>
-<p>Die Ausgaben der Varianten werden mit <code>verify_outputs.py</code> byteweise per SHA-256 verglichen; die
-Prüfsummen stehen in <code>output_verification.json</code> (Ausnahme: das unoptimierte C `mandelbrot`, siehe
-Abschnitt „Erweiterung: Go und C“). Die Prüfung umfasst alle Varianten und Benchmarks.</p>
+<p>Die Ausgaben der Varianten werden byteweise per SHA-256 verglichen. Bei neuen Messläufen schreibt der
+Aufwärmlauf stdout in eine temporäre Datei; der Hash wird gegen <code>output_verification.json</code> geprüft und im
+Ergebnis-JSON unter <code>output_sha256</code> / <code>output_verified</code> gespeichert (<code>verify_outputs.py</code> bleibt für manuelle
+Vollprüfungen). Ausnahme: das unoptimierte C++ <code>mandelbrot</code> rundet die Höhe auf ein Vielfaches der Thread-Anzahl.
+Die vollständige Prüfung umfasst alle Varianten und Benchmarks.</p>
 </li>
 <li>
 <p>C# wird mit <code>LC_ALL=C</code> gestartet, damit es Dezimalpunkte statt Kommas ausgibt.</p>
@@ -740,7 +743,10 @@ Programme liefen dafür mit reduzierten Argumenten.</p>
 <p>Die Messskripte (<code>run_bench_all.py</code>, <code>bench_cache.py</code>) führen vor den gewerteten Läufen einen Aufwärmlauf je neuem Test aus,
 messen Tests mit <code>max/min &gt; 1,25</code> automatisch bis zu 15-mal nach und schreiben Mittelwert, Median, Standardabweichung
 und 95-%-Intervall unter <code>stats</code> in das Ergebnis-JSON. Nach der Messung werden die Ausgaben der geänderten
-Benchmarks automatisch über <code>verify_outputs.py</code> geprüft (<code>--no-warmup</code> / <code>--no-verify-outputs</code> schalten das ab).
+Benchmarks automatisch per Output-SHA-256 geprüft (<code>--no-warmup</code> / <code>--no-verify-outputs</code> schalten das ab).
+CPU-Modell, Governor, Last, Kernel, Zeitstempel und der Startaufwand von <code>/bin/true</code> werden unter <code>environment</code>
+im Ergebnis-JSON festgehalten; die 95-%-Konfidenzintervalle aus <code>stats</code> erscheinen auf der Website als Fehlerbalken
+in den Benchmark-Diagrammen und als ±-Angaben in den Mittelwerttabellen.
 Die Messskripte (<code>run_bench_all.py</code>, <code>bench_cache.py</code>) arbeiten inkrementell: Ein Test (Variante × Benchmark)
 wird nur dann neu gemessen, wenn sich sein Fingerabdruck aus Quellcode, Compiler-/Interpreter-Version und Versionen
 der verwendeten Bibliotheken ändert; sonst werden die bisherigen Messwerte übernommen. Von den 130 Tests aus
@@ -9678,10 +9684,44 @@ sind dabei stark vom jeweiligen Benchmark und den genutzten Standardbibliotheksf
   JavaScript <code>fannkuchredux</code>/<code>pidigits</code>). Die LCG-Perioden- und Single-Pass-Verfahren in <code>fasta</code>/<code>knucleotide</code>
   sind auf die Benchmark-Eingaben zugeschnitten; die Ausgaben sind dafür byteweise identisch, aber keine allgemeine
   Beschleunigung. Bei Python-Multiprocessing wurde der Speicher als aggregierte PSS-Summe über den Prozessbaum gemessen.
-=== Codezeilen je Lösung (ohne Leerzeilen)</p>
+=== Bewertung der Optimierungen</p>
 </li>
 </ul>
 </div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 14.2857%;">
+<col style="width: 28.5714%;">
+<col style="width: 57.1429%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Kategorie</th>
+<th class="tableblock halign-left valign-top">Benchmarks</th>
+<th class="tableblock halign-left valign-top">Einordnung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Benchmark-spezifisch</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>fasta</code>, <code>knucleotide</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">LCG-Periode 139968 bzw. Periodenblöcke (C, C++, Rust, Go, C#, Blood, Python, JavaScript) und Query-/Single-Pass-Zählung in <code>knucleotide</code> (inkl. Python-Bilanzgleichungen und JavaScript-Prefix-State-Machine); Ausgaben nur für die Benchmark-Eingaben geprüft, keine allgemeine Beschleunigung.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Allgemeine Optimierungen</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>binarytrees</code>, <code>fannkuchredux</code>, <code>mandelbrot</code>, <code>nbody</code>, <code>pidigits</code>, <code>regexredux</code>, <code>revcomp</code>, <code>spectralnorm</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Parallelisierung, SIMD/Vektorisierung, Speicherlayout, Threading, Compilerflags und FFI (GMP/PCRE2), soweit in den jeweiligen Quellen umgesetzt.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Unveränderte Quelle / Fallback</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">C <code>nbody</code>/<code>pidigits</code>, Rust <code>mandelbrot</code>/<code>nbody</code>, C++ <code>nbody</code>, Go <code>pidigits</code>, Python <code>pidigits</code>/<code>regexredux</code>/<code>revcomp</code>, JavaScript <code>fannkuchredux</code>/<code>pidigits</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">gleiche Quelle wie das Original bzw. Original aus anderem Ordner übernommen; teils nur Build-Flags geändert.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect2">
+<h3 id="_codezeilen_je_lösung_ohne_leerzeilen">Codezeilen je Lösung (ohne Leerzeilen)</h3>
 <div class="paragraph">
 <p>Gezählt werden die nicht-leeren Zeilen der jeweiligen Programmquelle je Benchmark und Variante;
 Kommentare zählen mit, Leerzeilen nicht. Gemeinsame Hilfsdateien, Build-Wrapper und externe
@@ -10245,8 +10285,8 @@ Maßnahmen in den dortigen <code>README.md</code>).</p>
 </div>
 <div id="footer">
 <div id="footer-text">
-Version 15.6<br>
-Last updated 2026-12-28 03:45:21 +0100
+Version 15.7<br>
+Last updated 2026-12-28 03:50:06 +0100
 </div>
 </div>
 </body>

@@ -54,12 +54,12 @@
   },
   "nbody": {
     "args": [
-      "1000000"
+      "50000000"
     ],
     "stdin": null,
-    "full_benchmark_args": false,
-    "seconds": 3.119,
-    "returncode": 0,
+    "full_benchmark_args": true,
+    "seconds": 60.01,
+    "returncode": -9,
     "processes_seen": 1,
     "jit_code_page_seen": true
   },

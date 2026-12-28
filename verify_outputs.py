@@ -42,6 +42,19 @@ def sha256_file(path):
     return h.hexdigest()
 
 
+KNOWN_EXCEPTIONS = {("cpp", "mandelbrot")}
+
+
+def compare_hash(benchmark, variant, digest, ref):
+    """Vergleicht einen gemessenen Output-Hash mit den Referenz-Hashes."""
+    if (variant, benchmark) in KNOWN_EXCEPTIONS:
+        return "known_exception"
+    old = ref.get(benchmark, {})
+    others = {e.get("sha256") for vv, e in old.items()
+              if vv != variant and e.get("status") == "ok" and e.get("sha256")}
+    return (digest in others) if others else None
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--skip-slow-python", action="store_true")

@@ -1,6 +1,6 @@
 = Benchmark-Vergleich: C, C++, Rust, Go, Blood, C#, Python und JavaScript
 :date: 2026-12-28
-:revnumber: 15.6
+:revnumber: 15.7
 :data-uri:
 :toc:
 :toc-title: Inhalt
@@ -46,17 +46,21 @@ Der aktuelle Stand steht im <<gesamt15,Gesamtstand mit allen 15 Varianten>>.
 * Je Programm 5 Läufe je Messreihe (zwei stark streuende Tests: 15 Läufe); Reihenfolge der Varianten rotierend;
   Laufzeit als Wall-Clock-Zeit. Speicher als Peak-RSS (`wait4` / `ru_maxrss`, in MiB). Bei den
   Multiprocessing-Varianten der Python-Programme wurde der Speicher stattdessen als aggregierte PSS-Summe über
-  den gesamten Prozessbaum gemessen (`python_support/measure_tree_rss.py`, `rss_tree_verification.json`;
-  ein zusätzlicher Lauf je Test).
-* Streuung: Es gibt keine Konfidenzintervalle; die Einzelwerte aller Läufe stehen in den Rohdaten-JSONs.
-  Auffällige Ausreißer wurden nach einem Aufwärmlauf neu gemessen; zwei weiterhin stark streuende Tests
-  (c_opt/spectralnorm, cpp/binarytrees) wurden mit 15 Läufen gemessen. Kleine Unterschiede unter etwa 5 % sind
-  angesichts der beobachteten Streuung nicht als gesichert zu werten.
+  den gesamten Prozessbaum gemessen (`python_support/measure_tree_rss.py --runs 5`, `rss_tree_verification.json`;
+  fünf Läufe je Test).
+* Streuung: Die 95-%-Konfidenzintervalle (Mittelwert ± 1,96·s/√n) werden aus den Einzelwerten der Läufe
+  berechnet und im Ergebnis-JSON unter `stats` gespeichert; auf der Website erscheinen sie als Fehlerbalken
+  in den Benchmark-Diagrammen und als ±-Angaben in den Mittelwerttabellen. Die Einzelwerte aller Läufe stehen
+  in den Rohdaten-JSONs. Auffällige Ausreißer wurden nach einem Aufwärmlauf automatisch nachgemessen; zwei
+  weiterhin stark streuende Tests (c_opt/spectralnorm, cpp/binarytrees) wurden mit 15 Läufen gemessen. Kleine
+  Unterschiede unter etwa 5 % sind angesichts der beobachteten Streuung nicht als gesichert zu werten.
 * `stdout` und `stderr` nach `/dev/null`; `stdin` bei den FASTA-Benchmarks aus den unten genannten Dateien
   (`knucleotide`: `fasta 25000000`, `regexredux`: `fasta 5000000`, `revcomp`: `fasta 10000000`)
-* Die Ausgaben der Varianten werden mit `verify_outputs.py` byteweise per SHA-256 verglichen; die
-  Prüfsummen stehen in `output_verification.json` (Ausnahme: das unoptimierte C++ `mandelbrot`, siehe
-  Abschnitt „Erweiterung: Go und C++“). Die Prüfung umfasst alle Varianten und Benchmarks.
+* Die Ausgaben der Varianten werden byteweise per SHA-256 verglichen. Bei neuen Messläufen schreibt der
+  Aufwärmlauf stdout in eine temporäre Datei; der Hash wird gegen `output_verification.json` geprüft und im
+  Ergebnis-JSON unter `output_sha256` / `output_verified` gespeichert (`verify_outputs.py` bleibt für manuelle
+  Vollprüfungen). Ausnahme: das unoptimierte C++ `mandelbrot` rundet die Höhe auf ein Vielfaches der Thread-Anzahl.
+  Die vollständige Prüfung umfasst alle Varianten und Benchmarks.
 * C# wird mit `LC_ALL=C` gestartet, damit es Dezimalpunkte statt Kommas ausgibt.
 * Python: CPython 3.14.7 (uv-Build, Clang 22.1.3) mit `PYTHON_JIT=1` (experimentelles JIT) und `-OO`;
   `python_support/run_fork.py` stellt `multiprocessing` auf `fork` um (wie unter Python 3.13; Python 3.14
@@ -67,12 +71,16 @@ Der aktuelle Stand steht im <<gesamt15,Gesamtstand mit allen 15 Varianten>>.
   `sys._jit.is_enabled()` sowie eine neu angelegte ausführbare JIT-Speicherseite.
   `python_support/verify_jit_benchmarks.py` prüft je optimiertem Programm, ob während der Ausführung eine
   anonyme ausführbare JIT-Seite entsteht (`jit_verification.json`): bei 9 von 10 Programmen ja, bei
-  `knucleotide` nein (JIT aktiviert, Python-Anteil dort zu gering / von C-Funktionen dominiert). Langsame
-  Programme liefen dafür mit reduzierten Argumenten.
+  `knucleotide` nein (JIT aktiviert, Python-Anteil dort zu gering / von C-Funktionen dominiert). Alle
+  Programme liefen dafür mit den vollen Benchmark-Argumenten.
 * Die Messskripte (`run_bench_all.py`, `bench_cache.py`) führen vor den gewerteten Läufen einen Aufwärmlauf je neuem Test aus,
   messen Tests mit `max/min > 1,25` automatisch bis zu 15-mal nach und schreiben Mittelwert, Median, Standardabweichung
   und 95-%-Intervall unter `stats` in das Ergebnis-JSON. Nach der Messung werden die Ausgaben der geänderten
-  Benchmarks automatisch über `verify_outputs.py` geprüft (`--no-warmup` / `--no-verify-outputs` schalten das ab).
+  Benchmarks automatisch per Output-SHA-256 geprüft (`--no-warmup` / `--no-verify-outputs` schalten das ab).
+  CPU-Modell, CPU-Temperatur, aktuelle MHz, Boost-Status, Governor, Last, Kernel, Zeitstempel und der
+  Startaufwand von `/bin/true` werden unter `environment` im Ergebnis-JSON festgehalten; die
+  95-%-Konfidenzintervalle aus `stats` erscheinen auf der Website als Fehlerbalken in den Benchmark-Diagrammen
+  und als ±-Angaben in den Mittelwerttabellen.
   Die Messskripte (`run_bench_all.py`, `bench_cache.py`) arbeiten inkrementell: Ein Test (Variante × Benchmark)
   wird nur dann neu gemessen, wenn sich sein Fingerabdruck aus Quellcode, Compiler-/Interpreter-Version und Versionen
   der verwendeten Bibliotheken ändert; sonst werden die bisherigen Messwerte übernommen. Von den 130 Tests aus
@@ -1812,6 +1820,16 @@ Blood Original ist die unoptimierte Blood-Fassung aus Messreihe 01 (bench_result
   JavaScript `fannkuchredux`/`pidigits`). Die LCG-Perioden- und Single-Pass-Verfahren in `fasta`/`knucleotide`
   sind auf die Benchmark-Eingaben zugeschnitten; die Ausgaben sind dafür byteweise identisch, aber keine allgemeine
   Beschleunigung. Bei Python-Multiprocessing wurde der Speicher als aggregierte PSS-Summe über den Prozessbaum gemessen.
+=== Bewertung der Optimierungen
+
+[options="header",cols="1,2,4"]
+|===
+| Kategorie | Benchmarks | Einordnung
+| Benchmark-spezifisch | `fasta`, `knucleotide` | LCG-Periode 139968 bzw. Periodenblöcke (C, C++, Rust, Go, C#, Blood, Python, JavaScript) und Query-/Single-Pass-Zählung in `knucleotide` (inkl. Python-Bilanzgleichungen und JavaScript-Prefix-State-Machine); Ausgaben nur für die Benchmark-Eingaben geprüft, keine allgemeine Beschleunigung.
+| Allgemeine Optimierungen | `binarytrees`, `fannkuchredux`, `mandelbrot`, `nbody`, `pidigits`, `regexredux`, `revcomp`, `spectralnorm` | Parallelisierung, SIMD/Vektorisierung, Speicherlayout, Threading, Compilerflags und FFI (GMP/PCRE2), soweit in den jeweiligen Quellen umgesetzt.
+| Unveränderte Quelle / Fallback | C `nbody`/`pidigits`, Rust `mandelbrot`/`nbody`, C++ `nbody`, Go `pidigits`, Python `pidigits`/`regexredux`/`revcomp`, JavaScript `fannkuchredux`/`pidigits` | gleiche Quelle wie das Original bzw. Original aus anderem Ordner übernommen; teils nur Build-Flags geändert.
+|===
+
 === Codezeilen je Lösung (ohne Leerzeilen)
 
 Gezählt werden die nicht-leeren Zeilen der jeweiligen Programmquelle je Benchmark und Variante;

@@ -12,6 +12,7 @@ Ausgaben:
 import datetime
 import html
 import json
+import bench_common
 import math
 import shutil
 import statistics
@@ -209,6 +210,24 @@ footer.site { border-top:1px solid var(--line); padding:1.2rem 0 2rem; color:var
 CSS += "\n/* Diagramme nutzen dieselbe Breite wie die Tabellen (Inhaltsspalte). */\nfigure.chart, figure.chart.narrow { width:auto; max-width:none; margin:1rem 0 1.4rem;\n               border:1px solid var(--line); border-radius:10px; padding:.7rem; }\n"
 CSS += "\n/* Boxplots nutzen ebenfalls die volle Inhaltsbreite. */\nfigure.chart .chart-host[data-chart=\"boxplot\"] { max-width: none; margin: 0; }\n"
 CSS += "\n/* Alle Diagramme auf Viewport-Hoehe begrenzen (ohne Scrollen sichtbar). */\nfigure.chart .chart-host svg { max-height: 74vh; }\n"
+
+
+def series_stats(d):
+    """Liefert stats aus dem JSON oder berechnet sie aus den Rohwerten aelterer Messreihen."""
+    st = d.get("stats")
+    if st and "timings" in st and "rss_mib" in st:
+        return st
+    out = {"timings": {}, "rss_mib": {}}
+    for v in d.get("versions", []):
+        for b in BENCH:
+            ts = d.get("timings", {}).get(v, {}).get(b) or []
+            rs = d.get("rss_kb", {}).get(v, {}).get(b) or []
+            if ts:
+                out["timings"].setdefault(v, {})[b] = bench_common.compute_stats(ts)
+            if rs:
+                out["rss_mib"].setdefault(v, {})[b] = bench_common.compute_stats([x / 1024.0 for x in rs])
+    return out
+
 
 def load_series():
     baseline = json.loads((ROOT / "bench_results_baseline.json").read_text())
@@ -489,15 +508,22 @@ def build_series_page(series, all_series, outdir):
 <tbody>{''.join(rows)}</tbody></table></div>{bo_note}"""
 
     # Mean tables
-    def means_table(getter, fmt):
+    def means_table(getter, fmt, stats_key):
         head = "".join(th_variant(v) for v in vs)
         body = []
+        st_stats = series_stats(data).get(stats_key, {})
         for n in BENCH:
             vals = [getter(data, v, n) for v in vs]
             best = min(vals)
-            cells = "".join(
-                f'<td class="num{" best" if x == best else ""}">{fmt(x)}</td>' for x in vals)
-            body.append(f"<tr><td>{E(n)}</td>{cells}</tr>")
+            cells = []
+            for v, x in zip(vs, vals):
+                sst = st_stats.get(v, {}).get(n)
+                ci = ""
+                if sst and sst.get("n", 1) > 1:
+                    half = sst["ci95_high"] - sst["mean"]
+                    ci = f'<br><span class="muted small">±{half:.4f}</span>' if stats_key == "timings" else f'<br><span class="muted small">±{half:.1f}</span>'
+                cells.append(f'<td class="num{" best" if x == best else ""}">{fmt(x)}{ci}</td>')
+            body.append(f"<tr><td>{E(n)}</td>{''.join(cells)}</tr>")
         return f'<div class="table-wrap"><table><thead><tr><th>Benchmark</th>{head}</tr></thead><tbody>{"".join(body)}</tbody></table></div>'
 
     # Individual runs table (min–max and mean per cell)
@@ -565,9 +591,9 @@ Die untere Zeile zeigt die Summe je Variante (inkl. Blood Original).</figcaption
 <section>
 <h2>Messwerte (Mittelwerte)</h2>
 <h3>Laufzeit (Ø in Sekunden)</h3>
-{means_table(T, ft)}
+{means_table(T, ft, "timings")}
 <h3>Peak RSS (Ø in MiB)</h3>
-{means_table(R, fr)}
+{means_table(R, fr, "rss_mib")}
 </section>
 
 <section>
@@ -709,18 +735,18 @@ Streuung der Messungen.</p>
 <ul>
 <li><strong>CPU:</strong> AMD Ryzen 5 5500, 6 Kerne / 12 Threads</li>
 <li><strong>System:</strong> Linux 7.4.0-6-cachyos x86_64</li>
-<li><strong>Laufzeit:</strong> Wall-Clock-Zeit; <strong>Speicher:</strong> Peak RSS (<code>wait4</code> / <code>ru_maxrss</code>, in MiB)</li>
+<li><strong>Laufzeit:</strong> Wall-Clock-Zeit; <strong>Speicher:</strong> Peak RSS (<code>wait4</code> / <code>ru_maxrss</code>, in MiB) bzw. aggregierte PSS-Summe über den Prozessbaum bei Python-Multiprocessing (5 Läufe je Test, <code>python_support/measure_tree_rss.py</code>)</li>
 <li><strong>Umfang:</strong> je Programm 5 Läufe je Messreihe, Reihenfolge der Varianten rotierend; <code>stdout</code> und <code>stderr</code> nach <code>/dev/null</code></li>
 <li><strong>Codezeilen:</strong> Nicht-leere Zeilen der jeweiligen Programmquelle (Kommentare zählen mit, Leerzeilen nicht); gemeinsame Hilfsdateien, Build-Wrapper und externe Bibliotheken werden nicht gezählt; ältere Messreihen wurden aus dem heutigen Quellstand ergänzt und sind daher keine historisch exakte LOC-Messung. Fallbacks nutzen die tatsächlich gebaute Datei (z. B. C++ <code>nbody</code> aus <code>cpp/</code>, Go <code>pidigits</code> aus <code>go/</code>). Die Messskripte (<code>run_bench_all.py</code>, <code>run_bench.py</code>, <code>run_bench_rustopt.py</code>) ermitteln die Codezeilen bei jedem Lauf und speichern sie im Ergebnis-JSON unter <code>code_lines</code>; für Messreihen vor Einführung wurden sie aus dem aktuellen Quellstand ergänzt.</li>
 <li><strong>Eingaben:</strong> <code>knucleotide</code> mit <code>fasta 25000000</code>, <code>regexredux</code> mit <code>fasta 5000000</code>, <code>revcomp</code> mit <code>fasta 10000000</code>; übrige Benchmarks mit ihren Standardargumenten (21, 12, 25000000, 16000, 50000000, 10000, 5500)</li>
-<li><strong>Prüfung:</strong> Die Ausgaben werden mit <code>verify_outputs.py</code> per SHA-256 byteweise verglichen; Prüfsummen in <code>output_verification.json</code>. Ausnahme: das unoptimierte C++ <code>mandelbrot</code> rundet die Höhe auf ein Vielfaches der Thread-Anzahl.</li>
-<li><strong>Streuung:</strong> Je Programm 5 Läufe, Mittelwert; alle Einzelwerte stehen in den Rohdaten-JSONs. Auffällige Ausreißer wurden nach einem Aufwärmlauf neu gemessen; zwei weiterhin stark streuende Tests (<code>c_opt/spectralnorm</code>, <code>cpp/binarytrees</code>) wurden mit 15 Läufen gemessen. Es gibt keine Konfidenzintervalle; kleine Unterschiede unter etwa 5 % sind nicht als gesichert zu werten. Bei den Multiprocessing-Varianten der Python-Programme wurde der Speicher als aggregierte PSS-Summe über den gesamten Prozessbaum gemessen (ein zusätzlicher Lauf je Test, <code>python_support/measure_tree_rss.py</code>).</li>
+<li><strong>Prüfung:</strong> Die Ausgaben werden per SHA-256 byteweise verglichen; bei neuen Messläufen erfasst der Aufwärmlauf den Hash direkt und speichert ihn unter <code>output_sha256</code> / <code>output_verified</code>, Referenzprüfsummen in <code>output_verification.json</code> (<code>verify_outputs.py</code> für manuelle Vollprüfungen). Ausnahme: das unoptimierte C++ <code>mandelbrot</code> rundet die Höhe auf ein Vielfaches der Thread-Anzahl.</li>
+<li><strong>Streuung:</strong> Je Programm 5 Läufe, Mittelwert; alle Einzelwerte stehen in den Rohdaten-JSONs. Die 95-%-Konfidenzintervalle (Mittelwert ± 1,96·s/√n) werden aus den Einzelwerten berechnet und im Ergebnis-JSON unter <code>stats</code> gespeichert; auf der Website erscheinen sie als Fehlerbalken in den Benchmark-Diagrammen und als ±-Angaben in den Mittelwerttabellen. Auffällige Ausreißer wurden nach einem Aufwärmlauf automatisch nachgemessen; zwei weiterhin stark streuende Tests (<code>c_opt/spectralnorm</code>, <code>cpp/binarytrees</code>) wurden mit 15 Läufen gemessen. Kleine Unterschiede unter etwa 5 % sind angesichts der beobachteten Streuung nicht als gesichert zu werten. Bei den Multiprocessing-Varianten der Python-Programme wurde der Speicher als aggregierte PSS-Summe über den gesamten Prozessbaum gemessen (fünf Läufe je Test, <code>python_support/measure_tree_rss.py</code>).</li>
 <li><strong>Einordnung der Optimierungen:</strong> Einige optimierte Varianten sind unveränderte Quellen/Fallbacks oder nutzen nur Build-Flags (u. a. C <code>nbody</code>/<code>pidigits</code>, Rust <code>mandelbrot</code>/<code>nbody</code>, C++ <code>nbody</code>, Go <code>pidigits</code>, Python <code>pidigits</code>/<code>regexredux</code>/<code>revcomp</code>, JavaScript <code>fannkuchredux</code>/<code>pidigits</code>). Die LCG-Perioden- und Single-Pass-Verfahren in <code>fasta</code>/<code>knucleotide</code> sind auf die Benchmark-Eingaben zugeschnitten (byteweise identische Ausgaben, keine allgemeine Beschleunigung).</li>
 <li><strong>C#-Locale:</strong> C# wird mit <code>LC_ALL=C</code> gestartet, damit es Dezimalpunkte statt Kommas ausgibt.</li>
 <li><strong>Python (JIT):</strong> CPython 3.14.7 (uv-Build) mit <code>PYTHON_JIT=1</code> und <code>-OO</code>. <code>python_support/run_fork.py</code> stellt <code>multiprocessing</code> auf <code>fork</code> um, wie es unter Python 3.13 der Fall war; Python 3.14 würde sonst <code>forkserver</code> verwenden, womit die Programme nicht laufen.</li>
-<li><strong>Python-JIT-Prüfung:</strong> Der Build ist mit <code>--enable-experimental-jit=yes-off</code> gebaut; die Wrapper setzen <code>PYTHON_JIT=1</code>. <code>python_support/check_jit.py</code> bestätigt <code>sys._jit.is_enabled() == True</code> und eine neu angelegte ausführbare JIT-Seite. <code>python_support/verify_jit_benchmarks.py</code> prüft je optimiertem Programm die JIT-Codeerzeugung (<code>jit_verification.json</code>): 9 von 10 Programme erzeugen eine JIT-Seite, <code>knucleotide</code> nicht (JIT aktiviert, aber Python-Anteil zu gering / C-Funktionen dominieren); langsame Programme mit reduzierten Argumenten.</li>
+<li><strong>Python-JIT-Prüfung:</strong> Der Build ist mit <code>--enable-experimental-jit=yes-off</code> gebaut; die Wrapper setzen <code>PYTHON_JIT=1</code>. <code>python_support/check_jit.py</code> bestätigt <code>sys._jit.is_enabled() == True</code> und eine neu angelegte ausführbare JIT-Seite. <code>python_support/verify_jit_benchmarks.py</code> prüft je optimiertem Programm die JIT-Codeerzeugung (<code>jit_verification.json</code>): 9 von 10 Programme erzeugen eine JIT-Seite, <code>knucleotide</code> nicht (JIT aktiviert, aber Python-Anteil zu gering / C-Funktionen dominieren). Alle Programme liefen dafür mit den vollen Benchmark-Argumenten.</li>
 <li><strong>JavaScript:</strong> Node.js v26.15.0; <code>pidigits</code> nutzt das npm-Modul <code>mpzjs</code> 0.7.1. <code>fasta-node-5.js</code> verwendet beim Schreiben in eine Pipe den Ausgabepuffer wieder (asynchrones <code>process.stdout.write</code>); mit umgeleitetem <code>stdout</code> (Datei bzw. <code>/dev/null</code> wie bei der Messung) ist die Ausgabe deterministisch und identisch zu den übrigen Varianten.</li>
-<li><strong>Automatik:</strong> <code>run_bench_all.py</code> führt je neuem Test einen Aufwärmlauf aus, misst Tests mit max/min &gt; 1,25 automatisch bis zu 15-mal nach (Kennzahlen mean/median/stdev/95-%-CI unter <code>stats</code>) und ruft nach der Messung <code>verify_outputs.py</code> für geänderte Benchmarks auf.</li>
+<li><strong>Automatik:</strong> <code>run_bench_all.py</code> führt je neuem Test einen Aufwärmlauf aus, misst Tests mit max/min &gt; 1,25 automatisch bis zu 15-mal nach (Kennzahlen mean/median/stdev/95-%-CI unter <code>stats</code>) und speichert im Aufwärmlauf den SHA-256 der Ausgabe unter <code>output_sha256</code> / <code>output_verified</code>. CPU-Modell, -Temperatur, MHz, Boost-Status, Governor, Last, Kernel, Zeitstempel und Startaufwand stehen unter <code>environment</code>; die 95-%-KIs erscheinen als Fehlerbalken in den Benchmark-Diagrammen und als ±-Angaben in den Mittelwerttabellen. <code>verify_outputs.py</code> bleibt für manuelle Vollprüfungen.</li>
 <li><strong>Inkrementelle Messung:</strong> Die Messskripte (<code>run_bench_all.py</code>, <code>bench_cache.py</code>) messen einen Test nur neu, wenn sich Quellcode, Compiler-/Interpreter-Version oder die Version einer verwendeten Bibliothek geändert hat; sonst übernehmen sie die bisherigen Werte. Von den 130 Tests aus Messreihe 13 gingen 109 unverändert ein, 21 wurden wegen Quellcode-/Build-Änderungen neu gemessen; dazu kamen die 20 Tests der neuen Varianten <code>python_opt</code> und <code>javascript_opt</code>.</li>
 <li><strong>PGO</strong> wurde bei keiner Variante verwendet.</li>
 </ul>
@@ -728,6 +754,9 @@ Streuung der Messungen.</p>
 <div class="table-wrap"><table><thead><tr><th>Werkzeug</th><th class="num">Version</th><th style="text-align:left">Verwendung</th></tr></thead><tbody>{comp_rows}</tbody></table></div>
 <details><summary>Build-Einstellungen der Varianten</summary>
 <div class="table-wrap"><table><thead><tr><th>Variante</th><th style="text-align:left">Einstellungen</th></tr></thead><tbody>{build_rows}</tbody></table></div>
+</details>
+<details><summary>Bewertung: allgemeine vs. benchmark-spezifische Optimierungen</summary>
+<p>Benchmark-spezifisch: <code>fasta</code> (LCG-Periode/Periodenblöcke) und <code>knucleotide</code> (feste Queries/Single-Pass, Python-Bilanzgleichungen, JavaScript-Prefix-State-Machine). Allgemein: Parallelisierung, SIMD, Speicherlayout, Compilerflags und FFI in den übrigen Benchmarks. Unveränderte Quelle/Fallback: C <code>nbody</code>/<code>pidigits</code>, Rust <code>mandelbrot</code>/<code>nbody</code>, C++ <code>nbody</code>, Go <code>pidigits</code>, Python <code>pidigits</code>/<code>regexredux</code>/<code>revcomp</code>, JavaScript <code>fannkuchredux</code>/<code>pidigits</code>. Die Benchmark-spezifischen Verfahren sind für die Benchmark-Eingaben byteweise geprüft, aber keine allgemeinen Beschleunigungen.</p>
 </details>
 <details><summary>Bibliotheken</summary>
 <div class="table-wrap"><table><thead><tr><th>Bibliothek</th><th>Version</th><th style="text-align:left">Verwendung</th></tr></thead><tbody>{lib_rows}</tbody></table></div>
@@ -821,11 +850,21 @@ def dump_site_data(series):
         d = s["data"]
         vs = d["versions"]
         cl = series_code_lines(d)
+        stdata = series_stats(d)
+        def ci_map(kind):
+            mp = {}
+            for v in vs:
+                mp[v] = {}
+                for b in BENCH:
+                    e = stdata.get(kind, {}).get(v, {}).get(b)
+                    mp[v][b] = max(0.0, e["ci95_high"] - e["mean"]) if e else 0.0
+            return mp
         out["series"].append({
             "num": s["num"], "slug": s["slug"], "title": s["title"], "short": s["short"],
             "date": s["date"], "file": s["file"], "variants": vs,
             "time": {v: {b: T(d, v, b) for b in BENCH} for v in vs},
             "rss": {v: {b: R(d, v, b) for b in BENCH} for v in vs},
+            "ci95": {"time": ci_map("timings"), "rss": ci_map("rss_mib")},
             "codeLines": {v: {b: cl[v]["benchmarks"][b] for b in BENCH} for v in vs},
         })
     out["bestBoxplot"] = best_boxplot_data(series[-1]["data"], baseline)

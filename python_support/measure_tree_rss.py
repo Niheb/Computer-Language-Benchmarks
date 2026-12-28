@@ -53,6 +53,17 @@ def tree(pid):
     return seen
 
 
+def has_anon_exec(pid):
+    try:
+        for line in Path(f"/proc/{pid}/maps").read_text().splitlines():
+            parts = line.split()
+            if len(parts) >= 2 and "x" in parts[1] and len(parts) == 5:
+                return True
+    except OSError:
+        pass
+    return False
+
+
 def mem_kb(pid):
     pss = rss = 0
     try:
@@ -74,6 +85,9 @@ def measure(variant, name, args, stdin_file):
                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, env=ENV)
     peak_pss = peak_rss = 0
     max_procs = 0
+    jit_seen = False
+    checked = set()
+    poll = 0
     while proc.poll() is None:
         pids = tree(proc.pid)
         if len(pids) > max_procs:
@@ -83,17 +97,22 @@ def measure(variant, name, args, stdin_file):
             pss, rss = mem_kb(p)
             spss += pss
             srss += rss
+            if p not in checked and poll % 5 == 0:
+                checked.add(p)
+                if has_anon_exec(p):
+                    jit_seen = True
         if spss > peak_pss:
             peak_pss = spss
         if srss > peak_rss:
             peak_rss = srss
+        poll += 1
         time.sleep(0.05)
     proc.wait()
     if stdin_file:
         fh.close()
     return {"variant": variant, "benchmark": name, "seconds": round(time.perf_counter() - t0, 3),
             "returncode": proc.returncode, "peak_pss_kb": peak_pss, "peak_rss_sum_kb": peak_rss,
-            "max_processes": max_procs}
+            "max_processes": max_procs, "jit_code_page_seen": jit_seen}
 
 
 def main():
@@ -111,6 +130,8 @@ def main():
         first["peak_pss_kb"] = sum(pss) / len(pss)
         first["peak_rss_sum_kb"] = max(x["peak_rss_sum_kb"] for x in per)
         first["seconds"] = round(sum(x["seconds"] for x in per), 3)
+        first["runs_jit_code_page_seen"] = [x["jit_code_page_seen"] for x in per]
+        first["jit_code_page_seen"] = any(x["jit_code_page_seen"] for x in per)
         return first
     if len(args) >= 2:
         variant, name = args[0], args[1]

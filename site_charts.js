@@ -146,6 +146,14 @@
                                   fill: COLORS[v], stroke: "#454545", "stroke-width": 0.6 }, g);
         tip(rect, b + " – " + LABEL[v] + "\n" + (isTime ? "Laufzeit" : "Peak RSS") + ": " +
             g4(val, 4) + (isTime ? " s" : " MiB"));
+        const ciMap = data.ci95 ? data.ci95[metric] : null;
+        if (ciMap && ciMap[v] && ciMap[v][b] > 0) {
+          const half = ciMap[v][b];
+          const xl = x(val - half), xh = x(val + half);
+          el("line", { x1: xl, x2: xh, y1: cy, y2: cy, stroke: "#222", "stroke-width": 1.1 }, g);
+          [xl, xh].forEach(xx => el("line", { x1: xx, x2: xx, y1: cy - bh * 0.32, y2: cy + bh * 0.32,
+                                              stroke: "#222", "stroke-width": 1.1 }, g));
+        }
         text(g, x1 + 4, cy, g4(val, 4), { "dominant-baseline": "middle", "font-size": 10.5, fill: "#1b2733" });
       });
       el("line", { x1: px, x2: px + panelW - 8, y1: bottom, y2: bottom, stroke: "#8a97a6", "stroke-width": 1 }, g);
