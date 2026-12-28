@@ -22,9 +22,8 @@ lines["blood_orig"] = baseline["code_lines"]["blood"]
 BENCH = ["binarytrees", "fannkuchredux", "fasta", "knucleotide", "mandelbrot",
          "nbody", "pidigits", "regexredux", "revcomp", "spectralnorm"]
 VARIANTS = ["c", "c_opt", "cpp", "cpp_opt", "rust", "rust_opt",
-            "go", "go_opt", "csharp", "csharp_opt",
-            "python_jit", "python_opt", "javascript", "javascript_opt",
-            "blood_orig", "blood"]
+            "blood_orig", "blood", "go", "go_opt", "csharp", "csharp_opt",
+            "python_jit", "python_opt", "javascript", "javascript_opt"]
 LABELS = {
     "c": "C Original", "c_opt": "C optimiert",
     "cpp": "C++ Original", "cpp_opt": "C++ optimiert",

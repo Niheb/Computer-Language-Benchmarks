@@ -25,12 +25,11 @@ OUT = ROOT / "results"
 DATA = OUT / "assets" / "data"
 
 VARIANTS = ["c", "c_opt", "cpp", "cpp_opt", "rust", "rust_opt",
-            "go", "go_opt", "blood", "csharp", "csharp_opt",
+            "blood", "go", "go_opt", "csharp", "csharp_opt",
             "python_jit", "python_opt", "javascript", "javascript_opt"]
 SITE_ORDER = ["c", "c_opt", "cpp", "cpp_opt", "rust", "rust_opt",
-              "go", "go_opt", "csharp", "csharp_opt",
-              "python_jit", "python_opt", "javascript", "javascript_opt",
-              "blood_orig", "blood"]
+              "blood_orig", "blood", "go", "go_opt", "csharp", "csharp_opt",
+              "python_jit", "python_opt", "javascript", "javascript_opt"]
 ORIGINALS = {"c", "cpp", "rust", "go", "csharp", "python_jit", "javascript"}
 LABEL = {
     "c": "C Original", "c_opt": "C optimiert",
@@ -247,7 +246,7 @@ def load_series():
             data["code_lines"]["blood_orig"] = baseline["code_lines"]["blood"]
             data["versions"] = [v for v in SITE_ORDER if v in data["versions"] or v == "blood_orig"]
         else:
-            data["versions"] = [v for v in VARIANTS if v in data["versions"]]
+            data["versions"] = [v for v in SITE_ORDER if v in data["versions"]]
         s["data"] = data
         s["date"] = datetime.datetime.fromtimestamp((ROOT / s["file"]).stat().st_mtime).strftime("%d.%m.%Y")
     return SERIES
@@ -304,11 +303,11 @@ def best_boxplot_data(d, baseline):
         ("c", "c", "c_opt", "C"),
         ("cpp", "cpp", "cpp_opt", "C++"),
         ("rust", "rust", "rust_opt", "Rust"),
+        ("blood", "blood_orig", "blood", "Blood"),
         ("go", "go", "go_opt", "Go"),
         ("csharp", "csharp", "csharp_opt", "C#"),
         ("python", "python_jit", "python_opt", "Python"),
         ("javascript", "javascript", "javascript_opt", "JavaScript"),
-        ("blood", "blood_orig", "blood", "Blood"),
     ]
     def time_of(v, b):
         if v == "blood_orig":
@@ -816,7 +815,7 @@ def dump_site_data(series):
     opt_factors = {v: {b: T(latest, v, b) / unopt_best[b] for b in BENCH} for v in opt_versions}
     out = {
         "benchmarks": BENCH,
-        "variants": VARIANTS + ["blood_orig"],
+        "variants": SITE_ORDER,
         "labels": labels,
         "short": SHORT,
         "colors": colors,
@@ -828,16 +827,16 @@ def dump_site_data(series):
         "series": [],
         "boxplots": {
             "unoptimized": {
-                "versions": ["c", "cpp", "rust", "go", "csharp", "python_jit", "javascript", "blood_orig"],
-                "labels": ["C\nOriginal", "C++\nOriginal", "Rust\nOriginal", "Go\nOriginal", "C#\nOriginal", "Python\nJIT", "JavaScript\nNode.js", "Blood\nOriginal"],
+                "versions": ["c", "cpp", "rust", "blood_orig", "go", "csharp", "python_jit", "javascript"],
+                "labels": ["C\nOriginal", "C++\nOriginal", "Rust\nOriginal", "Blood\nOriginal", "Go\nOriginal", "C#\nOriginal", "Python\nJIT", "JavaScript\nNode.js"],
                 "title": "Laufzeitunterschiede: unoptimierte Fassungen",
                 "ylabel": "Laufzeit im Verhältnis zur schnellsten unoptimierten Variante (logarithmisch)",
                 "labelFrom": 10.0,
                 "ticks": [1, 1.5, 3, 6, 12, 24, 48, 96, 192, 384, 768],
             },
             "optimized": {
-                "versions": ["c_opt", "cpp_opt", "rust_opt", "go_opt", "csharp_opt", "python_opt", "javascript_opt", "blood"],
-                "labels": ["C\noptimiert", "C++\noptimiert", "Rust\noptimiert", "Go\noptimiert", "C#\noptimiert", "Python\noptimiert", "JavaScript\noptimiert", "Blood\noptimiert"],
+                "versions": ["c_opt", "cpp_opt", "rust_opt", "blood", "go_opt", "csharp_opt", "python_opt", "javascript_opt"],
+                "labels": ["C\noptimiert", "C++\noptimiert", "Rust\noptimiert", "Blood\noptimiert", "Go\noptimiert", "C#\noptimiert", "Python\noptimiert", "JavaScript\noptimiert"],
                 "title": "Laufzeitunterschiede: optimierte Fassungen (relativ zur schnellsten unoptimierten)",
                 "ylabel": "Laufzeit im Verhältnis zur schnellsten unoptimierten Fassung je Benchmark (logarithmisch)",
                 "labelFrom": 10.0,

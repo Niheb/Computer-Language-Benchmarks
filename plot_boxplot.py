@@ -95,8 +95,8 @@ def make(versions, title, ylabel, filename, label_from, ticks, baseline_versions
         print(filename, v, *(f"{x:.2f}" for x in (min(f), q1, q2, q3, max(f), geo)))
 
 
-UNOPTIMIZED = ["c", "cpp", "rust", "go", "csharp", "python_jit", "javascript", "blood_orig"]
-OPTIMIZED = ["c_opt", "cpp_opt", "rust_opt", "go_opt", "csharp_opt", "python_opt", "javascript_opt", "blood"]
+UNOPTIMIZED = ["c", "cpp", "rust", "blood_orig", "go", "csharp", "python_jit", "javascript"]
+OPTIMIZED = ["c_opt", "cpp_opt", "rust_opt", "blood", "go_opt", "csharp_opt", "python_opt", "javascript_opt"]
 def log_ticks(values, ratio=1.5):
     top = max(values)
     cand = [1, 1.25, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10, 12, 16, 20, 24, 32, 48, 64,
