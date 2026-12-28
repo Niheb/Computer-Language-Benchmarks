@@ -1118,14 +1118,14 @@ def dump_site_data(series):
     colors["blood_orig"] = "#f4b6b4"
     baseline = json.loads((ROOT / "bench_results_baseline.json").read_text())
     latest = series[-1]["data"]
-    unopt_versions = ["c", "cpp", "rust", "go", "csharp", "python_jit", "javascript"]
+    unopt_versions = ["c", "cpp", "rust", "goose", "go", "csharp", "python_jit", "javascript"]
     unopt_best = {}
     for b in BENCH:
         cands = [T(latest, v, b) for v in unopt_versions]
         cands.append(baseline["means"]["timings"]["blood"][b])
         unopt_best[b] = min(cands)
-    opt_versions = ["c_opt", "cpp_opt", "rust_opt", "go_opt", "csharp_opt",
-                    "python_opt", "javascript_opt", "blood"]
+    opt_versions = ["c_opt", "cpp_opt", "rust_opt", "blood", "goose_opt", "go_opt",
+                    "csharp_opt", "python_opt", "javascript_opt"]
     opt_factors = {v: {b: T(latest, v, b) / unopt_best[b] for b in BENCH} for v in opt_versions}
     out = {
         "benchmarks": BENCH,
