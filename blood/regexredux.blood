@@ -24,6 +24,11 @@ shareable extern service Pcre2 {
     fn jit_match(code: u64, subject: [u8], start: u64, options: u32, match_data: u64, context: u64) -> i32 = "pcre2_jit_match_8";
     fn match_data_free(match_data: u64) = "pcre2_match_data_free_8";
     fn code_free(code: u64) = "pcre2_code_free_8";
+    fn match_context_create(context: u64) -> u64 = "pcre2_match_context_create_8";
+    fn match_context_free(context: u64) = "pcre2_match_context_free_8";
+    fn jit_stack_create(start: u64, max: u64, context: u64) -> u64 = "pcre2_jit_stack_create_8";
+    fn jit_stack_assign(context: u64, callback: u64, stack: u64) = "pcre2_jit_stack_assign_8";
+    fn jit_stack_free(stack: u64) = "pcre2_jit_stack_free_8";
 }
 
 const JIT_COMPLETE: u32 = 1u32
@@ -32,6 +37,8 @@ struct Regex {
     code: u64
     data: u64
     ovector: u64
+    context: u64
+    stack: u64
 }
 
 fn Regex.new(pattern: str) -> Regex needs { Pcre2 } {
@@ -41,17 +48,22 @@ fn Regex.new(pattern: str) -> Regex needs { Pcre2 } {
     assert(code != 0u64)
     assert(Pcre2.jit_compile(code, JIT_COMPLETE) == 0i32)
     let data = Pcre2.match_data_create(code, 0u64)
-    Regex { code, data, ovector: Pcre2.ovector(data) }
+    let context = Pcre2.match_context_create(0u64)
+    let stack = Pcre2.jit_stack_create(16384u64, 65536u64, 0u64)
+    Pcre2.jit_stack_assign(context, 0u64, stack)
+    Regex { code, data, ovector: Pcre2.ovector(data), context, stack }
 }
 
 fn Regex.free(re: Regex) needs { Pcre2 } {
+    Pcre2.jit_stack_free(re.stack)
+    Pcre2.match_context_free(re.context)
     Pcre2.match_data_free(re.data)
     Pcre2.code_free(re.code)
 }
 
 @inline(always)
 fn Regex.find_at(re: Regex, subject: [u8], start: u64) -> Option<(u64, u64)> needs { Pcre2 } {
-    let rc = Pcre2.jit_match(re.code, subject, start, 0u32, re.data, 0u64)
+    let rc = Pcre2.jit_match(re.code, subject, start, 0u32, re.data, re.context)
     if rc > 0i32 {
         let span: [u64; 2] = [0u64, 0u64]
         let _ = Pcre2.copy_offsets(mut span, re.ovector, 16u64)

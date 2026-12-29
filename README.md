@@ -13,7 +13,7 @@ naming scheme (`<benchmark>.<compiler>-<n>.<ext>`).
 
 - Benutzerhandbuch: [BENUTZERHANDBUCH.html](BENUTZERHANDBUCH.html) (AsciiDoc-Quelle: [BENUTZERHANDBUCH.adoc](BENUTZERHANDBUCH.adoc))
 
-- `blood/` – optimized Blood ports (round 3)
+- `blood/` – optimized Blood ports (round 3, plus round 4: raw single-pass `knucleotide`, FMA `mandelbrot`, PCRE2 JIT stack in `regexredux`)
 - `blood_orig/` – original unoptimized Blood sources before round 1 (reconstructed from the session log and verified against the baseline measurements; see `blood_orig/HERKUNFT.txt`)
 - `rust_repo/` – standalone git repository with the Rust programs: `original/` and `optimized/` Cargo workspaces, `build.sh`, README and license
 - `c/` – C gcc programs

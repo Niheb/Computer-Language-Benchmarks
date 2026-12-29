@@ -8,11 +8,11 @@ vectorized like the Rust versions where Blood supports it.
 | binarytrees | `blood_bench.binarytrees.main` | 10 | – | parallel depths + parallel work chunks (`par_map`), lowest three tree levels inlined |
 | fannkuchredux | `blood_bench.fannkuchredux.main` | 7 | – | parallel work blocks + SIMD `u8x16` kernel (as in the C program) |
 | fasta | `blood_bench.fasta.main` | 1000 | – | LCG period (139968) generated once per distribution, SIMD `u32x8` pick, cycle blocks written repeatedly |
-| knucleotide | `blood_bench.knucleotide.main` | – | FASTA on stdin | parallel single pass over coded sequence (64 chunks via `par_map`) for 1-/2-mers and all queries |
-| mandelbrot | `blood_bench.mandelbrot.main` | 200 | – | parallel rows + 8-wide SIMD (two `f64x4`) |
+| knucleotide | `blood_bench.knucleotide.main` | – | FASTA on stdin | parallel single pass over raw input (64 chunks via `par_map`, newlines skipped, no intermediate copy) for 1-/2-mers and all queries |
+| mandelbrot | `blood_bench.mandelbrot.main` | 200 | – | parallel rows + 8-wide SIMD (two `f64x4`), FMA steps like the optimized C#/Rust kernels |
 | nbody | `blood_bench.nbody.main` | 1000 | – | single-threaded, `f64x4` SIMD |
 | pidigits | `blood_bench.pidigits.main` | 27 | – | single-threaded, GMP via FFI (like Rust's `rug`) |
-| regexredux | `blood_bench.regexredux.main` | – | FASTA on stdin | concurrent replacement + parallel pattern counts, PCRE2 JIT via FFI |
+| regexredux | `blood_bench.regexredux.main` | – | FASTA on stdin | concurrent replacement + parallel pattern counts, PCRE2 JIT via FFI with match context and dedicated JIT stack |
 | revcomp | `blood_bench.revcomp.main` | – | FASTA on stdin | parallel chunks per sequence + SIMD `u8x32` reverse/complement |
 | spectralnorm | `blood_bench.spectralnorm.main` | 100 | – | parallel output chunks + `f64x4` SIMD |
 

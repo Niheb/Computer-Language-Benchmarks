@@ -230,16 +230,16 @@
       }
     },
     "blood": {
-      "total": 1480,
+      "total": 1466,
       "benchmarks": {
         "binarytrees": 188,
         "fannkuchredux": 132,
         "fasta": 100,
-        "knucleotide": 247,
-        "mandelbrot": 87,
+        "knucleotide": 229,
+        "mandelbrot": 79,
         "nbody": 117,
         "pidigits": 108,
-        "regexredux": 158,
+        "regexredux": 170,
         "revcomp": 275,
         "spectralnorm": 68
       },

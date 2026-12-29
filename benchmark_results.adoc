@@ -1,6 +1,6 @@
 = Benchmark-Vergleich: C, C++, Rust, Go, Blood, C#, Python und JavaScript
 :date: 2026-12-28
-:revnumber: 16.6
+:revnumber: 16.7
 :data-uri:
 :toc:
 :toc-title: Inhalt
@@ -1797,16 +1797,16 @@ identisch.
 [options="header",cols="2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1"]
 |===
 | Benchmark | C Original | C optimiert | C++ Original | C++ optimiert | Rust Original | Rust optimiert | Blood | Blood optimiert | Goose | Goose optimiert | Go Original | Go optimiert | C# Original | C# optimiert | Python 3.14 Original | Python 3.14 optimiert | JavaScript Original | JavaScript optimiert
-| binarytrees | 0.4984 | 0.1881 | 0.3350 | 0.1980 | 0.4051 | 0.1621 | 0.5495 | *0.1502* | 1.9842 | 0.4094 | 3.1853 | 0.2397 | 3.8719 | 0.2294 | 11.5074 | 11.4380 | 3.6273 | 1.0194
-| fannkuchredux | 1.7189 | 0.6443 | 1.5349 | 0.6420 | 1.5034 | 0.7396 | 1.4877 | 0.8439 | 21.8822 | 1.9426 | 5.1677 | 0.8553 | 1.6226 | *0.6031* | 95.0058 | 91.8127 | 3.1500 | 3.1937
-| fasta | 0.5985 | 0.0062 | 0.6060 | 0.0067 | 0.6012 | 0.0064 | 0.6763 | *0.0059* | 0.9297 | 0.0070 | 0.7260 | 0.0068 | 0.7848 | 0.0082 | 16.6922 | 0.0569 | 1.1029 | 0.0424
-| knucleotide | 1.5359 | 0.1190 | 0.9690 | 0.1279 | 1.0995 | *0.0459* | 3.1370 | 0.1528 | 1.2289 | 0.6862 | 1.8803 | 0.0541 | 1.8164 | 0.0843 | 15.9265 | 0.7859 | 9.5674 | 0.2425
-| mandelbrot | 0.3306 | 0.2153 | 0.2285 | 0.2172 | 0.2034 | 0.1918 | 0.2101 | 0.2171 | 13.7233 | 0.4587 | 0.9192 | 0.2343 | 0.2211 | *0.1911* | 66.6025 | 56.5633 | 1.0384 | 0.5130
-| nbody | 1.3425 | 1.3465 | 1.3178 | 1.3094 | 1.2785 | *1.2571* | 1.3691 | 1.4042 | 3.0449 | 1.7431 | 2.6776 | 1.8859 | 1.9289 | 1.5298 | 234.0768 | 157.2535 | 3.7633 | 3.6527
-| pidigits | 0.4242 | 0.4247 | 0.4430 | 0.4054 | 0.4046 | *0.4030* | 0.8075 | 0.4058 | 6.7373 | 0.4672 | 0.4685 | 0.4701 | 0.4444 | 0.4402 | 0.6636 | 0.6635 | 0.6397 | 0.6514
-| regexredux | 0.5179 | 0.5052 | 0.5766 | 0.5172 | 0.4991 | 0.4856 | 0.5929 | 0.5784 | 1.4420 | *0.3388* | 1.4259 | 0.5315 | 0.7101 | 0.5665 | 0.7914 | 0.7962 | 1.9367 | 0.5830
-| revcomp | 0.0270 | 0.0234 | 0.0410 | 0.0245 | 0.0277 | *0.0222* | 0.1615 | 0.0283 | 0.2356 | 0.1394 | 0.0539 | 0.0292 | 0.1015 | 0.0262 | 0.3246 | 0.3159 | 1.0511 | 0.3208
-| spectralnorm | 0.1603 | 0.0884 | 0.1557 | 0.0831 | 0.1387 | *0.0585* | 0.2140 | 0.0633 | 1.3344 | 0.2544 | 0.3737 | 0.0635 | 0.2047 | 0.0605 | 39.8471 | 11.5820 | 0.3750 | 0.3454
+| binarytrees | 0.4984 | 0.1881 | 0.3350 | 0.1980 | 0.4051 | 0.1621 | 0.5495 | 0.1464 | 1.9842 | 0.4094 | 3.1853 | 0.2397 | 3.8719 | 0.2294 | 11.5074 | 11.4380 | 3.6273 | 1.0194
+| fannkuchredux | 1.7189 | 0.6443 | 1.5349 | 0.6420 | 1.5034 | 0.7396 | 1.4877 | 0.8126 | 21.8822 | 1.9426 | 5.1677 | 0.8553 | 1.6226 | *0.6031* | 95.0058 | 91.8127 | 3.1500 | 3.1937
+| fasta | 0.5985 | 0.0062 | 0.6060 | 0.0067 | 0.6012 | 0.0064 | 0.6763 | 0.0057 | 0.9297 | 0.0070 | 0.7260 | 0.0068 | 0.7848 | 0.0082 | 16.6922 | 0.0569 | 1.1029 | 0.0424
+| knucleotide | 1.5359 | 0.1190 | 0.9690 | 0.1279 | 1.0995 | *0.0459* | 3.1370 | 0.1384 | 1.2289 | 0.6862 | 1.8803 | 0.0541 | 1.8164 | 0.0843 | 15.9265 | 0.7859 | 9.5674 | 0.2425
+| mandelbrot | 0.3306 | 0.2153 | 0.2285 | 0.2172 | 0.2034 | 0.1918 | 0.2101 | 0.1796 | 13.7233 | 0.4587 | 0.9192 | 0.2343 | 0.2211 | *0.1911* | 66.6025 | 56.5633 | 1.0384 | 0.5130
+| nbody | 1.3425 | 1.3465 | 1.3178 | 1.3094 | 1.2785 | *1.2571* | 1.3691 | 1.3516 | 3.0449 | 1.7431 | 2.6776 | 1.8859 | 1.9289 | 1.5298 | 234.0768 | 157.2535 | 3.7633 | 3.6527
+| pidigits | 0.4242 | 0.4247 | 0.4430 | 0.4054 | 0.4046 | *0.4030* | 0.8075 | 0.4021 | 6.7373 | 0.4672 | 0.4685 | 0.4701 | 0.4444 | 0.4402 | 0.6636 | 0.6635 | 0.6397 | 0.6514
+| regexredux | 0.5179 | 0.5052 | 0.5766 | 0.5172 | 0.4991 | 0.4856 | 0.5929 | 0.5268 | 1.4420 | *0.3388* | 1.4259 | 0.5315 | 0.7101 | 0.5665 | 0.7914 | 0.7962 | 1.9367 | 0.5830
+| revcomp | 0.0270 | 0.0234 | 0.0410 | 0.0245 | 0.0277 | *0.0222* | 0.1615 | 0.0274 | 0.2356 | 0.1394 | 0.0539 | 0.0292 | 0.1015 | 0.0262 | 0.3246 | 0.3159 | 1.0511 | 0.3208
+| spectralnorm | 0.1603 | 0.0884 | 0.1557 | 0.0831 | 0.1387 | *0.0585* | 0.2140 | 0.0606 | 1.3344 | 0.2544 | 0.3737 | 0.0635 | 0.2047 | 0.0605 | 39.8471 | 11.5820 | 0.3750 | 0.3454
 |===
 
 === Speicher (Ø Peak RSS bzw. PSS in MiB)
@@ -1814,16 +1814,16 @@ identisch.
 [options="header",cols="2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1"]
 |===
 | Benchmark | C Original | C optimiert | C++ Original | C++ optimiert | Rust Original | Rust optimiert | Blood | Blood optimiert | Goose | Goose optimiert | Go Original | Go optimiert | C# Original | C# optimiert | Python 3.14 Original | Python 3.14 optimiert | JavaScript Original | JavaScript optimiert
-| binarytrees | 174.5 | 226.5 | 312.5 | 228.6 | 373.3 | 212.2 | 287.6 | 129.0 | *69.3* | 179.2 | 597.6 | 288.9 | 1049.6 | 228.9 | 991.7 | 979.5 | 1245.6 | 349.3
-| fannkuchredux | *1.9* | 2.1 | 4.7 | 4.5 | 2.6 | 2.5 | 2.5 | 2.9 | 2.1 | 2.8 | 5.6 | 9.5 | 13.7 | 3.9 | 35.8 | 55.5 | 181.5 | 181.2
+| binarytrees | 174.5 | 226.5 | 312.5 | 228.6 | 373.3 | 212.2 | 287.6 | 130.4 | *69.3* | 179.2 | 597.6 | 288.9 | 1049.6 | 228.9 | 991.7 | 979.5 | 1245.6 | 349.3
+| fannkuchredux | *1.9* | 2.1 | 4.7 | 4.5 | 2.6 | 2.5 | 2.5 | 2.8 | 2.1 | 2.8 | 5.6 | 9.5 | 13.7 | 3.9 | 35.8 | 55.5 | 181.5 | 181.2
 | fasta | *1.8* | 2.7 | 4.8 | 5.2 | 3.1 | 3.4 | 3.0 | 3.4 | 2.4 | 3.0 | 16.0 | 6.6 | 20.5 | 5.5 | 432.7 | 37.7 | 110.2 | 80.3
-| knucleotide | 127.8 | 244.8 | 152.8 | 246.9 | 131.6 | 245.0 | 400.8 | 157.1 | *2.1* | 2.2 | 168.2 | 250.9 | 168.5 | 246.4 | 806.3 | 154.1 | 420.7 | 359.2
-| mandelbrot | 33.2 | 32.8 | 36.3 | 34.8 | 33.4 | 33.3 | 32.5 | 33.1 | *2.3* | 37.1 | 45.5 | 39.4 | 50.9 | 33.9 | 46.8 | 44.1 | 222.5 | 232.6
+| knucleotide | 127.8 | 244.8 | 152.8 | 246.9 | 131.6 | 245.0 | 400.8 | 245.3 | *2.1* | 2.2 | 168.2 | 250.9 | 168.5 | 246.4 | 806.3 | 154.1 | 420.7 | 359.2
+| mandelbrot | 33.2 | 32.8 | 36.3 | 34.8 | 33.4 | 33.3 | 32.5 | 32.9 | *2.3* | 37.1 | 45.5 | 39.4 | 50.9 | 33.9 | 46.8 | 44.1 | 222.5 | 232.6
 | nbody | 2.1 | 2.1 | 4.3 | 4.2 | 2.5 | 2.2 | *2.0* | 2.3 | 2.2 | 2.2 | 4.8 | 5.1 | 13.4 | 3.7 | 14.8 | 15.2 | 56.0 | 57.5
-| pidigits | 3.1 | 3.1 | 5.2 | 5.0 | 2.9 | 2.9 | *2.6* | 3.3 | 2.9 | 3.3 | 7.7 | 8.0 | 14.8 | 4.9 | 18.6 | 18.5 | 60.6 | 60.2
-| regexredux | 151.5 | 152.6 | 271.4 | 154.6 | 142.5 | 140.3 | 231.3 | 153.7 | 321.4 | *99.7* | 313.7 | 264.9 | 336.0 | 154.0 | 187.4 | 187.4 | 870.7 | 344.9
+| pidigits | 3.1 | 3.1 | 5.2 | 5.0 | 2.9 | 2.9 | *2.6* | 3.2 | 2.9 | 3.3 | 7.7 | 8.0 | 14.8 | 4.9 | 18.6 | 18.5 | 60.6 | 60.2
+| regexredux | 151.5 | 152.6 | 271.4 | 154.6 | 142.5 | 140.3 | 231.3 | 153.2 | 321.4 | *99.7* | 313.7 | 264.9 | 336.0 | 154.0 | 187.4 | 187.4 | 870.7 | 344.9
 | revcomp | 56.2 | 56.1 | 53.3 | 58.3 | 52.6 | *51.4* | 197.5 | 57.7 | 100.2 | 197.3 | 80.7 | 111.4 | 82.1 | 52.6 | 222.3 | 231.0 | 158.9 | 370.9
-| spectralnorm | 2.6 | 2.6 | 4.7 | 4.7 | 2.8 | 2.6 | 2.7 | 3.0 | *2.4* | 3.0 | 6.1 | 9.6 | 14.5 | 3.7 | 30.7 | 44.2 | 198.3 | 201.4
+| spectralnorm | 2.6 | 2.6 | 4.7 | 4.7 | 2.8 | 2.6 | 2.7 | 2.9 | *2.4* | 3.0 | 6.1 | 9.6 | 14.5 | 3.7 | 30.7 | 44.2 | 198.3 | 201.4
 |===
 
 Bei den Python-Multiprocessing-Tests ist der Wert die aggregierte PSS-Summe über den Prozessbaum (Mittel aus fünf Läufen, Einzelwerte in `rss_tree_verification.json`); alle übrigen Werte sind Peak RSS. Die Goose-Werte sind Peak RSS.
@@ -1833,24 +1833,23 @@ Bei den Python-Multiprocessing-Tests ist der Wert die aggregierte PSS-Summe übe
 [options="header",cols="2,1,1,1,1"]
 |===
 | Variante | Summe Ø-Laufzeit [s] | Summe Peak RSS [MiB] | Schnellste Werte | Geom. Mittel Zeitfaktor
-| Rust optimiert | 3.372 | 695.9 | 5 | 1.07×
-| C# optimiert | 3.739 | 737.3 | 2 | 1.27×
-| C optimiert | 3.561 | 725.4 | 0 | 1.27×
-| C++ optimiert | 3.532 | 746.9 | 0 | 1.29×
-| Blood optimiert | 3.850 | 545.4 | 2 | 1.30×
-| Go optimiert | 4.370 | 994.4 | 0 | 1.31×
-| Goose optimiert | 6.447 | 529.9 | 1 | 2.64×
-| Rust Original | 6.161 | 747.3 | 0 | 3.08×
-| C++ Original | 6.207 | 850.1 | 0 | 3.27×
-| C Original | 7.154 | 554.8 | 0 | 3.55×
-| JavaScript optimiert | 10.564 | 2237.4 | 0 | 4.37×
-| Blood | 9.206 | 1162.6 | 0 | 4.89×
-| C# Original | 11.706 | 1764.0 | 0 | 5.47×
-| Go Original | 16.878 | 1246.0 | 0 | 7.68×
-| JavaScript Original | 26.252 | 3525.1 | 0 | 13.62×
-| Goose | 52.542 | 507.3 | 0 | 18.98×
-| Python 3.14 optimiert | 331.268 | 1767.4 | 0 | 30.81×
-| Python 3.14 Original | 481.438 | 2786.9 | 0 | 88.49×
+| Rust optimiert | 3.372 | 695.9 | 4 | 1.09×
+| Blood optimiert | 3.651 | 634.1 | 4 | 1.24×
+| C# optimiert | 3.739 | 737.3 | 1 | 1.28×
+| C optimiert | 3.561 | 725.4 | 0 | 1.29×
+| C++ optimiert | 3.532 | 746.9 | 0 | 1.30×
+| Go optimiert | 4.370 | 994.4 | 0 | 1.33×
+| Goose optimiert | 6.447 | 529.9 | 1 | 2.67×
+| Rust Original | 6.161 | 747.3 | 0 | 3.12×
+| C++ Original | 6.207 | 850.1 | 0 | 3.31×
+| C Original | 7.154 | 554.8 | 0 | 3.59×
+| JavaScript optimiert | 10.564 | 2237.4 | 0 | 4.42×
+| C# Original | 11.706 | 1764.0 | 0 | 5.53×
+| Go Original | 16.878 | 1246.0 | 0 | 7.77×
+| JavaScript Original | 26.252 | 3525.1 | 0 | 13.78×
+| Goose | 52.542 | 507.3 | 0 | 19.19×
+| Python 3.14 optimiert | 331.268 | 1767.4 | 0 | 31.17×
+| Python 3.14 Original | 481.438 | 2786.9 | 0 | 89.51×
 |===
 
 
@@ -1859,12 +1858,18 @@ Blood: unoptimierte Blood-Fassung aus Messreihe 01 (bench_results_baseline.json)
 
 Blood ist die unoptimierte Blood-Fassung aus Messreihe 01 (bench_results_baseline.json), Referenz; nicht in Messreihe 14 neu gemessen.
 
+Aktualisierung Blood-Runde 4 (Blood 0.0.26, 29.12.2026): Die optimierte Blood-Fassung wurde gezielt an
+C/Rust-Strategien angepasst. `knucleotide` scannt nun die rohe FASTA-Eingabe ohne Zwischenkopie (paralleler
+Single-Pass, Newlines werden übersprungen), `mandelbrot` nutzt FMA-Schritte wie die C#-Fassung, und `regexredux`
+verwendet PCRE2 mit Match-Kontext und eigenem JIT-Stack wie C/Rust. Die drei Tests wurden mit Bootstrap-95-%-CI
+signifikant schneller gemessen (Speedup rund 1,15×, 1,14× und 1,11×); alle übrigen Blood-Tests sind unverändert.
+
 === Einordnung
 
 * Die optimierten Fassungen von C, C++, Rust, Go, Blood optimiert und C# optimiert liegen im geometrischen Mittel zwischen 0.36× und 0.44×
   (bezogen auf die schnellste unoptimierte Fassung je Benchmark, <1× = schneller); JavaScript optimiert liegt bei 1.47×, Python optimiert bei 10.36×.
-* Schnellste Werte: Rust optimiert 6, Blood optimiert 2, C# optimiert 2
-* Neue Bestwerte nach dem Profiling: Blood optimiert `fasta` 0.0059 s, C# optimiert `mandelbrot` 0.1911 s, Rust optimiert `knucleotide` 0.0459 s.
+* Schnellste Werte: Rust optimiert 4, Blood optimiert 4, C# optimiert 1, Goose optimiert 1
+* Neue Bestwerte nach dem Profiling: Blood optimiert `fasta` 0.0057 s, `mandelbrot` 0.1796 s und `pidigits` 0.4021 s, C# optimiert `fannkuchredux` 0.6031 s, Rust optimiert `knucleotide` 0.0459 s.
 * JavaScript optimiert: `fasta` 0.0424 s (vorher 0.1912 s), `knucleotide` 0.2425 s (vorher 0.2761 s).
 * Python optimiert: `fasta` 0.0569 s (vorher 0.0896 s), `knucleotide` 0.7859 s (vorher 0.9887 s).
 * Der Vergleich ist nicht symmetrisch: C, C++, Rust, Go, Blood, C#, Python und JavaScript wurden für diese Maschine
@@ -1909,14 +1914,14 @@ mehr Codezeilen, die Summenzeile verwendet eine eigene Farbskala.
 | binarytrees | 138 | 123 | 84 | 85 | 79 | 125 | 104 | 188 | 56 | 96 | 135 | 104 | 70 | 143 | 41 | 54 | 70 | 117
 | fannkuchredux | 135 | 137 | 166 | 137 | 146 | 105 | 161 | 132 | 79 | 135 | 147 | 132 | 157 | 152 | 90 | 125 | 188 | 188
 | fasta | 195 | 138 | 249 | 138 | 270 | 118 | 184 | 100 | 89 | 90 | 187 | 115 | 147 | 104 | 172 | 88 | 200 | 153
-| knucleotide | 191 | 188 | 192 | 187 | 167 | 206 | 126 | 247 | 129 | 128 | 274 | 210 | 188 | 163 | 160 | 140 | 207 | 301
-| mandelbrot | 161 | 64 | 450 | 64 | 154 | 154 | 85 | 87 | 54 | 88 | 129 | 92 | 75 | 91 | 63 | 66 | 119 | 124
+| knucleotide | 191 | 188 | 192 | 187 | 167 | 206 | 126 | 229 | 129 | 128 | 274 | 210 | 188 | 163 | 160 | 140 | 207 | 301
+| mandelbrot | 161 | 64 | 450 | 64 | 154 | 154 | 85 | 79 | 54 | 88 | 129 | 92 | 75 | 91 | 63 | 66 | 119 | 124
 | nbody | 171 | 171 | 194 | 194 | 206 | 206 | 111 | 117 | 123 | 123 | 143 | 172 | 180 | 162 | 96 | 236 | 140 | 177
 | pidigits | 63 | 63 | 57 | 72 | 100 | 100 | 89 | 108 | 147 | 46 | 86 | 86 | 145 | 83 | 66 | 66 | 58 | 58
-| regexredux | 172 | 178 | 365 | 178 | 302 | 302 | 110 | 158 | 59 | 143 | 82 | 144 | 137 | 179 | 218 | 218 | 60 | 205
+| regexredux | 172 | 178 | 365 | 178 | 302 | 302 | 110 | 170 | 59 | 143 | 82 | 144 | 137 | 179 | 218 | 218 | 60 | 205
 | revcomp | 432 | 457 | 346 | 457 | 276 | 305 | 147 | 275 | 66 | 71 | 155 | 137 | 146 | 183 | 253 | 253 | 199 | 180
 | spectralnorm | 165 | 53 | 110 | 53 | 118 | 63 | 86 | 68 | 57 | 107 | 81 | 82 | 86 | 75 | 47 | 131 | 116 | 121
-| *Summe* | *1823* | *1572* | *2213* | *1565* | *1818* | *1684* | *1203* | *1480* | *859* | *1027* | *1419* | *1274* | *1331* | *1335* | *1206* | *1377* | *1357* | *1624*
+| *Summe* | *1823* | *1572* | *2213* | *1565* | *1818* | *1684* | *1203* | *1466* | *859* | *1027* | *1419* | *1274* | *1331* | *1335* | *1206* | *1377* | *1357* | *1624*
 |===
 
 === Boxplot: unoptimierte Fassungen
@@ -1987,7 +1992,7 @@ mit gemeinsamem Bezug; die getrennten Diagramme beziehen sich auf die Gruppe.
 | C optimiert | 0.01× | 0.47× | 0.75× | 1.04× | 1.06× | 0.43×
 | C++ optimiert | 0.01× | 0.47× | 0.75× | 1.02× | 1.07× | 0.43×
 | Rust optimiert | 0.01× | 0.44× | 0.66× | 0.97× | 1.00× | 0.36×
-| Blood optimiert | 0.01× | 0.45× | 0.79× | 1.06× | 1.16× | 0.44×
+| Blood optimiert | 0.01× | 0.44× | 0.71× | 1.01× | 1.06× | 0.41×
 | Goose optimiert | 0.01× | 0.82× | 1.26× | 1.72× | 5.16× | 0.89×
 | Go optimiert | 0.01× | 0.49× | 0.89× | 1.13× | 1.48× | 0.44×
 | C# optimiert | 0.01× | 0.41× | 0.81× | 1.06× | 1.20× | 0.43×
