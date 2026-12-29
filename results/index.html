@@ -45,20 +45,20 @@ Laufzeit und Peak RSS je Benchmark, Summen, Boxplots und die Einzelmessungen. St
 <figure class="chart"><div class="chart-host" data-chart="boxplot" data-set="unoptimized" data-group="native"></div>
 <figcaption>Nur unoptimierte native/kompilierte Fassungen (C, C++, Rust, Blood, Goose, Go, C#). Bezug: 1× = schnellste unoptimierte Variante der Gruppe je Benchmark.</figcaption></figure>
 <h3>Unoptimierte Fassungen – Runtime/JIT-Sprachen</h3>
-<figure class="chart"><div class="chart-host" data-chart="boxplot" data-set="unoptimized" data-group="runtime"></div>
-<figcaption>Nur unoptimierte Runtime/JIT-Fassungen (Python JIT, JavaScript/Node.js). Bezug: 1× = schnellste unoptimierte Variante der Gruppe je Benchmark.</figcaption></figure>
+<figure class="chart"><div class="chart-host" data-chart="boxplot" data-set="unoptimized" data-group="runtime" data-include-ref="goose"></div>
+<figcaption>Unoptimierte Runtime/JIT-Fassungen (Python JIT, JavaScript/Node.js) mit Goose (unoptimiert) als Referenz. Bezug: 1× = schnellste unoptimierte Runtime/JIT-Variante je Benchmark.</figcaption></figure>
 <h3>Optimierte Fassungen – Native/kompilierte Sprachen</h3>
 <figure class="chart"><div class="chart-host" data-chart="boxplot" data-set="optimized" data-group="native"></div>
 <figcaption>Optimierte native/kompilierte Fassungen (C, C++, Rust, Blood, Goose, Go, C#). Bezug: 1× = schnellste unoptimierte Variante der Gruppe je Benchmark; Werte unter 1× sind schneller.</figcaption></figure>
 <h3>Optimierte Fassungen – Runtime/JIT-Sprachen</h3>
-<figure class="chart"><div class="chart-host" data-chart="boxplot" data-set="optimized" data-group="runtime"></div>
-<figcaption>Optimierte Runtime/JIT-Fassungen (Python optimiert, JavaScript optimiert). Bezug: 1× = schnellste unoptimierte Runtime/JIT-Fassung je Benchmark.</figcaption></figure>
+<figure class="chart"><div class="chart-host" data-chart="boxplot" data-set="optimized" data-group="runtime" data-include-ref="goose"></div>
+<figcaption>Optimierte Runtime/JIT-Fassungen (Python optimiert, JavaScript optimiert) mit Goose (unoptimiert) als Referenz. Bezug: 1× = schnellste unoptimierte Runtime/JIT-Fassung je Benchmark.</figcaption></figure>
 <h3>Schnellste Fassung je Sprache – Native/kompilierte Sprachen</h3>
 <figure class="chart"><div class="chart-host" data-chart="boxplot" data-set="best" data-group="native"></div>
 <figcaption>Je Sprache und Benchmark wird die schnellere Fassung aus Original und optimiert gewählt (Blood (unoptimiert) aus der Ausgangsmessung). Bezug: 1× = schnellste unoptimierte native/kompilierte Fassung je Benchmark.</figcaption></figure>
 <h3>Schnellste Fassung je Sprache – Runtime/JIT-Sprachen</h3>
-<figure class="chart"><div class="chart-host" data-chart="boxplot" data-set="best" data-group="runtime"></div>
-<figcaption>Je Sprache und Benchmark wird die schnellere Fassung aus Original und optimiert gewählt (Python, JavaScript). Bezug: 1× = schnellste unoptimierte Runtime/JIT-Fassung je Benchmark.</figcaption></figure>
+<figure class="chart"><div class="chart-host" data-chart="boxplot" data-set="best" data-group="runtime" data-include-ref="goose"></div>
+<figcaption>Schnellste Fassung je Sprache (Python, JavaScript) mit Goose (unoptimiert) als Referenz. Bezug: 1× = schnellste unoptimierte Runtime/JIT-Fassung je Benchmark.</figcaption></figure>
 <p class="note">Alle Boxplots sind zusätzlich nach nativen/kompilierten Sprachen und Runtime/JIT-Sprachen getrennt
 und nutzen je Gruppe den Bezug 1× = schnellste unoptimierte Fassung derselben Gruppe je Benchmark; Werte unter 1× sind
 schneller als diese. Die unoptimierte Blood-Fassung stammt aus der Ausgangsmessung (Messreihe 01,
@@ -91,8 +91,8 @@ Laufzeit bzw. Speicher logarithmisch über der Eingabegröße; Varianten lassen 
 <figure class="chart"><div class="chart-host" data-chart="scaling" data-metric="time" data-group="native"></div>
 <figcaption>Skalierung über Eingabegrößen (log-log) für native/kompilierte Sprachen; Instruktionszahlen (perf) und CPU-Zeiten stehen in den Rohdaten.</figcaption></figure>
 <h3>Runtime/JIT-Sprachen (Python, JavaScript)</h3>
-<figure class="chart"><div class="chart-host" data-chart="scaling" data-metric="time" data-group="runtime"></div>
-<figcaption>Skalierung über Eingabegrößen (log-log) für Runtime/JIT-Sprachen.</figcaption></figure>
+<figure class="chart"><div class="chart-host" data-chart="scaling" data-metric="time" data-group="runtime" data-include-ref="goose"></div>
+<figcaption>Skalierung über Eingabegrößen (log-log) für Runtime/JIT-Sprachen; Goose (unoptimiert, langsamste native Variante) ist als Referenz enthalten.</figcaption></figure>
 <details><summary>Laufzeit bei der größten Eingabegröße je Benchmark (Mittel aus 3 Läufen)</summary><div class="table-wrap"><table class="sortable"><thead><tr><th>Benchmark</th><th class="num">Größen</th><th class="num">C opt groß [s]</th><th class="num">C++ opt groß [s]</th><th class="num">Rust opt groß [s]</th><th class="num">Blood opt groß [s]</th><th class="num">Goose groß [s]</th><th class="num">Goose opt groß [s]</th><th class="num">C# opt groß [s]</th><th class="num">Python JIT groß [s]</th><th class="num">Python opt groß [s]</th><th class="num">JS opt groß [s]</th></tr></thead><tbody><tr data-benchmark="binarytrees" data-benchmark-category="general"><td>binarytrees <span class="tag tag-general">allgemein</span></td><td>14–18</td><td class="num">0.0277</td><td class="num">0.0421</td><td class="num">0.0177</td><td class="num">0.0187</td><td class="num">0.2264</td><td class="num">0.0521</td><td class="num">0.0298</td><td class="num">1.2317</td><td class="num">1.1916</td><td class="num">0.1735</td></tr><tr data-benchmark="fannkuchredux" data-benchmark-category="general"><td>fannkuchredux <span class="tag tag-general">allgemein</span></td><td>9–11</td><td class="num">0.0531</td><td class="num">0.0548</td><td class="num">0.0614</td><td class="num">0.0699</td><td class="num">1.6626</td><td class="num">0.1536</td><td class="num">0.0520</td><td class="num">7.1709</td><td class="num">6.8043</td><td class="num">0.2900</td></tr><tr data-benchmark="fasta" data-benchmark-category="benchmark_specific"><td>fasta <span class="tag tag-benchmark_specific">benchmark-spezifisch</span></td><td>1000000–10000000</td><td class="num">0.0053</td><td class="num">0.0059</td><td class="num">0.0054</td><td class="num">0.0050</td><td class="num">0.3737</td><td class="num">0.0058</td><td class="num">0.0070</td><td class="num">6.6806</td><td class="num">0.0539</td><td class="num">0.0408</td></tr><tr data-benchmark="knucleotide" data-benchmark-category="benchmark_specific"><td>knucleotide <span class="tag tag-benchmark_specific">benchmark-spezifisch</span></td><td>5000000–25000000</td><td class="num">0.1206</td><td class="num">0.1273</td><td class="num">0.0466</td><td class="num">0.1553</td><td class="num">1.2198</td><td class="num">0.6730</td><td class="num">0.0849</td><td class="num">14.9405</td><td class="num">0.8009</td><td class="num">0.2483</td></tr><tr data-benchmark="mandelbrot" data-benchmark-category="general"><td>mandelbrot <span class="tag tag-general">allgemein</span></td><td>1000–4000</td><td class="num">0.0161</td><td class="num">0.0179</td><td class="num">0.0142</td><td class="num">0.0164</td><td class="num">0.8639</td><td class="num">0.0311</td><td class="num">0.0143</td><td class="num">4.2119</td><td class="num">3.4967</td><td class="num">0.1285</td></tr><tr data-benchmark="nbody" data-benchmark-category="general"><td>nbody <span class="tag tag-general">allgemein</span></td><td>500000–2000000</td><td class="num">0.0539</td><td class="num">0.0528</td><td class="num">0.0573</td><td class="num">0.0553</td><td class="num">0.1228</td><td class="num">0.0710</td><td class="num">0.0621</td><td class="num">9.0743</td><td class="num">6.0766</td><td class="num">0.1690</td></tr><tr data-benchmark="pidigits" data-benchmark-category="general"><td>pidigits <span class="tag tag-general">allgemein</span></td><td>1000–10000</td><td class="num">0.4176</td><td class="num">0.3995</td><td class="num">0.3965</td><td class="num">0.4007</td><td class="num">6.7541</td><td class="num">0.4686</td><td class="num">0.4327</td><td class="num">0.6497</td><td class="num">0.6473</td><td class="num">0.6261</td></tr><tr data-benchmark="regexredux" data-benchmark-category="general"><td>regexredux <span class="tag tag-general">allgemein</span></td><td>5000000–25000000</td><td class="num">2.4605</td><td class="num">2.5232</td><td class="num">2.4631</td><td class="num">2.8288</td><td class="num">7.2173</td><td class="num">1.6758</td><td class="num">2.7874</td><td class="num">3.6804</td><td class="num">3.6987</td><td class="num">2.6824</td></tr><tr data-benchmark="revcomp" data-benchmark-category="general"><td>revcomp <span class="tag tag-general">allgemein</span></td><td>5000000–25000000</td><td class="num">0.0508</td><td class="num">0.0513</td><td class="num">0.0563</td><td class="num">0.0627</td><td class="num">0.5808</td><td class="num">0.3458</td><td class="num">0.0546</td><td class="num">0.6389</td><td class="num">0.6341</td><td class="num">0.6738</td></tr><tr data-benchmark="spectralnorm" data-benchmark-category="general"><td>spectralnorm <span class="tag tag-general">allgemein</span></td><td>500–2000</td><td class="num">0.0359</td><td class="num">0.0551</td><td class="num">0.0095</td><td class="num">0.0105</td><td class="num">0.1793</td><td class="num">0.0383</td><td class="num">0.0106</td><td class="num">5.3639</td><td class="num">1.6260</td><td class="num">0.1104</td></tr></tbody></table></div></details>
 <p class="muted small">Rohdaten: <a href="assets/data/scaling_results.json"><code>scaling_results.json</code></a>.
 Die Standard-Messreihe oben nutzt unveränderte Standardgrößen; die Skalierung ist eine ergänzende Messung.</p>
@@ -132,14 +132,14 @@ Streuung der Messungen.</p>
 <figure class="chart"><div class="chart-host" data-chart="development" data-metric="time" data-group="native"></div>
 <figcaption>Summe der Ø-Laufzeiten in Sekunden je Messreihe (native/kompilierte Sprachen, logarithmische y-Achse).</figcaption></figure>
 <h3>Laufzeit – Runtime/JIT-Sprachen (Python, JavaScript)</h3>
-<figure class="chart"><div class="chart-host" data-chart="development" data-metric="time" data-group="runtime"></div>
-<figcaption>Summe der Ø-Laufzeiten in Sekunden je Messreihe (Runtime/JIT-Sprachen, logarithmische y-Achse).</figcaption></figure>
+<figure class="chart"><div class="chart-host" data-chart="development" data-metric="time" data-group="runtime" data-include-ref="goose"></div>
+<figcaption>Summe der Ø-Laufzeiten in Sekunden je Messreihe (Runtime/JIT-Sprachen, logarithmische y-Achse; Goose als Referenz).</figcaption></figure>
 <h3>Speicher – Native/kompilierte Sprachen</h3>
 <figure class="chart"><div class="chart-host" data-chart="development" data-metric="rss" data-group="native"></div>
 <figcaption>Summe des Ø-Peak-RSS in MiB je Messreihe (native/kompilierte Sprachen, logarithmische y-Achse).</figcaption></figure>
 <h3>Speicher – Runtime/JIT-Sprachen (Python, JavaScript)</h3>
-<figure class="chart"><div class="chart-host" data-chart="development" data-metric="rss" data-group="runtime"></div>
-<figcaption>Summe des Ø-Peak-RSS in MiB je Messreihe (Runtime/JIT-Sprachen, logarithmische y-Achse).</figcaption></figure>
+<figure class="chart"><div class="chart-host" data-chart="development" data-metric="rss" data-group="runtime" data-include-ref="goose"></div>
+<figcaption>Summe des Ø-Peak-RSS in MiB je Messreihe (Runtime/JIT-Sprachen, logarithmische y-Achse; Goose als Referenz).</figcaption></figure>
 </section>
 
 <section id="messreihen">
@@ -318,6 +318,6 @@ Erzeugt von <code>build_results_site.py</code> aus den Rohdaten in <code>results
 Messumgebung: AMD Ryzen 5 5500, Linux 7.4.0-6-cachyos x86_64.
 </div></footer>
 <script src="assets/site-data.js?v=c7aa7a98e9"></script>
-<script src="assets/charts.js?v=7b690c7464"></script>
+<script src="assets/charts.js?v=92836bf8fc"></script>
 </body>
 </html>

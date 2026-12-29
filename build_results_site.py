@@ -828,8 +828,8 @@ Laufzeit bzw. Speicher logarithmisch über der Eingabegröße; Varianten lassen 
 <figure class="chart"><div class="chart-host" data-chart="scaling" data-metric="time" data-group="native"></div>
 <figcaption>Skalierung über Eingabegrößen (log-log) für native/kompilierte Sprachen; Instruktionszahlen (perf) und CPU-Zeiten stehen in den Rohdaten.</figcaption></figure>
 <h3>Runtime/JIT-Sprachen (Python, JavaScript)</h3>
-<figure class="chart"><div class="chart-host" data-chart="scaling" data-metric="time" data-group="runtime"></div>
-<figcaption>Skalierung über Eingabegrößen (log-log) für Runtime/JIT-Sprachen.</figcaption></figure>
+<figure class="chart"><div class="chart-host" data-chart="scaling" data-metric="time" data-group="runtime" data-include-ref="goose"></div>
+<figcaption>Skalierung über Eingabegrößen (log-log) für Runtime/JIT-Sprachen; Goose (unoptimiert, langsamste native Variante) ist als Referenz enthalten.</figcaption></figure>
 {table}
 <p class="muted small">Rohdaten: <a href="assets/data/scaling_results.json"><code>scaling_results.json</code></a>.
 Die Standard-Messreihe oben nutzt unveränderte Standardgrößen; die Skalierung ist eine ergänzende Messung.</p>
@@ -1044,20 +1044,20 @@ Laufzeit und Peak RSS je Benchmark, Summen, Boxplots und die Einzelmessungen. St
 <figure class="chart"><div class="chart-host" data-chart="boxplot" data-set="unoptimized" data-group="native"></div>
 <figcaption>Nur unoptimierte native/kompilierte Fassungen (C, C++, Rust, Blood, Goose, Go, C#). Bezug: 1× = schnellste unoptimierte Variante der Gruppe je Benchmark.</figcaption></figure>
 <h3>Unoptimierte Fassungen – Runtime/JIT-Sprachen</h3>
-<figure class="chart"><div class="chart-host" data-chart="boxplot" data-set="unoptimized" data-group="runtime"></div>
-<figcaption>Nur unoptimierte Runtime/JIT-Fassungen (Python JIT, JavaScript/Node.js). Bezug: 1× = schnellste unoptimierte Variante der Gruppe je Benchmark.</figcaption></figure>
+<figure class="chart"><div class="chart-host" data-chart="boxplot" data-set="unoptimized" data-group="runtime" data-include-ref="goose"></div>
+<figcaption>Unoptimierte Runtime/JIT-Fassungen (Python JIT, JavaScript/Node.js) mit Goose (unoptimiert) als Referenz. Bezug: 1× = schnellste unoptimierte Runtime/JIT-Variante je Benchmark.</figcaption></figure>
 <h3>Optimierte Fassungen – Native/kompilierte Sprachen</h3>
 <figure class="chart"><div class="chart-host" data-chart="boxplot" data-set="optimized" data-group="native"></div>
 <figcaption>Optimierte native/kompilierte Fassungen (C, C++, Rust, Blood, Goose, Go, C#). Bezug: 1× = schnellste unoptimierte Variante der Gruppe je Benchmark; Werte unter 1× sind schneller.</figcaption></figure>
 <h3>Optimierte Fassungen – Runtime/JIT-Sprachen</h3>
-<figure class="chart"><div class="chart-host" data-chart="boxplot" data-set="optimized" data-group="runtime"></div>
-<figcaption>Optimierte Runtime/JIT-Fassungen (Python optimiert, JavaScript optimiert). Bezug: 1× = schnellste unoptimierte Runtime/JIT-Fassung je Benchmark.</figcaption></figure>
+<figure class="chart"><div class="chart-host" data-chart="boxplot" data-set="optimized" data-group="runtime" data-include-ref="goose"></div>
+<figcaption>Optimierte Runtime/JIT-Fassungen (Python optimiert, JavaScript optimiert) mit Goose (unoptimiert) als Referenz. Bezug: 1× = schnellste unoptimierte Runtime/JIT-Fassung je Benchmark.</figcaption></figure>
 <h3>Schnellste Fassung je Sprache – Native/kompilierte Sprachen</h3>
 <figure class="chart"><div class="chart-host" data-chart="boxplot" data-set="best" data-group="native"></div>
 <figcaption>Je Sprache und Benchmark wird die schnellere Fassung aus Original und optimiert gewählt (Blood (unoptimiert) aus der Ausgangsmessung). Bezug: 1× = schnellste unoptimierte native/kompilierte Fassung je Benchmark.</figcaption></figure>
 <h3>Schnellste Fassung je Sprache – Runtime/JIT-Sprachen</h3>
-<figure class="chart"><div class="chart-host" data-chart="boxplot" data-set="best" data-group="runtime"></div>
-<figcaption>Je Sprache und Benchmark wird die schnellere Fassung aus Original und optimiert gewählt (Python, JavaScript). Bezug: 1× = schnellste unoptimierte Runtime/JIT-Fassung je Benchmark.</figcaption></figure>
+<figure class="chart"><div class="chart-host" data-chart="boxplot" data-set="best" data-group="runtime" data-include-ref="goose"></div>
+<figcaption>Schnellste Fassung je Sprache (Python, JavaScript) mit Goose (unoptimiert) als Referenz. Bezug: 1× = schnellste unoptimierte Runtime/JIT-Fassung je Benchmark.</figcaption></figure>
 <p class="note">Alle Boxplots sind zusätzlich nach nativen/kompilierten Sprachen und Runtime/JIT-Sprachen getrennt
 und nutzen je Gruppe den Bezug 1× = schnellste unoptimierte Fassung derselben Gruppe je Benchmark; Werte unter 1× sind
 schneller als diese. Die unoptimierte Blood-Fassung stammt aus der Ausgangsmessung (Messreihe 01,
@@ -1093,14 +1093,14 @@ Streuung der Messungen.</p>
 <figure class="chart"><div class="chart-host" data-chart="development" data-metric="time" data-group="native"></div>
 <figcaption>Summe der Ø-Laufzeiten in Sekunden je Messreihe (native/kompilierte Sprachen, logarithmische y-Achse).</figcaption></figure>
 <h3>Laufzeit – Runtime/JIT-Sprachen (Python, JavaScript)</h3>
-<figure class="chart"><div class="chart-host" data-chart="development" data-metric="time" data-group="runtime"></div>
-<figcaption>Summe der Ø-Laufzeiten in Sekunden je Messreihe (Runtime/JIT-Sprachen, logarithmische y-Achse).</figcaption></figure>
+<figure class="chart"><div class="chart-host" data-chart="development" data-metric="time" data-group="runtime" data-include-ref="goose"></div>
+<figcaption>Summe der Ø-Laufzeiten in Sekunden je Messreihe (Runtime/JIT-Sprachen, logarithmische y-Achse; Goose als Referenz).</figcaption></figure>
 <h3>Speicher – Native/kompilierte Sprachen</h3>
 <figure class="chart"><div class="chart-host" data-chart="development" data-metric="rss" data-group="native"></div>
 <figcaption>Summe des Ø-Peak-RSS in MiB je Messreihe (native/kompilierte Sprachen, logarithmische y-Achse).</figcaption></figure>
 <h3>Speicher – Runtime/JIT-Sprachen (Python, JavaScript)</h3>
-<figure class="chart"><div class="chart-host" data-chart="development" data-metric="rss" data-group="runtime"></div>
-<figcaption>Summe des Ø-Peak-RSS in MiB je Messreihe (Runtime/JIT-Sprachen, logarithmische y-Achse).</figcaption></figure>
+<figure class="chart"><div class="chart-host" data-chart="development" data-metric="rss" data-group="runtime" data-include-ref="goose"></div>
+<figcaption>Summe des Ø-Peak-RSS in MiB je Messreihe (Runtime/JIT-Sprachen, logarithmische y-Achse; Goose als Referenz).</figcaption></figure>
 </section>
 
 <section id="messreihen">

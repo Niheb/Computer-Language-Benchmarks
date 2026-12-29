@@ -49,6 +49,7 @@ class ResultsConsistencyTest(unittest.TestCase):
         data = json.loads(raw[raw.index("{"):raw.rindex(";")])
         self.assertIn("goose_opt", data["matrix"]["binarytrees"])
         self.assertIsNotNone(data.get("scaling"))
+        self.assertIn('data-include-ref="goose"', idx)
     def test_historical_series_reference_goose(self):
         raw = (ROOT / "results" / "assets" / "site-data.js").read_text()
         data = json.loads(raw[raw.index("{"):raw.rindex(";")])

@@ -302,6 +302,9 @@
     const isTime = metric === "time";
     const group = hostGroup(host);
     const groupVars = filterGroup(VARIANTS, group);
+    const refv = host.getAttribute("data-include-ref");
+    if (refv && group === "runtime" && groupVars.indexOf(refv) < 0 && VARIANTS.indexOf(refv) >= 0) groupVars.push(refv);
+    const labelFor = v => (v === refv && group === "runtime" ? LABEL[v] + " (Referenz)" : LABEL[v]);
     const series = data.series;
     const W = 1100, H = 590, L = 66, R = 26, T = 42, B = 150;
     const svg = svgRoot(host, W, H, (isTime ? "Summe der Laufzeiten" : "Summe des Speichers") + " über alle Messreihen – " + groupLabel(group));
@@ -368,7 +371,7 @@
                    "stroke-dasharray": ORIGINALS.has(v) ? "6 4" : null, "stroke-linejoin": "round", "stroke-linecap": "round" }, g);
       pts.forEach(p => {
         const c = el("circle", { cx: xs(p.num), cy: y(p.val), r: 4.6, fill: COLORS[v], stroke: "#333", "stroke-width": 0.7 }, g);
-        tip(c, LABEL[v] + " – Messreihe " + p.num + ": " + p.series.title + "\n" +
+        tip(c, labelFor(v) + " – Messreihe " + p.num + ": " + p.series.title + "\n" +
             (isTime ? "Summe Ø-Laufzeit" : "Summe Ø-Peak-RSS") + ": " + g4(p.val, 4) + (isTime ? " s" : " MiB"));
       });
     });
@@ -381,7 +384,7 @@
       el("line", { x1: cx, x2: cx + 28, y1: cy, y2: cy, stroke: COLORS[v], "stroke-width": 2.6,
                    "stroke-dasharray": ORIGINALS.has(v) ? "5 3" : null }, lg);
       el("circle", { cx: cx + 14, cy: cy, r: 4, fill: COLORS[v], stroke: "#333", "stroke-width": 0.6 }, lg);
-      text(lg, cx + 36, cy, LABEL[v], { "dominant-baseline": "middle", "font-size": 11.5, fill: "#1b2733" });
+      text(lg, cx + 36, cy, labelFor(v), { "dominant-baseline": "middle", "font-size": 11.5, fill: "#1b2733" });
       let on = true;
       lg.addEventListener("click", () => {
         on = !on;
@@ -396,15 +399,17 @@
     const cfgAll = which === "best" ? S.bestBoxplot : S.boxplots[which];
     const group = hostGroup(host);
     const versions = filterGroup(cfgAll.versions, group);
+    const refv = host.getAttribute("data-include-ref");
+    if (refv === "goose" && group === "runtime" && versions.indexOf("goose_ref") < 0) versions.push("goose_ref");
     if (!versions.length) { host.textContent = "Keine Varianten in dieser Gruppe"; return; }
     const W = 920, H = 625, L = 76, R = 28, T = 46, B = 78;
-    const title = cfgAll.title + " – " + groupLabel(group);
+    const title = cfgAll.title + " – " + groupLabel(group) + (refv === "goose" && group === "runtime" ? " + Goose (Referenz)" : "");
     const svg = svgRoot(host, W, H, title);
-    const nameOf = v => cfgAll.names ? cfgAll.names[cfgAll.versions.indexOf(v)] : LABEL[v];
-    const colorOf = v => cfgAll.colors ? cfgAll.colors[cfgAll.versions.indexOf(v)] : COLORS[v];
-    const labelOf = v => cfgAll.labels[cfgAll.versions.indexOf(v)];
-    const pickOf = v => cfgAll.choice ? cfgAll.choice[v] : null;
-    const timeOf = v => (v === "blood_orig" ? S.bloodOriginal.time : data.time[v]);
+    const nameOf = v => v === "goose_ref" ? LABEL["goose"] + " (Referenz)" : (cfgAll.names ? cfgAll.names[cfgAll.versions.indexOf(v)] : LABEL[v]);
+    const colorOf = v => v === "goose_ref" ? COLORS["goose"] : (cfgAll.colors ? cfgAll.colors[cfgAll.versions.indexOf(v)] : COLORS[v]);
+    const labelOf = v => v === "goose_ref" ? "Goose\nReferenz" : cfgAll.labels[cfgAll.versions.indexOf(v)];
+    const pickOf = v => v === "goose_ref" ? null : (cfgAll.choice ? cfgAll.choice[v] : null);
+    const timeOf = v => (v === "blood_orig" ? S.bloodOriginal.time : v === "goose_ref" ? data.time["goose"] : data.time[v]);
     const baseVars = (group === "runtime" ? RUNTIME_UNOPT : NATIVE_UNOPT).filter(v => timeOf(v));
     const baseFor = b => {
       if (baseVars.length) return Math.min.apply(null, baseVars.map(w => timeOf(w)[b]));
@@ -412,8 +417,10 @@
     };
     const vals = {};
     versions.forEach(v => {
-      if (which === "unoptimized") {
-        const bmin = b => Math.min.apply(null, versions.map(w => timeOf(w)[b]));
+      if (v === "goose_ref") {
+        vals[v] = BENCH.map(b => timeOf(v)[b] / baseFor(b));
+      } else if (which === "unoptimized") {
+        const bmin = b => Math.min.apply(null, versions.filter(w => w !== "goose_ref").map(w => timeOf(w)[b]));
         vals[v] = BENCH.map(b => timeOf(v)[b] / bmin(b));
       } else if (which === "optimized") {
         vals[v] = BENCH.map(b => timeOf(v)[b] / baseFor(b));
@@ -621,8 +628,11 @@
     const group = hostGroup(host);
     const benches = S.benchmarks;
     const vs = filterGroup(sc.variants, group);
+    const refv = host.getAttribute("data-include-ref");
+    if (refv && group === "runtime" && vs.indexOf(refv) < 0 && sc.variants.indexOf(refv) >= 0) vs.push(refv);
     if (!vs.length) { host.textContent = "Keine Skalierungsdaten in dieser Gruppe"; return; }
-    const defaults = group === "runtime" ? ["python_jit", "python_opt", "javascript", "javascript_opt"] :
+    const labelFor = v => (v === refv && group === "runtime" ? LABEL[v] + " (Referenz)" : LABEL[v]);
+    const defaults = group === "runtime" ? ["python_jit", "python_opt", "javascript", "javascript_opt", refv].filter(Boolean) :
       ["c_opt", "cpp_opt", "rust_opt", "blood", "goose", "goose_opt", "go_opt", "csharp_opt"];
     if (!host._active) host._active = new Set(defaults.filter(v => vs.indexOf(v) >= 0));
     const active = host._active;
@@ -677,7 +687,7 @@
         el("path", { d: d, fill: "none", stroke: COLORS[v], "stroke-width": 2 }, g);
         pts.forEach(p => {
           const c = el("circle", { cx: x(p.n), cy: y(p.v), r: 3.2, fill: COLORS[v], stroke: "#333", "stroke-width": 0.5 }, g);
-          tip(c, b + " – " + LABEL[v] + "\ngröße " + p.n + ": " + g4(p.v, 4) + (isTime ? " s" : " MiB"));
+          tip(c, b + " – " + labelFor(v) + "\ngröße " + p.n + ": " + g4(p.v, 4) + (isTime ? " s" : " MiB"));
         });
       });
       el("line", { x1: px, x2: px + panelW - 10, y1: py + panelH - 28, y2: py + panelH - 28, stroke: "#8a97a6", "stroke-width": 1 }, g);
@@ -688,7 +698,7 @@
       const lg = el("g", { cursor: "pointer", opacity: active.has(v) ? 1 : 0.35 }, svg);
       const cx = legX0 + (i % colsL) * colW, cy = legY + Math.floor(i / colsL) * 22;
       el("line", { x1: cx, x2: cx + 24, y1: cy, y2: cy, stroke: COLORS[v], "stroke-width": 2.6 }, lg);
-      text(lg, cx + 30, cy, LABEL[v], { "dominant-baseline": "middle", "font-size": 11, fill: "#1b2733" });
+      text(lg, cx + 30, cy, labelFor(v), { "dominant-baseline": "middle", "font-size": 11, fill: "#1b2733" });
       lg.addEventListener("click", () => {
         if (active.has(v)) active.delete(v); else active.add(v);
         scalingChart(host, metric);
