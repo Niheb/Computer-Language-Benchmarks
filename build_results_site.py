@@ -130,13 +130,28 @@ GOOSE_COMPILER = _load_json("goose_compiler_comparison.json")
 GOOSE_SIG = _load_json("goose_significance.json")
 
 BASELINE = json.loads((ROOT / "bench_results_baseline.json").read_text())
-BLOOD_ORIG = {
-    "timings": BASELINE["means"]["timings"]["blood"],
-    "rss_mib": BASELINE["means"]["rss_mib"]["blood"],
-    "timings_runs": BASELINE["timings"]["blood"],
-    "rss_runs_mib": {b: [kb / 1024.0 for kb in BASELINE["rss_kb"]["blood"][b]] for b in BENCH},
-    "code_lines": BASELINE["code_lines"]["blood"],
-}
+BLOOD_ORIG_CURRENT_FILE = "blood_orig_0026_results.json"
+BLOOD_ORIG_CURRENT = _load_json(BLOOD_ORIG_CURRENT_FILE)
+if not (BLOOD_ORIG_CURRENT and "blood_orig" in BLOOD_ORIG_CURRENT.get("means", {}).get("timings", {})):
+    BLOOD_ORIG_CURRENT = None
+if BLOOD_ORIG_CURRENT:
+    BLOOD_ORIG = {
+        "file": BLOOD_ORIG_CURRENT_FILE,
+        "timings": BLOOD_ORIG_CURRENT["means"]["timings"]["blood_orig"],
+        "rss_mib": BLOOD_ORIG_CURRENT["means"]["rss_mib"]["blood_orig"],
+        "timings_runs": BLOOD_ORIG_CURRENT["timings"]["blood_orig"],
+        "rss_runs_mib": {b: [kb / 1024.0 for kb in BLOOD_ORIG_CURRENT["rss_kb"]["blood_orig"][b]] for b in BENCH},
+        "code_lines": BLOOD_ORIG_CURRENT["code_lines"]["blood_orig"],
+    }
+else:
+    BLOOD_ORIG = {
+        "file": "bench_results_baseline.json",
+        "timings": BASELINE["means"]["timings"]["blood"],
+        "rss_mib": BASELINE["means"]["rss_mib"]["blood"],
+        "timings_runs": BASELINE["timings"]["blood"],
+        "rss_runs_mib": {b: [kb / 1024.0 for kb in BASELINE["rss_kb"]["blood"][b]] for b in BENCH},
+        "code_lines": BASELINE["code_lines"]["blood"],
+    }
 LABEL["blood_orig"] = "Blood"
 COLORS["blood_orig"] = "#f4b6b4"
 
@@ -291,11 +306,25 @@ def load_series():
                     box["blood_orig"] = box.pop("blood")
             data["versions"] = ["rust", "blood_orig"]
         if s["file"] == "bench_results_python_js_opt.json":
-            data["timings"]["blood_orig"] = baseline["timings"]["blood"]
-            data["rss_kb"]["blood_orig"] = baseline["rss_kb"]["blood"]
-            data["means"]["timings"]["blood_orig"] = baseline["means"]["timings"]["blood"]
-            data["means"]["rss_mib"]["blood_orig"] = baseline["means"]["rss_mib"]["blood"]
-            data["code_lines"]["blood_orig"] = baseline["code_lines"]["blood"]
+            if BLOOD_ORIG_CURRENT:
+                bo = BLOOD_ORIG_CURRENT
+                data["timings"]["blood_orig"] = bo["timings"]["blood_orig"]
+                data["rss_kb"]["blood_orig"] = bo["rss_kb"]["blood_orig"]
+                data["means"]["timings"]["blood_orig"] = bo["means"]["timings"]["blood_orig"]
+                data["means"]["rss_mib"]["blood_orig"] = bo["means"]["rss_mib"]["blood_orig"]
+                data["code_lines"]["blood_orig"] = bo["code_lines"]["blood_orig"]
+                data.setdefault("stats", {}).setdefault("timings", {})["blood_orig"] = bo["stats"]["timings"]["blood_orig"]
+                data["stats"].setdefault("rss_mib", {})["blood_orig"] = bo["stats"]["rss_mib"]["blood_orig"]
+                data["output_sha256"] = dict(data.get("output_sha256", {}))
+                data["output_sha256"]["blood_orig"] = bo.get("output_sha256", {}).get("blood_orig", {})
+                data["output_verified"] = dict(data.get("output_verified", {}))
+                data["output_verified"]["blood_orig"] = bo.get("output_verified", {}).get("blood_orig", {})
+            else:
+                data["timings"]["blood_orig"] = baseline["timings"]["blood"]
+                data["rss_kb"]["blood_orig"] = baseline["rss_kb"]["blood"]
+                data["means"]["timings"]["blood_orig"] = baseline["means"]["timings"]["blood"]
+                data["means"]["rss_mib"]["blood_orig"] = baseline["means"]["rss_mib"]["blood"]
+                data["code_lines"]["blood_orig"] = baseline["code_lines"]["blood"]
             data["versions"] = [v for v in SITE_ORDER if v in data["versions"] or v == "blood_orig"]
             data["ref_variants"] = []
         else:
@@ -361,7 +390,7 @@ def code_lines_table(vs, cl):
     return (f'<div class="table-wrap"><table><thead><tr><th>Benchmark</th>{head}</tr></thead>'
             f'<tbody>{"".join(body)}</tbody></table></div>')
 
-def best_boxplot_data(d, baseline):
+def best_boxplot_data(d, blood_orig):
     groups = [
         ("c", "c", "c_opt", "C"),
         ("cpp", "cpp", "cpp_opt", "C++"),
@@ -375,7 +404,7 @@ def best_boxplot_data(d, baseline):
     ]
     def time_of(v, b):
         if v == "blood_orig":
-            return baseline["means"]["timings"]["blood"][b]
+            return blood_orig["timings"][b]
         return T(d, v, b)
     versions = [g[0] for g in groups]
     names = [g[3] for g in groups]
@@ -508,7 +537,8 @@ def site_header(kicker, title, subtitle, prefix=""):
 <a href="{prefix}index.html#gesamtstand">Gesamtstand</a>
 <a href="{prefix}index.html#codezeilen">Codezeilen</a>
 <a href="{prefix}index.html#methodik">Methodik</a>
-<a href="{prefix}index.html#quellen">Quellen</a></nav>
+<a href="{prefix}index.html#quellen">Quellen</a>
+<a href="{prefix}../BENUTZERHANDBUCH.html">Benutzerhandbuch</a></nav>
 </div></header>"""
 
 
@@ -519,7 +549,7 @@ COMPILERS = [
     (".NET SDK", "10.0.404", "alle C#-Programme (Native AOT)"),
     ("rustc", "1.101.0 (4fe83d837, 2026-12-22), LLVM 23.1.7", "alle Rust-Programme"),
     ("Cargo", "1.101.0 (6b5fa4792, 2026-12-16)", "Bau der Rust-Programme"),
-    ("Blood", "0.0.25 (Store-Vintage #e480e909)", "alle Blood-Programme"),
+    ("Blood", "0.0.26 (#9278c48e, Store-Vintage #33f2e756)", "alle Blood-Programme (optimiert und unoptimiert)"),
     ("Goose", "v2026.6 (runtime 7dae532b125a); Clang 23.1.7 für goose_opt", "alle Goose-Programme (goose/, goose_opt/)"),
     ("clang / LLVM", "23.1.7", "Code-Erzeugung für Blood"),
     ("Python", "3.14.7 (uv-Build, Clang 22.1.3; experimentelles JIT)", "alle Python-Programme (<code>PYTHON_JIT=1</code>, <code>-OO</code>)"),
@@ -630,8 +660,9 @@ steht für übergreifende Optimierungen. Fallback-Zellen sind schraffiert.</p>""
                     f"<td>{st[v]['wins']}</td><td>{st[v]['geo']:.2f}×</td></tr>")
     bo_note = ""
     if is_latest:
-        bo_note = ('<p class="muted small">Blood (unoptimiert): Fassung aus Messreihe 01 '
-                   '(<code>bench_results_baseline.json</code>), Referenz; nicht in dieser Messreihe neu gemessen.</p>')
+        bo_note = (f'<p class="muted small">Blood (unoptimiert): separater Neubau mit Blood 0.0.26 '
+                   f'(<code>{E(BLOOD_ORIG["file"])}</code>), Referenz; nicht in dieser Messreihe neu gemessen. '
+                   f'Die historische Ausgangsmessung (Blood 0.0.25) bleibt in Messreihe 01 erhalten.</p>')
     sum_table = f"""<div class="table-wrap"><table>
 <thead><tr><th>Variante</th><th class="num">Summe Ø-Laufzeit [s]</th><th class="num">Summe Ø-Peak-RSS [MiB]</th>
 <th class="num">Schnellste Werte</th><th class="num">Geom. Mittel Zeitfaktor</th></tr></thead>
@@ -1000,7 +1031,7 @@ def build_index(series):
 <th class="num">Schnellste Werte</th><th class="num">Geom. Mittel Zeitfaktor</th>
 <th class="num">Codezeilen (Summe)</th></tr></thead>
 <tbody>{frows}</tbody></table></div>
-<p class="muted small">Blood (unoptimiert): Fassung aus Messreihe 01 (<code>bench_results_baseline.json</code>), Referenz; nicht in Messreihe {last_num} neu gemessen. Blood optimiert steht für die optimierte Fassung aus Runde 3.</p>"""
+<p class="muted small">Blood (unoptimiert): separater Neubau mit Blood 0.0.26 (<code>{E(BLOOD_ORIG["file"])}</code>), Referenz; nicht in Messreihe {last_num} neu gemessen. Die historische Ausgangsmessung (Blood 0.0.25) bleibt in Messreihe 01 erhalten. Blood optimiert: Neumessung mit Blood 0.0.26 in Messreihe {last_num}.</p>"""
 
     # series cards
     scards = []
@@ -1054,14 +1085,15 @@ Laufzeit und Peak RSS je Benchmark, Summen, Boxplots und die Einzelmessungen. St
 <figcaption>Optimierte Runtime/JIT-Fassungen (Python optimiert, JavaScript optimiert) mit Goose (unoptimiert) als Referenz. Bezug: 1× = schnellste unoptimierte Runtime/JIT-Fassung je Benchmark.</figcaption></figure>
 <h3>Schnellste Fassung je Sprache – Native/kompilierte Sprachen</h3>
 <figure class="chart"><div class="chart-host" data-chart="boxplot" data-set="best" data-group="native"></div>
-<figcaption>Je Sprache und Benchmark wird die schnellere Fassung aus Original und optimiert gewählt (Blood (unoptimiert) aus der Ausgangsmessung). Bezug: 1× = schnellste unoptimierte native/kompilierte Fassung je Benchmark.</figcaption></figure>
+<figcaption>Je Sprache und Benchmark wird die schnellere Fassung aus Original und optimiert gewählt (Blood (unoptimiert) aus dem separaten Blood-0.0.26-Neubau). Bezug: 1× = schnellste unoptimierte native/kompilierte Fassung je Benchmark.</figcaption></figure>
 <h3>Schnellste Fassung je Sprache – Runtime/JIT-Sprachen</h3>
 <figure class="chart"><div class="chart-host" data-chart="boxplot" data-set="best" data-group="runtime" data-include-ref="goose"></div>
 <figcaption>Schnellste Fassung je Sprache (Python, JavaScript) mit Goose (unoptimiert) als Referenz. Bezug: 1× = schnellste unoptimierte Runtime/JIT-Fassung je Benchmark.</figcaption></figure>
 <p class="note">Alle Boxplots sind zusätzlich nach nativen/kompilierten Sprachen und Runtime/JIT-Sprachen getrennt
 und nutzen je Gruppe den Bezug 1× = schnellste unoptimierte Fassung derselben Gruppe je Benchmark; Werte unter 1× sind
-schneller als diese. Die unoptimierte Blood-Fassung stammt aus der Ausgangsmessung (Messreihe 01,
-<code>bench_results_baseline.json</code>); alle übrigen Werte stammen aus Messreihe {last_num}.</p>
+schneller als diese. Die unoptimierte Blood-Fassung stammt aus dem separaten Neubau mit Blood 0.0.26
+(<code>{E(BLOOD_ORIG["file"])}</code>); die historische Ausgangsmessung steht unverändert in Messreihe 01
+(<code>bench_results_baseline.json</code>). Alle übrigen Werte stammen aus Messreihe {last_num}.</p>
 <p><a href="serie-{last_num:02d}-{last["slug"]}.html">Zur vollständigen Messreihe {last_num} mit allen Tabellen und Diagrammen →</a></p>
 </section>
 
@@ -1173,7 +1205,11 @@ Streuung der Messungen.</p>
   <code>javascript_opt/</code> (Wrapper <code>build_python_opt.sh</code> / <code>build_javascript_opt.sh</code>,
   jeweils mit <code>README.md</code> mit den Maßnahmen und Ausnahmen).</li>
 <li>Ergebnisbericht: <a href="../benchmark_results.html"><code>benchmark_results.html</code></a>
-  (AsciiDoc-Quelle <code>benchmark_results.adoc</code>).</li>
+  (AsciiDoc-Quelle <code>benchmark_results.adoc</code>) und
+  <a href="../BENUTZERHANDBUCH.html"><code>BENUTZERHANDBUCH.html</code></a>
+  (AsciiDoc-Quelle <code>BENUTZERHANDBUCH.adoc</code>).</li>
+<li>Blood-Neubau mit 0.0.26: <a href="assets/data/blood_orig_0026_results.json"><code>blood_orig_0026_results.json</code></a>
+  (unoptimierte Fassung, separat gemessen; die historische Ausgangsmessung bleibt in Messreihe 01).</li>
 </ul>
 </section>
 
@@ -1192,13 +1228,12 @@ def dump_site_data(series):
     labels["blood_orig"] = "Blood"
     colors = dict(COLORS)
     colors["blood_orig"] = "#f4b6b4"
-    baseline = json.loads((ROOT / "bench_results_baseline.json").read_text())
     latest = series[-1]["data"]
     unopt_versions = ["c", "cpp", "rust", "goose", "go", "csharp", "python_jit", "javascript"]
     unopt_best = {}
     for b in BENCH:
         cands = [T(latest, v, b) for v in unopt_versions]
-        cands.append(baseline["means"]["timings"]["blood"][b])
+        cands.append(BLOOD_ORIG["timings"][b])
         unopt_best[b] = min(cands)
     opt_versions = ["c_opt", "cpp_opt", "rust_opt", "blood", "goose_opt", "go_opt",
                     "csharp_opt", "python_opt", "javascript_opt"]
@@ -1211,8 +1246,8 @@ def dump_site_data(series):
         "colors": colors,
         "originals": sorted(ORIGINALS | {"blood_orig"}),
         "bloodOriginal": {
-            "file": "bench_results_baseline.json",
-            "time": {b: baseline["means"]["timings"]["blood"][b] for b in BENCH},
+            "file": BLOOD_ORIG["file"],
+            "time": {b: BLOOD_ORIG["timings"][b] for b in BENCH},
         },
         "series": [],
         "boxplots": {
@@ -1261,7 +1296,7 @@ def dump_site_data(series):
             "rssRaw": {v: {b: [x / 1024.0 for x in d["rss_kb"][v][b]] for b in BENCH} for v in vs},
             "codeLines": {v: {b: cl[v]["benchmarks"][b] for b in BENCH} for v in vs},
         })
-    out["bestBoxplot"] = best_boxplot_data(series[-1]["data"], baseline)
+    out["bestBoxplot"] = best_boxplot_data(series[-1]["data"], BLOOD_ORIG)
     out["scaling"] = SCALING
     out["matrix"] = MATRIX
     (OUT / "assets" / "site-data.js").write_text(
@@ -1282,7 +1317,7 @@ def main():
     for name in ("scaling_results.json", "compiler_comparison.json", "goose_compiler_comparison.json",
                  "goose_significance.json", "measurement_manifest.json",
                  "optimization_matrix.json", "code_lines.json", "jit_verification.json",
-                 "output_verification.json", "rss_tree_verification.json"):
+                 "output_verification.json", "rss_tree_verification.json", "blood_orig_0026_results.json"):
         f = ROOT / name
         if f.exists():
             shutil.copy2(f, DATA / f.name)

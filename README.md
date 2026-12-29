@@ -11,6 +11,8 @@ performance pages was downloaded. On 2026-12-27 the fastest listed **C++ (g++)**
 lists C# only in the Native AOT variant. Files keep the original Benchmarks Game
 naming scheme (`<benchmark>.<compiler>-<n>.<ext>`).
 
+- Benutzerhandbuch: [BENUTZERHANDBUCH.html](BENUTZERHANDBUCH.html) (AsciiDoc-Quelle: [BENUTZERHANDBUCH.adoc](BENUTZERHANDBUCH.adoc))
+
 - `blood/` – optimized Blood ports (round 3)
 - `blood_orig/` – original unoptimized Blood sources before round 1 (reconstructed from the session log and verified against the baseline measurements; see `blood_orig/HERKUNFT.txt`)
 - `rust_repo/` – standalone git repository with the Rust programs: `original/` and `optimized/` Cargo workspaces, `build.sh`, README and license
