@@ -41,6 +41,9 @@ def _files_for(variant, bench):
                 "rust_opt/Cargo.toml", "rust_opt/Cargo.lock"]
     if variant == "blood":
         return [f"blood/{bench}.blood", "blood/common.blood", "blood/package.blood", "blood/package.lock"]
+    if variant == "blood_orig":
+        return [f"blood_orig/{bench}.blood", "blood_orig/common.blood",
+                "blood_orig/package.blood", "blood_orig/package.lock"]
     if variant == "goose":
         return [f"goose/{bench}.goose", "build_goose.sh"]
     if variant == "goose_opt":
@@ -98,7 +101,7 @@ def _tool_version_cached(variant):
         return _run(["g++", "--version"]).splitlines()[0]
     if variant in ("rust", "rust_opt"):
         return _run(["rustc", "--version"]) + " | " + _run(["cargo", "--version"])
-    if variant == "blood":
+    if variant in ("blood", "blood_orig"):
         return _run(["blood", "--version"]).splitlines()[0]
     if variant in ("go", "go_opt"):
         return _run(["go", "version"])
