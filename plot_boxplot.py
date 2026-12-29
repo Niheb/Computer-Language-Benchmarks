@@ -112,13 +112,35 @@ def log_ticks(values, ratio=1.5):
     return ticks
 
 
+RUNTIME_UNOPT = ["python_jit", "javascript"]
+NATIVE_UNOPT = ["c", "cpp", "rust", "blood_orig", "goose", "go", "csharp"]
+RUNTIME_OPT = ["python_opt", "javascript_opt"]
+NATIVE_OPT = ["c_opt", "cpp_opt", "rust_opt", "blood", "goose_opt", "go_opt", "csharp_opt"]
+
 un_f = factors(UNOPTIMIZED)
 make(UNOPTIMIZED, "Laufzeitunterschiede: unoptimierte Fassungen",
-     "Laufzeit im Verhältnis zur schnellsten unoptimierten Variante (logarithmisch)",
+     "Laufzeit im Verhältnis zur schnellsten unoptimierten Variante (logarithmisch) – alle Sprachen",
      "boxplot_unoptimiert.svg", 10.0, log_ticks([x for f in un_f.values() for x in f]))
 opt_f = factors(OPTIMIZED, UNOPTIMIZED)
 make(OPTIMIZED, "Laufzeitunterschiede: optimierte Fassungen (relativ zur schnellsten unoptimierten)",
-     "Laufzeit im Verhältnis zur schnellsten unoptimierten Fassung je Benchmark (logarithmisch)",
+     "Laufzeit im Verhältnis zur schnellsten unoptimierten Fassung je Benchmark (logarithmisch) – alle Sprachen",
      "boxplot_optimiert.svg", 10.0,
      [0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50, 100, 200, 500],
      UNOPTIMIZED)
+
+for group, versions, base, suffix in (
+        ("native", NATIVE_UNOPT, None, "Native/kompilierte Sprachen"),
+        ("runtime", RUNTIME_UNOPT, None, "Runtime/JIT-Sprachen (Python, JavaScript)")):
+    f = factors(versions, base)
+    make(versions, f"Laufzeitunterschiede: unoptimierte Fassungen – {suffix}",
+         "Laufzeit im Verhältnis zur schnellsten unoptimierten Variante der Gruppe (logarithmisch)",
+         f"boxplot_unoptimiert_{group}.svg", 10.0, log_ticks([x for v in f.values() for x in v]))
+for group, versions, base, suffix in (
+        ("native", NATIVE_OPT, NATIVE_UNOPT, "Native/kompilierte Sprachen"),
+        ("runtime", RUNTIME_OPT, RUNTIME_UNOPT, "Runtime/JIT-Sprachen (Python, JavaScript)")):
+    f = factors(versions, base)
+    make(versions, f"Laufzeitunterschiede: optimierte Fassungen – {suffix}",
+         "Laufzeit im Verhältnis zur schnellsten unoptimierten Fassung der Gruppe (logarithmisch)",
+         f"boxplot_optimiert_{group}.svg", 10.0,
+         [0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50, 100, 200, 500],
+         base)

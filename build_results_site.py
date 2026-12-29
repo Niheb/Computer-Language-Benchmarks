@@ -110,6 +110,7 @@ SERIES = [
 
 BENCH = ["binarytrees", "fannkuchredux", "fasta", "knucleotide", "mandelbrot",
          "nbody", "pidigits", "regexredux", "revcomp", "spectralnorm"]
+RUNTIME_VARIANTS = {"python_jit", "python_opt", "javascript", "javascript_opt"}
 
 def _load_json(name, default=None):
     path = ROOT / name
@@ -663,6 +664,18 @@ Leerzeilen nicht. Gemeinsame Hilfsdateien, Build-Wrapper und externe Bibliotheke
 Die untere Zeile zeigt die Summe je Variante (inkl. Blood).</figcaption></figure>
 {code_lines_table(vs, cl)}
 </section>"""
+    has_runtime = any(v in RUNTIME_VARIANTS for v in vs)
+    sum_figs = f'<h3>Native/kompilierte Sprachen</h3><figure class="chart"><div class="chart-host" data-chart="sums" data-series="{num}" data-group="native"></div><figcaption>Summe der Mittelwerte über die zehn Benchmarks (nur native/kompilierte Sprachen). Links Laufzeit in Sekunden, rechts Peak RSS in MiB.</figcaption></figure>'
+    time_figs = f'<h3>Native/kompilierte Sprachen</h3><figure class="chart"><div class="chart-host" data-chart="small-multiples" data-metric="time" data-series="{num}" data-group="native"></div><figcaption>Mittelwert aus 5 Läufen in Sekunden, logarithmische Achse (nur native/kompilierte Sprachen).</figcaption></figure>'
+    rss_figs = f'<h3>Native/kompilierte Sprachen</h3><figure class="chart"><div class="chart-host" data-chart="small-multiples" data-metric="rss" data-series="{num}" data-group="native"></div><figcaption>Mittlerer Peak RSS aus 5 Läufen in MiB, logarithmische Achse (nur native/kompilierte Sprachen).</figcaption></figure>'
+    box_figs = f'<h3>Native/kompilierte Sprachen</h3><figure class="chart"><div class="chart-host" data-chart="series-boxplot" data-series="{num}" data-group="native" data-title="Messreihe {num:02d}: {E(series["title"])} – Laufzeitfaktor zur schnellsten Variante"></div><figcaption>Jeder Punkt ist ein Benchmark; der Faktor bezieht sich auf die schnellste Variante der Gruppe. Der Kasten umfasst die mittlere Hälfte der Werte, der Strich darin ist der Median.</figcaption></figure>'
+    scatter_figs = f'<h3>Native/kompilierte Sprachen</h3><figure class="chart"><div class="chart-host" data-chart="run-scatter" data-series="{num}" data-group="native" data-benchmark="binarytrees" data-metric="time"></div><figcaption>Jeder Punkt ist ein Einzellauf; der senkrechte Strich markiert den Mittelwert (logarithmische Achse).</figcaption></figure>'
+    if has_runtime:
+        sum_figs += f'<h3>Runtime/JIT-Sprachen (Python, JavaScript)</h3><figure class="chart"><div class="chart-host" data-chart="sums" data-series="{num}" data-group="runtime"></div><figcaption>Summe der Mittelwerte über die zehn Benchmarks (nur Runtime/JIT-Sprachen). Links Laufzeit in Sekunden, rechts Peak RSS in MiB.</figcaption></figure>'
+        time_figs += f'<h3>Runtime/JIT-Sprachen (Python, JavaScript)</h3><figure class="chart"><div class="chart-host" data-chart="small-multiples" data-metric="time" data-series="{num}" data-group="runtime"></div><figcaption>Mittelwert aus 5 Läufen in Sekunden, logarithmische Achse (nur Runtime/JIT-Sprachen).</figcaption></figure>'
+        rss_figs += f'<h3>Runtime/JIT-Sprachen (Python, JavaScript)</h3><figure class="chart"><div class="chart-host" data-chart="small-multiples" data-metric="rss" data-series="{num}" data-group="runtime"></div><figcaption>Mittlerer Peak RSS aus 5 Läufen in MiB, logarithmische Achse (nur Runtime/JIT-Sprachen).</figcaption></figure>'
+        box_figs += f'<h3>Runtime/JIT-Sprachen (Python, JavaScript)</h3><figure class="chart"><div class="chart-host" data-chart="series-boxplot" data-series="{num}" data-group="runtime" data-title="Messreihe {num:02d}: {E(series["title"])} – Laufzeitfaktor zur schnellsten Variante"></div><figcaption>Jeder Punkt ist ein Benchmark; der Faktor bezieht sich auf die schnellste Variante der Gruppe. Der Kasten umfasst die mittlere Hälfte der Werte, der Strich darin ist der Median.</figcaption></figure>'
+        scatter_figs += f'<h3>Runtime/JIT-Sprachen (Python, JavaScript)</h3><figure class="chart"><div class="chart-host" data-chart="run-scatter" data-series="{num}" data-group="runtime" data-benchmark="binarytrees" data-metric="time"></div><figcaption>Jeder Punkt ist ein Einzellauf; der senkrechte Strich markiert den Mittelwert (logarithmische Achse).</figcaption></figure>'
     body = f"""{head}
 <main class="wrap">
 {nav}
@@ -673,25 +686,22 @@ Die untere Zeile zeigt die Summe je Variante (inkl. Blood).</figcaption></figure
 
 <section>
 <h2>Summen und Rang</h2>
-<figure class="chart"><div class="chart-host" data-chart="sums" data-series="{num}"></div>
-<figcaption>Summe der Mittelwerte über die zehn Benchmarks. Links Laufzeit in Sekunden, rechts Peak RSS in MiB.</figcaption></figure>
+{sum_figs}
 {sum_table}
-<p class="muted small">Geom. Mittel Zeitfaktor: geometrisches Mittel von Ø-Laufzeit / schnellste Variante, je Benchmark in dieser Messreihe (1,00× = überall vorn). „Schnellste Werte“ zählt die Benchmarks, in denen die Variante die schnellste ist.</p>
+<p class="muted small">Geom. Mittel Zeitfaktor: geometrisches Mittel von Ø-Laufzeit / schnellste Variante, je Benchmark in dieser Messreihe (1,00× = überall vorn). „Schnellste Werte“ zählt die Benchmarks, in denen die Variante die schnellste ist. Diagramme sind nach nativen/kompilierten Sprachen und Runtime/JIT-Sprachen getrennt; die Tabellen zeigen alle Varianten.</p>
 </section>
 
 <section>
 <h2>Laufzeit je Benchmark</h2>
-<figure class="chart"><div class="chart-host" data-chart="small-multiples" data-metric="time" data-series="{num}"></div>
-<figcaption>Mittelwert aus 5 Läufen in Sekunden, logarithmische Achse. Jedes Feld ist ein Benchmark.</figcaption></figure>
+{time_figs}
 <h2>Speicher je Benchmark</h2>
-<figure class="chart"><div class="chart-host" data-chart="small-multiples" data-metric="rss" data-series="{num}"></div>
-<figcaption>Mittlerer Peak RSS aus 5 Läufen in MiB, logarithmische Achse.</figcaption></figure>
+{rss_figs}
 </section>
 
 <section>
 <h2>Boxplot der Laufzeitfaktoren</h2>
-<figure class="chart"><div class="chart-host" data-chart="series-boxplot" data-series="{num}" data-title="Messreihe {num:02d}: {E(series["title"])} – Laufzeitfaktor zur schnellsten Variante"></div>
-<figcaption>Jeder Punkt ist ein Benchmark; der Faktor bezieht sich auf die schnellste Variante dieser Messreihe. Der Kasten umfasst die mittlere Hälfte der Werte, der Strich darin ist der Median, die Antennen reichen bis 1,5 Kastenabstände.</figcaption></figure>
+{box_figs}
+<p class="muted small">Boxplots getrennt nach nativen/kompilierten und Runtime/JIT-Sprachen; Bezug ist jeweils die schnellste Variante der Gruppe. Die Tabellen zeigen alle Varianten.</p>
 </section>
 
 <section>
@@ -715,8 +725,7 @@ Die untere Zeile zeigt die Summe je Variante (inkl. Blood).</figcaption></figure
 <section id="einzelwerte">
 <h2>Streudiagramm der Einzelwerte</h2>
 <div class="chart-controls"><label>Benchmark <select id="scatter-bench" data-series="{num}" data-metric="time">{scatter_options}</select></label></div>
-<figure class="chart"><div class="chart-host" data-chart="run-scatter" data-series="{num}" data-benchmark="binarytrees" data-metric="time"></div>
-<figcaption>Jeder Punkt ist ein Einzellauf; der senkrechte Strich markiert den Mittelwert (logarithmische Achse).</figcaption></figure>
+{scatter_figs}
 </section>
 {code_section}
 {nav}
@@ -770,9 +779,12 @@ Laufzeit bzw. Speicher logarithmisch über der Eingabegröße; Varianten lassen 
 <div class="chart-controls"><label>Metrik
 <select id="scaling-metric"><option value="time">Laufzeit [s]</option><option value="rss">Peak RSS/PSS [MiB]</option></select>
 </label></div>
-<figure class="chart"><div class="chart-host" data-chart="scaling" data-metric="time"></div>
-<figcaption>Skalierung über Eingabegrößen (log-log); Standardauswahl zeigt je Sprache eine optimierte Fassung sowie Python JIT.
-Instruktionszahlen (perf) und CPU-Zeiten stehen in den Rohdaten.</figcaption></figure>
+<h3>Native/kompilierte Sprachen</h3>
+<figure class="chart"><div class="chart-host" data-chart="scaling" data-metric="time" data-group="native"></div>
+<figcaption>Skalierung über Eingabegrößen (log-log) für native/kompilierte Sprachen; Instruktionszahlen (perf) und CPU-Zeiten stehen in den Rohdaten.</figcaption></figure>
+<h3>Runtime/JIT-Sprachen (Python, JavaScript)</h3>
+<figure class="chart"><div class="chart-host" data-chart="scaling" data-metric="time" data-group="runtime"></div>
+<figcaption>Skalierung über Eingabegrößen (log-log) für Runtime/JIT-Sprachen.</figcaption></figure>
 {table}
 <p class="muted small">Rohdaten: <a href="assets/data/scaling_results.json"><code>scaling_results.json</code></a>.
 Die Standard-Messreihe oben nutzt unveränderte Standardgrößen; die Skalierung ist eine ergänzende Messung.</p>
@@ -981,18 +993,27 @@ Laufzeit und Peak RSS je Benchmark, Summen, Boxplots und die Einzelmessungen. St
 17 Varianten sowie Blood (unoptimiert) als Referenz; Goose 2026.6 ist mit einer unoptimierten und einer optimierten Fassung vertreten. Blood optimiert steht für die optimierte Fassung aus Runde 3.</p>
 {cards}
 {final_table}
-<figure class="chart"><div class="chart-host" data-chart="boxplot" data-set="unoptimized"></div>
-<figcaption><strong>Boxplot: nur unoptimierte Fassungen</strong> (C, C++, Rust, Go, C#, Python mit JIT, JavaScript/Node.js, Blood unoptimiert). Bezug: 1× = schnellste unoptimierte Variante je Benchmark.</figcaption></figure>
-<figure class="chart"><div class="chart-host" data-chart="boxplot" data-set="optimized"></div>
-<figcaption><strong>Boxplot: nur optimierte Fassungen</strong> (C, C++, Rust, Go, C#, Python, JavaScript, Blood). Bezug wie im oberen Boxplot: 1× = schnellste unoptimierte Fassung je Benchmark; Werte unter 1× sind schneller als diese.</figcaption></figure>
-<figure class="chart"><div class="chart-host" data-chart="boxplot" data-set="best"></div>
-<figcaption><strong>Boxplot: schnellste Fassung je Sprache</strong> – je Sprache und Benchmark wird die schnellere
-Fassung aus Original und optimiert gewählt (Blood (unoptimiert) aus der Ausgangsmessung). Bezug: 1× = schnellste unoptimierte
-Fassung je Benchmark (wie im oberen Boxplot); Werte unter 1× sind schneller als diese. Tooltips nennen die gewählte Fassung.</figcaption></figure>
-<p class="note">Die ersten beiden Boxplots sind nach Fassungen getrennt (oben nur unoptimierte, Mitte nur optimierte
-Fassungen) und nutzen denselben Bezug: 1× = schnellste unoptimierte Fassung je Benchmark; Werte unter 1× sind schneller
-als diese. Der dritte Boxplot kombiniert je Sprache und Benchmark die schnellere der beiden Fassungen (ebenfalls mit
-diesem Bezug). Die unoptimierte Blood-Fassung stammt aus der Ausgangsmessung (Messreihe 01,
+<h3>Unoptimierte Fassungen – Native/kompilierte Sprachen</h3>
+<figure class="chart"><div class="chart-host" data-chart="boxplot" data-set="unoptimized" data-group="native"></div>
+<figcaption>Nur unoptimierte native/kompilierte Fassungen (C, C++, Rust, Blood, Goose, Go, C#). Bezug: 1× = schnellste unoptimierte Variante der Gruppe je Benchmark.</figcaption></figure>
+<h3>Unoptimierte Fassungen – Runtime/JIT-Sprachen</h3>
+<figure class="chart"><div class="chart-host" data-chart="boxplot" data-set="unoptimized" data-group="runtime"></div>
+<figcaption>Nur unoptimierte Runtime/JIT-Fassungen (Python JIT, JavaScript/Node.js). Bezug: 1× = schnellste unoptimierte Variante der Gruppe je Benchmark.</figcaption></figure>
+<h3>Optimierte Fassungen – Native/kompilierte Sprachen</h3>
+<figure class="chart"><div class="chart-host" data-chart="boxplot" data-set="optimized" data-group="native"></div>
+<figcaption>Optimierte native/kompilierte Fassungen (C, C++, Rust, Blood, Goose, Go, C#). Bezug: 1× = schnellste unoptimierte Variante der Gruppe je Benchmark; Werte unter 1× sind schneller.</figcaption></figure>
+<h3>Optimierte Fassungen – Runtime/JIT-Sprachen</h3>
+<figure class="chart"><div class="chart-host" data-chart="boxplot" data-set="optimized" data-group="runtime"></div>
+<figcaption>Optimierte Runtime/JIT-Fassungen (Python optimiert, JavaScript optimiert). Bezug: 1× = schnellste unoptimierte Runtime/JIT-Fassung je Benchmark.</figcaption></figure>
+<h3>Schnellste Fassung je Sprache – Native/kompilierte Sprachen</h3>
+<figure class="chart"><div class="chart-host" data-chart="boxplot" data-set="best" data-group="native"></div>
+<figcaption>Je Sprache und Benchmark wird die schnellere Fassung aus Original und optimiert gewählt (Blood (unoptimiert) aus der Ausgangsmessung). Bezug: 1× = schnellste unoptimierte native/kompilierte Fassung je Benchmark.</figcaption></figure>
+<h3>Schnellste Fassung je Sprache – Runtime/JIT-Sprachen</h3>
+<figure class="chart"><div class="chart-host" data-chart="boxplot" data-set="best" data-group="runtime"></div>
+<figcaption>Je Sprache und Benchmark wird die schnellere Fassung aus Original und optimiert gewählt (Python, JavaScript). Bezug: 1× = schnellste unoptimierte Runtime/JIT-Fassung je Benchmark.</figcaption></figure>
+<p class="note">Alle Boxplots sind zusätzlich nach nativen/kompilierten Sprachen und Runtime/JIT-Sprachen getrennt
+und nutzen je Gruppe den Bezug 1× = schnellste unoptimierte Fassung derselben Gruppe je Benchmark; Werte unter 1× sind
+schneller als diese. Die unoptimierte Blood-Fassung stammt aus der Ausgangsmessung (Messreihe 01,
 <code>bench_results_baseline.json</code>); alle übrigen Werte stammen aus Messreihe {last_num}.</p>
 <p><a href="serie-{last_num:02d}-{last["slug"]}.html">Zur vollständigen Messreihe {last_num} mit allen Tabellen und Diagrammen →</a></p>
 </section>
@@ -1021,10 +1042,18 @@ Jede Messreihen-Seite zeigt ihre eigenen, im Ergebnis-JSON gespeicherten Codezei
 erstmals mitgemessen wurden; durchgezogene Linien sind optimierte Fassungen, gestrichelte die Originale bzw. Blood.
 Die Messreihen wurden nacheinander auf derselben Maschine erstellt; kleine Sprünge zwischen Reihen liegen auch an der
 Streuung der Messungen.</p>
-<figure class="chart"><div class="chart-host" data-chart="development" data-metric="time"></div>
-<figcaption>Summe der Ø-Laufzeiten in Sekunden je Messreihe (logarithmische y-Achse: unten feinere Abstufungen, nach oben größere Sprünge).</figcaption></figure>
-<figure class="chart"><div class="chart-host" data-chart="development" data-metric="rss"></div>
-<figcaption>Summe des Ø-Peak-RSS in MiB je Messreihe (logarithmische y-Achse: unten feinere Abstufungen, nach oben größere Sprünge).</figcaption></figure>
+<h3>Laufzeit – Native/kompilierte Sprachen</h3>
+<figure class="chart"><div class="chart-host" data-chart="development" data-metric="time" data-group="native"></div>
+<figcaption>Summe der Ø-Laufzeiten in Sekunden je Messreihe (native/kompilierte Sprachen, logarithmische y-Achse).</figcaption></figure>
+<h3>Laufzeit – Runtime/JIT-Sprachen (Python, JavaScript)</h3>
+<figure class="chart"><div class="chart-host" data-chart="development" data-metric="time" data-group="runtime"></div>
+<figcaption>Summe der Ø-Laufzeiten in Sekunden je Messreihe (Runtime/JIT-Sprachen, logarithmische y-Achse).</figcaption></figure>
+<h3>Speicher – Native/kompilierte Sprachen</h3>
+<figure class="chart"><div class="chart-host" data-chart="development" data-metric="rss" data-group="native"></div>
+<figcaption>Summe des Ø-Peak-RSS in MiB je Messreihe (native/kompilierte Sprachen, logarithmische y-Achse).</figcaption></figure>
+<h3>Speicher – Runtime/JIT-Sprachen (Python, JavaScript)</h3>
+<figure class="chart"><div class="chart-host" data-chart="development" data-metric="rss" data-group="runtime"></div>
+<figcaption>Summe des Ø-Peak-RSS in MiB je Messreihe (Runtime/JIT-Sprachen, logarithmische y-Achse).</figcaption></figure>
 </section>
 
 <section id="messreihen">
@@ -1050,7 +1079,7 @@ Streuung der Messungen.</p>
 <li><strong>Bootstrap &amp; Regressionen:</strong> Zusätzlich zum analytischen 95-%-CI (Mittelwert ± 1,96·s/√n) wird ein Bootstrap-95-%-CI (1000 Resamples) unter <code>stats</code> gespeichert. <code>compare_results.py</code> vergleicht zwei Ergebnis-JSONs je Variante/Benchmark und markiert Regressionen bzw. Verbesserungen außerhalb des 95-%-Bootstrap-CI und oberhalb einer prozentualen Schwelle.</li>
 <li><strong>Messumgebung/CPU-Zeit:</strong> CPU-Modell, Temperatur, MHz, Boost, Governor, Last, Kernel, Affinität und Startaufwand je Laufzeitumgebung werden unter <code>environment</code> erfasst; optional lässt sich die CPU-Affinität über <code>BENCH_CPU_AFFINITY</code> (taskset) setzen. <code>bench_runner</code> liefert zusätzlich User-/System-CPU-Zeit (getrusage), <code>measure_instructions()</code> nutzt <code>perf stat</code> für Instruktionszahlen. Tests unter 50 ms werden automatisch bis auf 15 Läufe verlängert. cgroup-v2-<code>memory.peak</code> wird erkannt, ist in dieser Umgebung aber nicht freigegeben; daher bleibt die PSS-Prozessbaum-Messung der Fallback.</li>
 <li><strong>Skalierung und Compilervergleich:</strong> <code>run_scaling.py</code> misst ausgewählte Benchmarks über mehrere Eingabegrößen (Skalierungskurven auf der Startseite und <code>scaling_results.json</code>); <code>run_compiler_comparison.py</code> vergleicht GCC und Clang für C Original/optimiert (<code>compiler_comparison.json</code>).</li>
-<li><strong>Web-Werkzeuge:</strong> Tabellen sind sortierbar; Benchmark-Filter (allgemein/benchmark-spezifisch), CI-Schalter, Fallback-Markierung, CSV-Export, Streudiagramm der Einzelwerte, interaktive Skalierungskurven, Optimierungsmatrix und Manifest-Tabelle sind integriert. Die Matrix (<code>optimization_matrix.json</code>) markiert jede Zelle als Original, allgemein, benchmark-spezifisch oder Fallback.</li>
+<li><strong>Web-Werkzeuge:</strong> Tabellen sind sortierbar; Benchmark-Filter (allgemein/benchmark-spezifisch), CI-Schalter, Fallback-Markierung, CSV-Export, Streudiagramm der Einzelwerte, interaktive Skalierungskurven, Optimierungsmatrix und Manifest-Tabelle sind integriert. Diagramme (Summen, Benchmark-Diagramme, Boxplots, Entwicklung, Skalierung und Einzelwerte) sind nach nativen/kompilierten Sprachen und Runtime/JIT-Sprachen (Python, JavaScript) getrennt; die Tabellen bleiben vollständig. Die Matrix (<code>optimization_matrix.json</code>) markiert jede Zelle als Original, allgemein, benchmark-spezifisch oder Fallback.</li>
 <li><strong>Reproduzierbarkeit:</strong> <code>make bench</code> bzw. <code>bench_pipeline.py --all</code> orchestriert bauen, messen, verifizieren, JIT/Scaling/Compiler-Messungen, Website, Bericht und Manifest (<code>measurement_manifest.json</code> mit Git-Commit, Toolchain-/Bibliotheksversionen und SHA-256 der Rohdaten).</li>
 <li><strong>Einordnung der Optimierungen:</strong> Einige optimierte Varianten sind unveränderte Quellen/Fallbacks oder nutzen nur Build-Flags (u. a. C <code>nbody</code>/<code>pidigits</code>, Rust <code>mandelbrot</code>/<code>nbody</code>, C++ <code>nbody</code>, Go <code>pidigits</code>, Python <code>pidigits</code>/<code>regexredux</code>/<code>revcomp</code>, JavaScript <code>fannkuchredux</code>/<code>pidigits</code>). Die LCG-Perioden- und Single-Pass-Verfahren in <code>fasta</code>/<code>knucleotide</code> sind auf die Benchmark-Eingaben zugeschnitten (byteweise identische Ausgaben, keine allgemeine Beschleunigung).</li>
 <li><strong>C#-Locale:</strong> C# wird mit <code>LC_ALL=C</code> gestartet, damit es Dezimalpunkte statt Kommas ausgibt.</li>

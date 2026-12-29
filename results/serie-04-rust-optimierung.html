@@ -49,28 +49,25 @@ steht für übergreifende Optimierungen. Fallback-Zellen sind schraffiert.</p>
 
 <section>
 <h2>Summen und Rang</h2>
-<figure class="chart"><div class="chart-host" data-chart="sums" data-series="4"></div>
-<figcaption>Summe der Mittelwerte über die zehn Benchmarks. Links Laufzeit in Sekunden, rechts Peak RSS in MiB.</figcaption></figure>
+<h3>Native/kompilierte Sprachen</h3><figure class="chart"><div class="chart-host" data-chart="sums" data-series="4" data-group="native"></div><figcaption>Summe der Mittelwerte über die zehn Benchmarks (nur native/kompilierte Sprachen). Links Laufzeit in Sekunden, rechts Peak RSS in MiB.</figcaption></figure>
 <div class="table-wrap"><table>
 <thead><tr><th>Variante</th><th class="num">Summe Ø-Laufzeit [s]</th><th class="num">Summe Ø-Peak-RSS [MiB]</th>
 <th class="num">Schnellste Werte</th><th class="num">Geom. Mittel Zeitfaktor</th></tr></thead>
 <tbody><tr><td><span class="badge"><span class="dot" style="background:#f58518"></span>Rust optimiert</span></td><td>5.329</td><td>565.1</td><td>7</td><td>1.00×</td></tr><tr><td><span class="badge"><span class="dot" style="background:#f6d3b3"></span>Rust Original</span></td><td>6.028</td><td>775.8</td><td>3</td><td>1.26×</td></tr><tr><td><span class="badge"><span class="dot" style="background:#e45756"></span>Blood optimiert</span></td><td>6.217</td><td>562.3</td><td>0</td><td>1.31×</td></tr></tbody></table></div>
-<p class="muted small">Geom. Mittel Zeitfaktor: geometrisches Mittel von Ø-Laufzeit / schnellste Variante, je Benchmark in dieser Messreihe (1,00× = überall vorn). „Schnellste Werte“ zählt die Benchmarks, in denen die Variante die schnellste ist.</p>
+<p class="muted small">Geom. Mittel Zeitfaktor: geometrisches Mittel von Ø-Laufzeit / schnellste Variante, je Benchmark in dieser Messreihe (1,00× = überall vorn). „Schnellste Werte“ zählt die Benchmarks, in denen die Variante die schnellste ist. Diagramme sind nach nativen/kompilierten Sprachen und Runtime/JIT-Sprachen getrennt; die Tabellen zeigen alle Varianten.</p>
 </section>
 
 <section>
 <h2>Laufzeit je Benchmark</h2>
-<figure class="chart"><div class="chart-host" data-chart="small-multiples" data-metric="time" data-series="4"></div>
-<figcaption>Mittelwert aus 5 Läufen in Sekunden, logarithmische Achse. Jedes Feld ist ein Benchmark.</figcaption></figure>
+<h3>Native/kompilierte Sprachen</h3><figure class="chart"><div class="chart-host" data-chart="small-multiples" data-metric="time" data-series="4" data-group="native"></div><figcaption>Mittelwert aus 5 Läufen in Sekunden, logarithmische Achse (nur native/kompilierte Sprachen).</figcaption></figure>
 <h2>Speicher je Benchmark</h2>
-<figure class="chart"><div class="chart-host" data-chart="small-multiples" data-metric="rss" data-series="4"></div>
-<figcaption>Mittlerer Peak RSS aus 5 Läufen in MiB, logarithmische Achse.</figcaption></figure>
+<h3>Native/kompilierte Sprachen</h3><figure class="chart"><div class="chart-host" data-chart="small-multiples" data-metric="rss" data-series="4" data-group="native"></div><figcaption>Mittlerer Peak RSS aus 5 Läufen in MiB, logarithmische Achse (nur native/kompilierte Sprachen).</figcaption></figure>
 </section>
 
 <section>
 <h2>Boxplot der Laufzeitfaktoren</h2>
-<figure class="chart"><div class="chart-host" data-chart="series-boxplot" data-series="4" data-title="Messreihe 04: Optimierung der Rust-Programme – Laufzeitfaktor zur schnellsten Variante"></div>
-<figcaption>Jeder Punkt ist ein Benchmark; der Faktor bezieht sich auf die schnellste Variante dieser Messreihe. Der Kasten umfasst die mittlere Hälfte der Werte, der Strich darin ist der Median, die Antennen reichen bis 1,5 Kastenabstände.</figcaption></figure>
+<h3>Native/kompilierte Sprachen</h3><figure class="chart"><div class="chart-host" data-chart="series-boxplot" data-series="4" data-group="native" data-title="Messreihe 04: Optimierung der Rust-Programme – Laufzeitfaktor zur schnellsten Variante"></div><figcaption>Jeder Punkt ist ein Benchmark; der Faktor bezieht sich auf die schnellste Variante der Gruppe. Der Kasten umfasst die mittlere Hälfte der Werte, der Strich darin ist der Median.</figcaption></figure>
+<p class="muted small">Boxplots getrennt nach nativen/kompilierten und Runtime/JIT-Sprachen; Bezug ist jeweils die schnellste Variante der Gruppe. Die Tabellen zeigen alle Varianten.</p>
 </section>
 
 <section>
@@ -94,8 +91,7 @@ steht für übergreifende Optimierungen. Fallback-Zellen sind schraffiert.</p>
 <section id="einzelwerte">
 <h2>Streudiagramm der Einzelwerte</h2>
 <div class="chart-controls"><label>Benchmark <select id="scatter-bench" data-series="4" data-metric="time"><option value="binarytrees">binarytrees</option><option value="fannkuchredux">fannkuchredux</option><option value="fasta">fasta</option><option value="knucleotide">knucleotide</option><option value="mandelbrot">mandelbrot</option><option value="nbody">nbody</option><option value="pidigits">pidigits</option><option value="regexredux">regexredux</option><option value="revcomp">revcomp</option><option value="spectralnorm">spectralnorm</option></select></label></div>
-<figure class="chart"><div class="chart-host" data-chart="run-scatter" data-series="4" data-benchmark="binarytrees" data-metric="time"></div>
-<figcaption>Jeder Punkt ist ein Einzellauf; der senkrechte Strich markiert den Mittelwert (logarithmische Achse).</figcaption></figure>
+<h3>Native/kompilierte Sprachen</h3><figure class="chart"><div class="chart-host" data-chart="run-scatter" data-series="4" data-group="native" data-benchmark="binarytrees" data-metric="time"></div><figcaption>Jeder Punkt ist ein Einzellauf; der senkrechte Strich markiert den Mittelwert (logarithmische Achse).</figcaption></figure>
 </section>
 <section id="codezeilen">
 <h2>Codezeilen je Lösung (ohne Leerzeilen)</h2>

@@ -28,7 +28,10 @@ def mean_pt(pt, v):
     return statistics.mean(xs) if xs else None
 
 
-def plot_time():
+RUNTIME = {"python_jit", "python_opt", "javascript", "javascript_opt"}
+
+
+def plot_time(show, suffix, filename):
     fig, axes = plt.subplots(5, 2, figsize=(11.5, 18.0))
     axes = axes.ravel()
     for ax, b in zip(axes, BENCH):
@@ -37,7 +40,7 @@ def plot_time():
             ax.set_visible(False)
             continue
         sizes = [pt["size"] for pt in bench["points"]]
-        for v in SHOW:
+        for v in show:
             ys = [mean_pt(pt, v) for pt in bench["points"]]
             if any(y is None for y in ys):
                 continue
@@ -50,13 +53,18 @@ def plot_time():
         ax.set_ylabel("Ø Laufzeit [s] (log)", fontsize=8)
         ax.tick_params(labelsize=7.5)
         ax.grid(True, which="both", alpha=0.25)
-    handles, labels = axes[0].get_legend_handles_labels()
-    fig.legend(handles, labels, loc="lower center", ncol=5, fontsize=8.0, frameon=False)
-    fig.suptitle("Skalierung der Laufzeit über Eingabegrößen (Mittel aus "
+    handles, labels = [], []
+    for ax in axes:
+        handles, labels = ax.get_legend_handles_labels()
+        if handles:
+            break
+    ncol = min(5, max(1, len(handles)))
+    fig.legend(handles, labels, loc="lower center", ncol=ncol, fontsize=8.0, frameon=False)
+    fig.suptitle("Skalierung der Laufzeit über Eingabegrößen" + suffix + " (Mittel aus "
                  f"{data.get('runs', '?')} Läufen, logarithmische Achsen)", fontsize=13, fontweight="bold")
     fig.tight_layout(rect=[0, 0.055, 1, 0.965])
-    fig.savefig(ROOT / "scaling.svg", metadata={"Date": None})
-    fig.savefig("/tmp/opencode/scaling.png", dpi=110)
+    fig.savefig(ROOT / filename, metadata={"Date": None})
+    fig.savefig("/tmp/opencode/" + filename.replace(".svg", ".png"), dpi=110)
     plt.close(fig)
 
 
@@ -78,6 +86,8 @@ def table_adoc():
 
 
 if __name__ == "__main__":
-    plot_time()
+    plot_time(SHOW, "", "scaling.svg")
+    plot_time([v for v in SHOW if v not in RUNTIME], " – Native/kompilierte Sprachen", "scaling_native.svg")
+    plot_time([v for v in SHOW if v in RUNTIME], " – Runtime/JIT-Sprachen (Python, JavaScript)", "scaling_runtime.svg")
     table_adoc()
-    print("scaling.svg und scaling_table.adoc geschrieben")
+    print("scaling.svg, scaling_native.svg, scaling_runtime.svg und scaling_table.adoc geschrieben")

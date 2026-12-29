@@ -41,8 +41,11 @@ def main():
                 key = "blood_orig" if v == "blood_orig" else v
                 if key not in per:
                     errors.append(f"optimization_matrix fehlt {b}/{v}")
-        for svg in ("boxplot_unoptimiert.svg", "boxplot_optimiert.svg", "code_lines.svg",
-                    "scaling.svg", "compiler_comparison.svg", "goose_compiler_comparison.svg"):
+        for svg in ("boxplot_unoptimiert.svg", "boxplot_optimiert.svg",
+                    "boxplot_unoptimiert_native.svg", "boxplot_unoptimiert_runtime.svg",
+                    "boxplot_optimiert_native.svg", "boxplot_optimiert_runtime.svg",
+                    "code_lines.svg", "scaling.svg", "scaling_native.svg", "scaling_runtime.svg",
+                    "compiler_comparison.svg", "goose_compiler_comparison.svg"):
             if not (ROOT / svg).exists():
                 errors.append(f"fehlende Grafik: {svg}")
         for f2 in ("benchmark_results.html", "results/index.html"):

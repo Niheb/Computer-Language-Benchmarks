@@ -1,6 +1,6 @@
 = Benchmark-Vergleich: C, C++, Rust, Go, Blood, C#, Python und JavaScript
 :date: 2026-12-28
-:revnumber: 16.3
+:revnumber: 16.4
 :data-uri:
 :toc:
 :toc-title: Inhalt
@@ -1928,11 +1928,21 @@ Python (mit JIT) und JavaScript (Node.js) aus dem Gesamtstand (`bench_results_py
 unoptimierte Blood-Fassung aus der Ausgangsmessung (`bench_results_baseline.json`). Die Quellen der
 unoptimierten Blood-Fassung liegen rekonstruiert in `blood_orig/`.
 
-image::boxplot_unoptimiert.svg[Boxplot der Laufzeitfaktoren der unoptimierten Fassungen,width=100%]
+Die Diagramme sind zusätzlich nach nativen/kompilierten Sprachen und Runtime/JIT-Sprachen (Python, JavaScript)
+getrennt; der Bezug 1× ist jeweils die schnellste unoptimierte Fassung derselben Gruppe.
+
+=== Boxplot: unoptimierte Fassungen – Native/kompilierte Sprachen
+
+image::boxplot_unoptimiert_native.svg[Boxplot der Laufzeitfaktoren der unoptimierten nativen Fassungen,width=100%]
+
+=== Boxplot: unoptimierte Fassungen – Runtime/JIT-Sprachen
+
+image::boxplot_unoptimiert_runtime.svg[Boxplot der Laufzeitfaktoren der unoptimierten Runtime/JIT-Fassungen,width=100%]
 
 Lesehilfe: Der Kasten umfasst die mittlere Hälfte der Werte, der Strich darin ist der Median.
 Die Antennen reichen bis zum äußersten Wert innerhalb des 1,5-fachen Kastenabstands, Punkte darüber sind Ausreißer.
-Die Hochachse ist logarithmisch.
+Die Hochachse ist logarithmisch. Die folgende Tabelle zeigt die Quartile über alle Sprachen mit gemeinsamem
+Bezug (1× = schnellste unoptimierte Fassung aller Sprachen); die getrennten Diagramme beziehen sich auf die Gruppe.
 
 [options="header",cols="2,1,1,1,1,1,1"]
 |===
@@ -1955,11 +1965,21 @@ JavaScript; Blood optimiert und Goose optimiert sind die optimierten Fassungen).
 unoptimierten Boxplot je Benchmark auf die schnellste unoptimierte Fassung (1× = schnellste unoptimierte Fassung,
 <1× = schneller als diese).
 
-image::boxplot_optimiert.svg[Boxplot der Laufzeitfaktoren der optimierten Fassungen,width=100%]
+Die Diagramme sind wie oben nach nativen/kompilierten Sprachen und Runtime/JIT-Sprachen getrennt; der Bezug ist
+jeweils die schnellste unoptimierte Fassung derselben Gruppe.
+
+=== Boxplot: optimierte Fassungen – Native/kompilierte Sprachen
+
+image::boxplot_optimiert_native.svg[Boxplot der Laufzeitfaktoren der optimierten nativen Fassungen,width=100%]
+
+=== Boxplot: optimierte Fassungen – Runtime/JIT-Sprachen
+
+image::boxplot_optimiert_runtime.svg[Boxplot der Laufzeitfaktoren der optimierten Runtime/JIT-Fassungen,width=100%]
 
 Lesehilfe: Der Kasten umfasst die mittlere Hälfte der Werte, der Strich darin ist der Median.
 Die Antennen reichen bis zum äußersten Wert innerhalb des 1,5-fachen Kastenabstands, Punkte darüber sind Ausreißer.
-Die Hochachse ist logarithmisch; die Werte können unter 1× liegen.
+Die Hochachse ist logarithmisch; die Werte können unter 1× liegen. Die Tabelle zeigt die Quartile über alle Sprachen
+mit gemeinsamem Bezug; die getrennten Diagramme beziehen sich auf die Gruppe.
 
 [options="header",cols="2,1,1,1,1,1,1"]
 |===
@@ -1984,7 +2004,15 @@ Zusätzlich zu den Standardgrößen wurden ausgewählte Benchmarks mit mehreren 
 ob Vorteile über Eingabegrößen stabil bleiben; Rohdaten inklusive CPU-Zeiten und `perf`-Instruktionszahlen
 stehen in `scaling_results.json`.
 
-image::scaling.svg[Skalierung der Laufzeit über Eingabegrößen,width=100%]
+Die Skalierungskurven sind nach nativen/kompilierten Sprachen und Runtime/JIT-Sprachen getrennt:
+
+=== Skalierung – Native/kompilierte Sprachen
+
+image::scaling_native.svg[Skalierung der Laufzeit über Eingabegrößen – Native/kompilierte Sprachen,width=100%]
+
+=== Skalierung – Runtime/JIT-Sprachen
+
+image::scaling_runtime.svg[Skalierung der Laufzeit über Eingabegrößen – Runtime/JIT-Sprachen,width=100%]
 
 include::scaling_table.adoc[]
 
@@ -2021,7 +2049,8 @@ include::manifest_table.adoc[]
 
 Die Startseite und die Messreihen-Seiten bieten zusätzlich: sortierbare Tabellen, Benchmark-Filter
 (allgemein/benchmark-spezifisch), CI-Schalter, Fallback-Markierung, CSV-Export, Streudiagramm der Einzelwerte,
-interaktive Skalierungskurven inklusive Goose, Compilervergleich, Goose-Quellcode-/Compilervergleich mit
+interaktive Skalierungskurven inklusive Goose, getrennte Diagramme für native/kompilierte und
+Runtime/JIT-Sprachen (Python, JavaScript), Compilervergleich, Goose-Quellcode-/Compilervergleich mit
 Bootstrap-Signifikanz, Optimierungsmatrix und Manifest-Tabelle.
 
 == Einzelmessungen
