@@ -49,6 +49,16 @@ class ResultsConsistencyTest(unittest.TestCase):
         data = json.loads(raw[raw.index("{"):raw.rindex(";")])
         self.assertIn("goose_opt", data["matrix"]["binarytrees"])
         self.assertIsNotNone(data.get("scaling"))
+    def test_historical_series_reference_goose(self):
+        raw = (ROOT / "results" / "assets" / "site-data.js").read_text()
+        data = json.loads(raw[raw.index("{"):raw.rindex(";")])
+        s13 = [x for x in data["series"] if x["num"] == 13][0]
+        self.assertIn("goose", s13["variants"])
+        self.assertIn("goose_opt", s13["variants"])
+        self.assertEqual(s13["refVariants"], ["goose", "goose_opt"])
+        self.assertNotIn("goose", s13["measuredVariants"])
+        html = (ROOT / "results" / "serie-13-erweiterung-python-javascript.html").read_text()
+        self.assertIn("Referenz aus Messreihe 14", html)
 
 
 if __name__ == "__main__":

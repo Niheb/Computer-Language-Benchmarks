@@ -309,7 +309,8 @@
     groupVars.forEach(v => {
       const pts = [];
       series.forEach(s => {
-        if (s.variants.indexOf(v) >= 0) {
+        const svars = s.measuredVariants || s.variants;
+        if (svars.indexOf(v) >= 0) {
           const val = BENCH.reduce((a, b) => a + s[metric][v][b], 0);
           pts.push({ num: s.num, val: val, series: s });
           values.push(val);

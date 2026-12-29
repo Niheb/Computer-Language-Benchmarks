@@ -242,6 +242,7 @@ CSS += """
 .tag-general { background:#e8f1fb; color:#2c5d8f; border-color:#c6dbef; }
 .tag-benchmark_specific { background:#fff1d6; color:#8a5a00; border-color:#f0d39a; }
 .tag-fallback { background:#fde8e8; color:#9b2c2c; border-color:#f1b5b5; }
+.tag-ref { background:#f0e6f7; color:#6a3d9a; border-color:#d9bfe8; }
 .fallback-cell { background:repeating-linear-gradient(135deg, rgba(228,87,86,.06) 0 5px, transparent 5px 10px); }
 .dim-fallback .fallback-cell { opacity:.35; }
 body.hide-ci .ci { display:none; }
@@ -275,8 +276,12 @@ def series_stats(d):
     return out
 
 
+REF_VARIANTS = ["goose", "goose_opt"]
+
+
 def load_series():
     baseline = json.loads((ROOT / "bench_results_baseline.json").read_text())
+    latest_data = json.loads((ROOT / "bench_results_python_js_opt.json").read_text())
     for s in SERIES:
         data = json.loads((ROOT / s["file"]).read_text())
         if s["file"] == "bench_results_baseline.json":
@@ -292,8 +297,19 @@ def load_series():
             data["means"]["rss_mib"]["blood_orig"] = baseline["means"]["rss_mib"]["blood"]
             data["code_lines"]["blood_orig"] = baseline["code_lines"]["blood"]
             data["versions"] = [v for v in SITE_ORDER if v in data["versions"] or v == "blood_orig"]
+            data["ref_variants"] = []
         else:
             data["versions"] = [v for v in SITE_ORDER if v in data["versions"]]
+            data.setdefault("code_lines", {})
+            refs = [v for v in REF_VARIANTS if v in latest_data["versions"]]
+            for v in refs:
+                for key in ("timings", "rss_kb"):
+                    data[key][v] = json.loads(json.dumps(latest_data[key][v]))
+                for key in ("timings", "rss_mib"):
+                    data["means"][key][v] = json.loads(json.dumps(latest_data["means"][key][v]))
+                data["code_lines"][v] = dict(latest_data["code_lines"][v])
+            data["ref_variants"] = refs
+            data["versions"] = [v for v in SITE_ORDER if v in data["versions"] or v in refs]
         s["data"] = data
         s["date"] = datetime.datetime.fromtimestamp((ROOT / s["file"]).stat().st_mtime).strftime("%d.%m.%Y")
     return SERIES
@@ -311,8 +327,8 @@ def geo(xs):
     return math.exp(sum(math.log(x) for x in xs) / len(xs))
 
 
-def stats(data):
-    vs = data["versions"]
+def stats(data, versions=None):
+    vs = versions if versions is not None else data["versions"]
     out = {}
     for v in vs:
         ts = [T(data, v, n) for n in BENCH]
@@ -545,8 +561,10 @@ def build_series_page(series, all_series, outdir):
     num = series["num"]
     data = series["data"]
     vs = data["versions"]
+    refs = set(data.get("ref_variants", []))
+    vs_core = [v for v in vs if v not in refs] or list(vs)
     is_latest = num == all_series[-1]["num"]
-    st = stats(data)
+    st = stats(data, vs_core)
     prefix = ""
     slug = f"serie-{num:02d}-{series['slug']}.html"
 
@@ -561,11 +579,11 @@ def build_series_page(series, all_series, outdir):
     nav = f'<div class="series-nav"><a href="index.html">↑ Übersicht aller Messreihen</a><span>{prev_link}</span><span>{next_link}</span></div>'
 
     # Cards
-    best_v = min(vs, key=lambda v: st[v]["geo"])
-    best_time_v = min(vs, key=lambda v: st[v]["tsum"])
-    best_mem_v = min(vs, key=lambda v: st[v]["rsum"])
+    best_v = min(vs_core, key=lambda v: st[v]["geo"])
+    best_time_v = min(vs_core, key=lambda v: st[v]["tsum"])
+    best_mem_v = min(vs_core, key=lambda v: st[v]["rsum"])
     cards = f"""<div class="cards">
-<div class="card"><div class="label">Varianten</div><div class="value">{len([v for v in vs if v != "blood_orig"])}</div><div class="note">je 5 Läufe, 10 Benchmarks{" + Blood (unoptimiert, Referenz)" if is_latest else ""}</div></div>
+<div class="card"><div class="label">Varianten</div><div class="value">{len([v for v in vs_core if v != "blood_orig"])}</div><div class="note">je 5 Läufe, 10 Benchmarks{" + Blood (unoptimiert, Referenz)" if is_latest else (f" + {len(refs)} Referenzvarianten" if refs else "")}</div></div>
 <div class="card"><div class="label">Schnellste Variante (geom. Mittel)</div><div class="value">{E(LABEL[best_v])}</div><div class="note">Faktor {st[best_v]["geo"]:.2f}× zur schnellsten je Benchmark</div></div>
 <div class="card"><div class="label">Kleinste Summe Ø-Laufzeit</div><div class="value">{st[best_time_v]["tsum"]:.3f} s</div><div class="note">{E(LABEL[best_time_v])}</div></div>
 <div class="card"><div class="label">Kleinste Summe Peak RSS</div><div class="value">{st[best_mem_v]["rsum"]:.1f} MiB</div><div class="note">{E(LABEL[best_mem_v])}</div></div>
@@ -580,7 +598,14 @@ def build_series_page(series, all_series, outdir):
 <span class="chip">{run_label}</span><span class="chip">10 Benchmarks</span>
 <span class="chip">{toolchain_chip}</span></div>"""
 
-    badges = '<div class="badges" style="margin-top:.5rem">' + "".join(badge(v) for v in vs) + "</div>"
+    badges = '<div class="badges" style="margin-top:.5rem">' + "".join(
+        badge(v) + (' <span class="tag tag-ref">Referenz M14</span>' if v in refs else '') for v in vs) + "</div>"
+    ref_note = ""
+    if refs:
+        ref_note = ('<p class="note"><strong>Referenz aus Messreihe 14:</strong> Goose und Goose optimiert wurden in '
+                    'dieser Messreihe nicht neu gemessen; ihre Werte stammen aus Messreihe 14 und erscheinen in '
+                    'Diagrammen sowie Benchmark-Tabellen zur Orientierung. Sie zählen nicht zur Rangfolge bzw. '
+                    '„Schnellste Variante“ dieser Messreihe.</p>')
     toolbar = f"""<div class="toolbar" aria-label="Tabellenwerkzeuge">
 <label>Benchmark-Filter
 <select id="bench-filter">
@@ -598,7 +623,7 @@ steht für übergreifende Optimierungen. Fallback-Zellen sind schraffiert.</p>""
     scatter_options = "".join(f'<option value="{E(n)}">{E(n)}</option>' for n in BENCH)
 
     # Summary table rows
-    order = [v for v in SITE_ORDER if v in vs] if is_latest else sorted(vs, key=lambda v: st[v]["geo"])
+    order = [v for v in SITE_ORDER if v in vs_core] if is_latest else sorted(vs_core, key=lambda v: st[v]["geo"])
     rows = []
     for v in order:
         rows.append(f"<tr><td>{badge(v)}</td><td>{st[v]['tsum']:.3f}</td><td>{st[v]['rsum']:.1f}</td>"
@@ -612,9 +637,15 @@ steht für übergreifende Optimierungen. Fallback-Zellen sind schraffiert.</p>""
 <th class="num">Schnellste Werte</th><th class="num">Geom. Mittel Zeitfaktor</th></tr></thead>
 <tbody>{''.join(rows)}</tbody></table></div>{bo_note}"""
 
+    def th_v(v):
+        base = th_variant(v)
+        if v in refs:
+            return base[:-5] + ' <span class="tag tag-ref">Referenz M14</span></th>'
+        return base
+
     # Mean tables
     def means_table(getter, fmt, stats_key):
-        head = "".join(th_variant(v) for v in vs)
+        head = "".join(th_v(v) for v in vs)
         body = []
         st_stats = series_stats(data).get(stats_key, {})
         for n in BENCH:
@@ -646,7 +677,7 @@ steht für übergreifende Optimierungen. Fallback-Zellen sind schraffiert.</p>""
 
     # Individual runs table (min–max and mean per cell)
     def runs_table(raw, fmt):
-        head = "".join(th_variant(v) for v in vs)
+        head = "".join(th_v(v) for v in vs)
         body = []
         for n in BENCH:
             cells = []
@@ -696,6 +727,7 @@ Die untere Zeile zeigt die Summe je Variante (inkl. Blood).</figcaption></figure
 {badges}
 {chips}
 {toolbar}
+{ref_note}
 
 <section>
 <h2>Summen und Rang</h2>
@@ -1216,9 +1248,12 @@ def dump_site_data(series):
                     e = stdata.get(kind, {}).get(v, {}).get(b)
                     mp[v][b] = max(0.0, e["ci95_high"] - e["mean"]) if e else 0.0
             return mp
+        refs = s["data"].get("ref_variants", [])
         out["series"].append({
             "num": s["num"], "slug": s["slug"], "title": s["title"], "short": s["short"],
             "date": s["date"], "file": s["file"], "variants": vs,
+            "refVariants": refs,
+            "measuredVariants": [v for v in vs if v not in refs],
             "time": {v: {b: T(d, v, b) for b in BENCH} for v in vs},
             "rss": {v: {b: R(d, v, b) for b in BENCH} for v in vs},
             "ci95": {"time": ci_map("timings"), "rss": ci_map("rss_mib")},

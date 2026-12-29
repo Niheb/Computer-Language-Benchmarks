@@ -101,6 +101,7 @@ figure.chart .chart-host svg { max-height: 74vh; }
 .tag-general { background:#e8f1fb; color:#2c5d8f; border-color:#c6dbef; }
 .tag-benchmark_specific { background:#fff1d6; color:#8a5a00; border-color:#f0d39a; }
 .tag-fallback { background:#fde8e8; color:#9b2c2c; border-color:#f1b5b5; }
+.tag-ref { background:#f0e6f7; color:#6a3d9a; border-color:#d9bfe8; }
 .fallback-cell { background:repeating-linear-gradient(135deg, rgba(228,87,86,.06) 0 5px, transparent 5px 10px); }
 .dim-fallback .fallback-cell { opacity:.35; }
 body.hide-ci .ci { display:none; }

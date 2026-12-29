@@ -1,6 +1,6 @@
 = Benchmark-Vergleich: C, C++, Rust, Go, Blood, C#, Python und JavaScript
 :date: 2026-12-28
-:revnumber: 16.4
+:revnumber: 16.5
 :data-uri:
 :toc:
 :toc-title: Inhalt
@@ -2050,7 +2050,8 @@ include::manifest_table.adoc[]
 Die Startseite und die Messreihen-Seiten bieten zusätzlich: sortierbare Tabellen, Benchmark-Filter
 (allgemein/benchmark-spezifisch), CI-Schalter, Fallback-Markierung, CSV-Export, Streudiagramm der Einzelwerte,
 interaktive Skalierungskurven inklusive Goose, getrennte Diagramme für native/kompilierte und
-Runtime/JIT-Sprachen (Python, JavaScript), Compilervergleich, Goose-Quellcode-/Compilervergleich mit
+Runtime/JIT-Sprachen (Python, JavaScript), Goose und Goose optimiert als klar markierte Referenz aus
+Messreihe 14 auf den älteren Serienseiten (nicht Teil deren Rangfolge), Compilervergleich, Goose-Quellcode-/Compilervergleich mit
 Bootstrap-Signifikanz, Optimierungsmatrix und Manifest-Tabelle.
 
 == Einzelmessungen
