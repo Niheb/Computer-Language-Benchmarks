@@ -40,8 +40,8 @@ def build():
         env = dict(__import__("os").environ, BLOOD_CPU="native")
         for b in ["binarytrees", "fannkuchredux", "fasta", "knucleotide", "mandelbrot",
                   "nbody", "pidigits", "regexredux", "revcomp", "spectralnorm"]:
-            r = subprocess.run(["blood", "build", b, "-o", str(out / b), "--release", "--opt", "3"],
-                               cwd=blood, env=env)
+            r = subprocess.run(["blood", "build", f"blood_bench.{b}.main", "-o", str(out / b),
+                                "--release", "--opt", "3"], cwd=blood, env=env)
             if r.returncode != 0:
                 print("WARNUNG: Blood-Build fehlgeschlagen fuer", b, flush=True)
 

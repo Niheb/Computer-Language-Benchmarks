@@ -235,18 +235,36 @@ def collect_environment():
 
 
 def run_suite(VERSIONS, BENCHMARKS, argv, default_out="bench_results_final.json"):
-    args_cli = argv
+    args_cli = list(argv)
     FORCE = "--force" in args_cli
     WARMUP = "--no-warmup" not in args_cli
     VERIFY_OUTPUTS = "--no-verify-outputs" not in args_cli
-    positional = [a for a in args_cli if not a.startswith("--")]
+    selected_variants = None
+    positional = []
+    i = 0
+    while i < len(args_cli):
+        a = args_cli[i]
+        if a == "--variants":
+            if i + 1 >= len(args_cli):
+                raise SystemExit("--variants erwartet eine kommagetrennte Variantenliste")
+            selected_variants = args_cli[i + 1].split(",")
+            i += 2
+            continue
+        if a.startswith("--variants="):
+            selected_variants = a.split("=", 1)[1].split(",")
+        elif not a.startswith("--"):
+            positional.append(a)
+        i += 1
+    ALL_VERSIONS = list(VERSIONS)
+    if selected_variants is not None:
+        selected_variants = [v.strip() for v in selected_variants if v.strip()]
+        unknown = [v for v in selected_variants if v not in ALL_VERSIONS]
+        if unknown:
+            raise SystemExit(f"unbekannte Variante(n): {', '.join(unknown)}")
+        ACTIVE_VERSIONS = [v for v in ALL_VERSIONS if v in selected_variants]
+    else:
+        ACTIVE_VERSIONS = ALL_VERSIONS
     out_json = ROOT / (positional[0] if positional else default_out)
-
-    fingerprints = {
-        v: {name: bench_cache.fingerprint(v, name, ROOT) for name, *_ in BENCHMARKS}
-        for v in VERSIONS
-    }
-    cache = {} if FORCE else bench_cache.load_cache(ROOT)
 
     previous = {}
     if out_json.exists():
@@ -254,28 +272,48 @@ def run_suite(VERSIONS, BENCHMARKS, argv, default_out="bench_results_final.json"
             previous = json.loads(out_json.read_text())
         except Exception:
             previous = {}
+
+    prev_fp = previous.get("fingerprints", {})
+    fingerprints = {
+        v: {
+            name: prev_fp.get(v, {}).get(name)
+            if v not in ACTIVE_VERSIONS and prev_fp.get(v, {}).get(name)
+            else bench_cache.fingerprint(v, name, ROOT)
+            for name, *_ in BENCHMARKS
+        }
+        for v in ALL_VERSIONS
+    }
+    cache = {} if FORCE else bench_cache.load_cache(ROOT)
+
     results = {
         "runs": RUNS,
-        "versions": VERSIONS,
-        "timings": {v: {b[0]: [] for b in BENCHMARKS} for v in VERSIONS},
-        "rss_kb": {v: {b[0]: [] for b in BENCHMARKS} for v in VERSIONS},
-        "cpu_user_s": {v: {b[0]: [] for b in BENCHMARKS} for v in VERSIONS},
-        "cpu_sys_s": {v: {b[0]: [] for b in BENCHMARKS} for v in VERSIONS},
-        "run_temp_c": {v: {b[0]: [] for b in BENCHMARKS} for v in VERSIONS},
-        "run_loadavg1": {v: {b[0]: [] for b in BENCHMARKS} for v in VERSIONS},
+        "versions": ALL_VERSIONS,
+        "timings": {v: {b[0]: [] for b in BENCHMARKS} for v in ALL_VERSIONS},
+        "rss_kb": {v: {b[0]: [] for b in BENCHMARKS} for v in ALL_VERSIONS},
+        "cpu_user_s": {v: {b[0]: [] for b in BENCHMARKS} for v in ALL_VERSIONS},
+        "cpu_sys_s": {v: {b[0]: [] for b in BENCHMARKS} for v in ALL_VERSIONS},
+        "run_temp_c": {v: {b[0]: [] for b in BENCHMARKS} for v in ALL_VERSIONS},
+        "run_loadavg1": {v: {b[0]: [] for b in BENCHMARKS} for v in ALL_VERSIONS},
         "fingerprints": fingerprints,
-        "status": {v: {} for v in VERSIONS},
+        "status": {v: {} for v in ALL_VERSIONS},
         "meta": {},
     }
-    _cl = code_lines.compute(variants=VERSIONS, benchmarks=[b[0] for b in BENCHMARKS])["variants"]
+    _cl = code_lines.compute(variants=ALL_VERSIONS, benchmarks=[b[0] for b in BENCHMARKS])["variants"]
     results["code_lines"] = {
-        v: {n: _cl[v]["benchmarks"][n] for n, *_ in BENCHMARKS} for v in VERSIONS
+        v: {n: _cl[v]["benchmarks"][n] for n, *_ in BENCHMARKS} for v in ALL_VERSIONS
     }
     results["code_lines_source"] = "measured"
 
     pending = set()
     for name, *_ in BENCHMARKS:
-        for v in VERSIONS:
+        for v in ALL_VERSIONS:
+            if v not in ACTIVE_VERSIONS:
+                for field in ("timings", "rss_kb", "cpu_user_s", "cpu_sys_s",
+                              "run_temp_c", "run_loadavg1"):
+                    values = previous.get(field, {}).get(v, {}).get(name, [])
+                    results[field][v][name] = list(values)
+                results["status"][v][name] = previous.get("status", {}).get(v, {}).get(name, "cached")
+                continue
             entry = cache.get((v, name, fingerprints[v][name]))
             if entry and len(entry[0]) >= RUNS and len(entry[1]) >= 1:
                 results["timings"][v][name] = list(entry[0])
@@ -330,10 +368,12 @@ def run_suite(VERSIONS, BENCHMARKS, argv, default_out="bench_results_final.json"
 
 
     save()
-    cached_count = sum(1 for v in VERSIONS for n, *_ in BENCHMARKS if results["status"][v][n] == "cached")
+    if selected_variants is not None:
+        print(f"[variants] nur {', '.join(ACTIVE_VERSIONS)}; uebrige Varianten bleiben erhalten", flush=True)
+    cached_count = sum(1 for v in ACTIVE_VERSIONS for n, *_ in BENCHMARKS if results["status"][v][n] == "cached")
     print(f"[cache] {cached_count} Tests unveraendert uebernommen, {len(pending)} neu zu messen"
           + (" (--force)" if FORCE else ""), flush=True)
-    for v in VERSIONS:
+    for v in ACTIVE_VERSIONS:
         for name, *_ in BENCHMARKS:
             if results["status"][v][name] != "cached":
                 print(f"[cache] neu messen: {v}/{name}", flush=True)
@@ -341,7 +381,7 @@ def run_suite(VERSIONS, BENCHMARKS, argv, default_out="bench_results_final.json"
     # Ein Aufwärmlauf je neuem Test (nicht gewertet)
     if WARMUP and pending:
         print(f"[warmup] {len(pending)} Tests", flush=True)
-        for v in VERSIONS:
+        for v in ACTIVE_VERSIONS:
             for name, args, stdin_file, desc in BENCHMARKS:
                 if (v, name) in pending:
                     if VERIFY_OUTPUTS:
@@ -360,7 +400,7 @@ def run_suite(VERSIONS, BENCHMARKS, argv, default_out="bench_results_final.json"
                         run_once(v, name, args, stdin_file)
 
     for run in range(RUNS):
-        order = VERSIONS[run % len(VERSIONS):] + VERSIONS[:run % len(VERSIONS)]
+        order = ACTIVE_VERSIONS[run % len(ACTIVE_VERSIONS):] + ACTIVE_VERSIONS[:run % len(ACTIVE_VERSIONS)]
         for name, args, stdin_file, desc in BENCHMARKS:
             for version in order:
                 if (version, name) not in pending:
@@ -382,7 +422,7 @@ def run_suite(VERSIONS, BENCHMARKS, argv, default_out="bench_results_final.json"
     # Ausreißerbehandlung: Tests mit max/min > SPREAD_LIMIT bis MAX_RUNS nachmessen
     for run in range(RUNS, MAX_RUNS):
         noisy = []
-        for v in VERSIONS:
+        for v in ACTIVE_VERSIONS:
             for name, *_ in BENCHMARKS:
                 if (v, name) in pending:
                     ts = results["timings"][v][name]
@@ -406,7 +446,7 @@ def run_suite(VERSIONS, BENCHMARKS, argv, default_out="bench_results_final.json"
     # Sehr kurze Benchmarks (< 50 ms) automatisch bis auf 15 Laeufe verlaengern
     for run in range(MAX_RUNS):
         short = []
-        for v in VERSIONS:
+        for v in ACTIVE_VERSIONS:
             for name, *_ in BENCHMARKS:
                 if (v, name) in pending:
                     ts = results["timings"][v][name]
@@ -434,7 +474,7 @@ def run_suite(VERSIONS, BENCHMARKS, argv, default_out="bench_results_final.json"
     for name, *_ in BENCHMARKS:
         t = results["means"]["timings"]
         m = results["means"]["rss_mib"]
-        print(name, " ".join(f"{v}={t[v][name]:.4f}s/{m[v][name]:.1f}MiB" for v in VERSIONS))
+        print(name, " ".join(f"{v}={t[v][name]:.4f}s/{m[v][name]:.1f}MiB" for v in ACTIVE_VERSIONS))
 
     if pending:
         bad = [(v, b, results["output_verified"].get(v, {}).get(b))

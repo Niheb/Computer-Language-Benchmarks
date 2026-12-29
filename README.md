@@ -143,8 +143,15 @@ exactly. Fingerprints and per-test status (`cached` / `measured`) are stored in 
 `fingerprints` and `status`. Use
 
 ~~~sh
-python3 run_bench_all.py [out.json] [--force]
+python3 run_bench_all.py [out.json] [--force] [--variants NAME[,NAME...]]
 ~~~
+
+Mit `--variants blood` werden nur die zehn Tests der Variante `blood` gemessen; die übrigen Varianten
+bleiben mit ihren bisherigen Werten in der Ergebnisdatei erhalten. `--force --variants blood` erzwingt
+dabei einen kompletten neuen Blood-Messlauf (Warmup + 5 bzw. bis zu 15 Läufe) mit den vorhandenen
+Binaries aus `build/blood/`. Die Blood-Binaries werden nach Quelländerungen mit
+`BLOOD_CPU=native blood build blood_bench.<bench>.main -o build/blood/<bench> --release --opt 3`
+(im Verzeichnis `blood/`, auch über `make build`) neu gebaut.
 
 `run_bench_all.py` performs one unweighted warmup run per new test, extends tests with `max/min > 1.25` up to 15 runs, stores mean/median/stdev/95%-CI under `stats`, and captures stdout SHA-256 during the warmup run, comparing it with the reference hashes in `output_verification.json` (`output_sha256` / `output_verified`); environment data (CPU model/temperature/MHz, boost, governor, load, kernel, timestamp, startup overhead) is stored under `environment` (`--no-warmup` / `--no-verify-outputs` disable these). `run_bench.py` and `run_bench_rustopt.py` use the same shared `bench_common.run_suite` engine; unit tests for the helpers live in `tests/test_bench_common.py` (run with `python3 -m unittest discover -s tests`). `python_support/measure_tree_rss.py --runs 5` measures aggregate PSS over the process tree for Python multiprocessing tests (`--runs` defaults to 5).
 
