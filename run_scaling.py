@@ -62,21 +62,33 @@ def main():
                 raise SystemExit(f"fehlende Eingabedatei: {fn}")
     for b in benches:
         sizes, argf, stdinf = SCALING[b]
-        bench = {"sizes": sizes, "points": []}
+        existing = results["benchmarks"].get(b)
+        bench = existing if existing else {"sizes": sizes, "points": []}
+        by_size = {p["size"]: p for p in bench.get("points", [])}
+        new_points = []
         for n in sizes:
             argv = argf(n)
             stdin_file = stdinf(n) if stdinf else None
-            point = {
-                "size": n, "args": argv, "stdin": stdin_file,
-                "timings": {}, "rss_kb": {}, "cpu_user_s": {}, "cpu_sys_s": {},
-                "instructions": {},
-            }
-            for v in (args.variants and results.get("variants") or VERSIONS):
+            point = by_size.get(n)
+            if point is None:
+                point = {
+                    "size": n, "args": argv, "stdin": stdin_file,
+                    "timings": {}, "rss_kb": {}, "cpu_user_s": {}, "cpu_sys_s": {},
+                    "instructions": {},
+                }
+            for v in results.get("variants", VERSIONS):
+                point["timings"].setdefault(v, [])
+                point["rss_kb"].setdefault(v, [])
+                point["cpu_user_s"].setdefault(v, [])
+                point["cpu_sys_s"].setdefault(v, [])
+            for v in selected:
                 point["timings"][v] = []
                 point["rss_kb"][v] = []
                 point["cpu_user_s"][v] = []
                 point["cpu_sys_s"][v] = []
-            bench["points"].append(point)
+            new_points.append(point)
+        bench["sizes"] = sizes
+        bench["points"] = new_points
         results["benchmarks"][b] = bench
     out_path.write_text(json.dumps(results, indent=2))
     for b in benches:
