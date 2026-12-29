@@ -91,6 +91,9 @@ figure.chart .chart-host[data-chart="boxplot"] { max-width: none; margin: 0; }
 /* Alle Diagramme auf Viewport-Hoehe begrenzen (ohne Scrollen sichtbar). */
 figure.chart .chart-host svg { max-height: 74vh; }
 
+/* Skalierungsdiagramme nutzen die volle Breite und Hoehe (10 Panels, nicht auf 74vh stauchen). */
+figure.chart .chart-host[data-chart="scaling"] svg { max-height: none; }
+
 .toolbar { display:flex; flex-wrap:wrap; gap:.7rem 1rem; align-items:center; background:var(--panel);
   border:1px solid var(--line); border-radius:10px; padding:.6rem .8rem; margin:.8rem 0 1.1rem; }
 .toolbar label { font-size:.86rem; color:var(--text); display:flex; align-items:center; gap:.35rem; }

@@ -13,6 +13,7 @@
   #content .imageblock { width: auto; max-width: none; margin: 1.25em auto; padding: 0 .8rem; box-sizing: border-box; text-align: center; }
   #content .imageblock .content { width: 100%; }
   #content .imageblock img { width: auto; max-width: min(100%, 820px); max-height: 76vh; height: auto; display: block; margin: 0 auto; }
+  #content .imageblock.scaling-diagram img { max-width: min(100%, 1200px); max-height: none; }
 }
 </style>
 ++++
@@ -2013,10 +2014,12 @@ Die Skalierungskurven sind nach nativen/kompilierten Sprachen und Runtime/JIT-Sp
 
 === Skalierung – Native/kompilierte Sprachen
 
+[role="scaling-diagram"]
 image::scaling_native.svg[Skalierung der Laufzeit über Eingabegrößen – Native/kompilierte Sprachen,width=100%]
 
 === Skalierung – Runtime/JIT-Sprachen
 
+[role="scaling-diagram"]
 image::scaling_runtime.svg[Skalierung der Laufzeit über Eingabegrößen – Runtime/JIT-Sprachen,width=100%]
 
 include::scaling_table.adoc[]

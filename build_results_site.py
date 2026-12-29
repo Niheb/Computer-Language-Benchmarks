@@ -246,6 +246,7 @@ footer.site { border-top:1px solid var(--line); padding:1.2rem 0 2rem; color:var
 CSS += "\n/* Diagramme nutzen dieselbe Breite wie die Tabellen (Inhaltsspalte). */\nfigure.chart, figure.chart.narrow { width:auto; max-width:none; margin:1rem 0 1.4rem;\n               border:1px solid var(--line); border-radius:10px; padding:.7rem; }\n"
 CSS += "\n/* Boxplots nutzen ebenfalls die volle Inhaltsbreite. */\nfigure.chart .chart-host[data-chart=\"boxplot\"] { max-width: none; margin: 0; }\n"
 CSS += "\n/* Alle Diagramme auf Viewport-Hoehe begrenzen (ohne Scrollen sichtbar). */\nfigure.chart .chart-host svg { max-height: 74vh; }\n"
+CSS += "\n/* Skalierungsdiagramme nutzen die volle Breite und Hoehe (10 Panels, nicht auf 74vh stauchen). */\nfigure.chart .chart-host[data-chart=\"scaling\"] svg { max-height: none; }\n"
 CSS += """
 .toolbar { display:flex; flex-wrap:wrap; gap:.7rem 1rem; align-items:center; background:var(--panel);
   border:1px solid var(--line); border-radius:10px; padding:.6rem .8rem; margin:.8rem 0 1.1rem; }
