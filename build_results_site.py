@@ -11,6 +11,7 @@ Ausgaben:
 """
 import datetime
 import html
+import hashlib
 import json
 import bench_common
 import math
@@ -447,14 +448,26 @@ def th_variant(v, extra=""):
             f'{E(LABEL[v])}</th>')
 
 
+def _asset_version(name):
+    try:
+        return hashlib.sha256((OUT / "assets" / name).read_bytes()).hexdigest()[:10]
+    except Exception:
+        return "0"
+
+
 def page(title, body, prefix=""):
+    css_v = _asset_version("style.css")
+    data_v = _asset_version("site-data.js")
+    js_v = _asset_version("charts.js")
     return f"""<!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
 <title>{E(title)} – Benchmark-Messreihen</title>
-<link rel="stylesheet" href="{prefix}assets/style.css">
+<link rel="stylesheet" href="{prefix}assets/style.css?v={css_v}">
 </head>
 <body>
 {body}
@@ -462,8 +475,8 @@ def page(title, body, prefix=""):
 Erzeugt von <code>build_results_site.py</code> aus den Rohdaten in <code>results/assets/data/</code>.
 Messumgebung: AMD Ryzen 5 5500, Linux 7.4.0-6-cachyos x86_64.
 </div></footer>
-<script src="{prefix}assets/site-data.js"></script>
-<script src="{prefix}assets/charts.js"></script>
+<script src="{prefix}assets/site-data.js?v={data_v}"></script>
+<script src="{prefix}assets/charts.js?v={js_v}"></script>
 </body>
 </html>
 """
@@ -805,7 +818,8 @@ def compiler_html():
             f'<td>{bench_label(b)}</td><td class="num">{g:.4f}</td><td class="num">{cl:.4f}</td>'
             f'<td class="num">{cl / g:.2f}×</td><td class="num">{go:.4f}</td>'
             f'<td class="num">{clo:.4f}</td><td class="num">{clo / go:.2f}×</td></tr>')
-    img = ('<figure class="chart"><img src="assets/compiler_comparison.svg" alt="Compilervergleich GCC vs. Clang" '
+    comp_v = _asset_version("compiler_comparison.svg")
+    img = (f'<figure class="chart"><img src="assets/compiler_comparison.svg?v={comp_v}" alt="Compilervergleich GCC vs. Clang" '
            'style="width:100%;height:auto"></figure>' if (OUT / "assets" / "compiler_comparison.svg").exists() else "")
     return f'''<section id="compiler">
 <h2>Compilervergleich: GCC vs. Clang</h2>
@@ -912,7 +926,8 @@ def goose_compare_html():
             gc = GOOSE_COMPILER["means"]["timings"]["goose_opt"][b]
             rows.append(f'<tr><td>{E(b)}</td><td class="num">{g:.4f}</td><td class="num">{gg:.4f}</td>'
                         f'<td class="num">{gc:.4f}</td><td class="num">{g/gg:.2f}×</td><td class="num">{gg/gc:.2f}×</td></tr>')
-        img = ('<figure class="chart"><img src="assets/goose_compiler_comparison.svg" alt="Goose Quellcode- vs. Compilervergleich" '
+        goose_v = _asset_version("goose_compiler_comparison.svg")
+        img = (f'<figure class="chart"><img src="assets/goose_compiler_comparison.svg?v={goose_v}" alt="Goose Quellcode- vs. Compilervergleich" '
                'style="width:100%;height:auto"></figure>' if (OUT / "assets" / "goose_compiler_comparison.svg").exists() else "")
         parts.append('<h3>Quellcode- vs. Compileroptimierung</h3>' + img +
                      '<div class="table-wrap"><table class="sortable"><thead><tr><th>Benchmark</th>'
