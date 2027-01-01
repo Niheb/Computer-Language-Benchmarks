@@ -1,0 +1,44 @@
+# fannkuch-redux C# naot #5 program
+# URL: https://benchmarksgame-team.pages.debian.net/benchmarksgame/program/fannkuchredux-csharpaot-5.html
+
+
+
+NOTES:
+64-bit Ubuntu quad core
+.NET SDK 9.0.100
+Host Version: 9.0.0
+Commit: 9d5a6a9aa4
+
+<OutputType>Exe
+<TargetFramework>net9.0
+<ImplicitUsings>enable
+<Nullable>enable
+<AllowUnsafeBlocks>true
+<ServerGarbageCollection>true
+<ConcurrentGarbageCollection>true
+<PublishAot>true
+<OptimizationPreference>Speed
+<IlcInstructionSet>native
+
+
+ Thu, 06 Feb 2025 01:36:58 GMT
+
+MAKE:
+cp fannkuchredux.csharpaot-5.csharpaot Program.cs
+cp Include/csharpaot/program.csproj .
+/opt/src/dotnet-sdk-9.0.100/dotnet publish -r linux-x64 -c Release
+  Determining projects to restore...
+  Restored /home/dunham/all-benchmarksgame/benchmarksgame_i53330/fannkuchredux/tmp/program.csproj (in 940 ms).
+  program -> /home/dunham/all-benchmarksgame/benchmarksgame_i53330/fannkuchredux/tmp/bin/Release/net9.0/linux-x64/program.dll
+  Generating native code
+  program -> /home/dunham/all-benchmarksgame/benchmarksgame_i53330/fannkuchredux/tmp/bin/Release/net9.0/linux-x64/publish/
+
+24.43s to complete and log all make actions
+
+COMMAND LINE:
+ ./bin/Release/net9.0/linux-x64/native/program 12
+
+PROGRAM OUTPUT:
+3968050
+Pfannkuchen(12) = 65
+    

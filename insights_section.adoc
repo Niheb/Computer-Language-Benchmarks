@@ -1,0 +1,140 @@
+== Kernaussagen und weiterführende Analysen
+
+=== Kernaussagen auf einen Blick
+
+* Spitzengruppe eng: Rust 3.37 s, C++ 3.53 s, C 3.56 s, Blood 3.69 s, C# 3.73 s – die Top 5 liegen innerhalb von ~11 % (Summe Ø-Laufzeit über 10 Benchmarks).
+* Rust ist nicht pauschal dominant: gegen Blood 6 signifikante Siege, 2 Niederlagen, 2 nicht signifikant (geom. Faktor 1.16×).
+* Optimierungsgewinne sind benchmarkabhängig: fasta ~100×, knucleotide ~15.4×, aber nbody nur ~1.2× (geom. Mittel über die Sprachen).
+* Time-to-Result: C ist mit 5.55 s am schnellsten; C# braucht 36.32 s (89.7 % Compile-Anteil).
+* Blood ist unter den schnellen Sprachen am speichereffizientesten: 659 MiB Summen-RSS gegenüber Rust 696 MiB (-5.3 %) bei +9.4 % Laufzeit.
+* Energie auf binarytrees: Rust führt Performance/Watt (100), Blood 94, C 82, C++ 80; absolut am wenigsten Energie verbraucht C++ (5.19 J).
+* Hardware-Zähler (binarytrees): Blood braucht 13.1 Mrd. Instruktionen bei IPC 2.38 und 5.5 Mrd. Zyklen; C/C++ kommen mit 6.2–6.4 Mrd. Instruktionen aus, haben aber nur IPC 0.90/0.93.
+* Multicore (6 CPUs, Ø über 5 Tests): Rust skaliert mit am besten (Ø 4.40×); mandelbrot skaliert gut (Ø 5.64×), revcomp kaum (Ø 1.47×).
+* TOST (5-%-Grenze): 1 von 10 Paaren der Top 5 praktisch gleichwertig (C/C++), 1 mit Unterschied >5 % (Rust/C#), 8 unentschieden.
+* Messstabilität: Maximaltemperatur 65.5–75.8 °C, Laufzeitdrift +0.3 bis +7.3 %; keine Thermik-Drosselung erkennbar.
+* Ranking-Sensitivität (20.000 Zufallsgewichtungen): C 44.5 % Platz 1, Goose 35.5 % Platz 1, Rust 19.7 % Platz 1; Top-3-Wahrscheinlichkeit: C 96.2 %, Goose 59.3 %, C++ 54.0 %, Rust 46.4 %.
+* Korrelationen (Spearman, n≤9, nur indikativ): Laufzeit vs. Tokens -0.65, vs. Codezeilen -0.48, vs. Compilezeit -0.29.
+
+Automatisch aus den Messdaten erzeugt mit `compute_insights.py` → `insights.json`.
+
+=== Break-even / Amortisation: Time-to-Result über N Durchläufe
+
+Time-to-Result(N) = Compilezeit + N × Summe Ø-Laufzeit über 10 Benchmarks. Break-even gegen C = (Compile(v) − Compile(C)) / (Laufzeit(C) − Laufzeit(v)); nur definiert, wenn v über die 10 Benchmarks schneller läuft als C. Inkrementell nutzt die Rebuild-Zeit für binarytrees aus compile_breakdown.json.
+
+[options="header",cols="2,1,1,1,3,3"]
+|===
+| Sprache | Compile clean [s] | Inkrementell [s] | Summe Ø-Laufzeit [s] | Break-even vs. C (clean) | Break-even vs. C (inkrementell)
+| Rust | 14.77 | 4.95 | 3.372 | 67.6 Durchläufe | 25.0 Durchläufe
+| Blood | 6.17 | 0.04 | 3.690 | nie (C dominiert) | nie (langsamer als C)
+| C | 1.99 | 0.23 | 3.561 | Baseline | Baseline
+| C++ | 3.19 | 0.34 | 3.532 | 40.9 Durchläufe | 3.8 Durchläufe
+| C# | 32.59 | 1.75 | 3.733 | nie (C dominiert) | nie (langsamer als C)
+| Go | 5.08 | 0.11 | 4.370 | nie (C dominiert) | nie (langsamer als C)
+| Goose | 1.62 | 0.15 | 6.447 | nie (langsamer als C) | nie (langsamer als C)
+|===
+
+Time-to-Result(N) = Compilezeit + N × Summe Ø-Laufzeit; Break-even nur definiert, wenn eine Variante über die zehn Benchmarks schneller läuft als C. Inkrementell nutzt die Rebuild-Zeit für `binarytrees`.
+
+=== Gewinner-/Spezialisten-Matrix
+
+Schnellste optimierte Variante je Benchmark (Ø-Laufzeit aus Messreihe 14). Abstand zu Platz 2/3 = (Zeit / Gewinnerzeit − 1) × 100.
+
+[options="header",cols="2,2,1,2,1,1,2,1,1"]
+|===
+| Benchmark | Gewinner | Zeit [s] | Platz 2 | Zeit [s] | Abstand | Platz 3 | Zeit [s] | Abstand
+| binarytrees | Blood | 0.1610 | Rust | 0.1621 | +0.7 % | C | 0.1881 | +16.8 %
+| fannkuchredux | C# | 0.6096 | C++ | 0.6420 | +5.3 % | C | 0.6443 | +5.7 %
+| fasta | Blood | 0.0058 | C | 0.0062 | +6.1 % | Rust | 0.0064 | +9.4 %
+| knucleotide | Rust | 0.0459 | Go | 0.0541 | +17.8 % | C# | 0.0853 | +85.7 %
+| mandelbrot | Blood | 0.1840 | Rust | 0.1918 | +4.3 % | C# | 0.1969 | +7.0 %
+| nbody | Rust | 1.2571 | C++ | 1.3094 | +4.2 % | C | 1.3465 | +7.1 %
+| pidigits | Rust | 0.4030 | Blood | 0.4044 | +0.3 % | C++ | 0.4054 | +0.6 %
+| regexredux | Goose | 0.3388 | Rust | 0.4856 | +43.3 % | C | 0.5052 | +49.1 %
+| revcomp | Rust | 0.0222 | C | 0.0234 | +5.4 % | C++ | 0.0245 | +10.2 %
+| spectralnorm | Rust | 0.0585 | Blood | 0.0612 | +4.6 % | C# | 0.0628 | +7.4 %
+|===
+
+=== Ranking-Sensitivität des gewichteten Scores
+
+time/rss/compile/tokens: Minimum = 1; energy: Maximum = 1; Score = gewichteter Mittelwert × 100.
+
+Monte-Carlo: 20.000 unabhängige Gleichverteilungen der fünf Gewichte in [0; 5].
+
+[options="header",cols="2,1,1,1,1,1"]
+|===
+| Sprache | P(Platz 1) | P(Top 3) | Ø Rang | Bester Rang | Schlechtester Rang
+| C | 44.5 % | 96.2 % | 1.78 | 1 | 6
+| Goose | 35.5 % | 59.3 % | 3.09 | 1 | 7
+| Rust | 19.7 % | 46.4 % | 3.47 | 1 | 7
+| C++ | 0.0 % | 54.0 % | 3.52 | 2 | 7
+| Blood | 0.3 % | 41.3 % | 3.59 | 1 | 7
+| Go | 0.0 % | 2.3 % | 6.12 | 2 | 7
+| C# | 0.0 % | 0.4 % | 6.42 | 2 | 7
+|===
+
+[options="header",cols="3,2,5"]
+|===
+| Szenario | Gewichte (Zeit/RSS/Compile/Tokens/Energie) | Top 3 (Score)
+| Standard (3/1/2/2/2) | 3/1/2/2/2 | 1. C (79.4) · 2. C++ (72.8) · 3. Rust (72.1)
+| Gleichgewichtet (1/1/1/1/1) | 1/1/1/1/1 | 1. C (77.2) · 2. Goose (73.2) · 3. C++ (70.3)
+| Nur Geschwindigkeit | 1/0/0/0/0 | 1. Rust (100.0) · 2. C++ (95.5) · 3. C (94.7)
+| Geschwindigkeit + Output-Tokens | 1/0/0/1/0 | 1. Go (81.0) · 2. Rust (80.7) · 3. C# (80.0)
+| Ohne Energie (3/1/2/2/0) | 3/1/2/2/0 | 1. Goose (82.1) · 2. C (78.7) · 3. C++ (71.0)
+| Entwicklerfokus (1/1/3/2/0) | 1/1/3/2/0 | 1. Goose (93.2) · 2. C (74.5) · 3. C++ (61.1)
+|===
+
+=== Korrelationen und Aufwandsprofil
+
+Leistung pro Token = 1 / (Summe Ø-Laufzeit × Output-Tokens), normiert auf besten Wert = 100; Leistung pro Codezeile analog mit Codezeilen. Höher = besser. Rangkorrelationen (Spearman) sind bei n≤9 nur indikativ, nicht kausal.
+
+[options="header",cols="3,1,1,4"]
+|===
+| Paar | Spearman ρ | n | Hinweis
+| Laufzeit vs. Output-Tokens | -0.65 | 9 | über 9 optimierte Varianten (inkl. JavaScript/Python)
+| Laufzeit vs. Codezeilen | -0.48 | 9 | über 9 optimierte Varianten
+| Laufzeit vs. Compilezeit | -0.29 | 7 | nur kompilierte Varianten (n=7)
+| Laufzeit vs. Summen-RSS | 0.47 | 9 | über 9 optimierte Varianten
+| Laufzeit vs. Binary-Größe | 0.32 | 7 | nur kompilierte Varianten (n=7)
+| Laufzeit vs. Kaltstart-Latenz | 0.77 | 9 | über 9 optimierte Varianten
+| Output-Tokens vs. Codezeilen | 0.73 | 9 | über 9 optimierte Varianten
+| Compilezeit vs. Output-Tokens | 0.00 | 7 | nur kompilierte Varianten (n=7)
+| Laufzeit vs. Energie (binarytrees) | 0.96 | 18 | alle 18 Varianten, RAPL-Paketenergie
+|===
+
+Leistung pro Token = 1 / (Summe Ø-Laufzeit × Output-Tokens), normiert auf besten Wert = 100; Leistung pro Codezeile analog. Höher = besser.
+
+[options="header",cols="2,1,1,1,1,1,1"]
+|===
+| Sprache | Codezeilen | Output-Tokens | Laufzeit [s] | Zeit×Tokens | Eff./Token | Eff./Zeile
+| Rust | 1684 | 17706 | 3.372 | 59.706 | 93.9 | 87.8
+| Blood | 1466 | 19471 | 3.690 | 71.854 | 78.0 | 92.1
+| C# | 1335 | 15605 | 3.733 | 58.258 | 96.2 | 100.0
+| C | 1572 | 20002 | 3.561 | 71.228 | 78.7 | 89.0
+| C++ | 1565 | 20019 | 3.532 | 70.698 | 79.3 | 90.2
+| Go | 1274 | 12827 | 4.370 | 56.059 | 100.0 | 89.5
+| Goose | 1027 | 10877 | 6.447 | 70.123 | 79.9 | 75.3
+| JavaScript | 1624 | 17046 | 10.564 | 180.077 | 31.1 | 29.1
+| Python | 1377 | 15628 | 331.268 | 5.177.055 | 1.1 | 1.1
+|===
+
+=== Äquivalenztests (TOST) für die Spitzengruppe
+
+Zwei-einseitige Äquivalenztests (TOST) auf Log-Ratio der Benchmark-Mittelwerte, Bootstrap-90-%-CI über die 10 Benchmarks (2000 Resamples); äquivalent, wenn das 90-%-CI vollständig innerhalb von [1/1,05; 1,05] liegt.
+
+Spitzengruppe: Rust, Blood, C, C++, C#.
+
+[options="header",cols="2,2,1,2,3"]
+|===
+| A | B | Geom. Faktor A/B | 90-%-CI | Ergebnis (5-%-Grenze)
+| Rust | Blood | 1.164× | 1.014×–1.424× | unentschieden
+| Rust | C | 1.182× | 1.032×–1.406× | unentschieden
+| Rust | C++ | 1.200× | 1.045×–1.441× | unentschieden
+| Rust | C# | 1.179× | 1.065×–1.310× | Unterschied >5 % (A schneller)
+| Blood | C | 1.016× | 0.929×–1.120× | unentschieden
+| Blood | C++ | 1.031× | 0.945×–1.126× | unentschieden
+| Blood | C# | 1.013× | 0.888×–1.145× | unentschieden
+| C | C++ | 1.015× | 0.990×–1.040× | praktisch gleichwertig
+| C | C# | 0.997× | 0.897×–1.101× | unentschieden
+| C++ | C# | 0.983× | 0.886×–1.077× | unentschieden
+|===
+

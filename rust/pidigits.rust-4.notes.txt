@@ -1,0 +1,17 @@
+# pidigits Rust #4 program
+# URL: https://benchmarksgame-team.pages.debian.net/benchmarksgame/program/pidigits-rust-4.html
+
+NOTES:
+64-bit Ubuntu quad core
+1.84.1
+(e71f9a9a9
+2025-01-27)
+LLVM version: 19.1.5
+
+
+ Wed, 19 Feb 2025 04:12:46 GMT
+
+MAKE:
+/opt/src/rust-1.84.1/bin/rustc -C opt-level=3 -C target-cpu=ivybridge -C codegen-units=1 -L /opt/src/rust-libs --extern futures=/opt/src/rust-libs/librug-5b4f2ac6ba3695a2.rlib pidigits.rs -o pidigits.rust-4.rust_run
+
+11.82 seconds to complete and log all make actions

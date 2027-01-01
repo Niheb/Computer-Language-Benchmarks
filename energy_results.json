@@ -1,0 +1,402 @@
+{
+  "available": true,
+  "method": "RAPL-package-Energie um den bench_runner-Lauf (binarytrees 21), 2 Laeufe, Median; Leistung = Energie / Wall-Zeit; Performance pro Watt = 1 / (Wall-Zeit x Energie), normiert auf den besten Wert = 100.",
+  "tests": [
+    "binarytrees"
+  ],
+  "benchmarks": {
+    "binarytrees": {
+      "args": [
+        "21"
+      ],
+      "domain": {
+        "path": "/sys/class/powercap/intel-rapl:0",
+        "name": "package-0",
+        "energy_path": "/sys/class/powercap/intel-rapl:0/energy_uj",
+        "max_path": "/sys/class/powercap/intel-rapl:0/max_energy_range_uj",
+        "readable": true,
+        "reason": null
+      },
+      "variants": {
+        "c": {
+          "runs": [
+            {
+              "wall_s": 0.476735373,
+              "energy_j": 17.50088,
+              "power_w": 36.70984154137855,
+              "cpu_s": 2.985056
+            },
+            {
+              "wall_s": 0.476243986,
+              "energy_j": 17.53132,
+              "power_w": 36.811635454437,
+              "cpu_s": 3.000295
+            }
+          ],
+          "wall_median_s": 0.4764896795,
+          "energy_median_j": 17.5161,
+          "power_median_w": 36.76073849790778,
+          "score_raw": 0.1198144188462836,
+          "perf_per_watt_rel": 9.646824084593721
+        },
+        "c_opt": {
+          "runs": [
+            {
+              "wall_s": 0.187518232,
+              "energy_j": 5.383404,
+              "power_w": 28.708696442914412,
+              "cpu_s": 1.936909
+            },
+            {
+              "wall_s": 0.18199905,
+              "energy_j": 5.207815,
+              "power_w": 28.614517493360545,
+              "cpu_s": 1.902752
+            }
+          ],
+          "wall_median_s": 0.184758641,
+          "energy_median_j": 5.295609499999999,
+          "power_median_w": 28.661606968137477,
+          "score_raw": 1.0220668165905522,
+          "perf_per_watt_rel": 82.29142099332229
+        },
+        "cpp": {
+          "runs": [
+            {
+              "wall_s": 0.294398498,
+              "energy_j": 12.762157,
+              "power_w": 43.34993923780141,
+              "cpu_s": 2.7182809999999997
+            },
+            {
+              "wall_s": 0.277456763,
+              "energy_j": 12.389893,
+              "power_w": 44.655220748755006,
+              "cpu_s": 2.560914
+            }
+          ],
+          "wall_median_s": 0.28592763050000003,
+          "energy_median_j": 12.576025000000001,
+          "power_median_w": 44.002579993278204,
+          "score_raw": 0.27809967588465245,
+          "perf_per_watt_rel": 22.39111683781277
+        },
+        "cpp_opt": {
+          "runs": [
+            {
+              "wall_s": 0.190669234,
+              "energy_j": 5.156426,
+              "power_w": 27.043828161600523,
+              "cpu_s": 1.892244
+            },
+            {
+              "wall_s": 0.196644615,
+              "energy_j": 5.224736,
+              "power_w": 26.569433391298308,
+              "cpu_s": 1.932605
+            }
+          ],
+          "wall_median_s": 0.1936569245,
+          "energy_median_j": 5.190581,
+          "power_median_w": 26.806630776449417,
+          "score_raw": 0.994834864312705,
+          "perf_per_watt_rel": 80.0988480489801
+        },
+        "rust": {
+          "runs": [
+            {
+              "wall_s": 0.357809513,
+              "energy_j": 15.581561,
+              "power_w": 43.547084227467145,
+              "cpu_s": 3.417758
+            },
+            {
+              "wall_s": 0.403517057,
+              "energy_j": 15.732936,
+              "power_w": 38.98951909733025,
+              "cpu_s": 3.868593
+            }
+          ],
+          "wall_median_s": 0.380663285,
+          "energy_median_j": 15.657248500000001,
+          "power_median_w": 41.2683016623987,
+          "score_raw": 0.16778130363499047,
+          "perf_per_watt_rel": 13.508864262214482
+        },
+        "rust_opt": {
+          "runs": [
+            {
+              "wall_s": 0.140664461,
+              "energy_j": 5.722391,
+              "power_w": 40.68114262350886,
+              "cpu_s": 1.398244
+            },
+            {
+              "wall_s": 0.142630482,
+              "energy_j": 5.645933,
+              "power_w": 39.584336537543216,
+              "cpu_s": 1.425236
+            }
+          ],
+          "wall_median_s": 0.1416474715,
+          "energy_median_j": 5.684162000000001,
+          "power_median_w": 40.132739580526035,
+          "score_raw": 1.2420089533676786,
+          "perf_per_watt_rel": 100.0
+        },
+        "blood_orig": {
+          "runs": [
+            {
+              "wall_s": 0.587509771,
+              "energy_j": 23.913604,
+              "power_w": 40.703329851513224,
+              "cpu_s": 5.786142
+            },
+            {
+              "wall_s": 0.553063234,
+              "energy_j": 23.620681,
+              "power_w": 42.70882522630315,
+              "cpu_s": 5.258444
+            }
+          ],
+          "wall_median_s": 0.5702865025,
+          "energy_median_j": 23.7671425,
+          "power_median_w": 41.70607753890819,
+          "score_raw": 0.07377851967019118,
+          "perf_per_watt_rel": 5.940256668049166
+        },
+        "blood": {
+          "runs": [
+            {
+              "wall_s": 0.151768678,
+              "energy_j": 6.073722,
+              "power_w": 40.01960140945552,
+              "cpu_s": 1.4086720000000001
+            },
+            {
+              "wall_s": 0.136742958,
+              "energy_j": 5.751137,
+              "power_w": 42.058012230509156,
+              "cpu_s": 1.2442879999999998
+            }
+          ],
+          "wall_median_s": 0.14425581799999998,
+          "energy_median_j": 5.9124295,
+          "power_median_w": 41.03880681998234,
+          "score_raw": 1.17246715927011,
+          "perf_per_watt_rel": 94.40086209451167
+        },
+        "goose": {
+          "runs": [
+            {
+              "wall_s": 1.998197822,
+              "energy_j": 20.229743,
+              "power_w": 10.12399411973736,
+              "cpu_s": 1.976593
+            },
+            {
+              "wall_s": 1.97839804,
+              "energy_j": 19.787276,
+              "power_w": 10.001665792188106,
+              "cpu_s": 1.962892
+            }
+          ],
+          "wall_median_s": 1.988297931,
+          "energy_median_j": 20.0085095,
+          "power_median_w": 10.062829955962734,
+          "score_raw": 0.025136441837196308,
+          "perf_per_watt_rel": 2.0238535132165856
+        },
+        "goose_opt": {
+          "runs": [
+            {
+              "wall_s": 0.391280401,
+              "energy_j": 15.430003,
+              "power_w": 39.434643188274585,
+              "cpu_s": 2.075519
+            },
+            {
+              "wall_s": 0.392858652,
+              "energy_j": 15.062652,
+              "power_w": 38.34114871422,
+              "cpu_s": 2.090556
+            }
+          ],
+          "wall_median_s": 0.3920695265,
+          "energy_median_j": 15.2463275,
+          "power_median_w": 38.88789595124729,
+          "score_raw": 0.1672906495310655,
+          "perf_per_watt_rel": 13.469359385651833
+        },
+        "go": {
+          "runs": [
+            {
+              "wall_s": 3.108200731,
+              "energy_j": 139.729209,
+              "power_w": 44.95501452219432,
+              "cpu_s": 31.340679
+            },
+            {
+              "wall_s": 3.019263285,
+              "energy_j": 136.345412,
+              "power_w": 45.15850362483377,
+              "cpu_s": 31.283417
+            }
+          ],
+          "wall_median_s": 3.063732008,
+          "energy_median_j": 138.0373105,
+          "power_median_w": 45.056759073514044,
+          "score_raw": 0.0023645730595023553,
+          "perf_per_watt_rel": 0.19038293186944183
+        },
+        "go_opt": {
+          "runs": [
+            {
+              "wall_s": 0.231643474,
+              "energy_j": 8.115745,
+              "power_w": 35.03550028782594,
+              "cpu_s": 2.338898
+            },
+            {
+              "wall_s": 0.230364563,
+              "energy_j": 7.919024,
+              "power_w": 34.376051146373584,
+              "cpu_s": 2.297679
+            }
+          ],
+          "wall_median_s": 0.2310040185,
+          "energy_median_j": 8.0173845,
+          "power_median_w": 34.70577571709976,
+          "score_raw": 0.5399427983658879,
+          "perf_per_watt_rel": 43.473341870994204
+        },
+        "csharp": {
+          "runs": [
+            {
+              "wall_s": 3.979682934,
+              "energy_j": 79.23307,
+              "power_w": 19.909392610924012,
+              "cpu_s": 16.556038
+            },
+            {
+              "wall_s": 3.557045556,
+              "energy_j": 75.732122,
+              "power_w": 21.29073716029742,
+              "cpu_s": 15.868464999999999
+            }
+          ],
+          "wall_median_s": 3.768364245,
+          "energy_median_j": 77.482596,
+          "power_median_w": 20.600064885610717,
+          "score_raw": 0.0034248610979481222,
+          "perf_per_watt_rel": 0.27575172374254553
+        },
+        "csharp_opt": {
+          "runs": [
+            {
+              "wall_s": 0.233354909,
+              "energy_j": 7.300297,
+              "power_w": 31.284094392031836,
+              "cpu_s": 2.397354
+            },
+            {
+              "wall_s": 0.227238055,
+              "energy_j": 7.046343,
+              "power_w": 31.008639816073064,
+              "cpu_s": 2.273408
+            }
+          ],
+          "wall_median_s": 0.230296482,
+          "energy_median_j": 7.17332,
+          "power_median_w": 31.14636710405245,
+          "score_raw": 0.6053304087334195,
+          "perf_per_watt_rel": 48.73800684705856
+        },
+        "python_jit": {
+          "runs": [
+            {
+              "wall_s": 11.085016486,
+              "energy_j": 392.161253,
+              "power_w": 35.377597633281496,
+              "cpu_s": 99.515827
+            },
+            {
+              "wall_s": 11.144944775,
+              "energy_j": 394.737963,
+              "power_w": 35.41856608257621,
+              "cpu_s": 99.57298200000001
+            }
+          ],
+          "wall_median_s": 11.1149806305,
+          "energy_median_j": 393.449608,
+          "power_median_w": 35.39808185792886,
+          "score_raw": 0.00022866630433800912,
+          "perf_per_watt_rel": 0.018411002893174457
+        },
+        "python_opt": {
+          "runs": [
+            {
+              "wall_s": 10.925782008,
+              "energy_j": 391.349055,
+              "power_w": 35.81885989611079,
+              "cpu_s": 98.11271
+            },
+            {
+              "wall_s": 10.811118202,
+              "energy_j": 388.250902,
+              "power_w": 35.91218731917811,
+              "cpu_s": 98.298413
+            }
+          ],
+          "wall_median_s": 10.868450105,
+          "energy_median_j": 389.7999785,
+          "power_median_w": 35.86552360764445,
+          "score_raw": 0.0002360426997295458,
+          "perf_per_watt_rel": 0.019004911284215904
+        },
+        "javascript": {
+          "runs": [
+            {
+              "wall_s": 3.085982009,
+              "energy_j": 74.5028,
+              "power_w": 24.142331284731736,
+              "cpu_s": 14.787401000000001
+            },
+            {
+              "wall_s": 3.104586829,
+              "energy_j": 75.187381,
+              "power_w": 24.218160142172014,
+              "cpu_s": 14.983545
+            }
+          ],
+          "wall_median_s": 3.095284419,
+          "energy_median_j": 74.8450905,
+          "power_median_w": 24.180245713451875,
+          "score_raw": 0.004316543487048386,
+          "perf_per_watt_rel": 0.347545279391439
+        },
+        "javascript_opt": {
+          "runs": [
+            {
+              "wall_s": 0.986122337,
+              "energy_j": 41.903366,
+              "power_w": 42.49307051240641,
+              "cpu_s": 9.976895
+            },
+            {
+              "wall_s": 1.004779332,
+              "energy_j": 41.907287,
+              "power_w": 41.70795085582034,
+              "cpu_s": 10.069392
+            }
+          ],
+          "wall_median_s": 0.9954508344999999,
+          "energy_median_j": 41.9053265,
+          "power_median_w": 42.100510684113374,
+          "score_raw": 0.02397236912070208,
+          "perf_per_watt_rel": 1.930128527310657
+        }
+      }
+    }
+  }
+}

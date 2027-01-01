@@ -1,0 +1,15 @@
+# k-nucleotide C gcc program
+# URL: https://benchmarksgame-team.pages.debian.net/benchmarksgame/program/knucleotide-gcc-1.html
+
+NOTES:
+64-bit Ubuntu quad core
+gcc (Ubuntu 14.2.0-4ubuntu2) 14.2.0
+
+
+ Mon, 27 Jan 2025 03:53:30 GMT
+
+MAKE:
+/usr/bin/gcc -pipe -Wall -O3 -fomit-frame-pointer -march=ivybridge -fopenmp -IInclude knucleotide.c -o knucleotide.gcc_run 
+rm knucleotide.c
+
+2.82s to complete and log all make actions

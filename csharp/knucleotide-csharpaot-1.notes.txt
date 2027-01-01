@@ -1,0 +1,69 @@
+# k-nucleotide C# naot program
+# URL: https://benchmarksgame-team.pages.debian.net/benchmarksgame/program/knucleotide-csharpaot-1.html
+
+
+
+NOTES:
+64-bit Ubuntu quad core
+.NET SDK 9.0.100
+Host Version: 9.0.0
+Commit: 9d5a6a9aa4
+
+<OutputType>Exe
+<TargetFramework>net9.0
+<ImplicitUsings>enable
+<Nullable>enable
+<AllowUnsafeBlocks>true
+<ServerGarbageCollection>true
+<ConcurrentGarbageCollection>true
+<PublishAot>true
+<OptimizationPreference>Speed
+<IlcInstructionSet>native
+
+
+ Thu, 06 Feb 2025 02:08:31 GMT
+
+MAKE:
+cp knucleotide.csharpaot Program.cs
+cp Include/csharpaot/program.csproj .
+/opt/src/dotnet-sdk-9.0.100/dotnet publish -r linux-x64 -c Release
+  Determining projects to restore...
+  Restored /home/dunham/all-benchmarksgame/benchmarksgame_i53330/knucleotide/tmp/program.csproj (in 911 ms).
+  program -> /home/dunham/all-benchmarksgame/benchmarksgame_i53330/knucleotide/tmp/bin/Release/net9.0/linux-x64/program.dll
+  Generating native code
+  program -> /home/dunham/all-benchmarksgame/benchmarksgame_i53330/knucleotide/tmp/bin/Release/net9.0/linux-x64/publish/
+
+27.36s to complete and log all make actions
+
+COMMAND LINE:
+ ./bin/Release/net9.0/linux-x64/native/program 0 < knucleotide-input25000000.txt
+
+PROGRAM OUTPUT:
+A 30.295
+T 30.151
+C 19.800
+G 19.754
+
+AA 9.177
+TA 9.132
+AT 9.131
+TT 9.091
+CA 6.002
+AC 6.001
+AG 5.987
+GA 5.984
+CT 5.971
+TC 5.971
+GT 5.957
+TG 5.956
+CC 3.917
+GC 3.911
+CG 3.909
+GG 3.902
+
+1471758	GGT
+446535	GGTA
+47336	GGTATT
+893	GGTATTTTAATT
+893	GGTATTTTAATTTATAGT
+    

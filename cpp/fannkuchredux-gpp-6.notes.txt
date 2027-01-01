@@ -1,0 +1,255 @@
+# fannkuch-redux C++ g++ #6 program
+# URL: https://benchmarksgame-team.pages.debian.net/benchmarksgame/program/fannkuchredux-gpp-6.html
+
+
+
+NOTES:
+64-bit Ubuntu quad core
+g++ (Ubuntu 14.2.0-4ubuntu2) 14.2.0
+
+
+ Fri, 10 Jan 2025 03:42:36 GMT
+
+MAKE:
+/usr/bin/g++ -c -pipe -O3 -fomit-frame-pointer -march=ivybridge  -std=c++17 -fopenmp fannkuchredux.gpp-6.c++ -o fannkuchredux.gpp-6.c++.o &&  \
+        /usr/bin/g++ fannkuchredux.gpp-6.c++.o -o fannkuchredux.gpp-6.gpp_run -fopenmp 
+In file included from /usr/include/c++/14/bits/stl_pair.h:61,
+                 from /usr/include/c++/14/bits/stl_algobase.h:64,
+                 from /usr/include/c++/14/array:43,
+                 from fannkuchredux.gpp-6.c++:12:
+In function ‘std::_Require<std::__not_<std::__is_tuple_like<_Tp> >, std::is_move_constructible<_Tp>, std::is_move_assignable<_Tp> > std::swap(_Tp&, _Tp&) [with _Tp = char]’,
+    inlined from ‘void std::iter_swap(_ForwardIterator1, _ForwardIterator2) [with _ForwardIterator1 = char*; _ForwardIterator2 = char*]’ at /usr/include/c++/14/bits/stl_algobase.h:185:11,
+    inlined from ‘_ForwardIterator2 std::swap_ranges(_ForwardIterator1, _ForwardIterator1, _ForwardIterator2) [with _ForwardIterator1 = char*; _ForwardIterator2 = char*]’ at /usr/include/c++/14/bits/stl_algobase.h:215:16,
+    inlined from ‘_RandomAccessIterator std::_V2::__rotate(_RandomAccessIterator, _RandomAccessIterator, _RandomAccessIterator, std::random_access_iterator_tag) [with _RandomAccessIterator = char*]’ at /usr/include/c++/14/bits/stl_algo.h:1265:20,
+    inlined from ‘_FIter std::_V2::rotate(_FIter, _FIter, _FIter) [with _FIter = char*]’ at /usr/include/c++/14/bits/stl_algo.h:1357:27,
+    inlined from ‘__m128i create_current(small_int_t, std::array<long int, 16>&)’ at fannkuchredux.gpp-6.c++:112:20:
+/usr/include/c++/14/bits/move.h:222:11: warning: writing 1 byte into a region of size 0 [-Wstringop-overflow=]
+  222 |       __a = _GLIBCXX_MOVE(__b);
+      |           ^
+/usr/include/c++/14/array: In function ‘__m128i create_current(small_int_t, std::array<long int, 16>&)’:
+/usr/include/c++/14/array:115:55: note: at offset 32 into destination object ‘std::array<char, 16>::_M_elems’ of size 16
+  115 |       typename __array_traits<_Tp, _Nm>::_Type        _M_elems;
+      |                                                       ^~~~~~~~
+/usr/include/c++/14/array:115:55: note: destination object ‘std::array<char, 16>::_M_elems’ of size 16
+/usr/include/c++/14/array:115:55: note: at offset 32 into destination object ‘std::array<char, 16>::_M_elems’ of size 16
+In function ‘std::_Require<std::__not_<std::__is_tuple_like<_Tp> >, std::is_move_constructible<_Tp>, std::is_move_assignable<_Tp> > std::swap(_Tp&, _Tp&) [with _Tp = char]’,
+    inlined from ‘void std::iter_swap(_ForwardIterator1, _ForwardIterator2) [with _ForwardIterator1 = char*; _ForwardIterator2 = char*]’ at /usr/include/c++/14/bits/stl_algobase.h:185:11,
+    inlined from ‘_ForwardIterator2 std::swap_ranges(_ForwardIterator1, _ForwardIterator1, _ForwardIterator2) [with _ForwardIterator1 = char*; _ForwardIterator2 = char*]’ at /usr/include/c++/14/bits/stl_algobase.h:215:16,
+    inlined from ‘_RandomAccessIterator std::_V2::__rotate(_RandomAccessIterator, _RandomAccessIterator, _RandomAccessIterator, std::random_access_iterator_tag) [with _RandomAccessIterator = char*]’ at /usr/include/c++/14/bits/stl_algo.h:1265:20,
+    inlined from ‘_FIter std::_V2::rotate(_FIter, _FIter, _FIter) [with _FIter = char*]’ at /usr/include/c++/14/bits/stl_algo.h:1357:27,
+    inlined from ‘__m128i create_current(small_int_t, std::array<long int, 16>&)’ at fannkuchredux.gpp-6.c++:112:20:
+/usr/include/c++/14/bits/move.h:222:11: warning: writing 1 byte into a region of size 0 [-Wstringop-overflow=]
+  222 |       __a = _GLIBCXX_MOVE(__b);
+      |           ^
+/usr/include/c++/14/array: In function ‘__m128i create_current(small_int_t, std::array<long int, 16>&)’:
+/usr/include/c++/14/array:115:55: note: at offset 33 into destination object ‘std::array<char, 16>::_M_elems’ of size 16
+  115 |       typename __array_traits<_Tp, _Nm>::_Type        _M_elems;
+      |                                                       ^~~~~~~~
+/usr/include/c++/14/array:115:55: note: at offset [1, 16] into destination object ‘std::array<char, 16>::_M_elems’ of size 16
+/usr/include/c++/14/array:115:55: note: at offset 33 into destination object ‘std::array<char, 16>::_M_elems’ of size 16
+In function ‘std::_Require<std::__not_<std::__is_tuple_like<_Tp> >, std::is_move_constructible<_Tp>, std::is_move_assignable<_Tp> > std::swap(_Tp&, _Tp&) [with _Tp = char]’,
+    inlined from ‘void std::iter_swap(_ForwardIterator1, _ForwardIterator2) [with _ForwardIterator1 = char*; _ForwardIterator2 = char*]’ at /usr/include/c++/14/bits/stl_algobase.h:185:11,
+    inlined from ‘_ForwardIterator2 std::swap_ranges(_ForwardIterator1, _ForwardIterator1, _ForwardIterator2) [with _ForwardIterator1 = char*; _ForwardIterator2 = char*]’ at /usr/include/c++/14/bits/stl_algobase.h:215:16,
+    inlined from ‘_RandomAccessIterator std::_V2::__rotate(_RandomAccessIterator, _RandomAccessIterator, _RandomAccessIterator, std::random_access_iterator_tag) [with _RandomAccessIterator = char*]’ at /usr/include/c++/14/bits/stl_algo.h:1265:20,
+    inlined from ‘_FIter std::_V2::rotate(_FIter, _FIter, _FIter) [with _FIter = char*]’ at /usr/include/c++/14/bits/stl_algo.h:1357:27,
+    inlined from ‘__m128i create_current(small_int_t, std::array<long int, 16>&)’ at fannkuchredux.gpp-6.c++:112:20:
+/usr/include/c++/14/bits/move.h:222:11: warning: writing 1 byte into a region of size 0 [-Wstringop-overflow=]
+  222 |       __a = _GLIBCXX_MOVE(__b);
+      |           ^
+/usr/include/c++/14/array: In function ‘__m128i create_current(small_int_t, std::array<long int, 16>&)’:
+/usr/include/c++/14/array:115:55: note: at offset 34 into destination object ‘std::array<char, 16>::_M_elems’ of size 16
+  115 |       typename __array_traits<_Tp, _Nm>::_Type        _M_elems;
+      |                                                       ^~~~~~~~
+/usr/include/c++/14/array:115:55: note: at offset [2, 16] into destination object ‘std::array<char, 16>::_M_elems’ of size 16
+/usr/include/c++/14/array:115:55: note: at offset 34 into destination object ‘std::array<char, 16>::_M_elems’ of size 16
+In function ‘std::_Require<std::__not_<std::__is_tuple_like<_Tp> >, std::is_move_constructible<_Tp>, std::is_move_assignable<_Tp> > std::swap(_Tp&, _Tp&) [with _Tp = char]’,
+    inlined from ‘void std::iter_swap(_ForwardIterator1, _ForwardIterator2) [with _ForwardIterator1 = char*; _ForwardIterator2 = char*]’ at /usr/include/c++/14/bits/stl_algobase.h:185:11,
+    inlined from ‘_ForwardIterator2 std::swap_ranges(_ForwardIterator1, _ForwardIterator1, _ForwardIterator2) [with _ForwardIterator1 = char*; _ForwardIterator2 = char*]’ at /usr/include/c++/14/bits/stl_algobase.h:215:16,
+    inlined from ‘_RandomAccessIterator std::_V2::__rotate(_RandomAccessIterator, _RandomAccessIterator, _RandomAccessIterator, std::random_access_iterator_tag) [with _RandomAccessIterator = char*]’ at /usr/include/c++/14/bits/stl_algo.h:1265:20,
+    inlined from ‘_FIter std::_V2::rotate(_FIter, _FIter, _FIter) [with _FIter = char*]’ at /usr/include/c++/14/bits/stl_algo.h:1357:27,
+    inlined from ‘__m128i create_current(small_int_t, std::array<long int, 16>&)’ at fannkuchredux.gpp-6.c++:112:20:
+/usr/include/c++/14/bits/move.h:222:11: warning: writing 1 byte into a region of size 0 [-Wstringop-overflow=]
+  222 |       __a = _GLIBCXX_MOVE(__b);
+      |           ^
+/usr/include/c++/14/array: In function ‘__m128i create_current(small_int_t, std::array<long int, 16>&)’:
+/usr/include/c++/14/array:115:55: note: at offset 35 into destination object ‘std::array<char, 16>::_M_elems’ of size 16
+  115 |       typename __array_traits<_Tp, _Nm>::_Type        _M_elems;
+      |                                                       ^~~~~~~~
+/usr/include/c++/14/array:115:55: note: at offset [3, 16] into destination object ‘std::array<char, 16>::_M_elems’ of size 16
+/usr/include/c++/14/array:115:55: note: at offset 35 into destination object ‘std::array<char, 16>::_M_elems’ of size 16
+In function ‘std::_Require<std::__not_<std::__is_tuple_like<_Tp> >, std::is_move_constructible<_Tp>, std::is_move_assignable<_Tp> > std::swap(_Tp&, _Tp&) [with _Tp = char]’,
+    inlined from ‘void std::iter_swap(_ForwardIterator1, _ForwardIterator2) [with _ForwardIterator1 = char*; _ForwardIterator2 = char*]’ at /usr/include/c++/14/bits/stl_algobase.h:185:11,
+    inlined from ‘_ForwardIterator2 std::swap_ranges(_ForwardIterator1, _ForwardIterator1, _ForwardIterator2) [with _ForwardIterator1 = char*; _ForwardIterator2 = char*]’ at /usr/include/c++/14/bits/stl_algobase.h:215:16,
+    inlined from ‘_RandomAccessIterator std::_V2::__rotate(_RandomAccessIterator, _RandomAccessIterator, _RandomAccessIterator, std::random_access_iterator_tag) [with _RandomAccessIterator = char*]’ at /usr/include/c++/14/bits/stl_algo.h:1265:20,
+    inlined from ‘_FIter std::_V2::rotate(_FIter, _FIter, _FIter) [with _FIter = char*]’ at /usr/include/c++/14/bits/stl_algo.h:1357:27,
+    inlined from ‘__m128i create_current(small_int_t, std::array<long int, 16>&)’ at fannkuchredux.gpp-6.c++:112:20:
+/usr/include/c++/14/bits/move.h:222:11: warning: writing 1 byte into a region of size 0 [-Wstringop-overflow=]
+  222 |       __a = _GLIBCXX_MOVE(__b);
+      |           ^
+/usr/include/c++/14/array: In function ‘__m128i create_current(small_int_t, std::array<long int, 16>&)’:
+/usr/include/c++/14/array:115:55: note: at offset 36 into destination object ‘std::array<char, 16>::_M_elems’ of size 16
+  115 |       typename __array_traits<_Tp, _Nm>::_Type        _M_elems;
+      |                                                       ^~~~~~~~
+/usr/include/c++/14/array:115:55: note: at offset [4, 16] into destination object ‘std::array<char, 16>::_M_elems’ of size 16
+/usr/include/c++/14/array:115:55: note: at offset 36 into destination object ‘std::array<char, 16>::_M_elems’ of size 16
+In function ‘std::_Require<std::__not_<std::__is_tuple_like<_Tp> >, std::is_move_constructible<_Tp>, std::is_move_assignable<_Tp> > std::swap(_Tp&, _Tp&) [with _Tp = char]’,
+    inlined from ‘void std::iter_swap(_ForwardIterator1, _ForwardIterator2) [with _ForwardIterator1 = char*; _ForwardIterator2 = char*]’ at /usr/include/c++/14/bits/stl_algobase.h:185:11,
+    inlined from ‘_ForwardIterator2 std::swap_ranges(_ForwardIterator1, _ForwardIterator1, _ForwardIterator2) [with _ForwardIterator1 = char*; _ForwardIterator2 = char*]’ at /usr/include/c++/14/bits/stl_algobase.h:215:16,
+    inlined from ‘_RandomAccessIterator std::_V2::__rotate(_RandomAccessIterator, _RandomAccessIterator, _RandomAccessIterator, std::random_access_iterator_tag) [with _RandomAccessIterator = char*]’ at /usr/include/c++/14/bits/stl_algo.h:1265:20,
+    inlined from ‘_FIter std::_V2::rotate(_FIter, _FIter, _FIter) [with _FIter = char*]’ at /usr/include/c++/14/bits/stl_algo.h:1357:27,
+    inlined from ‘__m128i create_current(small_int_t, std::array<long int, 16>&)’ at fannkuchredux.gpp-6.c++:112:20:
+/usr/include/c++/14/bits/move.h:222:11: warning: writing 1 byte into a region of size 0 [-Wstringop-overflow=]
+  222 |       __a = _GLIBCXX_MOVE(__b);
+      |           ^
+/usr/include/c++/14/array: In function ‘__m128i create_current(small_int_t, std::array<long int, 16>&)’:
+/usr/include/c++/14/array:115:55: note: at offset 37 into destination object ‘std::array<char, 16>::_M_elems’ of size 16
+  115 |       typename __array_traits<_Tp, _Nm>::_Type        _M_elems;
+      |                                                       ^~~~~~~~
+/usr/include/c++/14/array:115:55: note: at offset [5, 16] into destination object ‘std::array<char, 16>::_M_elems’ of size 16
+/usr/include/c++/14/array:115:55: note: at offset 37 into destination object ‘std::array<char, 16>::_M_elems’ of size 16
+In function ‘std::_Require<std::__not_<std::__is_tuple_like<_Tp> >, std::is_move_constructible<_Tp>, std::is_move_assignable<_Tp> > std::swap(_Tp&, _Tp&) [with _Tp = char]’,
+    inlined from ‘void std::iter_swap(_ForwardIterator1, _ForwardIterator2) [with _ForwardIterator1 = char*; _ForwardIterator2 = char*]’ at /usr/include/c++/14/bits/stl_algobase.h:185:11,
+    inlined from ‘_ForwardIterator2 std::swap_ranges(_ForwardIterator1, _ForwardIterator1, _ForwardIterator2) [with _ForwardIterator1 = char*; _ForwardIterator2 = char*]’ at /usr/include/c++/14/bits/stl_algobase.h:215:16,
+    inlined from ‘_RandomAccessIterator std::_V2::__rotate(_RandomAccessIterator, _RandomAccessIterator, _RandomAccessIterator, std::random_access_iterator_tag) [with _RandomAccessIterator = char*]’ at /usr/include/c++/14/bits/stl_algo.h:1265:20,
+    inlined from ‘_FIter std::_V2::rotate(_FIter, _FIter, _FIter) [with _FIter = char*]’ at /usr/include/c++/14/bits/stl_algo.h:1357:27,
+    inlined from ‘__m128i create_current(small_int_t, std::array<long int, 16>&)’ at fannkuchredux.gpp-6.c++:112:20:
+/usr/include/c++/14/bits/move.h:222:11: warning: writing 1 byte into a region of size 0 [-Wstringop-overflow=]
+  222 |       __a = _GLIBCXX_MOVE(__b);
+      |           ^
+/usr/include/c++/14/array: In function ‘__m128i create_current(small_int_t, std::array<long int, 16>&)’:
+/usr/include/c++/14/array:115:55: note: at offset 38 into destination object ‘std::array<char, 16>::_M_elems’ of size 16
+  115 |       typename __array_traits<_Tp, _Nm>::_Type        _M_elems;
+      |                                                       ^~~~~~~~
+/usr/include/c++/14/array:115:55: note: at offset [6, 16] into destination object ‘std::array<char, 16>::_M_elems’ of size 16
+/usr/include/c++/14/array:115:55: note: at offset 38 into destination object ‘std::array<char, 16>::_M_elems’ of size 16
+In function ‘std::_Require<std::__not_<std::__is_tuple_like<_Tp> >, std::is_move_constructible<_Tp>, std::is_move_assignable<_Tp> > std::swap(_Tp&, _Tp&) [with _Tp = char]’,
+    inlined from ‘void std::iter_swap(_ForwardIterator1, _ForwardIterator2) [with _ForwardIterator1 = char*; _ForwardIterator2 = char*]’ at /usr/include/c++/14/bits/stl_algobase.h:185:11,
+    inlined from ‘_ForwardIterator2 std::swap_ranges(_ForwardIterator1, _ForwardIterator1, _ForwardIterator2) [with _ForwardIterator1 = char*; _ForwardIterator2 = char*]’ at /usr/include/c++/14/bits/stl_algobase.h:215:16,
+    inlined from ‘_RandomAccessIterator std::_V2::__rotate(_RandomAccessIterator, _RandomAccessIterator, _RandomAccessIterator, std::random_access_iterator_tag) [with _RandomAccessIterator = char*]’ at /usr/include/c++/14/bits/stl_algo.h:1265:20,
+    inlined from ‘_FIter std::_V2::rotate(_FIter, _FIter, _FIter) [with _FIter = char*]’ at /usr/include/c++/14/bits/stl_algo.h:1357:27,
+    inlined from ‘__m128i create_current(small_int_t, std::array<long int, 16>&)’ at fannkuchredux.gpp-6.c++:112:20:
+/usr/include/c++/14/bits/move.h:222:11: warning: writing 1 byte into a region of size 0 [-Wstringop-overflow=]
+  222 |       __a = _GLIBCXX_MOVE(__b);
+      |           ^
+/usr/include/c++/14/array: In function ‘__m128i create_current(small_int_t, std::array<long int, 16>&)’:
+/usr/include/c++/14/array:115:55: note: at offset 39 into destination object ‘std::array<char, 16>::_M_elems’ of size 16
+  115 |       typename __array_traits<_Tp, _Nm>::_Type        _M_elems;
+      |                                                       ^~~~~~~~
+/usr/include/c++/14/array:115:55: note: at offset [7, 16] into destination object ‘std::array<char, 16>::_M_elems’ of size 16
+/usr/include/c++/14/array:115:55: note: at offset 39 into destination object ‘std::array<char, 16>::_M_elems’ of size 16
+In function ‘std::_Require<std::__not_<std::__is_tuple_like<_Tp> >, std::is_move_constructible<_Tp>, std::is_move_assignable<_Tp> > std::swap(_Tp&, _Tp&) [with _Tp = char]’,
+    inlined from ‘void std::iter_swap(_ForwardIterator1, _ForwardIterator2) [with _ForwardIterator1 = char*; _ForwardIterator2 = char*]’ at /usr/include/c++/14/bits/stl_algobase.h:185:11,
+    inlined from ‘_ForwardIterator2 std::swap_ranges(_ForwardIterator1, _ForwardIterator1, _ForwardIterator2) [with _ForwardIterator1 = char*; _ForwardIterator2 = char*]’ at /usr/include/c++/14/bits/stl_algobase.h:215:16,
+    inlined from ‘_RandomAccessIterator std::_V2::__rotate(_RandomAccessIterator, _RandomAccessIterator, _RandomAccessIterator, std::random_access_iterator_tag) [with _RandomAccessIterator = char*]’ at /usr/include/c++/14/bits/stl_algo.h:1265:20,
+    inlined from ‘_FIter std::_V2::rotate(_FIter, _FIter, _FIter) [with _FIter = char*]’ at /usr/include/c++/14/bits/stl_algo.h:1357:27,
+    inlined from ‘__m128i create_current(small_int_t, std::array<long int, 16>&)’ at fannkuchredux.gpp-6.c++:112:20:
+/usr/include/c++/14/bits/move.h:222:11: warning: writing 1 byte into a region of size 0 [-Wstringop-overflow=]
+  222 |       __a = _GLIBCXX_MOVE(__b);
+      |           ^
+/usr/include/c++/14/array: In function ‘__m128i create_current(small_int_t, std::array<long int, 16>&)’:
+/usr/include/c++/14/array:115:55: note: at offset 40 into destination object ‘std::array<char, 16>::_M_elems’ of size 16
+  115 |       typename __array_traits<_Tp, _Nm>::_Type        _M_elems;
+      |                                                       ^~~~~~~~
+/usr/include/c++/14/array:115:55: note: at offset [8, 16] into destination object ‘std::array<char, 16>::_M_elems’ of size 16
+/usr/include/c++/14/array:115:55: note: at offset 40 into destination object ‘std::array<char, 16>::_M_elems’ of size 16
+In function ‘std::_Require<std::__not_<std::__is_tuple_like<_Tp> >, std::is_move_constructible<_Tp>, std::is_move_assignable<_Tp> > std::swap(_Tp&, _Tp&) [with _Tp = char]’,
+    inlined from ‘void std::iter_swap(_ForwardIterator1, _ForwardIterator2) [with _ForwardIterator1 = char*; _ForwardIterator2 = char*]’ at /usr/include/c++/14/bits/stl_algobase.h:185:11,
+    inlined from ‘_ForwardIterator2 std::swap_ranges(_ForwardIterator1, _ForwardIterator1, _ForwardIterator2) [with _ForwardIterator1 = char*; _ForwardIterator2 = char*]’ at /usr/include/c++/14/bits/stl_algobase.h:215:16,
+    inlined from ‘_RandomAccessIterator std::_V2::__rotate(_RandomAccessIterator, _RandomAccessIterator, _RandomAccessIterator, std::random_access_iterator_tag) [with _RandomAccessIterator = char*]’ at /usr/include/c++/14/bits/stl_algo.h:1265:20,
+    inlined from ‘_FIter std::_V2::rotate(_FIter, _FIter, _FIter) [with _FIter = char*]’ at /usr/include/c++/14/bits/stl_algo.h:1357:27,
+    inlined from ‘__m128i create_current(small_int_t, std::array<long int, 16>&)’ at fannkuchredux.gpp-6.c++:112:20:
+/usr/include/c++/14/bits/move.h:222:11: warning: writing 1 byte into a region of size 0 [-Wstringop-overflow=]
+  222 |       __a = _GLIBCXX_MOVE(__b);
+      |           ^
+/usr/include/c++/14/array: In function ‘__m128i create_current(small_int_t, std::array<long int, 16>&)’:
+/usr/include/c++/14/array:115:55: note: at offset 41 into destination object ‘std::array<char, 16>::_M_elems’ of size 16
+  115 |       typename __array_traits<_Tp, _Nm>::_Type        _M_elems;
+      |                                                       ^~~~~~~~
+/usr/include/c++/14/array:115:55: note: at offset [9, 16] into destination object ‘std::array<char, 16>::_M_elems’ of size 16
+/usr/include/c++/14/array:115:55: note: at offset 41 into destination object ‘std::array<char, 16>::_M_elems’ of size 16
+In function ‘std::_Require<std::__not_<std::__is_tuple_like<_Tp> >, std::is_move_constructible<_Tp>, std::is_move_assignable<_Tp> > std::swap(_Tp&, _Tp&) [with _Tp = char]’,
+    inlined from ‘void std::iter_swap(_ForwardIterator1, _ForwardIterator2) [with _ForwardIterator1 = char*; _ForwardIterator2 = char*]’ at /usr/include/c++/14/bits/stl_algobase.h:185:11,
+    inlined from ‘_ForwardIterator2 std::swap_ranges(_ForwardIterator1, _ForwardIterator1, _ForwardIterator2) [with _ForwardIterator1 = char*; _ForwardIterator2 = char*]’ at /usr/include/c++/14/bits/stl_algobase.h:215:16,
+    inlined from ‘_RandomAccessIterator std::_V2::__rotate(_RandomAccessIterator, _RandomAccessIterator, _RandomAccessIterator, std::random_access_iterator_tag) [with _RandomAccessIterator = char*]’ at /usr/include/c++/14/bits/stl_algo.h:1265:20,
+    inlined from ‘_FIter std::_V2::rotate(_FIter, _FIter, _FIter) [with _FIter = char*]’ at /usr/include/c++/14/bits/stl_algo.h:1357:27,
+    inlined from ‘__m128i create_current(small_int_t, std::array<long int, 16>&)’ at fannkuchredux.gpp-6.c++:112:20:
+/usr/include/c++/14/bits/move.h:222:11: warning: writing 1 byte into a region of size 0 [-Wstringop-overflow=]
+  222 |       __a = _GLIBCXX_MOVE(__b);
+      |           ^
+/usr/include/c++/14/array: In function ‘__m128i create_current(small_int_t, std::array<long int, 16>&)’:
+/usr/include/c++/14/array:115:55: note: at offset 42 into destination object ‘std::array<char, 16>::_M_elems’ of size 16
+  115 |       typename __array_traits<_Tp, _Nm>::_Type        _M_elems;
+      |                                                       ^~~~~~~~
+/usr/include/c++/14/array:115:55: note: at offset [10, 16] into destination object ‘std::array<char, 16>::_M_elems’ of size 16
+/usr/include/c++/14/array:115:55: note: at offset 42 into destination object ‘std::array<char, 16>::_M_elems’ of size 16
+In function ‘std::_Require<std::__not_<std::__is_tuple_like<_Tp> >, std::is_move_constructible<_Tp>, std::is_move_assignable<_Tp> > std::swap(_Tp&, _Tp&) [with _Tp = char]’,
+    inlined from ‘void std::iter_swap(_ForwardIterator1, _ForwardIterator2) [with _ForwardIterator1 = char*; _ForwardIterator2 = char*]’ at /usr/include/c++/14/bits/stl_algobase.h:185:11,
+    inlined from ‘_ForwardIterator2 std::swap_ranges(_ForwardIterator1, _ForwardIterator1, _ForwardIterator2) [with _ForwardIterator1 = char*; _ForwardIterator2 = char*]’ at /usr/include/c++/14/bits/stl_algobase.h:215:16,
+    inlined from ‘_RandomAccessIterator std::_V2::__rotate(_RandomAccessIterator, _RandomAccessIterator, _RandomAccessIterator, std::random_access_iterator_tag) [with _RandomAccessIterator = char*]’ at /usr/include/c++/14/bits/stl_algo.h:1265:20,
+    inlined from ‘_FIter std::_V2::rotate(_FIter, _FIter, _FIter) [with _FIter = char*]’ at /usr/include/c++/14/bits/stl_algo.h:1357:27,
+    inlined from ‘__m128i create_current(small_int_t, std::array<long int, 16>&)’ at fannkuchredux.gpp-6.c++:112:20:
+/usr/include/c++/14/bits/move.h:222:11: warning: writing 1 byte into a region of size 0 [-Wstringop-overflow=]
+  222 |       __a = _GLIBCXX_MOVE(__b);
+      |           ^
+/usr/include/c++/14/array: In function ‘__m128i create_current(small_int_t, std::array<long int, 16>&)’:
+/usr/include/c++/14/array:115:55: note: at offset 43 into destination object ‘std::array<char, 16>::_M_elems’ of size 16
+  115 |       typename __array_traits<_Tp, _Nm>::_Type        _M_elems;
+      |                                                       ^~~~~~~~
+/usr/include/c++/14/array:115:55: note: at offset [11, 16] into destination object ‘std::array<char, 16>::_M_elems’ of size 16
+/usr/include/c++/14/array:115:55: note: at offset 43 into destination object ‘std::array<char, 16>::_M_elems’ of size 16
+In function ‘std::_Require<std::__not_<std::__is_tuple_like<_Tp> >, std::is_move_constructible<_Tp>, std::is_move_assignable<_Tp> > std::swap(_Tp&, _Tp&) [with _Tp = char]’,
+    inlined from ‘void std::iter_swap(_ForwardIterator1, _ForwardIterator2) [with _ForwardIterator1 = char*; _ForwardIterator2 = char*]’ at /usr/include/c++/14/bits/stl_algobase.h:185:11,
+    inlined from ‘_ForwardIterator2 std::swap_ranges(_ForwardIterator1, _ForwardIterator1, _ForwardIterator2) [with _ForwardIterator1 = char*; _ForwardIterator2 = char*]’ at /usr/include/c++/14/bits/stl_algobase.h:215:16,
+    inlined from ‘_RandomAccessIterator std::_V2::__rotate(_RandomAccessIterator, _RandomAccessIterator, _RandomAccessIterator, std::random_access_iterator_tag) [with _RandomAccessIterator = char*]’ at /usr/include/c++/14/bits/stl_algo.h:1265:20,
+    inlined from ‘_FIter std::_V2::rotate(_FIter, _FIter, _FIter) [with _FIter = char*]’ at /usr/include/c++/14/bits/stl_algo.h:1357:27,
+    inlined from ‘__m128i create_current(small_int_t, std::array<long int, 16>&)’ at fannkuchredux.gpp-6.c++:112:20:
+/usr/include/c++/14/bits/move.h:222:11: warning: writing 1 byte into a region of size 0 [-Wstringop-overflow=]
+  222 |       __a = _GLIBCXX_MOVE(__b);
+      |           ^
+/usr/include/c++/14/array: In function ‘__m128i create_current(small_int_t, std::array<long int, 16>&)’:
+/usr/include/c++/14/array:115:55: note: at offset 44 into destination object ‘std::array<char, 16>::_M_elems’ of size 16
+  115 |       typename __array_traits<_Tp, _Nm>::_Type        _M_elems;
+      |                                                       ^~~~~~~~
+/usr/include/c++/14/array:115:55: note: at offset [12, 16] into destination object ‘std::array<char, 16>::_M_elems’ of size 16
+/usr/include/c++/14/array:115:55: note: at offset 44 into destination object ‘std::array<char, 16>::_M_elems’ of size 16
+In function ‘std::_Require<std::__not_<std::__is_tuple_like<_Tp> >, std::is_move_constructible<_Tp>, std::is_move_assignable<_Tp> > std::swap(_Tp&, _Tp&) [with _Tp = char]’,
+    inlined from ‘void std::iter_swap(_ForwardIterator1, _ForwardIterator2) [with _ForwardIterator1 = char*; _ForwardIterator2 = char*]’ at /usr/include/c++/14/bits/stl_algobase.h:185:11,
+    inlined from ‘_ForwardIterator2 std::swap_ranges(_ForwardIterator1, _ForwardIterator1, _ForwardIterator2) [with _ForwardIterator1 = char*; _ForwardIterator2 = char*]’ at /usr/include/c++/14/bits/stl_algobase.h:215:16,
+    inlined from ‘_RandomAccessIterator std::_V2::__rotate(_RandomAccessIterator, _RandomAccessIterator, _RandomAccessIterator, std::random_access_iterator_tag) [with _RandomAccessIterator = char*]’ at /usr/include/c++/14/bits/stl_algo.h:1265:20,
+    inlined from ‘_FIter std::_V2::rotate(_FIter, _FIter, _FIter) [with _FIter = char*]’ at /usr/include/c++/14/bits/stl_algo.h:1357:27,
+    inlined from ‘__m128i create_current(small_int_t, std::array<long int, 16>&)’ at fannkuchredux.gpp-6.c++:112:20:
+/usr/include/c++/14/bits/move.h:222:11: warning: writing 1 byte into a region of size 0 [-Wstringop-overflow=]
+  222 |       __a = _GLIBCXX_MOVE(__b);
+      |           ^
+/usr/include/c++/14/array: In function ‘__m128i create_current(small_int_t, std::array<long int, 16>&)’:
+/usr/include/c++/14/array:115:55: note: at offset 45 into destination object ‘std::array<char, 16>::_M_elems’ of size 16
+  115 |       typename __array_traits<_Tp, _Nm>::_Type        _M_elems;
+      |                                                       ^~~~~~~~
+/usr/include/c++/14/array:115:55: note: at offset [13, 16] into destination object ‘std::array<char, 16>::_M_elems’ of size 16
+/usr/include/c++/14/array:115:55: note: at offset 45 into destination object ‘std::array<char, 16>::_M_elems’ of size 16
+In function ‘std::_Require<std::__not_<std::__is_tuple_like<_Tp> >, std::is_move_constructible<_Tp>, std::is_move_assignable<_Tp> > std::swap(_Tp&, _Tp&) [with _Tp = char]’,
+    inlined from ‘void std::iter_swap(_ForwardIterator1, _ForwardIterator2) [with _ForwardIterator1 = char*; _ForwardIterator2 = char*]’ at /usr/include/c++/14/bits/stl_algobase.h:185:11,
+    inlined from ‘_ForwardIterator2 std::swap_ranges(_ForwardIterator1, _ForwardIterator1, _ForwardIterator2) [with _ForwardIterator1 = char*; _ForwardIterator2 = char*]’ at /usr/include/c++/14/bits/stl_algobase.h:215:16,
+    inlined from ‘_RandomAccessIterator std::_V2::__rotate(_RandomAccessIterator, _RandomAccessIterator, _RandomAccessIterator, std::random_access_iterator_tag) [with _RandomAccessIterator = char*]’ at /usr/include/c++/14/bits/stl_algo.h:1265:20,
+    inlined from ‘_FIter std::_V2::rotate(_FIter, _FIter, _FIter) [with _FIter = char*]’ at /usr/include/c++/14/bits/stl_algo.h:1357:27,
+    inlined from ‘__m128i create_current(small_int_t, std::array<long int, 16>&)’ at fannkuchredux.gpp-6.c++:112:20:
+/usr/include/c++/14/bits/move.h:222:11: warning: writing 1 byte into a region of size 0 [-Wstringop-overflow=]
+  222 |       __a = _GLIBCXX_MOVE(__b);
+      |           ^
+/usr/include/c++/14/array: In function ‘__m128i create_current(small_int_t, std::array<long int, 16>&)’:
+/usr/include/c++/14/array:115:55: note: at offset 46 into destination object ‘std::array<char, 16>::_M_elems’ of size 16
+  115 |       typename __array_traits<_Tp, _Nm>::_Type        _M_elems;
+      |                                                       ^~~~~~~~
+/usr/include/c++/14/array:115:55: note: at offset [14, 16] into destination object ‘std::array<char, 16>::_M_elems’ of size 16
+/usr/include/c++/14/array:115:55: note: at offset 46 into destination object ‘std::array<char, 16>::_M_elems’ of size 16
+rm fannkuchredux.gpp-6.c++
+
+4.64s to complete and log all make actions
+
+COMMAND LINE:
+ ./fannkuchredux.gpp-6.gpp_run 12
+
+PROGRAM OUTPUT:
+3968050
+Pfannkuchen(12) = 65
+    

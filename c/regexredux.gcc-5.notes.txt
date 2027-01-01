@@ -1,0 +1,35 @@
+# regex-redux C gcc #5 program
+# URL: https://benchmarksgame-team.pages.debian.net/benchmarksgame/program/regexredux-gcc-5.html
+
+
+NOTES:
+64-bit Ubuntu quad core
+gcc (Ubuntu 14.2.0-4ubuntu2) 14.2.0
+
+
+ Mon, 27 Jan 2025 05:29:00 GMT
+
+MAKE:
+/usr/bin/gcc -pipe -Wall -O3 -fomit-frame-pointer -march=ivybridge -fopenmp regexredux.gcc-5.c -o regexredux.gcc-5.gcc_run -lpcre2-8
+rm regexredux.gcc-5.c
+
+2.47s to complete and log all make actions
+
+COMMAND LINE:
+ ./regexredux.gcc-5.gcc_run 0 < regexredux-input5000000.txt
+
+PROGRAM OUTPUT:
+agggtaaa|tttaccct 356
+[cgt]gggtaaa|tttaccc[acg] 1250
+a[act]ggtaaa|tttacc[agt]t 4252
+ag[act]gtaaa|tttac[agt]ct 2894
+agg[act]taaa|ttta[agt]cct 5435
+aggg[acg]aaa|ttt[cgt]ccct 1537
+agggt[cgt]aa|tt[acg]accct 1431
+agggta[cgt]a|t[acg]taccct 1608
+agggtaa[cgt]|[acg]ttaccct 2178
+
+50833411
+50000000
+27388361
+    

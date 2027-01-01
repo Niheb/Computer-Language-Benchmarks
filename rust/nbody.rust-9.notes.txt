@@ -1,0 +1,127 @@
+# n-body Rust #9 program
+# URL: https://benchmarksgame-team.pages.debian.net/benchmarksgame/program/nbody-rust-9.html
+
+NOTES:
+64-bit Ubuntu quad core
+1.84.1
+(e71f9a9a9
+2025-01-27)
+LLVM version: 19.1.5
+
+
+ Wed, 19 Feb 2025 04:08:16 GMT
+
+MAKE:
+/opt/src/rust-1.84.1/bin/rustc -C opt-level=3 -C target-cpu=ivybridge -C codegen-units=1  nbody.rs -o nbody.rust-9.rust_run
+warning: field `0` is never read
+  --> nbody.rs:21:17
+   |
+21 | struct AlignedW([f64; PAIRS + 6]);
+   |        -------- ^^^^^^^^^^^^^^^^
+   |        |
+   |        field in this struct
+   |
+   = help: consider removing this field
+   = note: `#[warn(dead_code)]` on by default
+
+warning: the type `[std::arch::x86_64::__m256d; 13]` does not permit being left uninitialized
+  --> nbody.rs:78:39
+   |
+78 |     let mut r: [__m256d; PAIRS + 3] = MaybeUninit::uninit().assume_init();
+   |                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |                                       |
+   |                                       this code causes undefined behavior when executed
+   |                                       help: use `MaybeUninit<T>` instead, and only call `assume_init` after initialization is done
+   |
+   = note: floats must be initialized
+   = note: `#[warn(invalid_value)]` on by default
+
+warning: the type `AlignedW` does not permit being left uninitialized
+  --> nbody.rs:79:23
+   |
+79 |     let w: AlignedW = MaybeUninit::uninit().assume_init();
+   |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |                       |
+   |                       this code causes undefined behavior when executed
+   |                       help: use `MaybeUninit<T>` instead, and only call `assume_init` after initialization is done
+   |
+note: floats must be initialized (in this struct field)
+  --> nbody.rs:21:17
+   |
+21 | struct AlignedW([f64; PAIRS + 6]);
+   |                 ^^^^^^^^^^^^^^^^
+
+warning: the type `[std::arch::x86_64::__m256d; 13]` does not permit being left uninitialized
+   --> nbody.rs:124:39
+    |
+124 |     let mut r: [__m256d; PAIRS + 3] = MaybeUninit::uninit().assume_init();
+    |                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |                                       |
+    |                                       this code causes undefined behavior when executed
+    |                                       help: use `MaybeUninit<T>` instead, and only call `assume_init` after initialization is done
+    |
+    = note: floats must be initialized
+
+warning: the type `AlignedW` does not permit being left uninitialized
+   --> nbody.rs:125:23
+    |
+125 |     let w: AlignedW = MaybeUninit::uninit().assume_init();
+    |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |                       |
+    |                       this code causes undefined behavior when executed
+    |                       help: use `MaybeUninit<T>` instead, and only call `assume_init` after initialization is done
+    |
+note: floats must be initialized (in this struct field)
+   --> nbody.rs:21:17
+    |
+21  | struct AlignedW([f64; PAIRS + 6]);
+    |                 ^^^^^^^^^^^^^^^^
+
+warning: the type `[std::arch::x86_64::__m256d; 5]` does not permit being left uninitialized
+   --> nbody.rs:133:32
+    |
+133 |     let mut rm: [__m256d; N] = MaybeUninit::uninit().assume_init();
+    |                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |                                |
+    |                                this code causes undefined behavior when executed
+    |                                help: use `MaybeUninit<T>` instead, and only call `assume_init` after initialization is done
+    |
+    = note: floats must be initialized
+
+warning: the type `[f64; 5]` does not permit being left uninitialized
+   --> nbody.rs:175:31
+    |
+175 |         let mut m: [f64; N] = MaybeUninit::uninit().assume_init();
+    |                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |                               |
+    |                               this code causes undefined behavior when executed
+    |                               help: use `MaybeUninit<T>` instead, and only call `assume_init` after initialization is done
+    |
+    = note: floats must be initialized
+
+warning: the type `[std::arch::x86_64::__m256d; 5]` does not permit being left uninitialized
+   --> nbody.rs:176:35
+    |
+176 |         let mut p: [__m256d; N] = MaybeUninit::uninit().assume_init();
+    |                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |                                   |
+    |                                   this code causes undefined behavior when executed
+    |                                   help: use `MaybeUninit<T>` instead, and only call `assume_init` after initialization is done
+    |
+    = note: floats must be initialized
+
+warning: the type `[std::arch::x86_64::__m256d; 5]` does not permit being left uninitialized
+   --> nbody.rs:177:35
+    |
+177 |         let mut v: [__m256d; N] = MaybeUninit::uninit().assume_init();
+    |                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |                                   |
+    |                                   this code causes undefined behavior when executed
+    |                                   help: use `MaybeUninit<T>` instead, and only call `assume_init` after initialization is done
+    |
+    = note: floats must be initialized
+
+warning: 9 warnings emitted
+
+
+11.01 seconds to complete and log all make actions

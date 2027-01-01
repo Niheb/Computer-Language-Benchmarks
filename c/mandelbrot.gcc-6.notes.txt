@@ -1,0 +1,22 @@
+# mandelbrot C gcc #6 program
+# URL: https://benchmarksgame-team.pages.debian.net/benchmarksgame/program/mandelbrot-gcc-6.html
+
+
+NOTES:
+64-bit Ubuntu quad core
+gcc (Ubuntu 14.2.0-4ubuntu2) 14.2.0
+
+
+ Mon, 27 Jan 2025 03:55:06 GMT
+
+MAKE:
+/usr/bin/gcc -pipe -Wall -O3 -fomit-frame-pointer -march=ivybridge -mno-fma -fno-finite-math-only -fopenmp mandelbrot.gcc-6.c -o mandelbrot.gcc-6.gcc_run 
+rm mandelbrot.gcc-6.c
+
+2.64s to complete and log all make actions
+
+COMMAND LINE:
+ ./mandelbrot.gcc-6.gcc_run 16000
+
+(BINARY) PROGRAM OUTPUT NOT SHOWN
+    

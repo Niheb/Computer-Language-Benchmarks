@@ -1,0 +1,27 @@
+# mandelbrot Python 3 #7 program
+# URL: https://benchmarksgame-team.pages.debian.net/benchmarksgame/program/mandelbrot-python3-7.html
+
+
+
+NOTES:
+64-bit Ubuntu quad core
+Python 3.13.0
+
+
+ Tue, 14 Jan 2025 11:42:08 GMT
+
+MAKE:
+mv mandelbrot.python3-7.python3 mandelbrot.py
+pyright .
+/home/dunham/all-benchmarksgame/benchmarksgame_i53330/mandelbrot/tmp/mandelbrot.py
+  /home/dunham/all-benchmarksgame/benchmarksgame_i53330/mandelbrot/tmp/mandelbrot.py:57:8 - error: Operator "<" not supported for "None" (reportOptionalOperand)
+1 error, 0 warnings, 0 informations 
+make: [/home/dunham/all-benchmarksgame/2000-benchmarksgame/nanobench/makefiles/u64q.programs.Makefile:421: mandelbrot.python3-7.python3_run] Error 1 (ignored)
+
+5.52s to complete and log all make actions
+
+COMMAND LINE:
+ /opt/src/Python-3.13.0/bin/python3 -OO mandelbrot.py 16000
+
+(BINARY) PROGRAM OUTPUT NOT SHOWN
+    

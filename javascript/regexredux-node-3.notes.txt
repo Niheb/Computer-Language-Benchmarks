@@ -1,0 +1,35 @@
+# regex-redux Node.js #3 program
+# URL: https://benchmarksgame-team.pages.debian.net/benchmarksgame/program/regexredux-node-3.html
+
+
+
+NOTES:
+64-bit Ubuntu quad core
+v23.8.0
+
+
+ Fri, 21 Feb 2025 23:53:44 GMT
+
+MAKE:
+cp -L regexredux.node-3.node regexredux.js
+
+0.12 seconds to complete and log all make actions
+
+COMMAND LINE:
+ /opt/src/node-v23.8.0/bin/node regexredux.js 0 < regexredux-input5000000.txt
+
+PROGRAM OUTPUT:
+agggtaaa|tttaccct 356
+[cgt]gggtaaa|tttaccc[acg] 1250
+a[act]ggtaaa|tttacc[agt]t 4252
+ag[act]gtaaa|tttac[agt]ct 2894
+agg[act]taaa|ttta[agt]cct 5435
+aggg[acg]aaa|ttt[cgt]ccct 1537
+agggt[cgt]aa|tt[acg]accct 1431
+agggta[cgt]a|t[acg]taccct 1608
+agggtaa[cgt]|[acg]ttaccct 2178
+
+50833411
+50000000
+27388361
+    

@@ -1,0 +1,55 @@
+# regex-redux C# naot #2 program
+# URL: https://benchmarksgame-team.pages.debian.net/benchmarksgame/program/regexredux-csharpaot-2.html
+
+
+
+NOTES:
+64-bit Ubuntu quad core
+.NET SDK 9.0.100
+Host Version: 9.0.0
+Commit: 9d5a6a9aa4
+
+<OutputType>Exe
+<TargetFramework>net9.0
+<ImplicitUsings>enable
+<Nullable>enable
+<AllowUnsafeBlocks>true
+<ServerGarbageCollection>true
+<ConcurrentGarbageCollection>true
+<PublishAot>true
+<OptimizationPreference>Speed
+<IlcInstructionSet>native
+
+
+ Thu, 06 Feb 2025 03:29:35 GMT
+
+MAKE:
+cp regexredux.csharpaot-2.csharpaot Program.cs
+cp Include/csharpaot/program.csproj .
+/opt/src/dotnet-sdk-9.0.100/dotnet publish -r linux-x64 -c Release
+  Determining projects to restore...
+  Restored /home/dunham/all-benchmarksgame/benchmarksgame_i53330/regexredux/tmp/program.csproj (in 957 ms).
+  program -> /home/dunham/all-benchmarksgame/benchmarksgame_i53330/regexredux/tmp/bin/Release/net9.0/linux-x64/program.dll
+  Generating native code
+  program -> /home/dunham/all-benchmarksgame/benchmarksgame_i53330/regexredux/tmp/bin/Release/net9.0/linux-x64/publish/
+
+25.36s to complete and log all make actions
+
+COMMAND LINE:
+ ./bin/Release/net9.0/linux-x64/native/program 0 < regexredux-input5000000.txt
+
+PROGRAM OUTPUT:
+agggtaaa|tttaccct 356
+[cgt]gggtaaa|tttaccc[acg] 1250
+a[act]ggtaaa|tttacc[agt]t 4252
+ag[act]gtaaa|tttac[agt]ct 2894
+agg[act]taaa|ttta[agt]cct 5435
+aggg[acg]aaa|ttt[cgt]ccct 1537
+agggt[cgt]aa|tt[acg]accct 1431
+agggta[cgt]a|t[acg]taccct 1608
+agggtaa[cgt]|[acg]ttaccct 2178
+
+50833411
+50000000
+27388361
+    

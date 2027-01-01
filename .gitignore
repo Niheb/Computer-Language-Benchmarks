@@ -1,0 +1,11 @@
+# Große/generierte Build-Artefakte und Eingaben
+build/
+rust_build/
+rust_opt/target/
+bench_inputs/
+__pycache__/
+*/__pycache__/
+*.pyc
+javascript/node_modules/
+# eigenständiges Unter-Repository
+rust_repo/

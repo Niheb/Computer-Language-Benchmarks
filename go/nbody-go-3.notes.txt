@@ -1,0 +1,25 @@
+# n-body Go #3 program
+# URL: https://benchmarksgame-team.pages.debian.net/benchmarksgame/program/nbody-go-3.html
+
+
+
+NOTES:
+64-bit Ubuntu quad core
+go version go1.23.1 linux/amd64
+GOAMD64=v2
+
+
+ Sat, 11 Jan 2025 05:18:04 GMT
+
+MAKE:
+/opt/src/go1.23.1/go/bin/go build -o nbody.go-3.go_run nbody.go-3.go
+
+5.43s to complete and log all make actions
+
+COMMAND LINE:
+ ./nbody.go-3.go_run 50000000
+
+PROGRAM OUTPUT:
+-0.169075164
+-0.169059907
+    

@@ -1,0 +1,17 @@
+# binary-trees Rust #5 program
+# URL: https://benchmarksgame-team.pages.debian.net/benchmarksgame/program/binarytrees-rust-5.html
+
+NOTES:
+64-bit Ubuntu quad core
+1.84.1
+(e71f9a9a9
+2025-01-27)
+LLVM version: 19.1.5
+
+
+ Wed, 19 Feb 2025 03:35:29 GMT
+
+MAKE:
+/opt/src/rust-1.84.1/bin/rustc -C opt-level=3 -C target-cpu=ivybridge -C codegen-units=1 -L /opt/src/rust-libs binarytrees.rs -o binarytrees.rust-5.rust_run
+
+1.28 seconds to complete and log all make actions

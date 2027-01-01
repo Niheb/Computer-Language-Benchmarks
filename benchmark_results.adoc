@@ -1,0 +1,2606 @@
+= Benchmark-Vergleich: C, C++, Rust, Go, Blood, C#, Python und JavaScript
+:date: 2026-12-28
+:revnumber: 16.7
+:data-uri:
+:toc:
+:toc-title: Inhalt
+
+++++
+<style>
+@media screen {
+  html, body { overflow-x: hidden; }
+  body { padding-left: 0; padding-right: 0; }
+  #content .imageblock { width: auto; max-width: none; margin: 1.25em auto; padding: 0 .8rem; box-sizing: border-box; text-align: center; }
+  #content .imageblock .content { width: 100%; }
+  #content .imageblock img { width: auto; max-width: min(100%, 820px); max-height: 76vh; height: auto; display: block; margin: 0 auto; }
+  #content .imageblock.scaling-diagram img { max-width: min(100%, 1200px); max-height: none; }
+}
+</style>
+++++
+
+
+Vergleich der 10 Benchmarks aus dem Computer Language Benchmarks Game
+(C in `c/` und `c_opt/`, C++ in `cpp/` und `cpp_opt/`, Rust in `rust/` und `rust_opt/`,
+Go in `go/` und `go_opt/`, Blood-Ports in `blood/`, C# in `csharp/` und `csharp_opt/`, Python in `python/` und `python_opt/`, JavaScript in `javascript/` und `javascript_opt/`) inklusive Laufzeit
+(Min / Mittelwert / Max) und Speicherverbrauch (Peak RSS).
+Die Ergebnisse sind in eine Ausgangsmessung und zwei Optimierungsrunden der
+Blood-Programme unterteilt. Danach folgt eine Optimierung der Rust-Programme.
+Danach wurde Blood an die neue Rust-Technik angeglichen.
+Danach wurden die C-Programme mitgemessen und ebenfalls optimiert.
+Danach wurden die Vorsprünge von C nach Rust und Blood übertragen.
+Zuletzt wurden die schnellsten Go- und C++-Programme des Benchmarks Game mitgemessen.
+Danach wurden auch die Go- und C++-Programme optimiert.
+Zuletzt wurden die C#-Programme (Native AOT) mitgemessen.
+Danach wurden auch die C#-Programme optimiert.
+Zuletzt wurden die schnellsten Python-3- und JavaScript-Programme (Node.js) des Benchmarks Game mitgemessen;
+Python läuft mit aktiviertem experimentellem JIT. Danach wurden auch die Python- und JavaScript-Programme optimiert.
+Der aktuelle Stand steht im <<gesamt15,Gesamtstand mit allen 17 Varianten>>.
+
+== Messumgebung
+
+* CPU: AMD Ryzen 5 5500, 6 Kerne / 12 Threads
+* System: Linux 7.4.0-6-cachyos x86_64
+* Rust: rustc 1.101.0 (Cargo `--release`, `opt-level=3`, `codegen-units=1`, `RUSTFLAGS="-C target-cpu=native"`)
+* Blood: 0.0.30 (`blood build --release --opt 3`, `BLOOD_CPU=native`)
+* C-Bibliotheken (ab Runde 2): PCRE2 10.50 (System) für Rust und Blood; GMP 6.3.0 (System) für Blood,
+  Rust nutzt das von `rug` statisch mitgebaute GMP
+* Je Programm 5 Läufe je Messreihe (zwei stark streuende Tests: 15 Läufe); Reihenfolge der Varianten rotierend;
+  Laufzeit als Wall-Clock-Zeit. Speicher als Peak-RSS (`wait4` / `ru_maxrss`, in MiB). Bei den
+  Multiprocessing-Varianten der Python-Programme wurde der Speicher stattdessen als aggregierte PSS-Summe über
+  den gesamten Prozessbaum gemessen (`python_support/measure_tree_rss.py --runs 5`, `rss_tree_verification.json`;
+  fünf Läufe je Test).
+* Streuung: Die 95-%-Konfidenzintervalle (Mittelwert ± 1,96·s/√n) werden aus den Einzelwerten der Läufe
+  berechnet und im Ergebnis-JSON unter `stats` gespeichert; auf der Website erscheinen sie als Fehlerbalken
+  in den Benchmark-Diagrammen und als ±-Angaben in den Mittelwerttabellen. Die Einzelwerte aller Läufe stehen
+  in den Rohdaten-JSONs. Auffällige Ausreißer wurden nach einem Aufwärmlauf automatisch nachgemessen; zwei
+  weiterhin stark streuende Tests (c_opt/spectralnorm, cpp/binarytrees) wurden mit 15 Läufen gemessen. Kleine
+  Unterschiede unter etwa 5 % sind angesichts der beobachteten Streuung nicht als gesichert zu werten.
+  Zusätzlich wird ein Bootstrap-95-%-CI (1000 Resamples) unter `stats` gespeichert; `compare_results.py`
+  vergleicht zwei Ergebnis-JSONs je Variante/Benchmark und markiert Regressionen/Verbesserungen außerhalb
+  des 95-%-Bootstrap-CI und oberhalb einer prozentualen Schwelle.
+* Messumgebung und CPU-Zeit: `bench_runner` liefert neben Wall-Clock und Peak-RSS auch User-/System-CPU-Zeit
+  (getrusage); `measure_instructions()` nutzt `perf stat` für Instruktionszahlen (in der Skalierungsmessung).
+  CPU-Modell, Temperatur, MHz, Boost, Governor, Last, Kernel, Affinität und Startaufwand je Laufzeitumgebung
+  stehen unter `environment`; `BENCH_CPU_AFFINITY` kann Läufe per `taskset` pinnen. Tests unter 50 ms
+  werden automatisch bis auf 15 Läufe verlängert. cgroup-v2-`memory.peak` wird erkannt, ist in dieser Umgebung
+  aber nicht freigegeben; die PSS-Prozessbaum-Messung bleibt daher der Fallback.
+* Skalierung, Compilervergleich und Matrix: `run_scaling.py` misst ausgewählte Benchmarks über mehrere
+  Eingabegrößen (3 Läufe, Aufwärmlauf, rotierende Reihenfolge); `run_compiler_comparison.py` vergleicht GCC und
+  Clang für C Original/optimiert; `optimization_matrix.py` klassifiziert jede Zelle als Original, allgemein,
+  benchmark-spezifisch oder Fallback. Website und Bericht stellen die Ergebnisse dar.
+* Reproduzierbarkeit: `bench_pipeline.py` bzw. `make bench` orchestriert Bau, Messung, Verifikation, JIT-,
+  Skalierungs- und Compiler-Messung, Website, Bericht und Manifest. `measurement_manifest.json` hält Git-Commit,
+  Toolchain-/Bibliotheksversionen, Umgebung und SHA-256 der Rohdaten-Snapshots fest; die exakten Toolchain-Versionen
+  der historischen Messreihen 01–13 wurden nicht separat archiviert und sind auf den Serienseiten als historisch markiert.
+* `stdout` und `stderr` nach `/dev/null`; `stdin` bei den FASTA-Benchmarks aus den unten genannten Dateien
+  (`knucleotide`: `fasta 25000000`, `regexredux`: `fasta 5000000`, `revcomp`: `fasta 10000000`)
+* Die Ausgaben der Varianten werden byteweise per SHA-256 verglichen. Bei neuen Messläufen schreibt der
+  Aufwärmlauf stdout in eine temporäre Datei; der Hash wird gegen `output_verification.json` geprüft und im
+  Ergebnis-JSON unter `output_sha256` / `output_verified` gespeichert (`verify_outputs.py` bleibt für manuelle
+  Vollprüfungen). Ausnahme: das unoptimierte C++ `mandelbrot` rundet die Höhe auf ein Vielfaches der Thread-Anzahl.
+  Die vollständige Prüfung umfasst alle Varianten und Benchmarks.
+* C# wird mit `LC_ALL=C` gestartet, damit es Dezimalpunkte statt Kommas ausgibt.
+* Python: CPython 3.14.7 (uv-Build, Clang 22.1.3) mit `PYTHON_JIT=1` (experimentelles JIT) und `-OO`;
+  `python_support/run_fork.py` stellt `multiprocessing` auf `fork` um (wie unter Python 3.13; Python 3.14
+  würde sonst `forkserver` nutzen, womit die Programme nicht laufen).
+* JavaScript: Node.js v26.15.0; `pidigits` nutzt das npm-Modul `mpzjs` 0.7.1.
+* Python-JIT: Der Build ist mit `--enable-experimental-jit=yes-off` gebaut; die Wrapper setzen
+  `PYTHON_JIT=1`. `python_support/check_jit.py` bestätigt `sys._jit.is_available()` und
+  `sys._jit.is_enabled()` sowie eine neu angelegte ausführbare JIT-Speicherseite.
+  `python_support/verify_jit_benchmarks.py` prüft je optimiertem Programm, ob während der Ausführung eine
+  anonyme ausführbare JIT-Seite entsteht (`jit_verification.json`): bei 9 von 10 Programmen ja, bei
+  `knucleotide` nein (JIT aktiviert, Python-Anteil dort zu gering / von C-Funktionen dominiert). Alle
+  Programme liefen dafür mit den vollen Benchmark-Argumenten.
+* Die Messskripte (`run_bench_all.py`, `bench_cache.py`) führen vor den gewerteten Läufen einen Aufwärmlauf je neuem Test aus,
+  messen Tests mit `max/min > 1,25` automatisch bis zu 15-mal nach und schreiben Mittelwert, Median, Standardabweichung
+  und 95-%-Intervall unter `stats` in das Ergebnis-JSON. Nach der Messung werden die Ausgaben der geänderten
+  Benchmarks automatisch per Output-SHA-256 geprüft (`--no-warmup` / `--no-verify-outputs` schalten das ab).
+  CPU-Modell, CPU-Temperatur, aktuelle MHz, Boost-Status, Governor, Last, Kernel, Zeitstempel und der
+  Startaufwand von `/bin/true` werden unter `environment` im Ergebnis-JSON festgehalten; die
+  95-%-Konfidenzintervalle aus `stats` erscheinen auf der Website als Fehlerbalken in den Benchmark-Diagrammen
+  und als ±-Angaben in den Mittelwerttabellen.
+  Die Messskripte (`run_bench_all.py`, `bench_cache.py`) arbeiten inkrementell: Ein Test (Variante × Benchmark)
+  wird nur dann neu gemessen, wenn sich sein Fingerabdruck aus Quellcode, Compiler-/Interpreter-Version und Versionen
+  der verwendeten Bibliotheken ändert; sonst werden die bisherigen Messwerte übernommen. Von den 130 Tests aus
+  Messreihe 13 gingen 109 unverändert ein, 21 wurden wegen Quellcode-/Build-Änderungen neu gemessen; dazu kamen die
+  20 Tests der neuen Varianten `python_opt` und `javascript_opt`.
+* Die Ausgaben wurden mit umgeleitetem `stdout` (Datei) geprüft. `fasta-node-5.js` ist nur dann korrekt:
+  Bei einer Pipe verwendet es den Ausgabepuffer nach dem asynchronen `process.stdout.write` wieder. Bei der
+  Messung geht `stdout` ohnehin nach `/dev/null`.
+
+=== Compiler und Werkzeuge
+
+[options="header",cols="1,2,3"]
+|===
+| Werkzeug | Version | Verwendung
+| GCC | 16.2.1 20261122 | alle C-Programme (Original und optimiert)
+| g++ | 16.2.1 20261122 | alle C++-Programme
+| Go | go 1.27.5 linux/amd64 | alle Go-Programme
+| .NET SDK | 11.0.101 | alle C#-Programme (Native AOT)
+| Python | 3.14.7 (uv-Build, Clang 22.1.3) | alle Python-Programme (mit JIT)
+| Node.js | v26.15.0 | alle JavaScript-Programme
+| rustc | 1.101.0 (4fe83d837, 2026-12-22), LLVM 23.1.7 | alle Rust-Programme
+| Cargo | 1.101.0 (6b5fa4792, 2026-12-16) | Bau der Rust-Programme
+| Blood | 0.0.30 (Store-Vintage `#b6a0044a`) | alle Blood-Programme (aktuelle Messreihe; historische Ausgangsmessung mit 0.0.25)
+| Goose | v2026.6 (runtime 7dae532b125a), Clang 23.1.7 für goose_opt | alle Goose-Programme (`goose/`, `goose_opt/`)
+| clang / LLVM | 23.1.7 | Code-Erzeugung für Blood; außerdem die Vergleichstests mit C
+| LLD | 23.1.7 | Linker für Rust und Blood
+| Asciidoctor | 2.0.26 | HTML-Fassung dieses Berichts
+|===
+
+=== Build-Einstellungen
+
+[options="header",cols="1,4"]
+|===
+| Variante | Einstellungen
+| C Original | `gcc -pipe -Wall -O3 -fomit-frame-pointer -march=native`, je Programm die Zusätze aus `build_c.sh`
+| C optimiert | wie C Original, zusätzlich `-flto` (`build_c_opt.sh`)
+| Rust Original | `opt-level=3`, `codegen-units=1`, `lto=false`, `-C target-cpu=native`
+| Rust optimiert | `opt-level=3`, `codegen-units=1`, `lto="fat"`, `panic="abort"`, `-C target-cpu=native`
+| Blood optimiert | `blood build --release --opt 3`, `BLOOD_CPU=native`
+| C++ | Flags aus `cpp/*.notes.txt` mit `-march=native` statt `-march=ivybridge` (`build_cpp.sh`)
+| Go | `go build`, `GOAMD64=v3`, `CGO_ENABLED=1` (`build_go.sh`); die notes nannten `GOAMD64=v2`
+| C++ optimiert | wie C++, zusätzlich `-flto -std=c++20`; `mandelbrot` mit `-mno-fma -fno-finite-math-only -fopenmp` (`build_cpp_opt.sh`)
+| Go optimiert | wie Go, zusätzlich `GOEXPERIMENT=simd` (`build_go_opt.sh`)
+| C# | `dotnet publish -r linux-x64 -c Release` mit `PublishAot`, `OptimizationPreference=Speed`, `IlcInstructionSet=native`, `net11.0` (`build_csharp.sh`)
+| C# optimiert | wie C#, aber ohne Server- und Hintergrund-GC, mit `InvariantGlobalization` (`build_csharp_opt.sh`)
+| Python (JIT) | `PYTHON_JIT=1 python3.14 -OO` über `python_support/run_fork.py` (setzt `multiprocessing` auf `fork`); Start-Wrapper aus `build_python.sh`
+| JavaScript | `node` mit den Quellen aus `javascript/`; Start-Wrapper aus `build_javascript.sh`; npm-Modul `mpzjs` 0.7.1
+| Python optimiert | `python_opt/` mit demselben Aufruf wie Python (JIT, `run_fork.py`); Start-Wrapper aus `build_python_opt.sh`
+| JavaScript optimiert | `javascript_opt/` mit Node.js; Start-Wrapper aus `build_javascript_opt.sh`
+|===
+
+PGO wurde bei keiner Variante verwendet.
+
+=== Bibliotheken
+
+[options="header",cols="1,1,3"]
+|===
+| Bibliothek | Version | Verwendung
+| glibc | 2.44 | alle Programme
+| PCRE2 | 10.50 | `regexredux`
+| GMP | 6.3.0 | `pidigits` (C und Blood vom System, Rust über `rug` 1.31.0 / `gmp-mpfr-sys` 1.7.2, Python über `ctypes` und JavaScript über `mpzjs`)
+| mpzjs | 0.7.1 | `pidigits` (JavaScript, Node.js; bindet libgmp ein)
+| APR | 1.7.6 | `binarytrees` (nur C Original)
+| rayon | 1.12.0 | parallele Rust-Programme
+| oneTBB | 2023.3.0 | `binarytrees` (C++)
+| Boost | 1.93.0 | `binarytrees`, `fasta`, `regexredux` (C++)
+| go-pcre | 1.0.0 | `regexredux` (Go, Modul `github.com/GRbit/go-pcre`)
+| Microsoft.Experimental.Collections | corefxlab-Archivstand | `DictionarySlim` für `knucleotide` (C#), Quellen in `csharp_support/`
+|===
+
+== Ausgangsmessung (vor Optimierung)
+
+=== Laufzeit
+
+[options="header",cols="2,2,1,1,1,1,1,1,1"]
+|===
+| Benchmark | Argument / Eingabe | Rust Min [s] | Rust Ø [s] | Rust Max [s] | Blood Min [s] | Blood Ø [s] | Blood Max [s] | Ø Blood/Rust
+| binarytrees | `21` | 0.3549 | 0.3965 | 0.4206 | 0.5440 | 0.5495 | 0.5639 | 1.39×
+| fannkuchredux | `12` | 1.4503 | 1.4622 | 1.4868 | 1.4630 | 1.4877 | 1.5498 | 1.02×
+| fasta | `25000000` | 0.5786 | 0.5813 | 0.5847 | 0.6718 | 0.6763 | 0.6790 | 1.16×
+| knucleotide | stdin: `fasta 25000000` (243 MiB) | 0.9710 | 1.0553 | 1.1262 | 2.8364 | 3.1370 | 3.2257 | 2.97×
+| mandelbrot | `16000` | 0.1929 | 0.1957 | 0.2019 | 0.2084 | 0.2101 | 0.2121 | 1.07×
+| nbody | `50000000` | 1.2504 | 1.3366 | 1.6619 | 1.3613 | 1.3691 | 1.3747 | 1.02×
+| pidigits | `10000` | 0.3984 | 0.4003 | 0.4024 | 0.8027 | 0.8075 | 0.8107 | 2.02×
+| regexredux | stdin: `fasta 5000000` (49 MiB) | 0.4827 | 0.5008 | 0.5079 | 0.5909 | 0.5929 | 0.5941 | 1.18×
+| revcomp | stdin: `fasta 10000000` (97 MiB) | 0.0306 | 0.0308 | 0.0312 | 0.1589 | 0.1615 | 0.1638 | 5.24×
+| spectralnorm | `5500` | 0.1332 | 0.1405 | 0.1629 | 0.2133 | 0.2140 | 0.2149 | 1.52×
+|===
+
+Kleinere Werte sind schneller. Der Faktor ist Blood-Mittelwert geteilt durch Rust-Mittelwert
+(1,00× = gleich schnell).
+
+=== Speicherverbrauch
+
+[options="header",cols="3,1,1,1"]
+|===
+| Benchmark | Rust Ø RSS [MiB] | Blood Ø RSS [MiB] | Speicher Blood/Rust
+| binarytrees | 398.4 | 287.6 | 0.72×
+| fannkuchredux | 2.6 | 2.5 | 0.96×
+| fasta | 3.1 | 3.0 | 0.98×
+| knucleotide | 132.2 | 400.8 | 3.03×
+| mandelbrot | 33.5 | 32.5 | 0.97×
+| nbody | 2.5 | 2.0 | 0.82×
+| pidigits | 3.1 | 2.6 | 0.86×
+| regexredux | 141.7 | 231.3 | 1.63×
+| revcomp | 52.7 | 197.5 | 3.75×
+| spectralnorm | 2.7 | 2.7 | 0.99×
+|===
+
+== Nach Optimierung (Runde 1)
+
+=== Laufzeit
+
+[options="header",cols="2,2,1,1,1,1,1,1,1"]
+|===
+| Benchmark | Argument / Eingabe | Rust Min [s] | Rust Ø [s] | Rust Max [s] | Blood optimiert Min [s] | Blood optimiert Ø [s] | Blood optimiert Max [s] | Ø Blood optimiert/Rust
+| binarytrees | `21` | 0.3862 | 0.4271 | 0.4597 | 0.4253 | 0.4329 | 0.4394 | 1.01×
+| fannkuchredux | `12` | 1.4408 | 1.4658 | 1.4777 | 1.4526 | 1.4784 | 1.4938 | 1.01×
+| fasta | `25000000` | 0.5810 | 0.5838 | 0.5860 | 0.6375 | 0.6402 | 0.6460 | 1.10×
+| knucleotide | stdin: `fasta 25000000` (243 MiB) | 0.9877 | 1.0647 | 1.1055 | 2.2978 | 2.3700 | 2.4954 | 2.23×
+| mandelbrot | `16000` | 0.1934 | 0.1959 | 0.1995 | 0.2076 | 0.2099 | 0.2116 | 1.07×
+| nbody | `50000000` | 1.2571 | 1.2592 | 1.2652 | 1.3596 | 1.3676 | 1.3785 | 1.09×
+| pidigits | `10000` | 0.3985 | 0.4005 | 0.4014 | 0.8257 | 0.8323 | 0.8443 | 2.08×
+| regexredux | stdin: `fasta 5000000` (49 MiB) | 0.4843 | 0.5056 | 0.5184 | 0.5789 | 0.5885 | 0.5993 | 1.16×
+| revcomp | stdin: `fasta 10000000` (97 MiB) | 0.0306 | 0.0314 | 0.0327 | 0.0446 | 0.0456 | 0.0463 | 1.45×
+| spectralnorm | `5500` | 0.1332 | 0.1351 | 0.1377 | 0.1308 | 0.1316 | 0.1321 | 0.97×
+|===
+
+=== Speicherverbrauch
+
+[options="header",cols="3,1,1,1"]
+|===
+| Benchmark | Rust Ø RSS [MiB] | Blood optimiert Ø RSS [MiB] | Speicher Blood optimiert/Rust
+| binarytrees | 419.6 | 125.8 | 0.30×
+| fannkuchredux | 2.6 | 2.5 | 0.97×
+| fasta | 3.1 | 3.1 | 0.98×
+| knucleotide | 132.3 | 161.0 | 1.22×
+| mandelbrot | 33.4 | 32.6 | 0.97×
+| nbody | 2.4 | 2.1 | 0.86×
+| pidigits | 3.0 | 2.6 | 0.86×
+| regexredux | 138.5 | 232.9 | 1.68×
+| revcomp | 52.7 | 155.5 | 2.95×
+| spectralnorm | 2.7 | 3.1 | 1.14×
+|===
+
+== Vergleich Blood vor/nach Optimierung (Runde 1)
+
+[options="header",cols="2,1,1,1,1,1,1"]
+|===
+| Benchmark | Blood optimiert Ø vorher [s] | Blood optimiert Ø nachher [s] | Zeit-Faktor | Blood optimiert RSS vorher [MiB] | Blood optimiert RSS nachher [MiB] | RSS-Faktor
+| binarytrees | 0.5495 | 0.4329 | 0.79× | 287.6 | 125.8 | 0.44×
+| fannkuchredux | 1.4877 | 1.4784 | 0.99× | 2.5 | 2.5 | 1.01×
+| fasta | 0.6763 | 0.6402 | 0.95× | 3.0 | 3.1 | 1.00×
+| knucleotide | 3.1370 | 2.3700 | 0.76× | 400.8 | 161.0 | 0.40×
+| mandelbrot | 0.2101 | 0.2099 | 1.00× | 32.5 | 32.6 | 1.00×
+| nbody | 1.3691 | 1.3676 | 1.00× | 2.0 | 2.1 | 1.00×
+| pidigits | 0.8075 | 0.8323 | 1.03× | 2.6 | 2.6 | 0.99×
+| regexredux | 0.5929 | 0.5885 | 0.99× | 231.3 | 232.9 | 1.01×
+| revcomp | 0.1615 | 0.0456 | 0.28× | 197.5 | 155.5 | 0.79×
+| spectralnorm | 0.2140 | 0.1316 | 0.61× | 2.7 | 3.1 | 1.13×
+|===
+
+Faktoren < 1,00× bedeuten eine Verbesserung durch die Optimierung.
+
+== Optimierungsgewinne Runde 1 (Blood vorher → nachher)
+
+=== Laufzeitgewinne
+
+[options="header",cols="2,1,1,1,1,1"]
+|===
+| Benchmark | Blood optimiert Ø vorher [s] | Blood optimiert Ø nachher [s] | gespart [s] | gespart [%] | Beschleunigung
+| binarytrees | 0.5495 | 0.4329 | +0.1166 | +21.2 | 1.27×
+| fannkuchredux | 1.4877 | 1.4784 | +0.0094 | +0.6 | 1.01×
+| fasta | 0.6763 | 0.6402 | +0.0361 | +5.3 | 1.06×
+| knucleotide | 3.1370 | 2.3700 | +0.7670 | +24.5 | 1.32×
+| mandelbrot | 0.2101 | 0.2099 | +0.0002 | +0.1 | 1.00×
+| nbody | 1.3691 | 1.3676 | +0.0015 | +0.1 | 1.00×
+| pidigits | 0.8075 | 0.8323 | -0.0248 | -3.1 | 0.97×
+| regexredux | 0.5929 | 0.5885 | +0.0043 | +0.7 | 1.01×
+| revcomp | 0.1615 | 0.0456 | +0.1159 | +71.8 | 3.54×
+| spectralnorm | 0.2140 | 0.1316 | +0.0824 | +38.5 | 1.63×
+|===
+
+„Gespart“ und „gespart [%]“ sind positiv bei einer Verbesserung und negativ bei einer
+Verschlechterung. „Beschleunigung“ ist vorher/nachher (> 1,00× = schneller).
+
+Gesamt: Summe der Ø-Laufzeiten 9.2056 s → 8.0970 s,
+das sind 1.1086 s bzw. 12.0 % weniger Rechenzeit
+(Faktor 1.14×).
+
+=== Speichergewinne
+
+[options="header",cols="2,1,1,1,1,1"]
+|===
+| Benchmark | Blood optimiert Ø RSS vorher [MiB] | Blood optimiert Ø RSS nachher [MiB] | gespart [MiB] | gespart [%] | Faktor
+| binarytrees | 287.55 | 125.78 | +161.77 | +56.3 | 2.29×
+| fannkuchredux | 2.49 | 2.52 | -0.02 | -1.0 | 0.99×
+| fasta | 3.04 | 3.06 | -0.01 | -0.5 | 1.00×
+| knucleotide | 400.83 | 161.04 | +239.79 | +59.8 | 2.49×
+| mandelbrot | 32.48 | 32.55 | -0.07 | -0.2 | 1.00×
+| nbody | 2.05 | 2.05 | 0.00 | -0.1 | 1.00×
+| pidigits | 2.64 | 2.60 | +0.04 | +1.4 | 1.01×
+| regexredux | 231.32 | 232.94 | -1.62 | -0.7 | 0.99×
+| revcomp | 197.46 | 155.50 | +41.96 | +21.3 | 1.27×
+| spectralnorm | 2.70 | 3.06 | -0.36 | -13.2 | 0.88×
+|===
+
+„Gespart“ und „gespart [%]“ sind positiv bei einer Verbesserung und negativ bei einer
+Verschlechterung. „Faktor“ ist vorher/nachher (> 1,00× = weniger Speicher).
+
+Gesamt: Summe der Peak-RSS-Mittelwerte 1162.6 MiB → 721.1 MiB,
+also 441.5 MiB bzw. 38.0 % weniger Speicher
+(Faktor 1.61×).
+
+== Optimierungsmaßnahmen Runde 1 (Blood)
+
+* `@overflow(wrap)` in numerischen Hot-Paths (gleicht Rust-Release ohne Overflow-Checks an)
+* `binarytrees`: kompakte `u32`-Knoten (8 statt 16 Byte) und vorab reservierte Arena pro Chunk
+* `fasta`: `@overflow(wrap)` in RNG-, Pick- und Ausgabeschleifen
+* `knucleotide`: typisierte Maps (`u8`/`u16`/`u32`/`u64`-Keys, `u32`-Counts), Streaming-Parsing
+* `mandelbrot`, `nbody`, `fannkuchredux`: `@overflow(wrap)` in Hot-Functions
+* `regexredux`: Ping-Pong-Puffer statt fünf gleichzeitiger Puffer
+* `revcomp`: SIMD-zeilenweiser Standard-Pfad, Streaming-Verarbeitung ohne kompletten Inputpuffer
+* `spectralnorm`: inkrementelle Berechnung von `a(i,j)` statt Division pro Element
+
+== Optimierung Runde 2
+
+Zweiter Optimierungsdurchgang der Blood-Programme mit Claude Sonnet 5.6.
+Auch Runde 1 stammt von diesem Modell.
+Alle 10 Ausgaben sind weiterhin byteweise identisch zu Rust.
+
+=== Maßnahmen
+
+[options="header",cols="1,4"]
+|===
+| Benchmark | Änderung
+| knucleotide | Eigene Hashtabelle mit offener Adressierung (ähnlich `hashbrown` in Rust) statt `std.Map`
+| pidigits | GMP per FFI statt `std.bigint`; Rust nutzt ebenfalls GMP (über `rug`)
+| regexredux | PCRE2 mit JIT per FFI statt Blood optimiert-Paket `regex`; dieselbe Bibliothek und derselbe Ablauf wie in Rust (Ersetzen an Ort und Stelle, Puffer nach Eingabegröße)
+| revcomp | Ausgabe in festen 4-MiB-Fenstern statt in einem Puffer in Sequenzgröße; Eingabepuffer nach Dateigröße reserviert
+| fasta | Wiederholungssequenz wie in Rust einmal aufbauen und blockweise ausgeben
+| nbody | Abstände und Impulsfaktor in Vierergruppen als `f64x4` berechnen
+|===
+
+[IMPORTANT]
+====
+`pidigits` und `regexredux` rufen jetzt C-Bibliotheken auf, so wie die Rust-Versionen.
+Die Zahlen messen dort also vor allem GMP bzw. PCRE2 und nicht mehr Blood-eigenen Code.
+Die Werte der reinen Blood-Lösungen stehen in Runde 1.
+Ohne diese beiden Programme sinkt die Laufzeitsumme in Runde 2 von 6.6761 s auf 5.1966 s (22.2 %).
+
+Da alle Programme in einem Blood-Paket liegen, wird jedes Binary gegen `libgmp` und `libpcre2-8` gelinkt.
+Das erhöht den Speicherbedarf der kleinen Programme um etwa 0,3 MiB.
+====
+
+=== Laufzeit
+
+[options="header",cols="2,1,1,1,1,1,1,1"]
+|===
+| Benchmark | Rust Min [s] | Rust Ø [s] | Rust Max [s] | Blood optimiert Min [s] | Blood optimiert Ø [s] | Blood optimiert Max [s] | Ø Blood optimiert/Rust
+| binarytrees | 0.3653 | 0.3929 | 0.4265 | 0.4212 | 0.4273 | 0.4341 | 1.09×
+| fannkuchredux | 1.4454 | 1.4650 | 1.4953 | 1.4740 | 1.5003 | 1.5275 | 1.02×
+| fasta | 0.5833 | 0.5878 | 0.5989 | 0.5969 | 0.6040 | 0.6129 | 1.03×
+| knucleotide | 0.9482 | 1.0229 | 1.1151 | 0.8877 | 0.9261 | 0.9634 | 0.91×
+| mandelbrot | 0.1937 | 0.1974 | 0.2016 | 0.2095 | 0.2120 | 0.2145 | 1.07×
+| nbody | 1.2505 | 1.2552 | 1.2620 | 1.3531 | 1.3609 | 1.3672 | 1.08×
+| pidigits | 0.4005 | 0.4016 | 0.4035 | 0.4008 | 0.4029 | 0.4064 | 1.00×
+| regexredux | 0.4843 | 0.4971 | 0.5064 | 0.5686 | 0.5832 | 0.5889 | 1.17×
+| revcomp | 0.0305 | 0.0308 | 0.0311 | 0.0330 | 0.0333 | 0.0336 | 1.08×
+| spectralnorm | 0.1341 | 0.1394 | 0.1594 | 0.1310 | 0.1326 | 0.1348 | 0.95×
+|===
+
+=== Speicherverbrauch
+
+[options="header",cols="3,1,1,1"]
+|===
+| Benchmark | Rust Ø RSS [MiB] | Blood optimiert Ø RSS [MiB] | Speicher Blood optimiert/Rust
+| binarytrees | 383.5 | 125.1 | 0.33×
+| fannkuchredux | 2.6 | 2.9 | 1.12×
+| fasta | 3.1 | 3.4 | 1.08×
+| knucleotide | 132.5 | 173.5 | 1.31×
+| mandelbrot | 33.4 | 32.8 | 0.98×
+| nbody | 2.4 | 2.4 | 1.01×
+| pidigits | 3.0 | 3.3 | 1.10×
+| regexredux | 142.0 | 153.7 | 1.08×
+| revcomp | 52.7 | 57.7 | 1.10×
+| spectralnorm | 2.7 | 2.9 | 1.10×
+|===
+
+=== Laufzeitgewinne gegenüber Runde 1
+
+[options="header",cols="2,1,1,1,1,1"]
+|===
+| Benchmark | Blood optimiert Ø vorher [s] | Blood optimiert Ø nachher [s] | gespart [s] | gespart [%] | Beschleunigung
+| binarytrees | 0.4329 | 0.4273 | +0.0056 | +1.3 | 1.01×
+| fannkuchredux | 1.4784 | 1.5003 | -0.0219 | -1.5 | 0.99×
+| fasta | 0.6402 | 0.6040 | +0.0362 | +5.7 | 1.06×
+| knucleotide | 2.3700 | 0.9261 | +1.4439 | +60.9 | 2.56×
+| mandelbrot | 0.2099 | 0.2120 | -0.0021 | -1.0 | 0.99×
+| nbody | 1.3676 | 1.3609 | +0.0067 | +0.5 | 1.00×
+| pidigits | 0.8323 | 0.4029 | +0.4294 | +51.6 | 2.07×
+| regexredux | 0.5885 | 0.5832 | +0.0054 | +0.9 | 1.01×
+| revcomp | 0.0456 | 0.0333 | +0.0123 | +26.9 | 1.37×
+| spectralnorm | 0.1316 | 0.1326 | -0.0010 | -0.8 | 0.99×
+|===
+
+Positive Werte sind Verbesserungen, negative Verschlechterungen.
+Abweichungen von wenigen Prozent liegen im Messrauschen oder stammen vom zusätzlichen Laden der Bibliotheken.
+
+=== Speichergewinne gegenüber Runde 1
+
+[options="header",cols="2,1,1,1,1,1"]
+|===
+| Benchmark | Blood optimiert Ø RSS vorher [MiB] | Blood optimiert Ø RSS nachher [MiB] | gespart [MiB] | gespart [%] | Faktor
+| binarytrees | 125.78 | 125.10 | +0.68 | +0.5 | 1.01×
+| fannkuchredux | 2.52 | 2.87 | -0.35 | -14.0 | 0.88×
+| fasta | 3.06 | 3.38 | -0.33 | -10.7 | 0.90×
+| knucleotide | 161.04 | 173.53 | -12.49 | -7.8 | 0.93×
+| mandelbrot | 32.55 | 32.84 | -0.29 | -0.9 | 0.99×
+| nbody | 2.05 | 2.38 | -0.33 | -16.1 | 0.86×
+| pidigits | 2.60 | 3.26 | -0.66 | -25.4 | 0.80×
+| regexredux | 232.94 | 153.68 | +79.26 | +34.0 | 1.52×
+| revcomp | 155.50 | 57.72 | +97.78 | +62.9 | 2.69×
+| spectralnorm | 3.06 | 2.94 | +0.11 | +3.8 | 1.04×
+|===
+
+`knucleotide` braucht in Runde 2 etwa 12 MiB mehr als in Runde 1, dafür ist es 2,56-mal schneller.
+
+=== Summen
+
+Runde 2 gegenüber Runde 1:
+
+* Summe der Ø-Laufzeiten: 8.0970 s → 6.1827 s, also 1.9143 s bzw. 23.6 % weniger (Faktor 1.31×)
+* Summe der Peak-RSS-Mittelwerte: 721.1 MiB → 557.7 MiB, also 163.4 MiB bzw. 22.7 % weniger (Faktor 1.29×)
+
+Beide Runden zusammen gegenüber der Ausgangsmessung:
+
+* Summe der Ø-Laufzeiten: 9.2056 s → 6.1827 s, also 3.0229 s bzw. 32.8 % weniger (Faktor 1.49×)
+* Summe der Peak-RSS-Mittelwerte: 1162.6 MiB → 557.7 MiB, also 604.9 MiB bzw. 52.0 % weniger (Faktor 2.08×)
+
+[#gesamt]
+== Gesamtübersicht: Original-Rust vs. Blood nach den Optimierungen
+
+Stand nach Runde 2. Rust und Blood wurden in derselben Messreihe gemessen.
+
+[options="header",cols="2,1,1,1,1,1,1,2"]
+|===
+| Benchmark | Rust Ø [s] | Zeit Blood optimiert/Rust | Rust RSS [MiB] | Blood optimiert Ø [s] | Blood optimiert RSS [MiB] | RSS Blood optimiert/Rust | Ergebnis Laufzeit
+| binarytrees | 0.3929 | 1.09× | 383.5 | 0.4273 | 125.1 | 0.33× | Rust schneller
+| fannkuchredux | 1.4650 | 1.02× | 2.6 | 1.5003 | 2.9 | 1.12× | gleichauf (±3 %)
+| fasta | 0.5878 | 1.03× | 3.1 | 0.6040 | 3.4 | 1.08× | gleichauf (±3 %)
+| knucleotide | 1.0229 | 0.91× | 132.5 | 0.9261 | 173.5 | 1.31× | Blood optimiert schneller
+| mandelbrot | 0.1974 | 1.07× | 33.4 | 0.2120 | 32.8 | 0.98× | Rust schneller
+| nbody | 1.2552 | 1.08× | 2.4 | 1.3609 | 2.4 | 1.01× | Rust schneller
+| pidigits | 0.4016 | 1.00× | 3.0 | 0.4029 | 3.3 | 1.10× | gleichauf (±3 %)
+| regexredux | 0.4971 | 1.17× | 142.0 | 0.5832 | 153.7 | 1.08× | Rust schneller
+| revcomp | 0.0308 | 1.08× | 52.7 | 0.0333 | 57.7 | 1.10× | Rust schneller
+| spectralnorm | 0.1394 | 0.95× | 2.7 | 0.1326 | 2.9 | 1.10× | Blood optimiert schneller
+|===
+
+
+* Geometrisches Mittel der Laufzeitfaktoren: 1.04×
+* Geometrisches Mittel der Speicherfaktoren: 0.97×
+* Summe der Ø-Laufzeiten: Rust 5.9902 s, Blood 6.1827 s
+* Summe der Peak-RSS-Mittelwerte: Rust 757.9 MiB, Blood 557.7 MiB
+* Ohne `binarytrees`: Rust 374.4 MiB, Blood 432.6 MiB.
+  Der Vorsprung von Blood in der Speichersumme stammt also allein aus diesem Benchmark.
+
+=== Entwicklung des Abstands
+
+Jeder Wert ist Blood geteilt durch Rust aus derselben Messreihe.
+
+[options="header",cols="2,1,1,1,1,1,1"]
+|===
+| Benchmark | Zeit Ausgang | Zeit Runde 1 | Zeit Runde 2 | RSS Ausgang | RSS Runde 1 | RSS Runde 2
+| binarytrees | 1.39× | 1.01× | 1.09× | 0.72× | 0.30× | 0.33×
+| fannkuchredux | 1.02× | 1.01× | 1.02× | 0.96× | 0.97× | 1.12×
+| fasta | 1.16× | 1.10× | 1.03× | 0.98× | 0.98× | 1.08×
+| knucleotide | 2.97× | 2.23× | 0.91× | 3.03× | 1.22× | 1.31×
+| mandelbrot | 1.07× | 1.07× | 1.07× | 0.97× | 0.97× | 0.98×
+| nbody | 1.02× | 1.09× | 1.08× | 0.82× | 0.86× | 1.01×
+| pidigits | 2.02× | 2.08× | 1.00× | 0.86× | 0.86× | 1.10×
+| regexredux | 1.18× | 1.16× | 1.17× | 1.63× | 1.68× | 1.08×
+| revcomp | 5.24× | 1.45× | 1.08× | 3.75× | 2.95× | 1.10×
+| spectralnorm | 1.52× | 0.97× | 0.95× | 0.99× | 1.14× | 1.10×
+| *Geometrisches Mittel* | 1.59× | 1.26× | 1.04× | 1.24× | 1.04× | 0.97×
+|===
+
+Der niedrige Speicherfaktor von `binarytrees` kommt von der anderen Datenstruktur
+(`u32`-Indizes in einer Arena) und zieht das Mittel nach unten.
+Bei diesem Benchmark streuen zudem die Rust-Zeiten stark (0.365 bis 0.426 s).
+
+== Optimierung der Rust-Programme
+
+Optimierungsdurchgang der Rust-Programme mit Claude Sonnet 5.6, demselben Modell wie bei den Blood-Runden.
+Die Originale in `rust/` und `rust_build/` sind unverändert, die optimierten Fassungen liegen in `rust_opt/`.
+Original-Rust, optimiertes Rust und Blood (Stand Runde 2) wurden in derselben Messreihe gemessen
+(je 5 Läufe, Reihenfolge rotierend).
+Die Ausgaben von Original und optimierter Fassung sind identisch.
+
+=== Maßnahmen
+
+Für alle Programme: `lto = "fat"` und `panic = "abort"`.
+Das allein brachte nur wenige Prozent oder nichts.
+
+[options="header",cols="1,4"]
+|===
+| Benchmark | Code-Änderung
+| binarytrees | Knoten als `u32`-Indizes in einem wiederverwendeten `Vec` statt Referenzen in `bumpalo` (wie im Blood optimiert-Port)
+| fasta | Zufallszahlen in vier verschränkten, unabhängigen Folgen erzeugen (gleiche Ausgabe)
+| knucleotide | Einfache multiplikative Hashfunktion für `hashbrown`
+| revcomp | AVX2 (32 Byte) statt SSSE3 (16 Byte); Eingabepuffer nach Dateigröße reserviert
+| spectralnorm | AVX mit `f64x4` statt SSE2 mit `f64x2`; Nenner fortlaufend addiert
+| fannkuchredux, mandelbrot, nbody, pidigits, regexredux | nur Build-Einstellungen
+|===
+
+Verworfen, weil langsamer: AVX-Intrinsics in `mandelbrot` und eine eigene Hashtabelle in `knucleotide`.
+
+=== Laufzeit: gespart
+
+[options="header",cols="2,1,1,1,1,1"]
+|===
+| Benchmark | Rust Original Ø [s] | Rust optimiert Ø [s] | gespart [s] | gespart [%] | Beschleunigung
+| binarytrees | 0.3882 | 0.3637 | +0.0244 | +6.3 | 1.07×
+| fannkuchredux | 1.4709 | 1.4762 | -0.0053 | -0.4 | 1.00×
+| fasta | 0.5861 | 0.2090 | +0.3772 | +64.3 | 2.80×
+| knucleotide | 1.0670 | 0.8401 | +0.2269 | +21.3 | 1.27×
+| mandelbrot | 0.1988 | 0.1980 | +0.0008 | +0.4 | 1.00×
+| nbody | 1.2534 | 1.2661 | -0.0128 | -1.0 | 0.99×
+| pidigits | 0.3996 | 0.3999 | -0.0003 | -0.1 | 1.00×
+| regexredux | 0.4967 | 0.4891 | +0.0076 | +1.5 | 1.02×
+| revcomp | 0.0311 | 0.0267 | +0.0044 | +14.2 | 1.17×
+| spectralnorm | 0.1358 | 0.0604 | +0.0755 | +55.5 | 2.25×
+|===
+
+=== Speicher: gespart
+
+[options="header",cols="2,1,1,1,1,1"]
+|===
+| Benchmark | Rust Original RSS [MiB] | Rust optimiert RSS [MiB] | gespart [MiB] | gespart [%] | Faktor
+| binarytrees | 402.5 | 192.2 | +210.3 | +52.2 | 2.09×
+| fannkuchredux | 2.6 | 2.5 | +0.1 | +2.4 | 1.02×
+| fasta | 3.1 | 3.1 | +0.1 | +1.9 | 1.02×
+| knucleotide | 132.4 | 132.4 | 0.0 | 0.0 | 1.00×
+| mandelbrot | 33.4 | 33.4 | 0.0 | 0.0 | 1.00×
+| nbody | 2.5 | 2.2 | +0.2 | +9.8 | 1.11×
+| pidigits | 3.1 | 2.9 | +0.1 | +4.6 | 1.05×
+| regexredux | 140.9 | 142.1 | -1.2 | -0.9 | 0.99×
+| revcomp | 52.7 | 51.5 | +1.1 | +2.2 | 1.02×
+| spectralnorm | 2.7 | 2.7 | 0.0 | -0.7 | 0.99×
+|===
+
+Positive Werte sind Verbesserungen. Abweichungen von wenigen Prozent bzw. wenigen Zehntel MiB sind Messrauschen.
+
+* Summe der Ø-Laufzeiten: 6.0275 s → 5.3292 s, also 0.6983 s bzw. 11.6 % weniger (Faktor 1.13×)
+* Summe der Peak-RSS-Mittelwerte: 775.8 MiB → 565.1 MiB, also 210.7 MiB bzw. 27.2 % weniger (Faktor 1.37×)
+
+[#gesamt2]
+== Zwischenstand: optimiertes Rust vs. Blood Runde 2
+
+[options="header",cols="2,1,1,1,1,1,1,2"]
+|===
+| Benchmark | Rust Ø [s] | Zeit Blood optimiert/Rust | Rust RSS [MiB] | Blood optimiert Ø [s] | Blood optimiert RSS [MiB] | RSS Blood optimiert/Rust | Ergebnis Laufzeit
+| binarytrees | 0.3637 | 1.17× | 192.2 | 0.4258 | 129.8 | 0.68× | Rust schneller
+| fannkuchredux | 1.4762 | 1.02× | 2.5 | 1.4989 | 2.9 | 1.14× | gleichauf (±3 %)
+| fasta | 0.2090 | 2.87× | 3.1 | 0.6008 | 3.4 | 1.10× | Rust schneller
+| knucleotide | 0.8401 | 1.16× | 132.4 | 0.9782 | 173.2 | 1.31× | Rust schneller
+| mandelbrot | 0.1980 | 1.07× | 33.4 | 0.2122 | 32.9 | 0.98× | Rust schneller
+| nbody | 1.2661 | 1.07× | 2.2 | 1.3574 | 2.4 | 1.06× | Rust schneller
+| pidigits | 0.3999 | 1.00× | 2.9 | 0.4004 | 3.3 | 1.15× | gleichauf (±3 %)
+| regexredux | 0.4891 | 1.18× | 142.1 | 0.5779 | 153.7 | 1.08× | Rust schneller
+| revcomp | 0.0267 | 1.25× | 51.5 | 0.0333 | 57.7 | 1.12× | Rust schneller
+| spectralnorm | 0.0604 | 2.18× | 2.7 | 0.1319 | 3.0 | 1.13× | Rust schneller
+|===
+
+[options="header",cols="3,1,1"]
+|===
+| Kennzahl | Blood optimiert gegen Original-Rust | Blood optimiert gegen optimiertes Rust
+| Geometrisches Mittel Laufzeit | 1.04× | 1.31×
+| Geometrisches Mittel Speicher | 0.97× | 1.06×
+| Summe Laufzeit Blood optimiert / Rust | 6.22 s / 6.03 s | 6.22 s / 5.33 s
+| Summe Speicher Blood optimiert / Rust | 562.3 / 775.8 MiB | 562.3 / 565.1 MiB
+|===
+
+[IMPORTANT]
+====
+Dieser Zwischenstand vergleicht nicht in jedem Fall dieselbe Technik.
+Die neuen Kniffe bei `fasta` (vier Folgen), `spectralnorm` (`f64x4`) und `revcomp` (AVX2)
+gibt es bisher nur in Rust. Der Abstand dort sagt daher wenig über die Sprachen aus.
+Die Angleichung folgt in Runde 3, siehe <<gesamt3>>.
+====
+
+== Blood Runde 3: gleiche Technik wie das optimierte Rust
+
+Die Kniffe, die nach der Rust-Optimierung nur Rust hatte, sind jetzt auch in Blood umgesetzt.
+Danach wurden Original-Rust, optimiertes Rust und Blood erneut gemeinsam gemessen (je 5 Läufe).
+Für die Benchmark-Eingaben sind die Ausgaben aller drei Fassungen identisch.
+
+[options="header",cols="1,4"]
+|===
+| Benchmark | Änderung in Blood optimiert
+| fasta | Zufallszahlen in vier verschränkten Folgen; Zeichenauswahl mit `u32x8` statt viermal `u32x4`
+| spectralnorm | `f64x4` statt `f64x2`, Nenner fortlaufend addiert (wie in Rust)
+| revcomp | Umkehren und Komplementieren mit `u8x32`; Zeilensuche mit 32 statt 16 Byte (`memchr` in Rust nutzt ebenfalls AVX2)
+|===
+
+Volles LTO (`--lto full`) wurde für Blood ebenfalls geprüft, brachte aber nichts
+(`nbody` und `regexredux` waren langsamer) und wird nicht verwendet.
+
+=== Gewinne gegenüber Runde 2
+
+[options="header",cols="2,1,1,1,1,1,1"]
+|===
+| Benchmark | Blood optimiert Ø Runde 2 [s] | Blood optimiert Ø Runde 3 [s] | gespart [s] | gespart [%] | RSS Runde 2 [MiB] | RSS Runde 3 [MiB]
+| binarytrees ^(1)^ | 0.4258 | 0.4286 | -0.0028 | -0.7 | 129.8 | 133.6
+| fannkuchredux ^(1)^ | 1.4989 | 1.5114 | -0.0125 | -0.8 | 2.9 | 2.8
+| fasta | 0.6008 | 0.2179 | +0.3829 | +63.7 | 3.4 | 3.5
+| knucleotide ^(1)^ | 0.9782 | 0.9187 | +0.0595 | +6.1 | 173.2 | 173.4
+| mandelbrot ^(1)^ | 0.2122 | 0.2120 | +0.0003 | +0.1 | 32.9 | 32.9
+| nbody ^(1)^ | 1.3574 | 1.3574 | 0.0000 | 0.0 | 2.4 | 2.3
+| pidigits ^(1)^ | 0.4004 | 0.4030 | -0.0026 | -0.6 | 3.3 | 3.2
+| regexredux ^(1)^ | 0.5779 | 0.5730 | +0.0050 | +0.9 | 153.7 | 153.7
+| revcomp | 0.0333 | 0.0316 | +0.0017 | +5.2 | 57.7 | 57.7
+| spectralnorm | 0.1319 | 0.0620 | +0.0699 | +53.0 | 3.0 | 2.9
+|===
+
+^(1)^ Kein gezielter Umbau; Abweichungen sind Messrauschen.
+Bei `knucleotide` und `regexredux` wirkt sich höchstens die gemeinsame Zeilensuche aus.
+
+* Summe der Ø-Laufzeiten: 6.2168 s → 5.7154 s (8.1 % weniger)
+* Summe der Peak-RSS-Mittelwerte: 562.3 MiB → 566.0 MiB (Unterschied im Rahmen der Schwankung von `binarytrees`)
+
+[#gesamt3]
+== Fairer Endvergleich: optimiertes Rust vs. Blood Runde 3
+
+[options="header",cols="2,1,1,1,1,1,1,2"]
+|===
+| Benchmark | Rust Ø [s] | Zeit Blood optimiert/Rust | Rust RSS [MiB] | Blood optimiert Ø [s] | Blood optimiert RSS [MiB] | RSS Blood optimiert/Rust | Ergebnis Laufzeit
+| binarytrees | 0.3599 | 1.19× | 166.1 | 0.4286 | 133.6 | 0.80× | Rust schneller
+| fannkuchredux | 1.4681 | 1.03× | 2.5 | 1.5114 | 2.8 | 1.11× | gleichauf (±3 %)
+| fasta | 0.2101 | 1.04× | 3.1 | 0.2179 | 3.5 | 1.12× | Rust schneller
+| knucleotide | 0.8228 | 1.12× | 132.1 | 0.9187 | 173.4 | 1.31× | Rust schneller
+| mandelbrot | 0.2023 | 1.05× | 33.4 | 0.2120 | 32.9 | 0.99× | Rust schneller
+| nbody | 1.2520 | 1.08× | 2.2 | 1.3574 | 2.3 | 1.04× | Rust schneller
+| pidigits | 0.4001 | 1.01× | 2.9 | 0.4030 | 3.2 | 1.11× | gleichauf (±3 %)
+| regexredux | 0.4974 | 1.15× | 140.4 | 0.5730 | 153.7 | 1.09× | Rust schneller
+| revcomp | 0.0270 | 1.17× | 51.5 | 0.0316 | 57.7 | 1.12× | Rust schneller
+| spectralnorm | 0.0607 | 1.02× | 2.6 | 0.0620 | 2.9 | 1.10× | gleichauf (±3 %)
+|===
+
+* Geometrisches Mittel Laufzeit: 1.08×
+* Geometrisches Mittel Speicher: 1.07×
+* Summe der Ø-Laufzeiten: Rust 5.3004 s, Blood 5.7154 s
+* Summe der Peak-RSS-Mittelwerte: Rust 536.9 MiB, Blood 566.0 MiB
+
+=== Verbleibende Unterschiede in der Technik
+
+* `revcomp`: Rust kehrt die Sequenz parallel an Ort und Stelle um, Blood schreibt in einen zweiten Puffer.
+  Eine Aufteilung in zwei veränderbare Hälften habe ich in der Blood-Standardbibliothek nicht gefunden.
+* `knucleotide`: Rust nutzt `hashbrown`, Blood eine eigene, einfachere Hashtabelle.
+* `nbody`: Rust nutzt die Näherung `rsqrt`, die es in `std.simd` nicht gibt.
+* `pidigits`, `regexredux`: Beide Seiten rufen GMP bzw. PCRE2 auf.
+
+Außerhalb der Benchmark-Eingaben verhalten sich die Programme nicht immer gleich:
+`revcomp` liefert bei unregelmäßig langen Zeilen andere Ausgaben (das Rust-Programm setzt 60 Zeichen voraus),
+und `spectralnorm` bricht in Rust bei ungeradem Argument ab.
+
+[#alle]
+== Zwischenstand: unoptimiertes C, Rust und Blood
+
+Alle vier Varianten in einer gemeinsamen Messreihe (je 5 Läufe, Reihenfolge rotierend).
+Alle Ausgaben sind für die Benchmark-Eingaben byteweise identisch.
+
+* *C*: die Programme aus `c/` (das jeweils schnellste C-gcc-Programm des Benchmarks Game), *nicht nachoptimiert*.
+  GCC 16.2.1 mit den Flags aus `c/*.notes.txt`, aber `-march=native` statt `ivybridge`.
+  Bibliotheken: APR 1.7.6, GMP 6.3.0, PCRE2 10.50, `khash.h` (klib). Bauskript: `build_c.sh`.
+* *Rust Original* und *Rust optimiert*: wie oben.
+* *Blood*: Stand Runde 3.
+
+=== Laufzeit (Ø in Sekunden)
+
+Der schnellste Wert je Zeile ist fett.
+
+[options="header",cols="2,1,1,1,1"]
+|===
+| Benchmark | C | Rust Original | Rust optimiert | Blood optimiert
+| binarytrees | 0.5001 | 0.3823 | *0.3659* | 0.4341
+| fannkuchredux | 1.6823 | 1.4735 | *1.4624* | 1.4886
+| fasta | 0.5856 | 0.5810 | *0.2082* | 0.2191
+| knucleotide | 1.5139 | 1.0725 | *0.7896* | 0.9174
+| mandelbrot | 0.3182 | 0.1995 | *0.1982* | 0.2119
+| nbody | 1.3303 | *1.2542* | 1.2756 | 1.3571
+| pidigits | 0.4210 | 0.4060 | *0.4012* | 0.4020
+| regexredux | 0.5239 | 0.5022 | *0.4845* | 0.5846
+| revcomp | 0.0305 | 0.0311 | *0.0269* | 0.0312
+| spectralnorm | 0.1552 | 0.1354 | *0.0608* | 0.0622
+|===
+
+=== Laufzeit: Minimum und Maximum der C-Programme
+
+[options="header",cols="2,1,1,1"]
+|===
+| Benchmark | C Min [s] | C Ø [s] | C Max [s]
+| binarytrees | 0.4925 | 0.5001 | 0.5105
+| fannkuchredux | 1.6727 | 1.6823 | 1.6968
+| fasta | 0.5828 | 0.5856 | 0.5903
+| knucleotide | 1.4339 | 1.5139 | 1.5880
+| mandelbrot | 0.3106 | 0.3182 | 0.3250
+| nbody | 1.3217 | 1.3303 | 1.3452
+| pidigits | 0.4181 | 0.4210 | 0.4266
+| regexredux | 0.4987 | 0.5239 | 0.5583
+| revcomp | 0.0302 | 0.0305 | 0.0311
+| spectralnorm | 0.1328 | 0.1552 | 0.1817
+|===
+
+=== Speicherverbrauch (Ø Peak RSS in MiB)
+
+[options="header",cols="2,1,1,1,1"]
+|===
+| Benchmark | C | Rust Original | Rust optimiert | Blood optimiert
+| binarytrees | 174.4 | 345.7 | 187.6 | *124.8*
+| fannkuchredux | *1.9* | 2.6 | 2.6 | 2.9
+| fasta | *1.9* | 3.1 | 3.1 | 3.4
+| knucleotide | *127.8* | 132.3 | 132.6 | 173.2
+| mandelbrot | 33.3 | 33.4 | 33.4 | *32.8*
+| nbody | *2.1* | 2.4 | 2.2 | 2.3
+| pidigits | 3.2 | 3.0 | *2.9* | 3.4
+| regexredux | 151.5 | *138.7* | 143.0 | 153.6
+| revcomp | 56.5 | 52.7 | *51.5* | 57.7
+| spectralnorm | *2.6* | 2.7 | 2.7 | 3.0
+|===
+
+=== Verhältnis zu C
+
+Werte unter 1,00× sind schneller bzw. sparsamer als C.
+
+[options="header",cols="2,1,1,1,1,1,1"]
+|===
+| Benchmark | Zeit Rust Original | Zeit Rust optimiert | Zeit Blood optimiert | RSS Rust Original | RSS Rust optimiert | RSS Blood optimiert
+| binarytrees | 0.76× | 0.73× | 0.87× | 1.98× | 1.08× | 0.72×
+| fannkuchredux | 0.88× | 0.87× | 0.88× | 1.34× | 1.32× | 1.48×
+| fasta | 0.99× | 0.36× | 0.37× | 1.67× | 1.66× | 1.78×
+| knucleotide | 0.71× | 0.52× | 0.61× | 1.04× | 1.04× | 1.36×
+| mandelbrot | 0.63× | 0.62× | 0.67× | 1.00× | 1.00× | 0.99×
+| nbody | 0.94× | 0.96× | 1.02× | 1.13× | 1.07× | 1.09×
+| pidigits | 0.96× | 0.95× | 0.95× | 0.94× | 0.93× | 1.06×
+| regexredux | 0.96× | 0.92× | 1.12× | 0.92× | 0.94× | 1.01×
+| revcomp | 1.02× | 0.88× | 1.02× | 0.93× | 0.91× | 1.02×
+| spectralnorm | 0.87× | 0.39× | 0.40× | 1.04× | 1.03× | 1.15×
+| *Geometrisches Mittel* | 0.86× | 0.68× | 0.74× | 1.16× | 1.08× | 1.13×
+|===
+
+=== Summen
+
+[options="header",cols="2,1,1,1,1"]
+|===
+| Kennzahl | C | Rust Original | Rust optimiert | Blood optimiert
+| Summe Ø-Laufzeiten [s] | 7.061 | 6.038 | 5.273 | 5.708
+| Summe Peak RSS [MiB] | 555.2 | 716.6 | 561.6 | 557.0
+| Anzahl schnellster Werte | 0 | 1 | 9 | 0
+|===
+
+[NOTE]
+====
+Der Vergleich zeigt die Geschwindigkeit dieser konkreten Programme, nicht die der Sprachen an sich.
+C wurde nicht nachoptimiert, Rust und Blood schon.
+So nutzt zum Beispiel das C-Programm für `mandelbrot` nur SSE2-SIMD, die beiden anderen nutzen AVX.
+Sehr knappe Abstände (wenige Prozent, `revcomp` wenige Millisekunden) liegen im Messrauschen.
+====
+
+== Optimierung der C-Programme
+
+Optimierungsdurchgang der C-Programme mit Claude Sonnet 5.6, demselben Modell wie bei Rust und Blood.
+Die Originale in `c/` sind unverändert, die optimierten Fassungen liegen in `c_opt/` (Bauskript `build_c_opt.sh`).
+Alle fünf Varianten wurden in einer gemeinsamen Messreihe gemessen (je 5 Läufe, Reihenfolge rotierend).
+Die Ausgaben aller fünf sind für die Benchmark-Eingaben byteweise identisch.
+
+=== Maßnahmen
+
+Für alle Programme zusätzlich `-flto`.
+
+[options="header",cols="1,4"]
+|===
+| Benchmark | Code-Änderung
+| binarytrees | Knoten als `uint32`-Indizes in einem Puffer je Thread statt APR-Pools; die Bäume einer Tiefe werden parallel aufgebaut (vorher je Tiefe nur ein Thread)
+| fannkuchredux | Alle CPU-Threads statt fest 4; 132 statt 24 Arbeitsblöcke
+| fasta | Zufallszahlen in vier verschränkten Folgen; größerer Ausgabepuffer
+| knucleotide | Eigene Hashtabelle statt `khash`; Einlesen in 1-MiB-Blöcken statt zeilenweise
+| mandelbrot | AVX (vier Werte je Register) statt SSE2 (zwei)
+| regexredux | Eingabepuffer nach Dateigröße reserviert
+| revcomp | AVX2 (32 Byte) statt SSSE3 (16 Byte); Eingabepuffer nach Dateigröße reserviert
+| spectralnorm | `f64x4` mit fortlaufend addierten Nennern statt 4×4-Kern; eine gemeinsame OpenMP-Parallelregion
+| nbody, pidigits | nur Build-Einstellung
+|===
+
+=== Laufzeit: gespart
+
+[options="header",cols="2,1,1,1,1,1"]
+|===
+| Benchmark | C Original Ø [s] | C optimiert Ø [s] | gespart [s] | gespart [%] | Beschleunigung
+| binarytrees | 0.4815 | 0.2138 | +0.2677 | +55.6 | 2.25×
+| fannkuchredux | 1.6723 | 0.6256 | +1.0467 | +62.6 | 2.67×
+| fasta | 0.5830 | 0.1992 | +0.3839 | +65.8 | 2.93×
+| knucleotide | 1.5253 | 0.7603 | +0.7650 | +50.2 | 2.01×
+| mandelbrot | 0.3168 | 0.2070 | +0.1097 | +34.6 | 1.53×
+| nbody | 1.3197 | 1.3228 | -0.0030 | -0.2 | 1.00×
+| pidigits | 0.4200 | 0.4187 | +0.0014 | +0.3 | 1.00×
+| regexredux | 0.5139 | 0.5025 | +0.0114 | +2.2 | 1.02×
+| revcomp | 0.0305 | 0.0266 | +0.0040 | +13.0 | 1.15×
+| spectralnorm | 0.1447 | 0.0801 | +0.0646 | +44.7 | 1.81×
+|===
+
+=== Speicher: gespart
+
+[options="header",cols="2,1,1,1,1,1"]
+|===
+| Benchmark | C Original RSS [MiB] | C optimiert RSS [MiB] | gespart [MiB] | gespart [%] | Faktor
+| binarytrees | 174.4 | 226.5 | -52.1 | -29.9 | 0.77×
+| fannkuchredux | 2.0 | 2.1 | -0.1 | -7.1 | 0.93×
+| fasta | 1.9 | 2.0 | -0.1 | -7.2 | 0.93×
+| knucleotide | 127.9 | 148.4 | -20.5 | -16.0 | 0.86×
+| mandelbrot | 33.2 | 32.8 | +0.5 | +1.4 | 1.01×
+| nbody | 2.1 | 2.1 | 0.0 | -0.3 | 1.00×
+| pidigits | 3.1 | 3.1 | 0.0 | 0.0 | 1.00×
+| regexredux | 151.5 | 152.6 | -1.1 | -0.7 | 0.99×
+| revcomp | 56.3 | 56.0 | +0.3 | +0.6 | 1.01×
+| spectralnorm | 2.5 | 2.5 | 0.0 | -0.3 | 1.00×
+|===
+
+Positive Werte sind Verbesserungen. `binarytrees` und `knucleotide` tauschen mehr Speicher gegen deutlich weniger Zeit.
+
+* Summe der Ø-Laufzeiten: 7.008 s → 4.357 s (37.8 % weniger)
+* Summe der Peak-RSS-Mittelwerte: 554.9 MiB → 628.2 MiB (13.2 % mehr)
+
+[#alle2]
+== Zwischenstand: C, Rust und Blood optimiert
+
+=== Laufzeit (Ø in Sekunden)
+
+[options="header",cols="2,1,1,1,1,1"]
+|===
+| Benchmark | C optimiert | Rust optimiert | Rust / C | Blood optimiert | Blood optimiert / C
+| binarytrees | *0.2138* | 0.3609 | 1.69× | 0.4233 | 1.98×
+| fannkuchredux | *0.6256* | 1.4376 | 2.30× | 1.4783 | 2.36×
+| fasta | *0.1992* | 0.2052 | 1.03× | 0.2139 | 1.07×
+| knucleotide | *0.7603* | 0.7919 | 1.04× | 0.8433 | 1.11×
+| mandelbrot | 0.2070 | *0.1970* | 0.95× | 0.2112 | 1.02×
+| nbody | 1.3228 | *1.2481* | 0.94× | 1.3539 | 1.02×
+| pidigits | 0.4187 | *0.3980* | 0.95× | 0.4003 | 0.96×
+| regexredux | 0.5025 | *0.4816* | 0.96× | 0.5689 | 1.13×
+| revcomp | *0.0266* | 0.0266 | 1.00× | 0.0315 | 1.19×
+| spectralnorm | 0.0801 | *0.0604* | 0.75× | 0.0621 | 0.77×
+| *Geometrisches Mittel* | | | 1.10× | | 1.19×
+|===
+
+=== Speicher (Ø Peak RSS in MiB)
+
+[options="header",cols="2,1,1,1,1,1"]
+|===
+| Benchmark | C optimiert | Rust optimiert | Rust / C | Blood optimiert | Blood optimiert / C
+| binarytrees | 226.5 | 191.0 | 0.84× | *123.3* | 0.54×
+| fannkuchredux | *2.1* | 2.5 | 1.20× | 2.9 | 1.35×
+| fasta | *2.0* | 3.1 | 1.53× | 3.4 | 1.71×
+| knucleotide | 148.4 | *132.2* | 0.89× | 173.7 | 1.17×
+| mandelbrot | *32.8* | 33.4 | 1.02× | 32.9 | 1.00×
+| nbody | *2.1* | 2.2 | 1.04× | 2.3 | 1.08×
+| pidigits | 3.1 | *2.9* | 0.92× | 3.3 | 1.07×
+| regexredux | 152.6 | *142.5* | 0.93× | 153.7 | 1.01×
+| revcomp | 56.0 | *51.5* | 0.92× | 57.7 | 1.03×
+| spectralnorm | *2.5* | 2.7 | 1.05× | 3.0 | 1.17×
+| *Geometrisches Mittel* | | | 1.02× | | 1.07×
+|===
+
+=== Alle fünf Varianten (Ø Laufzeit in Sekunden)
+
+[options="header",cols="2,1,1,1,1,1"]
+|===
+| Benchmark | C Original | C optimiert | Rust Original | Rust optimiert | Blood optimiert
+| binarytrees | 0.4815 | *0.2138* | 0.4032 | 0.3609 | 0.4233
+| fannkuchredux | 1.6723 | *0.6256* | 1.4376 | 1.4376 | 1.4783
+| fasta | 0.5830 | *0.1992* | 0.5826 | 0.2052 | 0.2139
+| knucleotide | 1.5253 | *0.7603* | 1.0107 | 0.7919 | 0.8433
+| mandelbrot | 0.3168 | 0.2070 | *0.1958* | 0.1970 | 0.2112
+| nbody | 1.3197 | 1.3228 | 1.2488 | *1.2481* | 1.3539
+| pidigits | 0.4200 | 0.4187 | *0.3976* | 0.3980 | 0.4003
+| regexredux | 0.5139 | 0.5025 | 0.4986 | *0.4816* | 0.5689
+| revcomp | 0.0305 | *0.0266* | 0.0305 | 0.0266 | 0.0315
+| spectralnorm | 0.1447 | 0.0801 | 0.1341 | *0.0604* | 0.0621
+|===
+
+=== Summen
+
+[options="header",cols="2,1,1,1,1,1"]
+|===
+| Kennzahl | C Original | C optimiert | Rust Original | Rust optimiert | Blood optimiert
+| Summe Ø-Laufzeiten [s] | 7.008 | 4.357 | 5.940 | 5.207 | 5.587
+| Summe Peak RSS [MiB] | 554.9 | 628.2 | 738.2 | 564.0 | 556.1
+| Schnellste Werte unter den drei optimierten | – | 5 | – | 5 | 0
+|===
+
+=== Einordnung
+
+* `fannkuchredux`: C ist 2.30× so schnell wie Rust.
+  Das liegt am anderen Rechenkern des C-Programms (ausgerollte SIMD-Schleife), der bei nur 4 Threads verdeckt war.
+  Er ist nicht nach Rust oder Blood übertragen; der Abstand sagt daher wenig über die Sprachen aus.
+* `spectralnorm`: Bei gleichem Rechenkern braucht C in dieser Messreihe 0.080 s, Rust 0.060 s.
+  In Einzeltests schwankte C je nach OpenMP-Einstellung zwischen 0.060 und 0.12 s.
+  Die Ursache ist vermutlich die Thread-Verteilung von OpenMP, das habe ich nicht belegt.
+* `binarytrees`: C ist deutlich schneller als Rust und Blood. Die Ursache habe ich nicht untersucht.
+* `fasta`: C arbeitet mit nur einem Thread und einer Nachschlagetabelle, Rust und Blood mit zwei Threads und SIMD-Vergleich.
+* C wird mit GCC übersetzt, Rust und Blood mit LLVM.
+
+== Übertragung der C-Vorsprünge
+
+Im vorigen Stand lag C bei `binarytrees` und `fannkuchredux` weit vorn. Beides wurde untersucht und übertragen.
+
+* `binarytrees`: Mit clang statt GCC übersetzt ist das C-Programm so langsam wie Rust (etwa 0.36 s).
+  Der Vorsprung stammt also daher, dass GCC die Rekursion selbst über mehrere Ebenen aufrollt.
+  In Rust, Blood und auch C werden die untersten drei Ebenen jetzt von Hand ohne Funktionsaufrufe aufgebaut und geprüft.
+* `fannkuchredux`: Der SIMD-Rechenkern des C-Programms wurde nach Rust (SSE-Intrinsics) und Blood (`u8x16`) übertragen,
+  mit 132 Arbeitsblöcken auf allen CPU-Threads.
+
+=== Gewinne gegenüber dem vorigen Stand
+
+[options="header",cols="2,1,1,1,1,1,1"]
+|===
+| Benchmark | Sprache | Ø vorher [s] | Ø nachher [s] | gespart [s] | gespart [%] | Beschleunigung
+| binarytrees | C | 0.2138 | 0.1845 | +0.0293 | +13.7 | 1.16×
+| binarytrees | Rust | 0.3609 | 0.1526 | +0.2083 | +57.7 | 2.37×
+| binarytrees | Blood optimiert | 0.4233 | 0.1408 | +0.2824 | +66.7 | 3.01×
+| fannkuchredux | C | 0.6256 | 0.6277 | -0.0021 | -0.3 | 1.00×
+| fannkuchredux | Rust | 1.4376 | 0.7448 | +0.6928 | +48.2 | 1.93×
+| fannkuchredux | Blood optimiert | 1.4783 | 0.8339 | +0.6444 | +43.6 | 1.77×
+|===
+
+Der Speicherbedarf ändert sich dabei nicht nennenswert.
+Die Ausgaben aller fünf Varianten sind für die Benchmark-Eingaben weiterhin identisch.
+
+[#final]
+== Zwischenstand: C, Rust und Blood nach Übertragung der C-Vorsprünge
+
+Neue gemeinsame Messreihe aller fünf Varianten (je 5 Läufe, Reihenfolge rotierend).
+
+=== Laufzeit (Ø in Sekunden)
+
+[options="header",cols="2,1,1,1,1,1"]
+|===
+| Benchmark | C optimiert | Rust optimiert | Rust / C | Blood optimiert | Blood optimiert / C
+| binarytrees | 0.1845 | 0.1526 | 0.83× | *0.1408* | 0.76×
+| fannkuchredux | *0.6277* | 0.7448 | 1.19× | 0.8339 | 1.33×
+| fasta | *0.1990* | 0.2084 | 1.05× | 0.2121 | 1.07×
+| knucleotide | 0.7910 | *0.7767* | 0.98× | 0.8474 | 1.07×
+| mandelbrot | 0.2069 | *0.1954* | 0.94× | 0.2092 | 1.01×
+| nbody | 1.3226 | *1.2666* | 0.96× | 1.3521 | 1.02×
+| pidigits | 0.4193 | *0.3976* | 0.95× | 0.3996 | 0.95×
+| regexredux | 0.5125 | *0.4899* | 0.96× | 0.5711 | 1.11×
+| revcomp | *0.0265* | 0.0270 | 1.02× | 0.0312 | 1.18×
+| spectralnorm | 0.0801 | *0.0607* | 0.76× | 0.0621 | 0.78×
+| *Geometrisches Mittel* | | | 0.96× | | 1.01×
+|===
+
+=== Speicher (Ø Peak RSS in MiB)
+
+[options="header",cols="2,1,1,1,1,1"]
+|===
+| Benchmark | C optimiert | Rust optimiert | Rust / C | Blood optimiert | Blood optimiert / C
+| binarytrees | 226.4 | 191.6 | 0.85× | *120.5* | 0.53×
+| fannkuchredux | *2.1* | 2.6 | 1.23× | 2.9 | 1.38×
+| fasta | *2.0* | 3.0 | 1.55× | 3.4 | 1.75×
+| knucleotide | 148.6 | *132.2* | 0.89× | 173.7 | 1.17×
+| mandelbrot | *32.7* | 33.4 | 1.02× | 32.9 | 1.01×
+| nbody | *2.1* | 2.3 | 1.06× | 2.3 | 1.10×
+| pidigits | 3.1 | *2.9* | 0.92× | 3.3 | 1.06×
+| regexredux | 152.5 | *142.7* | 0.94× | 153.7 | 1.01×
+| revcomp | 56.0 | *51.5* | 0.92× | 57.7 | 1.03×
+| spectralnorm | *2.6* | 2.7 | 1.04× | 2.9 | 1.13×
+| *Geometrisches Mittel* | | | 1.03× | | 1.08×
+|===
+
+=== Alle fünf Varianten (Ø Laufzeit in Sekunden)
+
+[options="header",cols="2,1,1,1,1,1"]
+|===
+| Benchmark | C Original | C optimiert | Rust Original | Rust optimiert | Blood optimiert
+| binarytrees | 0.4971 | 0.1845 | 0.4184 | 0.1526 | *0.1408*
+| fannkuchredux | 1.6762 | *0.6277* | 1.4548 | 0.7448 | 0.8339
+| fasta | 0.5835 | *0.1990* | 0.5829 | 0.2084 | 0.2121
+| knucleotide | 1.5470 | 0.7910 | 1.0429 | *0.7767* | 0.8474
+| mandelbrot | 0.3241 | 0.2069 | 0.1976 | *0.1954* | 0.2092
+| nbody | 1.3212 | 1.3226 | *1.2450* | 1.2666 | 1.3521
+| pidigits | 0.4212 | 0.4193 | 0.3976 | *0.3976* | 0.3996
+| regexredux | 0.5142 | 0.5125 | 0.4992 | *0.4899* | 0.5711
+| revcomp | 0.0305 | *0.0265* | 0.0308 | 0.0270 | 0.0312
+| spectralnorm | 0.1457 | 0.0801 | 0.1349 | *0.0607* | 0.0621
+|===
+
+=== Summen
+
+[options="header",cols="2,1,1,1,1,1"]
+|===
+| Kennzahl | C Original | C optimiert | Rust Original | Rust optimiert | Blood optimiert
+| Summe Ø-Laufzeiten [s] | 7.061 | 4.370 | 6.004 | 4.319 | 4.660
+| Summe Peak RSS [MiB] | 555.0 | 628.1 | 745.7 | 564.9 | 553.5
+| Schnellste Werte unter den drei optimierten | – | 3 | – | 6 | 1
+|===
+
+=== Einordnung
+
+* `fannkuchredux`: Der Rest des Abstands liegt zum Teil am Compiler. Mit clang braucht das C-Programm etwa 0.66 s statt 0.62 s.
+* `spectralnorm`, `fasta`, `revcomp`: Die Unterschiede in der Technik sind wie oben beschrieben.
+* Die Programme wurden gezielt auf diese zehn Aufgaben und diese Maschine abgestimmt.
+  Die Werte zeigen, was mit diesem Aufwand erreichbar war, nicht die Geschwindigkeit der Sprachen an sich.
+
+== Erweiterung: Go und C++
+
+Zusätzlich zu den bisherigen Varianten wurden die schnellsten im Benchmarks Game gelisteten
+Go- und C++-Programme mitgemessen (Quellen in `go/` und `cpp/`, Bau mit `build_go.sh` und `build_cpp.sh`).
+Sie wurden nicht von Hand optimiert; die Einstellungen stehen im Abschnitt „Messumgebung“.
+
+* C++: g++ 16.2.1, Flags aus `cpp/*.notes.txt` mit `-march=native` statt `-march=ivybridge`.
+  `binarytrees` nutzt oneTBB 2023.3.0, `regexredux` Boost 1.93.0 und PCRE2 10.50, `pidigits` GMP 6.3.0.
+* Go: go 1.27.5 mit `GOAMD64=v3` (native CPU; die notes nannten `GOAMD64=v2`).
+  `pidigits` nutzt GMP über cgo, `regexredux` das Modul `github.com/GRbit/go-pcre` in Version 1.0.0
+  (die aktuelle 1.0.3 hat eine andere API).
+
+Die Ausgaben sind für neun Benchmarks byteweise identisch mit den übrigen Varianten.
+Bei `mandelbrot` gibt das C++-Programm `16000 16008` statt `16000 16000` aus, weil es die Höhe auf ein
+Vielfaches der Thread-Anzahl (12) rundet; das PBM-Bild ist entsprechend 16000×16008 Pixel groß.
+
+=== Go und C++ im Vergleich zur schnellsten Variante
+
+[options="header",cols="2,1,1,2,1,1"]
+|===
+| Benchmark | Go Ø [s] | C++ Ø [s] | Schnellste Variante | Go / schnellste | C++ / schnellste
+| binarytrees | 3.1597 | 0.3329 | Blood optimiert | 21.42× | 2.26×
+| fannkuchredux | 5.1113 | 1.5202 | C optimiert | 8.02× | 2.39×
+| fasta | 0.7110 | 0.5908 | C optimiert | 3.52× | 2.93×
+| knucleotide | 1.8855 | 0.9931 | Rust optimiert | 2.37× | 1.25×
+| mandelbrot | 0.9241 | 0.2468 | Rust Original | 4.51× | 1.21×
+| nbody | 2.6420 | 1.2976 | Rust Original | 2.09× | 1.02×
+| pidigits | 0.4686 | 0.4437 | Rust optimiert | 1.16× | 1.10×
+| regexredux | 1.4236 | 0.5797 | Rust optimiert | 2.87× | 1.17×
+| revcomp | 0.0609 | 0.0450 | C optimiert | 2.26× | 1.67×
+| spectralnorm | 0.3707 | 0.1454 | Rust optimiert | 6.03× | 2.37×
+|===
+
+[#gesamt7]
+== Zwischenstand: Go und C++ unoptimiert
+
+Neue gemeinsame Messreihe aller sieben Varianten (je 5 Läufe, Reihenfolge rotierend).
+
+=== Laufzeit (Ø in Sekunden)
+
+[options="header",cols="2,1,1,1,1,1,1,1"]
+|===
+| Benchmark | C Original | C optimiert | Rust Original | Rust optimiert | Blood optimiert | Go | C++
+| binarytrees | 0.4895 | 0.1875 | 0.4186 | 0.1526 | *0.1475* | 3.1597 | 0.3329
+| fannkuchredux | 1.6828 | *0.6374* | 1.4659 | 0.7570 | 0.8485 | 5.1113 | 1.5202
+| fasta | 0.5922 | *0.2019* | 0.5858 | 0.2083 | 0.2235 | 0.7110 | 0.5908
+| knucleotide | 1.5270 | 0.8541 | 1.0485 | *0.7967* | 1.0514 | 1.8855 | 0.9931
+| mandelbrot | 0.3306 | 0.2154 | *0.2047* | 0.2097 | 0.2169 | 0.9241 | 0.2468
+| nbody | 1.3416 | 1.3411 | *1.2662* | 1.3005 | 1.3707 | 2.6420 | 1.2976
+| pidigits | 0.4267 | 0.4310 | 0.4042 | *0.4030* | 0.4077 | 0.4686 | 0.4437
+| regexredux | 0.5155 | 0.5058 | 0.5114 | *0.4969* | 0.5828 | 1.4236 | 0.5797
+| revcomp | 0.0309 | *0.0269* | 0.0315 | 0.0273 | 0.0322 | 0.0609 | 0.0450
+| spectralnorm | 0.1574 | 0.0856 | 0.1393 | *0.0615* | 0.0626 | 0.3707 | 0.1454
+|===
+
+=== Speicher (Ø Peak RSS in MiB)
+
+[options="header",cols="2,1,1,1,1,1,1,1"]
+|===
+| Benchmark | C Original | C optimiert | Rust Original | Rust optimiert | Blood optimiert | Go | C++
+| binarytrees | 174.5 | 226.4 | 411.4 | 186.5 | *132.2* | 588.4 | 284.8
+| fannkuchredux | *2.0* | 2.1 | 2.6 | 2.5 | 2.9 | 6.1 | 4.5
+| fasta | *1.9* | 2.0 | 3.1 | 3.1 | 3.4 | 15.6 | 4.5
+| knucleotide | *127.9* | 147.6 | 131.8 | 132.6 | 173.1 | 168.2 | 152.7
+| mandelbrot | 33.3 | *32.8* | 33.4 | 33.3 | 33.0 | 45.7 | 36.2
+| nbody | *2.1* | 2.2 | 2.4 | 2.2 | 2.3 | 4.8 | 4.1
+| pidigits | 3.1 | 3.0 | 3.0 | *2.8* | 3.2 | 7.6 | 5.0
+| regexredux | 151.5 | 152.6 | *137.3* | 141.6 | 153.8 | 334.9 | 271.2
+| revcomp | 56.6 | 56.1 | 52.6 | *51.5* | 57.7 | 80.3 | 53.3
+| spectralnorm | 2.6 | *2.6* | 2.7 | 2.7 | 2.9 | 6.9 | 4.5
+|===
+
+=== Summen und Rang
+
+[options="header",cols="2,1,1,1,1,1,1,1"]
+|===
+| Kennzahl | C Original | C optimiert | Rust Original | Rust optimiert | Blood optimiert | Go | C++
+| Summe Ø-Laufzeiten [s] | 7.094 | 4.487 | 6.076 | 4.413 | 4.944 | 16.758 | 6.195
+| Summe Peak RSS [MiB] | 555.4 | 627.3 | 780.4 | 558.9 | 564.5 | 1258.5 | 820.9
+| Schnellste Werte (alle sieben) | 0 | 3 | 2 | 4 | 1 | 0 | 0
+| Schnellste Werte (nur C opt., Rust opt., Blood optimiert) | – | 3 | – | 6 | 1 | – | –
+| Geom. Mittel Zeitfaktor (1,00× = schnellste je Benchmark) | 1.75× | 1.09× | 1.53× | 1.03× | 1.12× | 3.79× | 1.62×
+|===
+
+=== Einordnung
+
+* Die drei optimierten Fassungen (C, Rust, Blood) liegen im geometrischen Mittel bei 1.03× bis 1.12× der Zeit der schnellsten Variante je Benchmark.
+* C++ erreicht 1.62× und liegt damit zwischen den optimierten Fassungen und den Originalen von Rust (1.53×) und C (1.75×).
+  Am nächsten ist C++ bei `nbody` (1.02×), `pidigits` (1.10×), `regexredux` (1.17×), `mandelbrot` (1.21×).
+  Am weitesten bei `fasta` (2.93×), `fannkuchredux` (2.39×), `spectralnorm` (2.37×), `binarytrees` (2.26×).
+* Go ist mit 3.79× im geometrischen Mittel und 16.8 s Summe durchweg am langsamsten.
+  Nur bei `pidigits` (1.16×) reicht es heran; am weitesten liegt es bei
+  `binarytrees` (21.42×), `fannkuchredux` (8.02×), `spectralnorm` (6.03×), `mandelbrot` (4.51×) zurück.
+  Auch der Speicherbedarf ist am höchsten (1258 MiB Summe, davon 588 MiB für `binarytrees` und 335 MiB für `regexredux`).
+  Woran die großen Abstände liegen, wurde nicht untersucht.
+* Der Vergleich ist nicht ganz symmetrisch: die C-, Rust- und Blood-Programme wurden auf diese Maschine hin optimiert,
+  die Go- und C++-Programme sind unveränderte Benchmarks-Game-Programme. Die Werte zeigen, was mit diesen Programmen
+  auf dieser Maschine erreichbar ist, nicht die Geschwindigkeit der Sprachen an sich.
+
+== Optimierung der Go- und C++-Programme
+
+Optimierungsdurchgang mit Claude Sonnet 5.6, demselben Modell wie bei C, Rust und Blood.
+Die Originale in `go/` und `cpp/` sind unverändert, die optimierten Fassungen liegen in `go_opt/` und `cpp_opt/`
+(Bauskripte `build_go_opt.sh` und `build_cpp_opt.sh`). PGO wurde nicht verwendet.
+Die Ausgaben der optimierten Fassungen sind für die Benchmark-Eingaben byteweise identisch mit C, Rust und Blood.
+
+=== Maßnahmen Go
+
+Die SIMD-Programme nutzen das Paket `simd/archsimd`. Es ist in Go 1.27 noch experimentell (`GOEXPERIMENT=simd`),
+seine Schnittstelle kann sich also noch ändern.
+
+[options="header",cols="1,4"]
+|===
+| Benchmark | Änderung
+| binarytrees | Knoten als `uint32`-Indizes in einem wiederverwendeten Puffer je Goroutine statt einzelner Heap-Objekte; unterste Ebenen ohne Rekursion
+| fannkuchredux | SIMD-Rechenkern aus der C-Fassung, 132 Blöcke auf allen CPU-Threads statt `GOMAXPROCS(4)`
+| fasta | Zufallszahlen in vier verschränkten Folgen, Nachschlagetabelle statt Suche mit `float64`
+| knucleotide | Eigene Hashtabelle statt `map`; Einlesen in Blöcken
+| mandelbrot | AVX mit vier `float64` je Register
+| nbody | AVX; Positionen und Geschwindigkeiten in Vektorregistern, die zehn Körperpaare ausgeschrieben
+| pidigits | keine Verbesserung gefunden, daher das unveränderte Original
+| regexredux | PCRE2 mit JIT statt der PCRE1-Bindung `go-pcre`; Treffer werden in einer kleinen C-Funktion zu je bis zu 1024 eingesammelt
+| revcomp | AVX2 mit 32 Byte je Schritt, parallele Blöcke mit wiederverwendeten Puffern; setzt wie die C-Fassung 60 Zeichen je Zeile voraus
+| spectralnorm | AVX mit fortlaufend addierten Nennern, alle CPU-Threads statt 4
+|===
+
+Bei Go gab es zwei Besonderheiten:
+
+* Skalarer Code wird mit älteren SSE-Befehlen übersetzt. Im ersten Versuch mit gemischtem Code war `nbody` etwa
+  vierzigmal langsamer als das Original; `archsimd.ClearAVXUpperBits()` und reiner Vektorcode in der Schleife beheben das.
+* Der Compiler rollt Schleifen nicht aus, deshalb sind bei `nbody` die Körperpaare ausgeschrieben.
+
+In `regexredux` läuft die Sammelschleife um `pcre2_jit_match` in C, weil ein cgo-Aufruf je Treffer in Go teuer ist.
+C, C++, Rust und Blood rufen PCRE2 je Treffer direkt auf.
+
+=== Maßnahmen C++
+
+Für alle Programme zusätzlich `-flto` und `-std=c++20` (`nbody`: `-std=c++17`).
+Sechs Programme sind *keine Weiterentwicklung des C++-Originals*, sondern die optimierte C-Fassung, als C++ übersetzt.
+
+[options="header",cols="1,4"]
+|===
+| Benchmark | Änderung
+| binarytrees | Neu in C++ mit `std::vector`, Technik wie C optimiert (Index-Knoten, unterste Ebenen ohne Aufrufe, OpenMP)
+| knucleotide | Neu in C++ mit eigener Hashtabellen-Klasse, Technik wie C optimiert
+| pidigits | GMP-C-Schnittstelle statt `gmpxx`-Ausdrücken, Rechenschritte wie Rust optimiert
+| fannkuchredux, fasta, mandelbrot, regexredux, revcomp, spectralnorm | optimierte C-Fassung mit den für C++ nötigen Typumwandlungen
+| nbody | Original, nur zusätzlich `-flto`
+|===
+
+Bei `mandelbrot` gibt die optimierte C++-Fassung nun das Bild in der richtigen Größe 16000×16000 aus.
+
+=== Go: gespart
+
+Laufzeit (Ø in Sekunden):
+
+[options="header",cols="2,1,1,1,1,1"]
+|===
+| Benchmark | Original | optimiert | gespart | gespart [%] | Faktor
+| binarytrees | 3.1492 | 0.2383 | +2.9110 | +92.4 | 13.22×
+| fannkuchredux | 5.1335 | 0.8507 | +4.2828 | +83.4 | 6.03×
+| fasta | 0.7162 | 0.2348 | +0.4814 | +67.2 | 3.05×
+| knucleotide | 1.9065 | 0.8964 | +1.0100 | +53.0 | 2.13×
+| mandelbrot | 0.9050 | 0.2266 | +0.6784 | +75.0 | 3.99×
+| nbody | 2.6427 | 1.8667 | +0.7760 | +29.4 | 1.42×
+| pidigits | 0.4715 | 0.4725 | -0.0010 | -0.2 | 1.00×
+| regexredux | 1.4282 | 0.5295 | +0.8986 | +62.9 | 2.70×
+| revcomp | 0.0600 | 0.0330 | +0.0270 | +45.0 | 1.82×
+| spectralnorm | 0.3696 | 0.0632 | +0.3065 | +82.9 | 5.85×
+|===
+
+Speicher (Ø Peak RSS in MiB):
+
+[options="header",cols="2,1,1,1,1,1"]
+|===
+| Benchmark | Original | optimiert | gespart | gespart [%] | Faktor
+| binarytrees | 601.2 | 298.5 | +302.6 | +50.3 | 2.01×
+| fannkuchredux | 5.7 | 8.4 | -2.7 | -47.2 | 0.68×
+| fasta | 16.4 | 4.6 | +11.8 | +71.8 | 3.55×
+| knucleotide | 169.5 | 162.9 | +6.5 | +3.8 | 1.04×
+| mandelbrot | 45.3 | 39.1 | +6.2 | +13.7 | 1.16×
+| nbody | 4.4 | 4.3 | +0.1 | +1.8 | 1.02×
+| pidigits | 7.6 | 7.6 | +0.0 | +0.4 | 1.00×
+| regexredux | 330.4 | 264.5 | +65.9 | +20.0 | 1.25×
+| revcomp | 79.5 | 111.0 | -31.5 | -39.6 | 0.72×
+| spectralnorm | 6.5 | 9.5 | -3.0 | -46.8 | 0.68×
+|===
+
+=== C++: gespart
+
+Laufzeit (Ø in Sekunden):
+
+[options="header",cols="2,1,1,1,1,1"]
+|===
+| Benchmark | Original | optimiert | gespart | gespart [%] | Faktor
+| binarytrees | 0.3256 | 0.2011 | +0.1246 | +38.3 | 1.62×
+| fannkuchredux | 1.5399 | 0.6468 | +0.8931 | +58.0 | 2.38×
+| fasta | 0.5918 | 0.2026 | +0.3892 | +65.8 | 2.92×
+| knucleotide | 0.9732 | 0.9101 | +0.0630 | +6.5 | 1.07×
+| mandelbrot | 0.2210 | 0.2132 | +0.0078 | +3.5 | 1.04×
+| nbody | 1.3054 | 1.2960 | +0.0094 | +0.7 | 1.01×
+| pidigits | 0.4455 | 0.4066 | +0.0388 | +8.7 | 1.10×
+| regexredux | 0.5786 | 0.5142 | +0.0644 | +11.1 | 1.13×
+| revcomp | 0.0451 | 0.0277 | +0.0175 | +38.7 | 1.63×
+| spectralnorm | 0.1400 | 0.0759 | +0.0640 | +45.8 | 1.84×
+|===
+
+Speicher (Ø Peak RSS in MiB):
+
+[options="header",cols="2,1,1,1,1,1"]
+|===
+| Benchmark | Original | optimiert | gespart | gespart [%] | Faktor
+| binarytrees | 308.9 | 228.4 | +80.5 | +26.1 | 1.35×
+| fannkuchredux | 4.6 | 4.3 | +0.2 | +5.2 | 1.05×
+| fasta | 4.5 | 4.3 | +0.2 | +3.9 | 1.04×
+| knucleotide | 152.8 | 150.3 | +2.5 | +1.6 | 1.02×
+| mandelbrot | 36.2 | 34.7 | +1.5 | +4.2 | 1.04×
+| nbody | 4.1 | 4.1 | -0.0 | -0.5 | 1.00×
+| pidigits | 5.0 | 5.0 | +0.0 | +0.3 | 1.00×
+| regexredux | 271.3 | 154.4 | +116.9 | +43.1 | 1.76×
+| revcomp | 53.4 | 58.0 | -4.6 | -8.7 | 0.92×
+| spectralnorm | 4.6 | 4.6 | +0.0 | +0.1 | 1.00×
+|===
+
+Positive Werte sind Verbesserungen.
+
+* Go: 16.78 s → 5.41 s Laufzeit, 1266 MiB → 910 MiB Speicher (Summen)
+* C++: 6.17 s → 4.49 s Laufzeit, 845 MiB → 648 MiB Speicher (Summen)
+
+[#gesamt9]
+== Zwischenstand: C, C++, Rust, Go und Blood optimiert
+
+Neue gemeinsame Messreihe aller neun Varianten (je 5 Läufe, Reihenfolge rotierend).
+
+=== Optimierte Fassungen: Laufzeit (Ø in Sekunden)
+
+[options="header",cols="2,1,1,1,1,1"]
+|===
+| Benchmark | C | C++ | Rust | Blood optimiert| Go 
+| binarytrees | 0.1863 | 0.2011 | 0.1541 | *0.1535*| 0.2383 
+| fannkuchredux | *0.6398* | 0.6468 | 0.7679 | 0.8583| 0.8507 
+| fasta | 0.2031 | *0.2026* | 0.2124 | 0.2202| 0.2348 
+| knucleotide | 0.8918 | 0.9101 | *0.7990* | 0.9147| 0.8964 
+| mandelbrot | 0.2152 | 0.2132 | *0.2063* | 0.2137| 0.2266 
+| nbody | 1.3449 | 1.2960 | *1.2659* | 1.3744| 1.8667 
+| pidigits | 0.4291 | 0.4066 | *0.4061* | 0.4072| 0.4725 
+| regexredux | 0.5199 | 0.5142 | *0.5061* | 0.5879| 0.5295 
+| revcomp | *0.0268* | 0.0277 | 0.0279 | 0.0322| 0.0330 
+| spectralnorm | 0.0764 | 0.0759 | *0.0613* | 0.0627| 0.0632 
+|===
+
+=== Optimierte Fassungen: Speicher (Ø Peak RSS in MiB)
+
+[options="header",cols="2,1,1,1,1,1"]
+|===
+| Benchmark | C | C++ | Rust | Blood optimiert| Go 
+| binarytrees | 226.4 | 228.4 | 212.3 | *134.4*| 298.5 
+| fannkuchredux | *2.1* | 4.3 | 2.5 | 2.9| 8.4 
+| fasta | *1.9* | 4.3 | 3.1 | 3.5| 4.6 
+| knucleotide | 147.8 | 150.3 | *132.6* | 173.5| 162.9 
+| mandelbrot | *32.7* | 34.7 | 33.4 | 32.9| 39.1 
+| nbody | *2.1* | 4.1 | 2.2 | 2.3| 4.3 
+| pidigits | 3.1 | 5.0 | *2.9* | 3.3| 7.6 
+| regexredux | 152.6 | 154.4 | *140.2* | 153.7| 264.5 
+| revcomp | 56.0 | 58.0 | *51.5* | 57.6| 111.0 
+| spectralnorm | *2.5* | 4.6 | 2.7 | 3.0| 9.5 
+|===
+
+=== Optimierte Fassungen: Summen und Rang
+
+[options="header",cols="2,1,1,1,1,1"]
+|===
+| Kennzahl | C | C++ | Rust | Go | Blood optimiert
+| Summe Ø-Laufzeiten [s] | 4.533 | 4.494 | 4.407 | 5.412 | 4.825
+| Summe Peak RSS [MiB] | 627.2 | 648.2 | 583.4 | 910.5 | 567.0
+| Schnellste Werte | 2 | 1 | 6 | 0 | 1
+| Geom. Mittel Zeitfaktor (1,00× = schnellste je Benchmark) | 1.07× | 1.08× | 1.03× | 1.21× | 1.10×
+|===
+
+=== Originale in derselben Messreihe (Ø Laufzeit in Sekunden)
+
+[options="header",cols="2,1,1,1,1"]
+|===
+| Benchmark | C | C++ | Rust | Go
+| binarytrees | 0.4934 | 0.3256 | 0.4056 | 3.1492
+| fannkuchredux | 1.6941 | 1.5399 | 1.4915 | 5.1335
+| fasta | 0.5912 | 0.5918 | 0.5976 | 0.7162
+| knucleotide | 1.5163 | 0.9732 | 1.0437 | 1.9065
+| mandelbrot | 0.3297 | 0.2210 | 0.2050 | 0.9050
+| nbody | 1.3429 | 1.3054 | 1.2647 | 2.6427
+| pidigits | 0.4262 | 0.4455 | 0.4055 | 0.4715
+| regexredux | 0.5175 | 0.5786 | 0.5153 | 1.4282
+| revcomp | 0.0311 | 0.0451 | 0.0313 | 0.0600
+| spectralnorm | 0.1565 | 0.1400 | 0.1367 | 0.3696
+| Summe Ø-Laufzeiten [s] | 7.099 | 6.166 | 6.097 | 16.782
+| Summe Peak RSS [MiB] | 555.1 | 845.4 | 754.9 | 1266.4
+|===
+
+=== Einordnung
+
+* C, C++, Rust und Blood liegen im geometrischen Mittel zwischen 1.03× und 1.10×, Go bei 1.21×.
+  Kleine Unterschiede von wenigen Prozent liegen im Bereich der Messschwankungen.
+* Go hat den größten Abstand bei `binarytrees` (1.55×) und `nbody` (1.47×).
+* Der Abstand zwischen Original und optimierter Fassung ist bei Go am größten. Er sagt vor allem etwas über die
+  ausgewählten Originale aus und darüber, wie viel Handarbeit investiert wurde.
+* Die optimierten Programme sind nicht unabhängig voneinander entstanden: die Techniken wurden zwischen den
+  Sprachen übertragen, bei C++ zum großen Teil der C-Code selbst.
+* Die Werte gelten für diese zehn Aufgaben, diese Eingaben und diese Maschine, nicht für die Sprachen an sich.
+
+
+== Erweiterung: C#
+
+Zusätzlich zu den übrigen Varianten wurden die schnellsten im Benchmarks Game gelisteten C#-Programme mitgemessen
+(Quellen in `csharp/`, Bau mit `build_csharp.sh`). Die Seite listet C# nur als „C# naot“ (Native AOT), ein anderes C# gibt es dort nicht.
+Die Programme sind in diesem Abschnitt noch nicht von Hand optimiert.
+
+* Gebaut mit .NET SDK 11.0.101 für `net11.0` (die notes nennen SDK 9.0.100 und `net9.0`), mit `PublishAot`,
+  `OptimizationPreference=Speed`, `IlcInstructionSet=native`, Server- und Concurrent-GC sowie `AllowUnsafeBlocks`.
+* `knucleotide` nutzt `DictionarySlim` aus `Microsoft.Experimental.Collections` (dotnet/corefxlab, MIT-Lizenz), das nicht mehr
+  im SDK enthalten ist; die Quellen liegen in `csharp_support/` und werden in das Projekt kopiert.
+  `pidigits` bindet GMP per P/Invoke an das System-GMP.
+* .NET formatiert Zahlen je nach Locale mit Komma. Die Messreihe läuft deshalb mit `LC_ALL=C`.
+
+Die Ausgaben sind für alle zehn Benchmarks byteweise identisch mit den übrigen Varianten.
+
+=== C# im Vergleich zur schnellsten Variante
+
+[options="header",cols="2,1,2,1"]
+|===
+| Benchmark | C# Ø [s] | Schnellste Variante | C# / schnellste
+| binarytrees | 3.5641 | Blood optimiert | 24.29×
+| fannkuchredux | 1.5912 | C optimiert | 2.60×
+| fasta | 0.7590 | C optimiert | 3.82×
+| knucleotide | 1.7224 | Go optimiert | 2.37×
+| mandelbrot | 0.2103 | Rust Original | 1.06×
+| nbody | 1.8725 | Rust Original | 1.51×
+| pidigits | 0.4353 | Rust optimiert | 1.10×
+| regexredux | 0.6870 | Rust optimiert | 1.38×
+| revcomp | 0.0934 | C optimiert | 4.18×
+| spectralnorm | 0.1928 | Rust optimiert | 3.22×
+|===
+
+[#gesamt10]
+== Zwischenstand: mit unoptimiertem C#
+
+Neue gemeinsame Messreihe aller zehn Varianten (je 5 Läufe, Reihenfolge rotierend).
+
+=== Laufzeit (Ø in Sekunden)
+
+[options="header",cols="2,1,1,1,1,1,1,1,1,1,1"]
+|===
+| Benchmark | C Original | C optimiert | C++ Original | C++ optimiert | Rust Original | Rust optimiert | Blood optimiert | Go Original | Go optimiert | C#
+| binarytrees | 0.4743 | 0.1804 | 0.3402 | 0.1940 | 0.3714 | 0.1481 | *0.1467* | 3.0234 | 0.2461 | 3.5641
+| fannkuchredux | 1.6685 | *0.6127* | 1.4559 | 0.6170 | 1.4295 | 0.7414 | 0.8199 | 5.0646 | 0.8504 | 1.5912
+| fasta | 0.5816 | *0.1985* | 0.5844 | 0.2036 | 0.5827 | 0.2093 | 0.2157 | 0.7111 | 0.2401 | 0.7590
+| knucleotide | 1.4439 | 0.7322 | 0.9343 | 0.7834 | 1.0278 | 0.7750 | 0.7911 | 1.8055 | *0.7281* | 1.7224
+| mandelbrot | 0.3192 | 0.2070 | 0.2158 | 0.2093 | *0.1976* | 0.1991 | 0.2163 | 0.8866 | 0.2369 | 0.2103
+| nbody | 1.3224 | 1.3189 | 1.2854 | 1.2756 | *1.2430* | 1.2708 | 1.3643 | 2.5875 | 1.8379 | 1.8725
+| pidigits | 0.4163 | 0.4148 | 0.4393 | 0.3998 | 0.4001 | *0.3972* | 0.3979 | 0.4680 | 0.4686 | 0.4353
+| regexredux | 0.5057 | 0.5031 | 0.5557 | 0.5115 | 0.5088 | *0.4978* | 0.5666 | 1.4069 | 0.5310 | 0.6870
+| revcomp | 0.0284 | *0.0224* | 0.0427 | 0.0261 | 0.0362 | 0.0251 | 0.0306 | 0.0595 | 0.0298 | 0.0934
+| spectralnorm | 0.1505 | 0.0696 | 0.1426 | 0.0810 | 0.1363 | *0.0598* | 0.0631 | 0.3664 | 0.0745 | 0.1928
+|===
+
+=== Speicher (Ø Peak RSS in MiB)
+
+[options="header",cols="2,1,1,1,1,1,1,1,1,1,1"]
+|===
+| Benchmark | C Original | C optimiert | C++ Original | C++ optimiert | Rust Original | Rust optimiert | Blood optimiert | Go Original | Go optimiert | C#
+| binarytrees | 174.4 | 226.5 | 317.1 | 228.5 | 343.0 | 186.2 | *130.4* | 555.7 | 288.1 | 1014.4
+| fannkuchredux | *2.0* | 2.1 | 4.6 | 4.4 | 2.6 | 2.5 | 2.8 | 6.0 | 9.1 | 13.8
+| fasta | *1.9* | 2.0 | 4.7 | 4.4 | 3.1 | 3.0 | 3.5 | 16.0 | 5.4 | 19.9
+| knucleotide | *127.8* | 148.7 | 152.8 | 151.2 | 131.9 | 131.8 | 173.2 | 169.0 | 162.1 | 168.5
+| mandelbrot | 33.2 | *32.7* | 36.3 | 34.8 | 33.4 | 33.3 | 32.9 | 45.6 | 39.4 | 50.9
+| nbody | *2.1* | 2.1 | 4.2 | 4.3 | 2.3 | 2.2 | 2.3 | 4.4 | 5.2 | 13.3
+| pidigits | 3.0 | 3.1 | 5.1 | 5.1 | 2.9 | *2.8* | 3.4 | 7.3 | 8.1 | 14.8
+| regexredux | 151.5 | 152.1 | 271.3 | 154.3 | *138.2* | 141.0 | 154.0 | 304.4 | 265.2 | 353.3
+| revcomp | 56.7 | 55.8 | 53.6 | 58.1 | 52.6 | *51.4* | 57.7 | 79.9 | 111.8 | 83.5
+| spectralnorm | *2.5* | 2.5 | 4.7 | 4.7 | 2.7 | 2.6 | 3.0 | 6.9 | 9.9 | 14.5
+|===
+
+=== Summen und Rang
+
+[options="header",cols="2,1,1,1,1"]
+|===
+| Variante | Summe Ø-Laufzeit [s] | Summe Peak RSS [MiB] | Schnellste Werte | Geom. Mittel Zeitfaktor
+| C Original | 6.911 | 555.1 | 0 | 1.77×
+| C optimiert | 4.260 | 627.7 | 3 | 1.05×
+| C++ Original | 5.996 | 854.5 | 0 | 1.63×
+| C++ optimiert | 4.301 | 649.7 | 0 | 1.10×
+| Rust Original | 5.933 | 712.8 | 2 | 1.57×
+| Rust optimiert | 4.324 | 556.9 | 3 | 1.05×
+| Go Original | 16.380 | 1195.1 | 0 | 3.88×
+| Go optimiert | 5.243 | 904.4 | 1 | 1.26×
+| Blood optimiert | 4.612 | 563.2 | 1 | 1.12×
+| C# | 11.128 | 1746.9 | 0 | 2.67×
+|===
+
+=== Einordnung
+
+* Die optimierten Fassungen von C, C++, Rust und Blood liegen im geometrischen Mittel zwischen 1.04× und 1.12×; Go liegt bei 1.26×.
+* C# ist unoptimiert und erreicht 2.67× (Summe 11.13 s, 1747 MiB).
+  Am nächsten ist es bei `mandelbrot` (1.06×), `pidigits` (1.10×), `regexredux` (1.38×), `nbody` (1.51×); am weitesten bei `binarytrees` (24.29×), `revcomp` (4.18×), `fasta` (3.82×), `spectralnorm` (3.22×).
+* Der größte Ausreißer ist `binarytrees`: 3.56 s und 1014 MiB gegenüber 0.15 s und 130 MiB bei Blood.
+  Das allein erklärt einen großen Teil der Summen; im geometrischen Mittel fällt es weniger ins Gewicht.
+* C# ist damit in dieser Messreihe schneller als das Go-Original (3.88×), aber langsamer als die Originale von C (1.77×), Rust (1.57×) und C++ (1.63×).
+* Der Vergleich ist nicht symmetrisch: die Fassungen von C, C++, Rust und Blood wurden auf diese Maschine hin optimiert,
+  die Originale von C, C++, Rust und Go sowie die C#-Fassung nicht. Die Werte zeigen, was mit diesen Programmen auf dieser
+  Maschine erreichbar ist, nicht die Geschwindigkeit der Sprachen an sich.
+
+== Optimierung der C#-Programme
+
+Die optimierten Fassungen liegen in `csharp_opt/` und werden mit `build_csharp_opt.sh` gebaut; die Originale in `csharp/` sind unverändert.
+Übernommen wurden vor allem die Techniken der optimierten C- und Go-Fassungen. PGO wird nicht verwendet.
+
+* Gemeinsame Einstellungen: Native AOT wie bisher, aber Workstation-GC ohne Hintergrund-GC und `InvariantGlobalization` (kein ICU).
+* Die Programme nutzen dafür `unsafe`-Code, Speicher außerhalb des GC-Heaps (`NativeMemory`) und x86-Intrinsics.
+* Die Ausgaben sind mit den optimierten C-Programmen byteweise identisch, geprüft mit den vollen Eingaben und weiteren Größen.
+
+=== Ersparnis je Benchmark
+
+Negative Prozentwerte bedeuten weniger Zeit oder Speicher als das C#-Original.
+
+[options="header",cols="2,1,1,1,1,1,1"]
+|===
+| Benchmark | Original Ø [s] | Optimiert Ø [s] | Zeit | Original [MiB] | Optimiert [MiB] | Speicher
+| binarytrees | 3.8972 | 0.2356 | −94 % | 1027.3 | 228.9 | −78 %
+| fannkuchredux | 1.6155 | 0.6141 | −62 % | 13.7 | 3.8 | −72 %
+| fasta | 0.7708 | 0.2096 | −73 % | 20.7 | 4.2 | −80 %
+| knucleotide | 1.7686 | 0.9779 | −45 % | 168.6 | 148.7 | −12 %
+| mandelbrot | 0.2163 | 0.2291 | +6 % | 50.8 | 34.0 | −33 %
+| nbody | 1.9067 | 1.5150 | −21 % | 13.3 | 3.8 | −72 %
+| pidigits | 0.4437 | 0.4390 | −1 % | 14.8 | 5.0 | −67 %
+| regexredux | 0.7118 | 0.5648 | −21 % | 349.5 | 154.0 | −56 %
+| revcomp | 0.0974 | 0.0243 | −75 % | 84.8 | 52.6 | −38 %
+| spectralnorm | 0.1992 | 0.0658 | −67 % | 14.4 | 3.7 | −74 %
+| *Summe* | 11.627 | 4.875 | −58 % | 1758.0 | 638.6 | −64 %
+|===
+
+=== Maßnahmen
+
+[options="header",cols="1,5"]
+|===
+| Benchmark | Änderung
+| binarytrees | Knoten als `uint`-Indizes in einem wiederverwendeten Puffer je Thread außerhalb des GC-Heaps statt ein Objekt je Knoten; die untersten drei Ebenen ohne Funktionsaufrufe; alle CPU-Threads.
+| fannkuchredux | SSE-Kern der optimierten C-Fassung; alle 12 statt 4 Threads, 132 Blöcke.
+| fasta | Zufallsfolge in vier unabhängigen Ketten, Nachschlagetabelle statt linearer Suche, ein Thread statt Aufgaben im Thread-Pool.
+| knucleotide | Eigene Hashtabelle mit offener Adressierung statt `DictionarySlim`; Tabellenzeiger und Maske in lokalen Variablen; Basen per Tabelle statt `switch` umgewandelt; Einlesen in Blöcken.
+| mandelbrot | Vector256 (AVX2) statt des auf dieser CPU nachgebildeten Vector512; zeilenweise dynamische Verteilung. Spart nur Speicher, die Laufzeit steigt leicht.
+| nbody | Die zehn Paare ausgerollt; die Geschwindigkeiten bleiben in Vektorregistern, alle Zwischenwerte liegen auf 32 Byte ausgerichtet im Speicher.
+| pidigits | Gleiches Verfahren; GMP-Aufrufe über `[LibraryImport]` mit `[SuppressGCTransition]`, Ausgabe als Bytes. Zeit praktisch unverändert, da sie in GMP verbracht wird.
+| regexredux | Puffer außerhalb des GC-Heaps, Ersetzen mit `pcre2_jit_match` und `memcpy` statt `pcre2_substitute` in neue Arrays, eigener Thread je Muster, `[SuppressGCTransition]` für den Match-Aufruf.
+| revcomp | AVX2 mit 32 Byte je Schritt, eine Sequenz nach der anderen im selben Puffer, Blöcke parallel und in Reihenfolge geschrieben; 4 Threads, da 12 hier langsamer waren (36 statt 24 ms).
+| spectralnorm | Vier Ergebniszeilen je AVX-Register statt zwei Werte je SSE-Register, Nenner fortlaufend addiert, festes Thread-Team mit Barriere statt `Parallel.For`.
+|===
+
+=== Beobachtungen zu RyuJIT
+
+* In `nbody` waren die naheliegenden Umbauten zunächst langsamer als das Original (bis 2,95 s): RyuJIT lagerte bei vielen
+  gleichzeitig lebenden Vektoren fast alle auf den Stack aus, der nicht auf 32 Byte ausgerichtet ist.
+  Schnell wurde es erst, als nur die Geschwindigkeiten in lokalen Variablen blieben.
+* Auch `knucleotide` gewann erst, nachdem die Felder der Hashtabelle nicht mehr über `this` im Speicher gehalten wurden.
+* Die Ursachen wurden mit `perf` und der Disassembly untersucht.
+
+[#gesamt11]
+== Zwischenstand: alle Sprachen einschließlich optimiertem C#
+
+Neue gemeinsame Messreihe aller elf Varianten (je 5 Läufe, Reihenfolge rotierend). Blood ist die optimierte Fassung aus Runde 3.
+
+=== Laufzeit (Ø in Sekunden)
+
+[options="header",cols="2,1,1,1,1,1,1,1,1,1,1,1"]
+|===
+| Benchmark | C Original | C optimiert | C++ Original | C++ optimiert | Rust Original | Rust optimiert | Blood optimiert| Go Original | Go optimiert | C# Original | C# optimiert 
+| binarytrees | 0.4891 | 0.1934 | 0.3094 | 0.1996 | 0.4198 | 0.1634 | *0.1435*| 3.1068 | 0.2386 | 3.8972 | 0.2356 
+| fannkuchredux | 1.6922 | 0.6357 | 1.5233 | 0.6334 | 1.4834 | 0.7772 | 0.8481| 5.1246 | 0.8430 | 1.6155 | *0.6141* 
+| fasta | 0.5885 | *0.2022* | 0.5903 | 0.2034 | 0.5922 | 0.2130 | 0.2204| 0.7150 | 0.2343 | 0.7708 | 0.2096 
+| knucleotide | 1.5136 | 0.8652 | 0.9654 | 0.9085 | 1.0457 | *0.8177* | 0.9311| 1.8380 | 0.8568 | 1.7686 | 0.9779 
+| mandelbrot | 0.3294 | 0.2126 | 0.2221 | 0.2116 | *0.1991* | 0.1999 | 0.2139| 0.9091 | 0.2281 | 0.2163 | 0.2291 
+| nbody | 1.3382 | 1.3404 | 1.2982 | 1.2938 | *1.2630* | 1.2807 | 1.3703| 2.6395 | 1.8625 | 1.9067 | 1.5150 
+| pidigits | 0.4223 | 0.4261 | 0.4429 | *0.4034* | 0.4054 | 0.4034 | 0.4062| 0.4692 | 0.4670 | 0.4437 | 0.4390 
+| regexredux | 0.5228 | 0.5119 | 0.5726 | 0.5143 | 0.5062 | *0.4918* | 0.5821| 1.4233 | 0.5275 | 0.7118 | 0.5648 
+| revcomp | 0.0270 | *0.0235* | 0.0407 | 0.0238 | 0.0276 | 0.0237 | 0.0279| 0.0561 | 0.0298 | 0.0974 | 0.0243 
+| spectralnorm | 0.1598 | 0.0804 | 0.1420 | 0.0848 | 0.1365 | *0.0615* | 0.0626| 0.3703 | 0.0630 | 0.1992 | 0.0658 
+|===
+
+=== Speicher (Ø Peak RSS in MiB)
+
+[options="header",cols="2,1,1,1,1,1,1,1,1,1,1,1"]
+|===
+| Benchmark | C Original | C optimiert | C++ Original | C++ optimiert | Rust Original | Rust optimiert | Blood optimiert| Go Original | Go optimiert | C# Original | C# optimiert 
+| binarytrees | 174.4 | 226.5 | 260.3 | 228.5 | 390.0 | 197.2 | *119.4*| 593.3 | 300.9 | 1027.3 | 228.9 
+| fannkuchredux | *2.0* | 2.1 | 4.7 | 4.5 | 2.6 | 2.6 | 2.9| 5.7 | 8.7 | 13.7 | 3.8 
+| fasta | *1.9* | 2.0 | 4.8 | 4.4 | 3.1 | 3.0 | 3.3| 16.0 | 5.4 | 20.7 | 4.2 
+| knucleotide | *127.7* | 148.5 | 152.8 | 149.4 | 132.7 | 132.0 | 173.3| 168.6 | 162.1 | 168.6 | 148.7 
+| mandelbrot | 33.2 | *32.8* | 36.3 | 34.8 | 33.4 | 33.3 | 33.0| 45.6 | 39.4 | 50.8 | 34.0 
+| nbody | 2.1 | *2.1* | 4.3 | 4.3 | 2.4 | 2.2 | 2.3| 4.8 | 4.2 | 13.3 | 3.8 
+| pidigits | 3.2 | 3.1 | 5.2 | 5.0 | 3.0 | *2.8* | 3.2| 8.4 | 8.4 | 14.8 | 5.0 
+| regexredux | 151.5 | 152.4 | 271.4 | 154.7 | *138.7* | 141.3 | 153.6| 310.5 | 264.9 | 349.5 | 154.0 
+| revcomp | 56.5 | 56.0 | 53.4 | 58.4 | 52.6 | *51.5* | 57.7| 81.1 | 111.0 | 84.8 | 52.6 
+| spectralnorm | 2.6 | *2.5* | 4.7 | 4.7 | 2.7 | 2.6 | 2.9| 6.1 | 9.9 | 14.4 | 3.7 
+|===
+
+=== Summen und Rang
+
+[options="header",cols="2,1,1,1,1"]
+|===
+| Variante | Summe Ø-Laufzeit [s] | Summe Peak RSS [MiB] | Schnellste Werte | Geom. Mittel Zeitfaktor
+| C Original | 7.083 | 555.1 | 0 | 1.77×
+| C optimiert | 4.491 | 627.9 | 2 | 1.09×
+| C++ Original | 6.107 | 797.9 | 0 | 1.60×
+| C++ optimiert | 4.477 | 648.8 | 1 | 1.10×
+| Rust Original | 6.079 | 761.2 | 2 | 1.53×
+| Rust optimiert | 4.432 | 568.5 | 3 | 1.05×
+| Go Original | 16.652 | 1240.1 | 0 | 3.82×
+| Go optimiert | 5.351 | 915.1 | 0 | 1.22×
+| C# Original | 11.627 | 1758.0 | 0 | 2.70×
+| C# optimiert | 4.875 | 638.6 | 1 | 1.15×
+| Blood optimiert | 4.806 | 551.6 | 1 | 1.11×
+|===
+
+=== Vergleich der optimierten Fassungen
+
+Der Zeitfaktor bezieht sich hier nur auf die optimierten Fassungen.
+
+[options="header",cols="2,1,1,1"]
+|===
+| Variante | Summe Ø-Laufzeit [s] | Summe Peak RSS [MiB] | Geom. Mittel Zeitfaktor
+| Rust optimiert | 4.432 | 568.5 | 1.04×
+| C optimiert | 4.491 | 627.9 | 1.09×
+| C++ optimiert | 4.477 | 648.8 | 1.10×
+| Blood optimiert | 4.806 | 551.6 | 1.11×
+| C# optimiert | 4.875 | 638.6 | 1.14×
+| Go optimiert | 5.351 | 915.1 | 1.22×
+|===
+
+=== Einordnung
+
+* C# verbessert sich durch die Optimierung von 2.70× auf 1.15×, die Summe der Laufzeiten von 11,63 s auf 4,88 s
+  und die Summe des Speichers von 1758 auf 639 MiB.
+* Gegenüber dem optimierten C liegt C# am weitesten zurück bei `binarytrees` (1.22×), `nbody` (1.13×), `knucleotide` (1.13×);
+  am nächsten bzw. schneller ist es bei `spectralnorm` (0.82×), `fannkuchredux` (0.97×), `pidigits` (1.03×).
+* Der größte Einzeleffekt ist `binarytrees` ohne GC-Objekte: 3,90 s → 0,24 s.
+  Gemessen wird damit nicht mehr die Speicherverwaltung von .NET; dasselbe gilt für die optimierten Fassungen von C und Go.
+* Unterschiede von wenigen Prozent liegen im Bereich der Streuung zwischen Messreihen.
+* Nicht optimiert sind weiterhin die als „Original“ bezeichneten Spalten.
+
+== Erweiterung: Python (mit JIT) und JavaScript (Node.js)
+
+Zusätzlich zu den bisherigen Varianten wurden die schnellsten im Benchmarks Game gelisteten Python-3- und
+JavaScript-Programme (Node.js) mitgemessen (Quellen in `python/` bzw. `javascript/`, Start-Wrapper mit
+`build_python.sh` und `build_javascript.sh`). Die Programme wurden nicht verändert; PGO wird nicht verwendet.
+
+* Python läuft mit CPython 3.14.7 (uv-Build) und aktiviertem experimentellem Copy-and-Patch-JIT (`PYTHON_JIT=1`,
+  `-OO`). `python_support/run_fork.py` setzt `multiprocessing` auf `fork`, weil die
+  Benchmarks-Game-Programme gemeinsamen Speicher zwischen Prozessen nutzen und unter dem neuen Standard
+  `forkserver` nicht laufen.
+* JavaScript läuft mit Node.js v26.15.0; `pidigits` bindet GMP über das npm-Modul `mpzjs` 0.7.1 an.
+* Die Ausgaben sind für die Benchmark-Eingaben mit den übrigen Varianten identisch (Prüfung mit umgeleitetem
+  `stdout`; siehe Messumgebung).
+
+=== Python und JavaScript im Vergleich zur schnellsten Variante
+
+[options="header",cols="2,1,1,1,1,2"]
+|===
+| Benchmark | Python JIT Ø [s] | Python / schnellste | JavaScript Ø [s] | JavaScript / schnellste | Schnellste Variante
+| binarytrees | 11.5074 | 76.63× | 3.6273 | 24.15× | Blood optimiert
+| fannkuchredux | 95.0058 | 157.53× | 3.1500 | 5.22× | C# optimiert
+| fasta | 16.6922 | 81.67× | 1.1029 | 5.40× | C optimiert
+| knucleotide | 15.9265 | 19.25× | 9.5674 | 11.56× | Rust optimiert
+| mandelbrot | 66.6025 | 327.49× | 1.0384 | 5.11× | Rust Original
+| nbody | 234.0768 | 183.08× | 3.7633 | 2.94× | Rust Original
+| pidigits | 0.6636 | 1.64× | 0.6397 | 1.58× | Rust optimiert
+| regexredux | 0.7914 | 1.64× | 1.9367 | 4.02× | Rust optimiert
+| revcomp | 0.3246 | 13.85× | 1.0511 | 44.84× | C optimiert
+| spectralnorm | 39.8471 | 644.68× | 0.3750 | 6.07× | Rust optimiert
+|===
+
+=== Einordnung
+
+* Python (JIT) ist unoptimiert und erreicht im geometrischen Mittel 44.04× (Summe 481.44 s,
+  1237 MiB). Am nächsten ist es bei `regexredux` (1.64×), `pidigits` (1.64×), `revcomp` (13.85×); am weitesten bei `spectralnorm` (644.68×), `mandelbrot` (327.49×), `nbody` (183.08×).
+* JavaScript (Node.js) erreicht 6.78× (Summe 26.25 s, 3525 MiB).
+  Am nächsten ist es bei `pidigits` (1.58×), `nbody` (2.94×), `regexredux` (4.02×); am weitesten bei `revcomp` (44.84×), `binarytrees` (24.15×), `knucleotide` (11.56×).
+* JavaScript ist in 8 von 10 Benchmarks schneller als Python mit JIT.
+* Beide sind unveränderte Benchmarks-Game-Programme und keine auf diese Maschine hin optimierten Fassungen.
+
+[[gesamt13]]
+== Zwischenstand: C, C++, Rust, Go, Blood, C#, Python und JavaScript
+
+Neue gemeinsame Messreihe aller 13 Varianten (je 5 Läufe, Reihenfolge rotierend). Blood ist die optimierte Fassung
+aus Runde 3; Python läuft mit aktiviertem JIT, JavaScript mit Node.js.
+
+=== Laufzeit (Ø in Sekunden)
+
+[options="header",cols="2,1,1,1,1,1,1,1,1,1,1,1,1,1"]
+|===
+| Benchmark | C Original | C optimiert | C++ Original | C++ optimiert | Rust Original | Rust optimiert | Blood optimiert | Go Original | Go optimiert | C# Original | C# optimiert | Python 3.14 (JIT) | JavaScript (Node.js)
+| binarytrees | 0.4984 | 0.1881 | 0.3421 | 0.1980 | 0.4051 | 0.1562 | *0.1502* | 3.1853 | 0.2397 | 3.8719 | 0.2294 | 11.5074 | 3.6273
+| fannkuchredux | 1.7189 | 0.6443 | 1.5349 | 0.6420 | 1.5034 | 0.7647 | 0.8439 | 5.1677 | 0.8553 | 1.6226 | *0.6031* | 95.0058 | 3.1500
+| fasta | 0.5985 | *0.2044* | 0.6060 | 0.2068 | 0.6012 | 0.2155 | 0.2247 | 0.7260 | 0.2401 | 0.7848 | 0.2127 | 16.6922 | 1.1029
+| knucleotide | 1.5359 | 0.9003 | 0.9690 | 0.9677 | 1.0995 | *0.8274* | 0.9584 | 1.8803 | 0.8770 | 1.8164 | 1.0010 | 15.9265 | 9.5674
+| mandelbrot | 0.3306 | 0.2153 | 0.2285 | 0.2172 | *0.2034* | 0.2085 | 0.2171 | 0.9192 | 0.2343 | 0.2211 | 0.2355 | 66.6025 | 1.0384
+| nbody | 1.3425 | 1.3465 | 1.3178 | 1.3094 | *1.2785* | 1.3053 | 1.4042 | 2.6776 | 1.8859 | 1.9289 | 1.5298 | 234.0768 | 3.7633
+| pidigits | 0.4242 | 0.4247 | 0.4430 | 0.4054 | 0.4046 | *0.4037* | 0.4058 | 0.4685 | 0.4701 | 0.4444 | 0.4402 | 0.6636 | 0.6397
+| regexredux | 0.5179 | 0.5052 | 0.5766 | 0.5172 | 0.4991 | *0.4816* | 0.5784 | 1.4259 | 0.5315 | 0.7101 | 0.5665 | 0.7914 | 1.9367
+| revcomp | 0.0270 | *0.0234* | 0.0410 | 0.0245 | 0.0277 | 0.0240 | 0.0283 | 0.0584 | 0.0328 | 0.1015 | 0.0262 | 0.3246 | 1.0511
+| spectralnorm | 0.1603 | 0.0776 | 0.1557 | 0.0924 | 0.1387 | *0.0618* | 0.0633 | 0.3737 | 0.0635 | 0.2047 | 0.0709 | 39.8471 | 0.3750
+|===
+
+=== Speicher (Ø Peak RSS in MiB)
+
+[options="header",cols="2,1,1,1,1,1,1,1,1,1,1,1,1,1"]
+|===
+| Benchmark | C Original | C optimiert | C++ Original | C++ optimiert | Rust Original | Rust optimiert | Blood optimiert | Go Original | Go optimiert | C# Original | C# optimiert | Python 3.14 (JIT) | JavaScript (Node.js)
+| binarytrees | 174.5 | 226.5 | 295.8 | 228.6 | 373.3 | 219.5 | *129.0* | 597.6 | 288.9 | 1049.6 | 228.9 | 274.9 | 1245.6
+| fannkuchredux | *1.9* | 2.1 | 4.7 | 4.5 | 2.6 | 2.5 | 2.9 | 5.6 | 9.5 | 13.7 | 3.9 | 18.5 | 181.5
+| fasta | *1.8* | 1.9 | 4.8 | 4.4 | 3.1 | 3.0 | 3.4 | 16.0 | 5.4 | 20.5 | 4.2 | 283.0 | 110.2
+| knucleotide | *127.8* | 148.3 | 152.8 | 150.8 | 131.6 | 131.8 | 173.4 | 168.2 | 162.1 | 168.5 | 146.7 | 257.6 | 420.7
+| mandelbrot | 33.2 | 32.8 | 36.3 | 34.8 | 33.4 | 33.3 | 33.1 | 45.5 | 39.4 | 50.9 | 33.9 | *19.8* | 222.5
+| nbody | 2.1 | *2.1* | 4.3 | 4.2 | 2.5 | 2.2 | 2.3 | 4.8 | 5.1 | 13.4 | 3.7 | 14.8 | 56.0
+| pidigits | 3.1 | 3.1 | 5.2 | 5.0 | 2.9 | *2.7* | 3.3 | 7.7 | 8.0 | 14.8 | 4.9 | 18.6 | 60.6
+| regexredux | 151.5 | 152.6 | 271.4 | 154.6 | *142.5* | 145.3 | 153.7 | 313.7 | 264.9 | 336.0 | 154.0 | 168.2 | 870.7
+| revcomp | 56.2 | 56.1 | 53.3 | 58.3 | 52.6 | *51.5* | 57.7 | 80.7 | 111.4 | 82.1 | 52.6 | 161.1 | 158.9
+| spectralnorm | 2.6 | *2.6* | 4.7 | 4.7 | 2.8 | 2.6 | 3.0 | 6.1 | 9.6 | 14.5 | 3.8 | 20.4 | 198.3
+|===
+
+=== Summen und Rang
+
+[options="header",cols="2,1,1,1,1"]
+|===
+| Variante | Summe Ø-Laufzeit [s] | Summe Peak RSS [MiB] | Schnellste Werte | Geom. Mittel Zeitfaktor
+| Rust optimiert | 4.449 | 594.4 | 4 | 1.04×
+| C optimiert | 4.530 | 628.1 | 2 | 1.08×
+| C++ optimiert | 4.581 | 649.9 | 0 | 1.12×
+| Blood optimiert | 4.874 | 561.7 | 1 | 1.12×
+| C# optimiert | 4.915 | 636.4 | 1 | 1.16×
+| Go optimiert | 5.430 | 904.3 | 0 | 1.24×
+| Rust Original | 6.161 | 747.3 | 2 | 1.53×
+| C++ Original | 6.215 | 833.4 | 0 | 1.63×
+| C Original | 7.154 | 554.8 | 0 | 1.77×
+| C# Original | 11.706 | 1764.0 | 0 | 2.72×
+| Go Original | 16.883 | 1246.0 | 0 | 3.85×
+| JavaScript (Node.js) | 26.252 | 3525.1 | 0 | 6.78×
+| Python 3.14 (JIT) | 481.438 | 1237.0 | 0 | 44.04×
+|===
+
+=== Einordnung
+
+* Die optimierten Fassungen von C, C++, Rust und Blood liegen im geometrischen Mittel zwischen 1.04× und 1.12×;
+  C# optimiert liegt bei 1.15×, Go optimiert bei 1.24× (jeweils bezogen auf die optimierten Fassungen).
+* Gegenüber allen 13 Varianten liegen Python (JIT) mit 44.04× und JavaScript mit 6.78× deutlich hinten;
+  die Originale von C, C++, Rust, Go und C# liegen bei 1.77×, 1.63×, 1.53×, 3.85× und 2.72×.
+* Der Vergleich ist nicht symmetrisch: C, C++, Rust, Go, Blood und C# wurden für diese Maschine optimiert, die Originale
+  von C, C++, Rust, Go und C# sowie Python und JavaScript nicht. Die Python-Fassung nutzt ein experimentelles JIT,
+  ist aber nicht quellcode-optimiert.
+
+== Optimierung der Python- und JavaScript-Programme
+
+Die optimierten Fassungen liegen in `python_opt/` und `javascript_opt/` (Start-Wrapper aus
+`build_python_opt.sh` bzw. `build_javascript_opt.sh`; Maßnahmen und Ausnahmen in den jeweiligen
+`README.md`). Python läuft weiterhin mit CPython 3.14.7 und aktiviertem JIT (`PYTHON_JIT=1`, `-OO`,
+`fork`), JavaScript mit Node.js v26.15.0 und `mpzjs` 0.7.1. PGO wurde nicht verwendet.
+Die unveränderten Tests wurden per Cache aus Messreihe 13 übernommen; nur die neuen Varianten wurden gemessen.
+
+* Wo der optimierte Entwurf das Original nicht schlug, liegt die unveränderte Originalfassung in `python_opt/`
+  bzw. `javascript_opt/`: Python `pidigits`, `regexredux`, `revcomp`; JavaScript
+  `fannkuchredux`, `pidigits`.
+* Die Ausgaben sind für die Benchmark-Eingaben byteweise identisch zu den Originalen.
+
+=== Laufzeit: gespart
+
+[options="header",cols="2,1,1,1,1,1,1"]
+|===
+| Benchmark | Python Original [s] | Python optimiert [s] | Faktor | JavaScript Original [s] | JavaScript optimiert [s] | Faktor
+| binarytrees | 11.5074 | 11.4380 | 1.01× | 3.6273 | 1.0194 | 3.56×
+| fannkuchredux | 95.0058 | 91.8127 | 1.03× | 3.1500 | 3.1937 | 0.99×
+| fasta | 16.6922 | 0.0896 | 186.33× | 1.1029 | 0.1912 | 5.77×
+| knucleotide | 15.9265 | 0.9887 | 16.11× | 9.5674 | 0.2761 | 34.65×
+| mandelbrot | 66.6025 | 56.5633 | 1.18× | 1.0384 | 0.5130 | 2.02×
+| nbody | 234.0768 | 157.2535 | 1.49× | 3.7633 | 3.6527 | 1.03×
+| pidigits | 0.6636 | 0.6635 | 1.00× | 0.6397 | 0.6514 | 0.98×
+| regexredux | 0.7914 | 0.7962 | 0.99× | 1.9367 | 0.5830 | 3.32×
+| revcomp | 0.3246 | 0.3159 | 1.03× | 1.0511 | 0.3208 | 3.28×
+| spectralnorm | 39.8471 | 11.5820 | 3.44× | 0.3750 | 0.3454 | 1.09×
+| *Summe* | 481.438 | 331.503 | 1.45× | 26.252 | 10.747 | 2.44×
+|===
+
+=== Speicher (Ø Peak RSS in MiB)
+
+[options="header",cols="2,1,1,1,1"]
+|===
+| Benchmark | Python Original | Python optimiert | JavaScript Original | JavaScript optimiert
+| binarytrees | 274.9 | 274.9 | 1245.6 | 349.3
+| fannkuchredux | 18.5 | 18.5 | 181.5 | 181.2
+| fasta | 283.0 | 32.4 | 110.2 | 313.5
+| knucleotide | 257.6 | 137.4 | 420.7 | 441.2
+| mandelbrot | 19.8 | 19.7 | 222.5 | 232.6
+| nbody | 14.8 | 15.2 | 56.0 | 57.5
+| pidigits | 18.6 | 18.5 | 60.6 | 60.2
+| regexredux | 168.2 | 168.2 | 870.7 | 344.9
+| revcomp | 161.1 | 160.5 | 158.9 | 370.9
+| spectralnorm | 20.4 | 19.9 | 198.3 | 201.4
+| *Summe* | 1237.0 | 865.3 | 3525.1 | 2552.6
+|===
+
+=== Maßnahmen
+
+[options="header",cols="1,4,4"]
+|===
+| Benchmark | Python (`python_opt/`) | JavaScript (`javascript_opt/`)
+| binarytrees | Echte Bäume in Tupeln, Prüfung mit check_tree, Arbeit in größeren Pool-Paketen | Knoten im Uint32Array je Worker, echter Aufbau/Durchlauf, Pakete auf festen Worker-Pool
+| fannkuchredux | Permutationserzeugung und Flip-Zählung fusioniert, weniger Kopieraufwand | unverändertes Original (Entwurf nicht schneller)
+| fasta | volle LCG-Periode vorberechnet, periodische Ausgabe in großen Blöcken | parallele Chunkerzeugung mit RNG-Sprung, Lookup-Tabelle, synchrones Schreiben
+| knucleotide | nur benötigte Muster per bytes.count, überlappende Dinukleotide abgeleitet, parallel | gemeinsamer Puffer, paralleles Scannen mit Überlappung, 2-Bit-Codes
+| mandelbrot | innere Schleife entrollt, dynamische Zeilenblöcke parallel | persistente Worker, dynamische Zeilenblöcke, Cardioid-/Periode-2-Abkürzung
+| nbody | 5 Körper/10 Paare in lokale Skalarvariablen entrollt | 5 Körper/10 Paare in lokalen Skalaren entrollt (in Funktion für V8)
+| pidigits | unverändertes Original (Entwurf nicht schneller) | unverändertes Original (Entwurf nicht schneller)
+| regexredux | unverändertes Original (Entwurf nicht schneller) | 8-Mer-Lookup-Tabelle für die Zählmuster, Ersetzungskette direkt im Worker
+| revcomp | unverändertes Original (Entwurf nicht schneller) | gemeinsamer Puffer, parallele Reverse-Complement-Erzeugung
+| spectralnorm | Nenner fortlaufend addiert, acht Zeilen je Durchlauf, parallel | persistenter Worker-Pool, inkrementelle Nenner, 4-fach entrollt
+|===
+
+=== Einordnung
+
+* Python optimiert erreicht gegenüber allen 15 Varianten 19.90× (vorher 53.37×),
+  JavaScript optimiert 3.10× (vorher 8.22×).
+* Neue Bestwerte: `fasta` mit Python optimiert (0.090 s statt bisher 0.191 s)
+  und `knucleotide` mit JavaScript optimiert (0.276 s statt bisher 0.827 s).
+* Ein Teil der Gewinne kommt aus Standardbibliotheks- und Algorithmus-Tricks, nicht aus nativer Kompilierung:
+  Python `fasta` nutzt die volle LCG-Periode (139968) und schreibt große Blöcke; Python `knucleotide` zählt
+  nur die benötigten Muster mit `bytes.count`; JavaScript `regexredux` nutzt eine 8-Mer-Tabelle für die neun
+  Zählmuster und berechnet die Länge der Ersetzungskette direkt; JavaScript `mandelbrot` nutzt die
+  Cardioid-/Periode-2-Abkürzung. Die Fassungen sind nicht auf allen Benchmarks besser als C, Rust oder Blood.
+
+== Erweiterung: Goose 2026.6
+
+Zusätzlich zu den 15 bisherigen Varianten wurden alle zehn Benchmarks in der Sprache Goose
+(Compiler v2026.6, Laufzeit 7dae532b125a) implementiert. Die unoptimierten Quellen liegen in `goose/*.goose`
+und werden mit `build_goose.sh` per `goose build --cc gcc` nach `build/goose/` gebaut.
+Die optimierten Fassungen liegen in `goose_opt/*.goose` und werden mit `build_goose_opt.sh` über
+`goose_opt/goose_cc.sh` (Clang 23.1.7, `-O3 -march=native`) nach `build/goose_opt/` gebaut.
+Maßnahmen der optimierten Fassungen: Thread-Worker für `binarytrees` (auf 6 begrenzt, ca. 180 statt 285 MiB),
+`fannkuchredux`, `mandelbrot` (zusätzlich Cardioid-/Perioden-2-Abkürzung) und `spectralnorm`;
+LCG-Periodenblöcke in `fasta`; Tabellen-/Chunk-Optimierungen in `knucleotide` und `revcomp`;
+8-Mer-Tabelle und direkte Ersatzlängenberechnung in `regexredux`; GMP-Anbindung über einen schmalen
+Sidecar-Header in `pidigits` (wie C/C++/Blood). `nbody` nutzt unveränderten Goose-Quellcode mit
+optimierten Build-Flags (Fallback; der GCC-Bau zeigt keinen Vorteil, erst Clang beschleunigt).
+Alle Goose-Programme nutzen Gooses Standardbibliothek (`std`, `math`, `os`, `regex`), kommen ohne Heap aus
+und liefern byteweise identische Ausgaben. In den Tabellen stehen Goose und Goose optimiert direkt hinter Blood.
+Als Auswahlregel gilt: Eine Optimierung wird nur behalten, wenn sie über 5 Läufe reproduzierbar schneller ist
+(mindestens 5 % Mittelwertverbesserung und 95-%-Bootstrap-CI des Speedups > 1); sonst bleibt die Originalquelle
+bzw. ein Fallback.
+
+== Goose: Original vs. optimiert
+
+Die Speedups von `goose` nach `goose_opt` mit Bootstrap-95-%-Konfidenzintervallen aus den Einzelwerten:
+
+include::goose_significance_table.adoc[]
+
+Zur Trennung von Quellcode- und Compiler-Effekt werden dieselben optimierten Goose-Quellen zusätzlich mit GCC
+gebaut (`build_goose_opt_gcc.sh`, `-O3 -march=native -flto`) und mit dem Clang-Bau verglichen
+(`goose_compiler_comparison.json`); die erste Faktor-Spalte misst den Quellcode-Effekt, die zweite den
+Compiler-Effekt:
+
+image::goose_compiler_comparison.svg[Goose Quellcode- vs. Compilervergleich,width=100%]
+
+include::goose_compiler_table.adoc[]
+
+[[gesamt15]]
+== Gesamtstand: alle 17 Varianten
+
+Neue gemeinsame Messreihe aller 17 Varianten (je 5 Läufe, Reihenfolge rotierend); die 16 bisherigen Varianten wurden aus Messreihe 14 übernommen, die optimierten Goose-Programme neu gemessen. Blood ist die optimierte Fassung aus Runde 3; Python läuft mit aktiviertem JIT, JavaScript
+mit Node.js. Nach Profiling wurden Hotspots überarbeitet und die betroffenen Tests neu gemessen:
+`csharp_opt/mandelbrot` (FMA-Innenschleife), `fasta` in `c_opt`, `cpp_opt`, `rust_opt`, `go_opt`, `csharp_opt`, `blood`, `javascript_opt` und `python_opt`
+(LCG-Periode einmal erzeugt und wiederholt ausgegeben; in Python Lookup-Tabelle statt bisect je Zustand) sowie
+`knucleotide` in denselben Fassungen (paralleler Single-Pass bzw. weniger bytes.count-Muster in Python). Wegen
+der neuen `libc`-Abhängigkeit in `rust_opt/knucleotide` (Cargo.lock) wurden alle Rust-optimiert-Tests neu
+gemessen; vier offensichtliche Ausreißer in `rust_opt` wurden sauber nachgemessen. Alle Ausgaben bleiben byteweise
+identisch.
+
+=== Laufzeit (Ø in Sekunden)
+
+[options="header",cols="2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1"]
+|===
+| Benchmark | C Original | C optimiert | C++ Original | C++ optimiert | Rust Original | Rust optimiert | Blood | Blood optimiert | Goose | Goose optimiert | Go Original | Go optimiert | C# Original | C# optimiert | Python 3.14 Original | Python 3.14 optimiert | JavaScript Original | JavaScript optimiert
+| binarytrees | 0.4984 | 0.1881 | 0.3350 | 0.1980 | 0.4051 | 0.1621 | 0.5606 | 0.1610 | 1.9842 | 0.4094 | 3.1853 | 0.2397 | 4.1865 | 0.2318 | 11.5074 | 11.4380 | 3.6273 | 1.0194
+| fannkuchredux | 1.7189 | 0.6443 | 1.5349 | 0.6420 | 1.5034 | 0.7396 | 1.5063 | 0.8270 | 21.8822 | 1.9426 | 5.1677 | 0.8553 | 1.6100 | 0.6096 | 95.0058 | 91.8127 | 3.1500 | 3.1937
+| fasta | 0.5985 | 0.0062 | 0.6060 | 0.0067 | 0.6012 | 0.0064 | 0.6760 | 0.0058 | 0.9297 | 0.0070 | 0.7260 | 0.0068 | 0.7423 | 0.0080 | 16.6922 | 0.0569 | 1.1029 | 0.0424
+| knucleotide | 1.5359 | 0.1190 | 0.9690 | 0.1279 | 1.0995 | *0.0459* | 2.8164 | 0.1412 | 1.2289 | 0.6862 | 1.8803 | 0.0541 | 1.7804 | 0.0853 | 15.9265 | 0.7859 | 9.5674 | 0.2425
+| mandelbrot | 0.3306 | 0.2153 | 0.2285 | 0.2172 | 0.2034 | 0.1918 | 0.2090 | 0.1840 | 13.7233 | 0.4587 | 0.9192 | 0.2343 | 0.2083 | 0.1969 | 66.6025 | 56.5633 | 1.0384 | 0.5130
+| nbody | 1.3425 | 1.3465 | 1.3178 | 1.3094 | 1.2785 | *1.2571* | 1.3911 | 1.3614 | 3.0449 | 1.7431 | 2.6776 | 1.8859 | 1.9218 | 1.5074 | 234.0768 | 157.2535 | 3.7633 | 3.6527
+| pidigits | 0.4242 | 0.4247 | 0.4430 | 0.4054 | 0.4046 | 0.4030 | 0.8150 | 0.4044 | 6.7373 | 0.4672 | 0.4685 | 0.4701 | 0.4422 | 0.4397 | 0.6636 | 0.6635 | 0.6397 | 0.6514
+| regexredux | 0.5179 | 0.5052 | 0.5766 | 0.5172 | 0.4991 | 0.4856 | 0.6284 | 0.5163 | 1.4420 | *0.3388* | 1.4259 | 0.5315 | 0.7194 | 0.5669 | 0.7914 | 0.7962 | 1.9367 | 0.5830
+| revcomp | 0.0270 | 0.0234 | 0.0410 | 0.0245 | 0.0277 | *0.0222* | 0.1579 | 0.0281 | 0.2356 | 0.1394 | 0.0539 | 0.0292 | 0.1014 | 0.0250 | 0.3246 | 0.3159 | 1.0511 | 0.3208
+| spectralnorm | 0.1603 | 0.0884 | 0.1557 | 0.0831 | 0.1387 | *0.0585* | 0.2134 | 0.0612 | 1.3344 | 0.2544 | 0.3737 | 0.0635 | 0.1947 | 0.0628 | 39.8471 | 11.5820 | 0.3750 | 0.3454
+|===
+
+=== Speicher (Ø Peak RSS bzw. PSS in MiB)
+
+[options="header",cols="2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1"]
+|===
+| Benchmark | C Original | C optimiert | C++ Original | C++ optimiert | Rust Original | Rust optimiert | Blood | Blood optimiert | Goose | Goose optimiert | Go Original | Go optimiert | C# Original | C# optimiert | Python 3.14 Original | Python 3.14 optimiert | JavaScript Original | JavaScript optimiert
+| binarytrees | 174.5 | 226.5 | 312.5 | 228.6 | 373.3 | 212.2 | 337.7 | 155.0 | *69.3* | 179.2 | 597.6 | 288.9 | 1206.7 | 229.0 | 991.7 | 979.5 | 1245.6 | 349.3
+| fannkuchredux | *1.9* | 2.1 | 4.7 | 4.5 | 2.6 | 2.5 | 2.4 | 2.8 | 2.1 | 2.8 | 5.6 | 9.5 | 11.9 | 4.0 | 35.8 | 55.5 | 181.5 | 181.2
+| fasta | *1.8* | 2.7 | 4.8 | 5.2 | 3.1 | 3.4 | 3.0 | 3.4 | 2.4 | 3.0 | 16.0 | 6.6 | 19.2 | 5.7 | 432.7 | 37.7 | 110.2 | 80.3
+| knucleotide | 127.8 | 244.8 | 152.8 | 246.9 | 131.6 | 245.0 | 400.6 | 245.3 | *2.1* | 2.2 | 168.2 | 250.9 | 165.9 | 246.6 | 806.3 | 154.1 | 420.7 | 359.2
+| mandelbrot | 33.2 | 32.8 | 36.3 | 34.8 | 33.4 | 33.3 | 32.5 | 33.0 | *2.3* | 37.1 | 45.5 | 39.4 | 48.8 | 34.1 | 46.8 | 44.1 | 222.5 | 232.6
+| nbody | 2.1 | 2.1 | 4.3 | 4.2 | 2.5 | 2.2 | 2.0 | 2.4 | 2.2 | 2.2 | 4.8 | 5.1 | 11.5 | 3.9 | 14.8 | 15.2 | 56.0 | 57.5
+| pidigits | 3.1 | 3.1 | 5.2 | 5.0 | 2.9 | 2.9 | 2.5 | 3.2 | 2.9 | 3.3 | 7.7 | 8.0 | 13.0 | 5.0 | 18.6 | 18.5 | 60.6 | 60.2
+| regexredux | 151.5 | 152.6 | 271.4 | 154.6 | 142.5 | 140.3 | 222.5 | 153.6 | 321.4 | *99.7* | 313.7 | 264.9 | 343.8 | 153.9 | 187.4 | 187.4 | 870.7 | 344.9
+| revcomp | 56.2 | 56.1 | 53.3 | 58.3 | 52.6 | *51.4* | 198.0 | 57.7 | 100.2 | 197.3 | 80.7 | 111.4 | 85.0 | 52.8 | 222.3 | 231.0 | 158.9 | 370.9
+| spectralnorm | 2.6 | 2.6 | 4.7 | 4.7 | 2.8 | 2.6 | 2.6 | 2.9 | *2.4* | 3.0 | 6.1 | 9.6 | 12.7 | 4.1 | 30.7 | 44.2 | 198.3 | 201.4
+|===
+
+Bei den Python-Multiprocessing-Tests ist der Wert die aggregierte PSS-Summe über den Prozessbaum (Mittel aus fünf Läufen, Einzelwerte in `rss_tree_verification.json`); alle übrigen Werte sind Peak RSS. Die Goose-Werte sind Peak RSS.
+
+=== Summen und Rang
+
+[options="header",cols="2,1,1,1,1"]
+|===
+| Variante | Summe Ø-Laufzeit [s] | Summe Peak RSS [MiB] | Schnellste Werte | Geom. Mittel Zeitfaktor
+| Rust optimiert | 3.372 | 695.9 | 5 | 1.07×
+| Blood optimiert | 3.690 | 659.3 | 3 | 1.25×
+| C# optimiert | 3.733 | 739.0 | 1 | 1.26×
+| C optimiert | 3.561 | 725.4 | 0 | 1.27×
+| C++ optimiert | 3.532 | 746.9 | 0 | 1.29×
+| Go optimiert | 4.370 | 994.4 | 0 | 1.31×
+| Goose optimiert | 6.447 | 529.9 | 1 | 2.63×
+| Rust Original | 6.161 | 747.3 | 0 | 3.07×
+| C++ Original | 6.207 | 850.1 | 0 | 3.27×
+| C Original | 7.154 | 554.8 | 0 | 3.54×
+| JavaScript optimiert | 10.564 | 2237.4 | 0 | 4.35×
+| Blood | 8.974 | 1203.7 | 0 | 4.87×
+| C# Original | 11.907 | 1918.4 | 0 | 5.39×
+| Go Original | 16.878 | 1246.0 | 0 | 7.66×
+| JavaScript Original | 26.252 | 3525.1 | 0 | 13.58×
+| Goose | 52.542 | 507.3 | 0 | 18.92×
+| Python 3.14 optimiert | 331.268 | 1767.4 | 0 | 30.73×
+| Python 3.14 Original | 481.438 | 2786.9 | 0 | 88.23×
+|===
+
+
+
+Blood: unoptimierte Blood-Fassung aus dem separaten Neubau mit Blood 0.0.30 (`blood_orig_0030_results.json`), Referenz; nicht Teil der Messreihe 14.
+
+Blood (unoptimiert) und Blood optimiert wurden mit dem neuen Blood-Compiler 0.0.30 (`blood 0.0.30 (#b47e811c, store vintage #0a10e4f8)`) neu gebaut und vollständig neu gemessen; C# (Original und optimiert) wurde mit .NET SDK 11.0.101 (Native AOT, `net11.0`) neu gebaut und vollständig neu gemessen. Blood optimiert erreicht 3.690 s Summenlaufzeit; Schnellste-Werte-Verteilung: Rust optimiert 5, Blood optimiert 3, Goose optimiert 1, C# optimiert 1. Die historische Ausgangsmessung mit Blood 0.0.25 bleibt als Referenz in `bench_results_baseline.json` erhalten.
+
+Aktualisierung Blood-Runde 4 (Blood 0.0.26, 29.12.2026): Die optimierte Blood-Fassung wurde gezielt an
+C/Rust-Strategien angepasst. `knucleotide` scannt nun die rohe FASTA-Eingabe ohne Zwischenkopie (paralleler
+Single-Pass, Newlines werden übersprungen), `mandelbrot` nutzt FMA-Schritte wie die C#-Fassung, und `regexredux`
+verwendet PCRE2 mit Match-Kontext und eigenem JIT-Stack wie C/Rust. Die drei Tests wurden mit Bootstrap-95-%-CI
+signifikant schneller gemessen (Speedup rund 1,18×, 1,12× und 1,11×); alle übrigen Blood-Tests sind unverändert.
+
+=== Optimierungspotenzial der Sprachen
+
+Vergleich der unoptimierten mit der optimierten Fassung je Sprache, sortiert nach dem
+geom. Mittel Zeitfaktor der optimierten Fassung (kleiner = schneller, wie in der Rangliste).
+Speedup Summe = Summe Ø-Zeit unoptimiert / Summe Ø-Zeit optimiert;
+Optimierungspotenzial (geom. Mittel) = geom. Mittel der Speedups je Benchmark;
+Zeitersparnis = (1 − Summe optimiert / Summe unoptimiert) × 100.
+Blood (unoptimiert) stammt aus dem separaten Neubau mit Blood 0.0.30 (`blood_orig_0030_results.json`).
+
+[options="header",cols="1,2,2,2,2,2,2,2,2"]
+|===
+| Rang | Sprache | Summe unoptimiert [s] | Summe optimiert [s] | Speedup Summe | Optimierungspotenzial (geom. Mittel) | Zeitersparnis | Bestwerte | Opt. Zeitfaktor (geom. Mittel)
+| 1 | Rust | 6.161 | 3.372 | 1.83× | 2.87× | 45.3 % | 5 | 1.07×
+| 2 | Blood | 8.974 | 3.690 | 2.43× | 3.90× | 58.9 % | 3 | 1.25×
+| 3 | C# | 11.907 | 3.733 | 3.19× | 4.27× | 68.6 % | 1 | 1.26×
+| 4 | C | 7.154 | 3.561 | 2.01× | 2.79× | 50.2 % | 0 | 1.27×
+| 5 | C++ | 6.207 | 3.532 | 1.76× | 2.54× | 43.1 % | 0 | 1.29×
+| 6 | Go | 16.878 | 4.370 | 3.86× | 5.86× | 74.1 % | 0 | 1.31×
+| 7 | Goose | 52.542 | 6.447 | 8.15× | 7.19× | 87.7 % | 1 | 2.63×
+| 8 | JavaScript | 26.252 | 10.564 | 2.48× | 3.12× | 59.8 % | 0 | 4.35×
+| 9 | Python | 481.438 | 331.268 | 1.45× | 2.87× | 31.2 % | 0 | 30.73×
+|===
+
+=== Compilezeiten der kompilierten Sprachen
+
+Wall-Clock-Zeit zum Bauen aller **10 Benchmark-Programme je Variante** mit den vorhandenen
+Build-Skripten/Befehlen, sortiert nach der Gesamtzeit beider Varianten (kürzeste zuerst).
+Sauberer Build ohne vorgewärmten Build-Cache: C/C++/Goose mit frischem Ausgabeverzeichnis,
+Go mit frischem `GOCACHE`, Rust mit frischem `CARGO_TARGET_DIR` und `RUSTFLAGS=-C target-cpu=native`,
+C# mit frischen Projekt-/Ausgabeverzeichnissen und beendeten Build-Servern, Blood mit `BLOOD_OBJ_CACHE=0`.
+Angegeben ist der Median aus 2–3 Läufen. Python und JavaScript sind nicht kompiliert und
+deshalb nicht enthalten. Rohdaten: `compile_times.json`, Messskript: `measure_compile_times.py`.
+
+[options="header",cols="1,2,3,1,1,1"]
+|===
+| Rang | Sprache | Toolchain | Original [s] | Optimiert [s] | Gesamt [s]
+| 1 | C | gcc 16.2.1 | 1.74 | 1.99 | 3.73
+| 2 | Goose | Goose 2026.6 (gcc / Clang 23) | 2.54 | 1.62 | 4.17
+| 3 | Go | Go 1.27.5 | 4.75 | 5.08 | 9.83
+| 4 | C++ | g++ 16.2.1 | 8.11 | 3.19 | 11.30
+| 5 | Blood | Blood 0.0.30 | 7.28 | 6.17 | 13.45
+| 6 | Rust | rustc/cargo 1.101.0 | 7.73 | 14.77 | 22.50
+| 7 | C# | .NET 11.0.101 (Native AOT) | 34.99 | 32.59 | 67.58
+|===
+
+=== Output-Token-Effizienz (LLM-Ausgabe-Tokens)
+
+Tokenisierung der Quelltexte mit `tiktoken o200k_base` als standardisierter Proxy für die Ausgabe-Tokens,
+die ein LLM zum Erzeugen der zehn Programme ausgeben müsste, kombiniert mit der gemessenen
+Performance. Sortiert nach Output-Token-Effizienz (höher = besser).
+Tokens = Summe über die zehn Programmquellen je Variante (inkl. Kommentare/Leerzeilen;
+gemeinsame Hilfsdateien und Build-Wrapper nicht gezählt). Δ Tokens = Optimiert gegenüber Original.
+Output-Token-Effizienz = 1 / (opt. Zeitfaktor × Output-Tokens optimiert), normiert auf den besten Wert = 100.
+Andere LLM-Tokenizer können leicht abweichende Tokenzahlen liefern.
+Rohdaten: `output_tokens.json`, Messskript: `measure_output_tokens.py`.
+
+[options="header",cols="1,2,1,1,1,1,1,1,1,1"]
+|===
+| Rang | Sprache | Tokens Original | Tokens Optimiert | Δ Tokens | Zeilen optimiert | Tokens/Zeile | Summe Ø-Laufzeit opt. [s] | Opt. Zeitfaktor | Output-Token-Effizienz
+| 1 | Go | 12448 | 12827 | +3.0 % | 1274 | 10.07 | 4.370 | 1.31× | 100.0
+| 2 | Rust | 19407 | 17706 | -8.8 % | 1684 | 10.51 | 3.372 | 1.07× | 88.3
+| 3 | C# | 15512 | 15605 | +0.6 % | 1335 | 11.69 | 3.733 | 1.26× | 85.0
+| 4 | Blood | 15133 | 19471 | +28.7 % | 1466 | 13.28 | 3.690 | 1.25× | 69.0
+| 5 | C | 22930 | 20002 | -12.8 % | 1572 | 12.72 | 3.561 | 1.27× | 66.1
+| 6 | C++ | 24194 | 20019 | -17.3 % | 1565 | 12.79 | 3.532 | 1.29× | 65.1
+| 7 | Goose | 8553 | 10877 | +27.2 % | 1027 | 10.59 | 6.447 | 2.63× | 58.5
+| 8 | JavaScript | 11457 | 17046 | +48.8 % | 1624 | 10.50 | 10.564 | 4.35× | 22.6
+| 9 | Python | 13759 | 15628 | +13.6 % | 1377 | 11.35 | 331.268 | 30.73× | 3.5
+|===
+
+=== Pareto: Laufzeit × Output-Tokens × Compilezeit
+
+Optimierte Fassungen: X = Output-Tokens (`tiktoken o200k_base`), Y = Summe Ø-Laufzeit
+(logarithmisch), Blasengröße = Compilezeit optimiert; gestrichelt die Pareto-Front
+(Goose → Go → C# → Rust). Python und JavaScript sind nicht kompiliert und haben eine kleine Blase.
+Erzeugt mit `plot_pareto.py` aus `bench_results_python_js_opt.json`, `output_tokens.json` und
+`compile_times.json`.
+
+image::pareto.svg[Pareto-Diagramm: Laufzeit, Output-Tokens und Compilezeit,width=100%]
+
+=== Parallelitätseffizienz (CPU-Zeit / Wall-Zeit)
+
+Dedizierte Messung mit auswählbarem Benchmark-Test: CPU-Zeit = User + System; ein Verhältnis über 1
+zeigt parallele CPU-Nutzung, ca. 1 bedeutet Single-Thread. Pro Test und Variante 2 Läufe mit
+`bench_runner`, Median; sortiert nach CPU/Wall absteigend. In der HTML-Ergebnisseite
+(`results/index.html` / `result.html`) sind die Tests per Combobox wählbar.
+Verfügbare Tests: `binarytrees`, `fasta`, `knucleotide`, `pidigits`, `regexredux`, `revcomp`.
+Messung: `measure_parallelism.py` → `parallelism.json`. Dargestellt ist der Test `binarytrees` (Argument(e): `21`, stdin: `–`).
+
+[options="header",cols="1,2,1,1,1"]
+|===
+| Rang | Variante | Wall-Zeit [s] | CPU-Zeit [s] | CPU / Wall
+| 1 | Go Original | 3.105 | 31.711 | 10.21×
+| 2 | C optimiert | 0.188 | 1.871 | 9.97×
+| 3 | JavaScript (Node.js, optimiert) | 1.014 | 10.034 | 9.90×
+| 4 | Rust optimiert | 0.157 | 1.537 | 9.81×
+| 5 | C++ optimiert | 0.192 | 1.880 | 9.80×
+| 6 | Go optimiert | 0.232 | 2.275 | 9.79×
+| 7 | Blood | 0.553 | 5.230 | 9.46×
+| 8 | C# optimiert | 0.225 | 2.122 | 9.45×
+| 9 | Rust Original | 0.389 | 3.623 | 9.32×
+| 10 | Blood optimiert | 0.162 | 1.499 | 9.23×
+| 11 | C++ Original | 0.297 | 2.674 | 9.00×
+| 12 | Python 3.14 (JIT) | 11.521 | 99.836 | 8.67×
+| 13 | Python 3.14 (JIT, optimiert) | 11.392 | 98.502 | 8.65×
+| 14 | C Original | 0.488 | 3.402 | 6.98×
+| 15 | Goose 2026.6 (optimiert) | 0.407 | 2.172 | 5.33×
+| 16 | JavaScript (Node.js) | 3.633 | 19.244 | 5.28×
+| 17 | C# Original | 4.157 | 19.162 | 4.61×
+| 18 | Goose 2026.6 | 2.038 | 2.030 | 1.00×
+|===
+
+=== Multicore-Skalierung
+
+Optimierte Fassungen der nativen/kompilierten Sprachen bei 1, 2, 4, 6 und 12 logischen CPUs.
+CPU-Bindung über `taskset`, zusätzlich Thread-Limits (`OMP_NUM_THREADS`, `RAYON_NUM_THREADS`, `BLOOD_THREADS`, `GOMAXPROCS`, `DOTNET_PROCESSOR_COUNT`).
+Speedup = T(1)/T(n), Effizienz = Speedup/n. Median aus 2 Läufen je Stufe. In der HTML-Ergebnisseite sind die Tests per Combobox wählbar.
+Verfügbare Tests: `binarytrees`, `mandelbrot`, `spectralnorm`, `knucleotide`, `revcomp`.
+Dargestellt ist `binarytrees` (Argument(e): `21`).
+
+image::parallel_scaling_binarytrees.svg[Multicore-Skalierung binarytrees,width=100%]
+
+[options="header",cols="1,2,1,1,1,1,1,1,1,1,1"]
+|===
+| Rang | Variante | 1 CPU [s] | 2 CPUs [s] | 4 CPUs [s] | 6 CPUs [s] | 12 CPUs [s] | Speedup 6 | Effizienz 6 | Speedup 12 | Effizienz 12
+| 1 | Goose 2026.6 (optimiert) | 2.009 | 1.041 | 0.580 | 0.403 | 0.414 | 4.98× | 83 % | 4.86× | 40 %
+| 2 | Blood optimiert | 0.676 | 0.370 | 0.208 | 0.148 | 0.149 | 4.57× | 76 % | 4.52× | 38 %
+| 3 | Rust optimiert | 0.629 | 0.331 | 0.186 | 0.151 | 0.174 | 4.18× | 70 % | 3.61× | 30 %
+| 4 | Go optimiert | 0.836 | 0.445 | 0.258 | 0.206 | 0.226 | 4.06× | 68 % | 3.70× | 31 %
+| 5 | C# optimiert | 0.654 | 0.354 | 0.238 | 0.177 | 0.239 | 3.69× | 61 % | 2.74× | 23 %
+| 6 | C optimiert | 0.463 | 0.256 | 0.166 | 0.154 | 0.207 | 3.01× | 50 % | 2.23× | 19 %
+| 7 | C++ optimiert | 0.441 | 0.248 | 0.169 | 0.152 | 0.192 | 2.89× | 48 % | 2.30× | 19 %
+|===
+
+=== Energieverbrauch / Performance pro Watt
+
+RAPL-Paketenergie (Domain `package-0`), Median aus 2 Läufen. Leistung = Energie / Wall-Zeit;
+Performance pro Watt = 1 / (Wall-Zeit × Energie), normiert auf den besten Wert = 100.
+In der HTML-Ergebnisseite per Combobox wählbar; verfügbare Tests: `binarytrees`.
+Dargestellt ist `binarytrees` (Argument(e): `21`).
+
+[options="header",cols="1,2,1,1,1,1"]
+|===
+| Rang | Variante | Wall-Zeit [s] | Energie [J] | Leistung [W] | Performance pro Watt (relativ)
+| 1 | Rust optimiert | 0.142 | 5.68 | 40.1 | 100.0
+| 2 | Blood optimiert | 0.144 | 5.91 | 41.0 | 94.4
+| 3 | C optimiert | 0.185 | 5.30 | 28.7 | 82.3
+| 4 | C++ optimiert | 0.194 | 5.19 | 26.8 | 80.1
+| 5 | C# optimiert | 0.230 | 7.17 | 31.1 | 48.7
+| 6 | Go optimiert | 0.231 | 8.02 | 34.7 | 43.5
+| 7 | C++ Original | 0.286 | 12.58 | 44.0 | 22.4
+| 8 | Rust Original | 0.381 | 15.66 | 41.3 | 13.5
+| 9 | Goose optimiert | 0.392 | 15.25 | 38.9 | 13.5
+| 10 | C Original | 0.476 | 17.52 | 36.8 | 9.6
+| 11 | Blood | 0.570 | 23.77 | 41.7 | 5.9
+| 12 | Goose | 1.988 | 20.01 | 10.1 | 2.0
+| 13 | JavaScript optimiert | 0.995 | 41.91 | 42.1 | 1.9
+| 14 | JavaScript Original | 3.095 | 74.85 | 24.2 | 0.3
+| 15 | C# Original | 3.768 | 77.48 | 20.6 | 0.3
+| 16 | Go Original | 3.064 | 138.04 | 45.1 | 0.2
+| 17 | Python 3.14 optimiert | 10.868 | 389.80 | 35.9 | 0.0
+| 18 | Python 3.14 Original | 11.115 | 393.45 | 35.4 | 0.0
+|===
+
+=== Stabilität und Signifikanz
+
+==== Stabilität der Zeitmessungen
+
+Streuung der Einzelwerte je Variante über die zehn Benchmarks, sortiert nach medianer Streuung
+(max/min; 1,000× = keine Streuung; kleinere Werte = stabiler). KI-Spalten: mediane Halbbreite
+des 95-%-Konfidenzintervalls bzw. des Bootstrap-95-%-KI in Prozent des Mittelwerts.
+Berechnet mit `compute_extra_metrics.py` → `extra_metrics.json`.
+
+[options="header",cols="1,2,1,1,1,1,1,1"]
+|===
+| Rang | Variante | Median Streuung (max/min) | Max Streuung | Median 95-%-KI (±) | Median Bootstrap-KI (±) | Läufe gesamt | Benchmarks > 1,25×
+| 1 | Goose | 1.009× | 1.017× | 0.31 % | 0.27 % | 50 | 0
+| 2 | Blood | 1.016× | 1.051× | 0.51 % | 0.44 % | 50 | 0
+| 3 | Goose optimiert | 1.018× | 1.091× | 0.70 % | 0.61 % | 60 | 0
+| 4 | Go Original | 1.025× | 1.053× | 0.91 % | 0.79 % | 50 | 0
+| 5 | Python 3.14 optimiert | 1.027× | 1.054× | 1.01 % | 0.87 % | 50 | 0
+| 6 | Python 3.14 Original | 1.029× | 1.089× | 1.19 % | 1.02 % | 50 | 0
+| 7 | C++ optimiert | 1.031× | 1.182× | 1.14 % | 1.01 % | 50 | 0
+| 8 | C# optimiert | 1.032× | 1.218× | 1.13 % | 1.00 % | 50 | 0
+| 9 | C# Original | 1.033× | 1.162× | 1.21 % | 1.04 % | 50 | 0
+| 10 | JavaScript optimiert | 1.040× | 1.175× | 1.38 % | 1.19 % | 50 | 0
+| 11 | Blood optimiert | 1.043× | 1.398× | 0.93 % | 0.88 % | 90 | 2
+| 12 | C Original | 1.044× | 1.114× | 1.43 % | 1.20 % | 50 | 0
+| 13 | JavaScript Original | 1.045× | 1.245× | 1.63 % | 1.40 % | 50 | 0
+| 14 | Go optimiert | 1.047× | 1.094× | 1.48 % | 1.34 % | 50 | 0
+| 15 | C++ Original | 1.053× | 1.372× | 1.94 % | 1.70 % | 60 | 1
+| 16 | Rust optimiert | 1.055× | 1.225× | 1.97 % | 1.66 % | 50 | 0
+| 17 | C optimiert | 1.057× | 1.884× | 1.94 % | 1.61 % | 60 | 1
+| 18 | Rust Original | 1.060× | 1.183× | 2.02 % | 1.82 % | 50 | 0
+|===
+
+==== Signifikanz der Optimierung (Bootstrap-95-%-CI)
+
+Vergleich der optimierten gegen die unoptimierte Fassung je Sprache. Für jeden Benchmark wurde der
+Speedup mit 2000 Bootstrap-Resamples aus den Einzelwerten geschätzt; ein Benchmark gilt als signifikant,
+wenn das 95-%-CI den Wert 1,00 nicht enthält. Sortiert nach geometrischem Mittel des Speedups.
+
+[options="header",cols="2,1,1,1,1,4"]
+|===
+| Sprache | Speedup (geom. Mittel) | Signifikant schneller | Nicht signifikant | Signifikant langsamer | Details
+| Goose | 7.19× | 10 | 0 | 0 | alle 10 Benchmarks signifikant schneller
+| Go | 5.86× | 9 | 1 | 0 | nicht signifikant: pidigits
+| C# | 4.32× | 9 | 1 | 0 | nicht signifikant: pidigits
+| Blood | 3.96× | 10 | 0 | 0 | alle 10 Benchmarks signifikant schneller
+| JavaScript | 3.12× | 8 | 1 | 1 | signifikant langsamer: pidigits; nicht signifikant: fannkuchredux
+| Python | 2.87× | 8 | 2 | 0 | nicht signifikant: pidigits, regexredux
+| Rust | 2.87× | 8 | 2 | 0 | nicht signifikant: nbody, pidigits
+| C | 2.79× | 7 | 3 | 0 | nicht signifikant: nbody, pidigits, regexredux
+| C++ | 2.54× | 9 | 1 | 0 | nicht signifikant: nbody
+|===
+
+=== Signifikanz-Matrix der optimierten Varianten
+
+Zellwert = Anzahl der Benchmarks (0–10), in denen die Zeilen-Variante signifikant schneller als die Spalten-Variante ist (Bootstrap-95-%-CI des Speedups, 1500 Resamples).
+Berechnet mit `compute_extended_metrics.py` → `extended_metrics.json`.
+
+[options="header",cols="2,1,1,1,1,1,1,1,1,1"]
+|===
+| Variante | Rust opt | Blood opt | C# opt | C opt | C++ opt | Go opt | Goose opt | JS opt | Python opt
+| Rust opt | – | 6 (1.16×) | 8 (1.18×) | 8 (1.18×) | 7 (1.20×) | 9 (1.22×) | 9 (2.46×) | 10 (4.06×) | 10 (28.68×)
+| Blood opt | 2 (0.86×) | – | 7 (1.01×) | 5 (1.02×) | 4 (1.03×) | 9 (1.05×) | 9 (2.11×) | 10 (3.49×) | 10 (24.63×)
+| C# opt | 1 (0.85×) | 3 (0.99×) | – | 4 (1.00×) | 4 (1.02×) | 6 (1.03×) | 8 (2.08×) | 10 (3.45×) | 10 (24.32×)
+| C opt | 1 (0.85×) | 4 (0.98×) | 6 (1.00×) | – | 5 (1.02×) | 8 (1.03×) | 9 (2.08×) | 10 (3.44×) | 10 (24.26×)
+| C++ opt | 1 (0.83×) | 4 (0.97×) | 5 (0.98×) | 2 (0.99×) | – | 8 (1.02×) | 9 (2.05×) | 10 (3.39×) | 10 (23.90×)
+| Go opt | 0 (0.82×) | 1 (0.95×) | 3 (0.97×) | 2 (0.97×) | 2 (0.98×) | – | 7 (2.01×) | 10 (3.33×) | 10 (23.52×)
+| Goose opt | 1 (0.41×) | 1 (0.47×) | 2 (0.48×) | 1 (0.48×) | 1 (0.49×) | 2 (0.50×) | – | 9 (1.65×) | 10 (11.68×)
+| JS opt | 0 (0.25×) | 0 (0.29×) | 0 (0.29×) | 0 (0.29×) | 0 (0.30×) | 0 (0.30×) | 1 (0.60×) | – | 9 (7.06×)
+| Python opt | 0 (0.03×) | 0 (0.04×) | 0 (0.04×) | 0 (0.04×) | 0 (0.04×) | 0 (0.04×) | 0 (0.09×) | 0 (0.14×) | –
+|===
+
+=== Empirische Komplexität (Skalierungsexponent)
+
+Log-log-Steigung der Laufzeit über die drei Eingabegrößen aus `scaling_results.json` (1,00 = linear, 2,00 = quadratisch).
+
+[options="header",cols="2,1,1,1,1,1,1,1,1,1"]
+|===
+| Benchmark | Rust opt | Blood opt | C# opt | C opt | C++ opt | Go opt | Goose opt | JS opt | Python opt
+| binarytrees | 7.93 | 7.96 | 7.51 | 1.23 | 4.20 | 8.97 | 10.55 | 3.83 | 9.24
+| fannkuchredux | 17.91 | 17.60 | 14.90 | 18.67 | 16.58 | 17.68 | 19.44 | 6.95 | 20.77
+| fasta | 0.03 | 0.04 | 0.03 | 0.03 | 0.01 | 0.03 | -0.01 | 0.00 | 0.05
+| knucleotide | 0.92 | 0.93 | 0.90 | 0.93 | 0.95 | 0.96 | 1.00 | 0.66 | 0.82
+| mandelbrot | 1.35 | 1.37 | 1.17 | 0.75 | 0.97 | 1.31 | 1.52 | 0.38 | 1.84
+| nbody | 1.02 | 0.97 | 0.95 | 0.96 | 0.94 | 0.96 | 0.97 | 0.70 | 0.99
+| pidigits | 1.96 | 1.95 | 1.85 | 1.97 | 1.90 | 1.74 | 1.96 | 1.17 | 1.04
+| regexredux | 1.02 | 0.99 | 0.99 | 0.99 | 0.98 | 0.99 | 0.99 | 0.96 | 0.97
+| revcomp | 1.03 | 0.90 | 0.93 | 0.84 | 0.85 | 0.92 | 0.98 | 0.79 | 0.79
+| spectralnorm | 1.09 | 1.10 | 0.91 | -0.23 | 0.08 | 0.92 | 1.47 | 0.31 | 1.60
+|===
+
+=== Optimierungsgewinn je Benchmark
+
+Speedup optimiert / unoptimiert je Benchmark und Sprache (log-Farbskala; >1× = optimierte Fassung schneller).
+Erzeugt mit `plot_optimization_gain.py` → `optimization_gain.svg`.
+
+image::optimization_gain.svg[Optimierungsgewinn je Benchmark,width=100%]
+
+=== Performance pro Speicher
+
+Speichereffizienz = 1 / (geom. Mittel Zeitfaktor × Summe Peak-RSS), normiert auf den besten Wert = 100 (höher = besser).
+
+[options="header",cols="1,2,1,1,1,1"]
+|===
+| Rang | Variante | Summe Ø-Zeit [s] | Summe Peak-RSS [MiB] | Zeit × RSS [s·MiB] | Speichereffizienz
+| 1 | Rust optimiert | 3.372 | 695.9 | 2346.6 | 100.0
+| 2 | Blood optimiert | 3.690 | 659.3 | 2433.2 | 90.7
+| 3 | C optimiert | 3.561 | 725.4 | 2583.0 | 81.1
+| 4 | C# optimiert | 3.733 | 739.0 | 2759.0 | 79.8
+| 5 | C++ optimiert | 3.532 | 746.9 | 2637.6 | 77.6
+| 6 | Go optimiert | 4.370 | 994.4 | 4345.8 | 57.4
+| 7 | Goose optimiert | 6.447 | 529.9 | 3416.2 | 53.5
+| 8 | C Original | 7.154 | 554.8 | 3968.8 | 38.0
+| 9 | Rust Original | 6.161 | 747.3 | 4604.3 | 32.4
+| 10 | C++ Original | 6.207 | 850.1 | 5276.9 | 26.9
+| 11 | Blood | 8.974 | 1203.7 | 10801.9 | 12.7
+| 12 | Go Original | 16.878 | 1246.0 | 21029.6 | 7.8
+| 13 | Goose | 52.542 | 507.3 | 26652.8 | 7.8
+| 14 | JavaScript optimiert | 10.564 | 2237.4 | 23636.4 | 7.7
+| 15 | C# Original | 11.907 | 1918.4 | 22842.8 | 7.2
+| 16 | JavaScript Original | 26.252 | 3525.1 | 92539.0 | 1.6
+| 17 | Python 3.14 optimiert | 331.268 | 1767.4 | 585476.4 | 1.4
+| 18 | Python 3.14 Original | 481.438 | 2786.9 | 1341721.5 | 0.3
+|===
+
+=== Zuverlässigkeit und Verifikation
+
+Output-Verifikation (SHA-256) und Kategorien der Optimierungsmatrix je Variante.
+
+[options="header",cols="2,1,1,1,1,1,1"]
+|===
+| Variante | Verifiziert | Fehler | Fallbacks | Benchmark-spezifisch | Allgemein | Original
+| C Original | 10/10 | 0 | 0 | 0 | 0 | 10
+| C optimiert | 10/10 | 0 | 2 | 2 | 6 | 0
+| C++ Original | 10/10 | 0 | 0 | 0 | 0 | 10
+| C++ optimiert | 10/10 | 0 | 1 | 2 | 7 | 0
+| Rust Original | 10/10 | 0 | 0 | 0 | 0 | 10
+| Rust optimiert | 10/10 | 0 | 2 | 2 | 6 | 0
+| Blood | 10/10 | 0 | 0 | 0 | 0 | 10
+| Blood optimiert | 10/10 | 0 | 0 | 2 | 8 | 0
+| Goose | 10/10 | 0 | 0 | 0 | 0 | 10
+| Goose optimiert | 10/10 | 0 | 1 | 2 | 7 | 0
+| Go Original | 10/10 | 0 | 0 | 0 | 0 | 10
+| Go optimiert | 10/10 | 0 | 1 | 2 | 7 | 0
+| C# Original | 10/10 | 0 | 0 | 0 | 0 | 10
+| C# optimiert | 10/10 | 0 | 0 | 2 | 8 | 0
+| Python 3.14 Original | 10/10 | 0 | 0 | 0 | 0 | 10
+| Python 3.14 optimiert | 10/10 | 0 | 3 | 2 | 5 | 0
+| JavaScript Original | 10/10 | 0 | 0 | 0 | 0 | 10
+| JavaScript optimiert | 10/10 | 0 | 2 | 2 | 6 | 0
+|===
+
+=== Toolchain- und Abhängigkeitsmatrix
+
+[options="header",cols="1,1,1,3,2,2"]
+|===
+| Sprache | Compiler | Version | Externe Bibliotheken | Laufzeit | Build
+| C | gcc | 16.2.1 20261122 | OpenMP (libgomp), APR, GMP, PCRE2, libm, pthread | natives ELF-Binary | build_c.sh / build_c_opt.sh (gcc)
+| C++ | g++ | 16.2.1 20261122 | OpenMP, oneTBB, GMP/GMPXX, PCRE2, pthread, libstdc++ | natives ELF-Binary | build_cpp.sh / build_cpp_opt.sh (g++)
+| Rust | rustc / cargo | 1.101.0 | Crates: rayon, num_cpus, pcre2-sys, futures, hashbrown, libc, …; System: GMP/PCRE2 | natives ELF-Binary (Rust-Std statisch) | Cargo-Workspaces rust_build / rust_opt
+| Go | Go | 1.27.5 | cgo: GMP (pidigits), PCRE2 (regexredux); Modul github.com/GRbit/go-pcre@v1.0.0 | natives ELF-Binary + C-Bibliotheken | go build (build_go.sh / build_go_opt.sh)
+| C# | .NET SDK (Native AOT) | 11.0.101 | GMP und PCRE2 per P/Invoke; keine NuGet-Pakete (DictionarySlim-Quellen) | Native-AOT-ELF (self-contained) | dotnet publish -r linux-x64 -c Release (Native AOT)
+| Blood | Blood | 0.0.30 (#b47e811c) | GMP, PCRE2 (FFI); Blood-Standardbibliothek | natives ELF-Binary (Blood-Runtime) | blood build --release --opt 3
+| Goose | Goose | 2026.6 | Backend gcc 16.2.1 bzw. Clang 23.1.7; keine externen Laufzeitbibliotheken | natives ELF-Binary | goose build --cc gcc bzw. goose_opt/goose_cc.sh
+| Python | CPython (JIT) | 3.14.7 | Standardbibliothek (ctypes für GMP/PCRE2 in einzelnen Programmen) | CPython-Interpreter (PYTHON_JIT=1, -OO) | Wrapper-Skripte (kein Compile)
+| JavaScript | Node.js | v26.15.0 | npm: mpzjs 0.7.1 (pidigits), System-GMP; sonst Standardbibliothek | Node.js-Runtime | Wrapper-Skripte (kein Compile)
+|===
+
+=== Gewichteter Gesamtscore (Standardgewichtung)
+
+Standardgewichte: Geschwindigkeit 3, Speicher 1, Compilezeit 2, Output-Tokens 2, Energie 2 (0–5).
+Jedes Kriterium ist auf den besten Wert = 1 normiert; Score = gewichteter Mittelwert × 100 (höher = besser).
+In der HTML-Ergebnisseite sind die Gewichte per Regler interaktiv änderbar; Sensitivität siehe Abschnitt
+`Kernaussagen und weiterführende Analysen`.
+
+[options="header",cols="1,2,1,1,1,1,1,1"]
+|===
+| Rang | Sprache | Score | Zeit [s] | RSS [MiB] | Compile [s] | Tokens | Energie (rel.)
+| 1 | C | 79.4 | 3.561 | 725.4 | 1.99 | 20002 | 82.3
+| 2 | C++ | 72.8 | 3.532 | 746.9 | 3.19 | 20019 | 80.1
+| 3 | Rust | 72.1 | 3.372 | 695.9 | 14.77 | 17706 | 100.0
+| 4 | Blood | 70.8 | 3.690 | 659.3 | 6.17 | 19471 | 94.4
+| 5 | Goose | 68.4 | 6.447 | 529.9 | 1.62 | 10877 | 13.5
+| 6 | Go | 60.5 | 4.370 | 994.4 | 5.08 | 12827 | 43.5
+| 7 | C# | 59.0 | 3.733 | 739.0 | 32.59 | 15605 | 48.7
+|===
+
+=== Binary-Größe und Kaltstart-Latenz
+
+Binary-Größe = Summe der 10 Programme (nur kompilierte Varianten); Shared Libraries = Union aus `ldd` ohne glibc-Kern; Kaltstart = Median aus 3 Läufen von `pidigits 1` in ms.
+
+[options="header",cols="2,1,3,1"]
+|===
+| Variante | Binary-Größe | Externe Shared Libraries | Kaltstart [ms]
+| C Original | 0.175 MiB | libapr-1.so.0, libgmp.so.10, libgomp.so.1, libpcre2-8.so.0, libuuid.so.1 | 0.52
+| C optimiert | 0.176 MiB | libgmp.so.10, libgomp.so.1, libpcre2-8.so.0 | 0.58
+| C++ Original | 0.588 MiB | libgmp.so.10, libgmpxx.so.4, libgomp.so.1, libpcre2-8.so.0, libstdc++.so.6, libtbb.so.12 | 1.41
+| C++ optimiert | 0.181 MiB | libgmp.so.10, libgomp.so.1, libpcre2-8.so.0, libstdc++.so.6 | 1.19
+| Rust Original | 5.884 MiB | libpcre2-8.so.0 | 0.59
+| Rust optimiert | 4.598 MiB | libpcre2-8.so.0 | 0.60
+| Blood | 4.021 MiB | – | 0.48
+| Blood optimiert | 3.183 MiB | libgmp.so.10, libpcre2-8.so.0 | 0.64
+| Goose 2026.6 | 0.862 MiB | – | 0.67
+| Goose 2026.6 (optimiert) | 0.972 MiB | libgmp.so.10 | 0.80
+| Go Original | 23.727 MiB | libgmp.so.10, libpcre.so.1 | 1.57
+| Go optimiert | 22.541 MiB | libgmp.so.10, libpcre2-8.so.0 | 1.39
+| C# Original | 18.684 MiB | – | 4.21
+| C# optimiert | 13.483 MiB | – | 1.85
+| Python 3.14 (JIT) | Skript (Runtime) | Runtime-Wrapper | 35.63
+| Python 3.14 (JIT, optimiert) | Skript (Runtime) | Runtime-Wrapper | 34.85
+| JavaScript (Node.js) | Skript (Runtime) | Runtime-Wrapper | 28.12
+| JavaScript (Node.js, optimiert) | Skript (Runtime) | Runtime-Wrapper | 27.72
+|===
+
+=== Compilezeit je Programm und inkrementeller Rebuild
+
+Compilezeit je Benchmark für die optimierten Fassungen (Sekunden; Rust aus Cargo-Timing, übrige aus Einzelaufrufen).
+
+[options="header",cols="2,1,1,1,1,1,1,1"]
+|===
+| Benchmark | C optimiert | C++ optimiert | Rust optimiert | Go optimiert | C# optimiert | Blood optimiert | Goose optimiert
+| binarytrees | 0.23 | 0.37 | 7.97 | 3.09 | 5.99 | 0.34 | 0.14
+| fannkuchredux | 0.12 | 0.17 | 7.68 | 0.12 | 5.53 | 0.38 | 0.16
+| fasta | 0.10 | 0.13 | 6.31 | 0.10 | 5.52 | 0.22 | 0.13
+| knucleotide | 0.16 | 0.19 | 6.49 | 0.18 | 5.91 | 0.36 | 0.19
+| mandelbrot | 0.32 | 0.50 | 7.90 | 0.12 | 5.70 | 0.36 | 0.15
+| nbody | 0.36 | 0.54 | 6.84 | 0.12 | 5.48 | 0.23 | 0.19
+| pidigits | 0.06 | 0.36 | 5.28 | 0.66 | 5.58 | 0.19 | 0.12
+| regexredux | 0.09 | 0.14 | 8.43 | 0.47 | 5.72 | 0.36 | 0.15
+| revcomp | 0.35 | 0.49 | 7.22 | 0.11 | 5.75 | 0.34 | 0.11
+| spectralnorm | 0.37 | 0.59 | 7.73 | 0.11 | 5.67 | 0.34 | 0.25
+|===
+
+Inkrementeller Rebuild für `binarytrees` (Quelle per mtime berührt):
+
+[options="header",cols="2,1,1,1"]
+|===
+| Variante | Clean binarytrees [s] | Inkrementell [s] | Faktor clean/inkrementell
+| C optimiert | 0.230 | 0.229 | 1.00×
+| C++ optimiert | 0.367 | 0.342 | 0.93×
+| Go optimiert | 3.091 | 0.107 | 0.03×
+| C# optimiert | 5.985 | 1.755 | 0.29×
+| Blood optimiert | 0.344 | 0.042 | 0.12×
+| Goose optimiert | 0.144 | 0.151 | 1.05×
+| Rust optimiert | 7.970 | 4.948 | 0.62×
+|===
+
+=== Time-to-Result (Compilezeit + Laufzeit)
+
+Summe aus optimierter Compilezeit (Median) und Summe der Ø-Laufzeit über die zehn Benchmarks; Python/JavaScript ohne Compilezeit.
+
+[options="header",cols="2,1,1,1,1"]
+|===
+| Sprache | Compilezeit opt. [s] | Summe Ø-Laufzeit opt. [s] | Time-to-Result [s] | Compile-Anteil
+| C | 1.99 | 3.561 | 5.548 | 35.8 %
+| C++ | 3.19 | 3.532 | 6.725 | 47.5 %
+| Goose | 1.62 | 6.447 | 8.071 | 20.1 %
+| Go | 5.08 | 4.370 | 9.450 | 53.8 %
+| Blood | 6.17 | 3.690 | 9.864 | 62.6 %
+| JavaScript | – (kein Compile) | 10.564 | 10.564 | 0.0 %
+| Rust | 14.77 | 3.372 | 18.137 | 81.4 %
+| C# | 32.59 | 3.733 | 36.323 | 89.7 %
+| Python | – (kein Compile) | 331.268 | 331.268 | 0.0 %
+|===
+
+=== Hardware-Zähler (perf stat)
+
+Gemessen mit `perf stat -e instructions:u,cycles:u,branches:u,branch-misses:u,cache-references:u,cache-misses:u`.
+Instruktionen/Zyklen in Milliarden, IPC = Instruktionen/Zyklen, Branch-/Cache-Misses in Prozent; Zähler = Median der Läufe.
+Gemessen wurden alle zehn Benchmarks für die sieben optimierten kompilierten Varianten mit 2 Läufen je Zelle;
+für `binarytrees` kommen die unoptimierten Varianten aus der ersten Ein-Run-Messung hinzu.
+In der HTML-Ergebnisseite per Combobox wählbar. Verfügbare Tests: `binarytrees`, `fannkuchredux`, `fasta`, `knucleotide`, `mandelbrot`, `nbody`, `pidigits`, `regexredux`, `revcomp`, `spectralnorm`.
+Dargestellt ist `binarytrees` (Argument(e): `21`).
+
+[options="header",cols="2,1,1,1,1,1,1"]
+|===
+| Variante | n | Instruktionen [Mrd] | Zyklen [Mrd] | IPC | Branch-Misses [%] | Cache-Misses [%]
+| C Original | 1 | 26.82 | 11.98 | 2.24 | 0.09 | 1.96
+| C optimiert | 2 | 6.23 | 6.91 | 0.90 | 0.09 | 1.23
+| C++ Original | 1 | 24.73 | 10.48 | 2.36 | 0.09 | 1.92
+| C++ optimiert | 2 | 6.37 | 6.85 | 0.93 | 0.07 | 1.13
+| Rust Original | 1 | 25.12 | 12.68 | 1.98 | 0.25 | 2.46
+| Rust optimiert | 2 | 10.79 | 5.82 | 1.85 | 0.09 | 1.19
+| Blood | 1 | 40.85 | 20.28 | 2.01 | 0.26 | 2.23
+| Blood optimiert | 2 | 13.06 | 5.48 | 2.38 | 0.06 | 1.36
+| Goose 2026.6 | 1 | 28.54 | 8.31 | 3.43 | 0.25 | 2.64
+| Goose 2026.6 (optimiert) | 2 | 32.99 | 8.38 | 3.94 | 0.13 | 2.39
+| Go Original | 1 | 266.40 | 119.49 | 2.23 | 0.12 | 14.75
+| Go optimiert | 2 | 14.44 | 8.49 | 1.70 | 0.10 | 1.15
+| C# Original | 1 | 89.25 | 70.42 | 1.27 | 0.32 | 9.94
+| C# optimiert | 2 | 10.22 | 7.79 | 1.31 | 0.07 | 1.18
+| Python 3.14 (JIT) | 1 | 694.13 | 376.61 | 1.84 | 0.53 | 16.22
+| Python 3.14 (JIT, optimiert) | 1 | 690.86 | 370.89 | 1.86 | 0.52 | 15.80
+| JavaScript (Node.js) | 1 | 99.24 | 62.04 | 1.60 | 0.14 | 15.40
+| JavaScript (Node.js, optimiert) | 1 | 91.91 | 38.42 | 2.39 | 0.11 | 10.02
+|===
+
+=== Temperatur- und Dauerlastverhalten
+
+3 aufeinanderfolgende Läufe von `fannkuchredux` je optimierter Variante; Temperatur (k10temp) und CPU-MHz alle 0,2 s gesampelt; Drift = (letzter Lauf / erster Lauf − 1) × 100.
+
+[options="header",cols="2,1,1,1,1,1,2"]
+|===
+| Variante | Ø-Laufzeit [s] | Drift | Start [°C] | Max [°C] | Anstieg [°C] | CPU-MHz Ø/Min/Max
+| Rust optimiert | 0.755 | +3.02 % | 62.38 | 65.50 | +3.12 | 3860 / 3152 / 3959
+| Blood optimiert | 0.831 | +1.51 % | 65.50 | 67.62 | +2.12 | 3767 / 2754 / 3942
+| C# optimiert | 0.614 | +0.62 % | 67.50 | 68.62 | +1.12 | 3756 / 3051 / 3923
+| C optimiert | 0.637 | +0.68 % | 68.50 | 69.00 | +0.50 | 3784 / 2835 / 3917
+| C++ optimiert | 0.637 | +0.26 % | 69.00 | 69.50 | +0.50 | 3768 / 2673 / 3917
+| Go optimiert | 0.838 | +2.05 % | 69.38 | 69.38 | +0.00 | 3817 / 2811 / 3919
+| Goose 2026.6 (optimiert) | 2.065 | +7.34 % | 69.38 | 75.75 | +6.38 | 3845 / 3077 / 3892
+|===
+
+=== Code-Qualität und Sicherheitsprofil
+
+Qualitatives Profil und rohe Markerzählungen in den optimierten Quellen (`unsafe` in Rust/C#; FFI-/Extern-Marker).
+
+[options="header",cols="1,2,2,1,1,2,1,1"]
+|===
+| Sprache | Speichermodell | Typsicherheit | Unsafe-Treffer | FFI-Treffer | Parallelität | Codezeilen | Output-Tokens
+| Rust | Ownership/Borrowing, kein GC | speichersicher (unsafe nur punktuell) | 32 | 0 | Rayon, std::thread | 1684 | 17706
+| Blood | Ownership/Borrowing, kein GC | speichersicher (FFI punktuell) | 0 | 2 | std.tasks.PoolTasks | 1466 | 19471
+| C# | .NET-GC (Native AOT), unsafe-Blöcke | überwiegend sicher, unsafe/FFI möglich | 11 | 16 | Threads, Tasks/Parallel | 1335 | 15605
+| C | manuell (malloc/free, keine GC) | manuell/unsafe | 0 | 0 | POSIX pthreads, OpenMP | 1572 | 20002
+| C++ | manuell (RAII, Smart Pointer, keine GC) | manuell/unsafe | 0 | 0 | OpenMP, oneTBB, pthreads | 1565 | 20019
+| Go | Garbage Collector | speichersicher | 0 | 7 | Goroutinen, sync | 1274 | 12827
+| Goose | Goose-Runtime (Go-basiert) | speichersicher | 0 | 4 | Thread-Spawn (Goose) | 1027 | 10877
+| JavaScript | Garbage Collector (V8) | speichersicher | 0 | 0 | Single-Event-Loop (Worker Threads selten) | 1624 | 17046
+| Python | Tracing-GC + Reference Counting | speichersicher | 0 | 9 | multiprocessing | 1377 | 15628
+|===
+
+=== LLM-Generierungsbenchmark
+
+**Status: pending.** Noch nicht ausgefuehrt. Lokales Ollama-Modell war bei einem Testlauf nicht innert 30 s verfuegbar (17-GB-Modell, Ladezeit/Inferenz zu langsam fuer einen vollstaendigen Lauf). Harness mit --run startbar.
+
+Der Harness `run_llm_benchmark.py` ist vorbereitet und misst Output-Tokens (`eval_count`), Generierungsdauer,
+Compile-/Laufzeit und SHA-256-Verifikation. Startbeispiel:
+
+[source,sh]
+----
+python3 run_llm_benchmark.py --run --model qwen3.8:27b --benchmarks fannkuchredux --languages c,python,javascript --trials 1
+----
+
+=== Einordnung
+
+* Die optimierten Fassungen von C, C++, Rust, Go, Blood optimiert und C# optimiert liegen im geometrischen Mittel zwischen 0.36× und 0.44×
+  (bezogen auf die schnellste unoptimierte Fassung je Benchmark, <1× = schneller); JavaScript optimiert liegt bei 1.47×, Python optimiert bei 10.36×.
+* Schnellste Werte: Rust optimiert 5, Blood optimiert 3, Goose optimiert 1, C# optimiert 1
+* Bestwerte mit .NET 11.0.101 / Blood 0.0.30: Blood optimiert: `binarytrees` 0.1610 s, `fasta` 0.0058 s, `mandelbrot` 0.1840 s; C# optimiert: `fannkuchredux` 0.6096 s; Rust optimiert: `knucleotide` 0.0459 s, `nbody` 1.2571 s, `pidigits` 0.4030 s, `revcomp` 0.0222 s, `spectralnorm` 0.0585 s; Goose optimiert: `regexredux` 0.3388 s.
+* JavaScript optimiert: `fasta` 0.0424 s (vorher 0.1912 s), `knucleotide` 0.2425 s (vorher 0.2761 s).
+* Python optimiert: `fasta` 0.0569 s (vorher 0.0896 s), `knucleotide` 0.7859 s (vorher 0.9887 s).
+* Der Vergleich ist nicht symmetrisch: C, C++, Rust, Go, Blood, C#, Python und JavaScript wurden für diese Maschine
+  optimiert, die Originale von C, C++, Rust, Go, C#, Python und JavaScript nicht. Die Python- und JavaScript-Fassungen
+  sind dabei stark vom jeweiligen Benchmark und den genutzten Standardbibliotheksfunktionen abhängig.
+* Einschränkungen: Die Codezeilen zählen nur nicht-leere Zeilen der Hauptquelldatei; Kommentare zählen mit,
+  gemeinsame Helfer, Bibliotheken und Build-Wrapper nicht, und ältere Messreihen wurden aus dem heutigen Quellstand
+  ergänzt. Einige optimierte Varianten nutzen unveränderte Quellen/Fallbacks oder nur Build-Flags (u. a. C `nbody`/`pidigits`,
+  Rust `mandelbrot`/`nbody`, C++ `nbody`, Go `pidigits`, Python `pidigits`/`regexredux`/`revcomp`,
+  JavaScript `fannkuchredux`/`pidigits`). Die LCG-Perioden- und Single-Pass-Verfahren in `fasta`/`knucleotide`
+  sind auf die Benchmark-Eingaben zugeschnitten; die Ausgaben sind dafür byteweise identisch, aber keine allgemeine
+  Beschleunigung. Bei Python-Multiprocessing wurde der Speicher als aggregierte PSS-Summe über den Prozessbaum gemessen (fünf Läufe je Test).
+=== Bewertung der Optimierungen
+
+[options="header",cols="1,2,4"]
+|===
+| Kategorie | Benchmarks | Einordnung
+| Benchmark-spezifisch | `fasta`, `knucleotide` | LCG-Periode 139968 bzw. Periodenblöcke (C, C++, Rust, Go, C#, Blood, Python, JavaScript) und Query-/Single-Pass-Zählung in `knucleotide` (inkl. Python-Bilanzgleichungen und JavaScript-Prefix-State-Machine); Ausgaben nur für die Benchmark-Eingaben geprüft, keine allgemeine Beschleunigung.
+| Allgemeine Optimierungen | `binarytrees`, `fannkuchredux`, `mandelbrot`, `nbody`, `pidigits`, `regexredux`, `revcomp`, `spectralnorm` | Parallelisierung, SIMD/Vektorisierung, Speicherlayout, Threading, Compilerflags und FFI (GMP/PCRE2), soweit in den jeweiligen Quellen umgesetzt.
+| Unveränderte Quelle / Fallback | C `nbody`/`pidigits`, Rust `mandelbrot`/`nbody`, C++ `nbody`, Go `pidigits`, Python `pidigits`/`regexredux`/`revcomp`, JavaScript `fannkuchredux`/`pidigits` | gleiche Quelle wie das Original bzw. Original aus anderem Ordner übernommen; teils nur Build-Flags geändert.
+|===
+
+=== Codezeilen je Lösung (ohne Leerzeilen)
+
+Gezählt werden die nicht-leeren Zeilen der jeweiligen Programmquelle je Benchmark und Variante;
+Kommentare zählen mit, Leerzeilen nicht. Gemeinsame Hilfsdateien, Build-Wrapper und externe
+Bibliotheken werden nicht mitgezählt. Fallbacks zählen die tatsächlich gebaute Datei
+(`cpp_opt/nbody` -> `cpp/nbody-gpp-0.cpp`, `go_opt/pidigits` -> `go/pidigits-go-4.go`,
+unveränderte Kopien in `python_opt/` und `javascript_opt/`). Die Messskripte
+(`run_bench_all.py`, `run_bench.py`, `run_bench_rustopt.py`) ermitteln die Codezeilen bei jedem
+Messlauf neu und speichern sie im Ergebnis-JSON unter `code_lines`; Diagramm und Tabelle zeigen den
+Stand der Messreihe 14. Für ältere Messreihen wurden die Werte aus dem aktuellen Quellstand ergänzt.
+
+image::code_lines.svg[Heatmap der Codezeilen je Lösung (ohne Leerzeilen),width=100%]
+
+Das Diagramm erzeugt `plot_code_lines.py` aus den gespeicherten Codezeilen; dunklere Zellen bedeuten
+mehr Codezeilen, die Summenzeile verwendet eine eigene Farbskala.
+
+[options="header",cols="2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1"]
+|===
+| Benchmark | C Original | C optimiert | C++ Original | C++ optimiert | Rust Original | Rust optimiert | Blood | Blood optimiert | Goose | Goose optimiert | Go Original | Go optimiert | C# Original | C# optimiert | Python 3.14 Original | Python 3.14 optimiert | JavaScript Original | JavaScript optimiert
+| binarytrees | 138 | 123 | 84 | 85 | 79 | 125 | 104 | 188 | 56 | 96 | 135 | 104 | 70 | 143 | 41 | 54 | 70 | 117
+| fannkuchredux | 135 | 137 | 166 | 137 | 146 | 105 | 161 | 132 | 79 | 135 | 147 | 132 | 157 | 152 | 90 | 125 | 188 | 188
+| fasta | 195 | 138 | 249 | 138 | 270 | 118 | 184 | 100 | 89 | 90 | 187 | 115 | 147 | 104 | 172 | 88 | 200 | 153
+| knucleotide | 191 | 188 | 192 | 187 | 167 | 206 | 126 | 229 | 129 | 128 | 274 | 210 | 188 | 163 | 160 | 140 | 207 | 301
+| mandelbrot | 161 | 64 | 450 | 64 | 154 | 154 | 85 | 79 | 54 | 88 | 129 | 92 | 75 | 91 | 63 | 66 | 119 | 124
+| nbody | 171 | 171 | 194 | 194 | 206 | 206 | 111 | 117 | 123 | 123 | 143 | 172 | 180 | 162 | 96 | 236 | 140 | 177
+| pidigits | 63 | 63 | 57 | 72 | 100 | 100 | 89 | 108 | 147 | 46 | 86 | 86 | 145 | 83 | 66 | 66 | 58 | 58
+| regexredux | 172 | 178 | 365 | 178 | 302 | 302 | 110 | 170 | 59 | 143 | 82 | 144 | 137 | 179 | 218 | 218 | 60 | 205
+| revcomp | 432 | 457 | 346 | 457 | 276 | 305 | 147 | 275 | 66 | 71 | 155 | 137 | 146 | 183 | 253 | 253 | 199 | 180
+| spectralnorm | 165 | 53 | 110 | 53 | 118 | 63 | 86 | 68 | 57 | 107 | 81 | 82 | 86 | 75 | 47 | 131 | 116 | 121
+| *Summe* | *1823* | *1572* | *2213* | *1565* | *1818* | *1684* | *1203* | *1466* | *859* | *1027* | *1419* | *1274* | *1331* | *1335* | *1206* | *1377* | *1357* | *1624*
+|===
+
+=== Boxplot: unoptimierte Fassungen
+
+Die zehn Benchmarks dauern sehr unterschiedlich lange. Deshalb zeigt das Diagramm nicht Sekunden,
+sondern je Benchmark den Faktor zur schnellsten unoptimierten Variante (1× = schnellste unoptimierte Fassung,
+1.5× = 50 % langsamer). Es enthält ausschließlich die unoptimierten Fassungen: C, C++, Rust, Blood, Go, C#,
+Python (mit JIT) und JavaScript (Node.js) aus dem Gesamtstand (`bench_results_python_js_opt.json`) sowie die
+unoptimierte Blood-Fassung aus der Ausgangsmessung (`bench_results_baseline.json`). Die Quellen der
+unoptimierten Blood-Fassung liegen rekonstruiert in `blood_orig/`.
+
+Die Diagramme sind zusätzlich nach nativen/kompilierten Sprachen und Runtime/JIT-Sprachen (Python, JavaScript)
+getrennt; der Bezug 1× ist jeweils die schnellste unoptimierte Fassung derselben Gruppe.
+
+=== Boxplot: unoptimierte Fassungen – Native/kompilierte Sprachen
+
+image::boxplot_unoptimiert_native.svg[Boxplot der Laufzeitfaktoren der unoptimierten nativen Fassungen,width=100%]
+
+=== Boxplot: unoptimierte Fassungen – Runtime/JIT-Sprachen
+
+image::boxplot_unoptimiert_runtime.svg[Boxplot der Laufzeitfaktoren der unoptimierten Runtime/JIT-Fassungen,width=100%]
+
+Lesehilfe: Der Kasten umfasst die mittlere Hälfte der Werte, der Strich darin ist der Median.
+Die Antennen reichen bis zum äußersten Wert innerhalb des 1,5-fachen Kastenabstands, Punkte darüber sind Ausreißer.
+Die Hochachse ist logarithmisch. Die folgende Tabelle zeigt die Quartile über alle Sprachen mit gemeinsamem
+Bezug (1× = schnellste unoptimierte Fassung aller Sprachen); die getrennten Diagramme beziehen sich auf die Gruppe.
+
+[options="header",cols="2,1,1,1,1,1,1"]
+|===
+| Variante | Min | unteres Quartil | Median | oberes Quartil | Max | Geom. Mittel
+| C Original | 1.00× | 1.04× | 1.10× | 1.40× | 1.63× | 1.19×
+| C++ Original | 1.00× | 1.02× | 1.06× | 1.12× | 1.52× | 1.10×
+| Rust Original | 1.00× | 1.00× | 1.00× | 1.02× | 1.21× | 1.04×
+| Blood | 1.00× | 1.09× | 1.37× | 1.91× | 5.98× | 1.65×
+| Goose Original | 1.26× | 2.51× | 7.32× | 13.44× | 67.28× | 6.37×
+| Go Original | 1.16× | 1.95× | 2.39× | 3.32× | 9.51× | 2.58×
+| C# Original | 1.09× | 1.15× | 1.45× | 1.78× | 11.56× | 1.84×
+| Python JIT | 1.59× | 13.12× | 31.12× | 153.28× | 327.49× | 29.74×
+| JavaScript Node.js | 1.58× | 2.26× | 3.41× | 8.68× | 38.90× | 4.58×
+|===
+
+=== Boxplot: optimierte Fassungen
+
+Dieses Diagramm enthält ausschließlich die optimierten Fassungen (C, C++, Rust, Blood, Goose, Go, C#, Python und
+JavaScript; Blood optimiert und Goose optimiert sind die optimierten Fassungen). Der Faktor bezieht sich wie beim
+unoptimierten Boxplot je Benchmark auf die schnellste unoptimierte Fassung (1× = schnellste unoptimierte Fassung,
+<1× = schneller als diese).
+
+Die Diagramme sind wie oben nach nativen/kompilierten Sprachen und Runtime/JIT-Sprachen getrennt; der Bezug ist
+jeweils die schnellste unoptimierte Fassung derselben Gruppe.
+
+=== Boxplot: optimierte Fassungen – Native/kompilierte Sprachen
+
+image::boxplot_optimiert_native.svg[Boxplot der Laufzeitfaktoren der optimierten nativen Fassungen,width=100%]
+
+=== Boxplot: optimierte Fassungen – Runtime/JIT-Sprachen
+
+image::boxplot_optimiert_runtime.svg[Boxplot der Laufzeitfaktoren der optimierten Runtime/JIT-Fassungen,width=100%]
+
+Lesehilfe: Der Kasten umfasst die mittlere Hälfte der Werte, der Strich darin ist der Median.
+Die Antennen reichen bis zum äußersten Wert innerhalb des 1,5-fachen Kastenabstands, Punkte darüber sind Ausreißer.
+Die Hochachse ist logarithmisch; die Werte können unter 1× liegen. Die Tabelle zeigt die Quartile über alle Sprachen
+mit gemeinsamem Bezug; die getrennten Diagramme beziehen sich auf die Gruppe.
+
+[options="header",cols="2,1,1,1,1,1,1"]
+|===
+| Variante | Min | unteres Quartil | Median | oberes Quartil | Max | Geom. Mittel
+| C optimiert | 0.01× | 0.47× | 0.75× | 1.04× | 1.06× | 0.43×
+| C++ optimiert | 0.01× | 0.47× | 0.75× | 1.02× | 1.07× | 0.43×
+| Rust optimiert | 0.01× | 0.44× | 0.66× | 0.97× | 1.00× | 0.36×
+| Blood optimiert | 0.01× | 0.45× | 0.70× | 0.99× | 1.05× | 0.41×
+| Goose optimiert | 0.01× | 0.82× | 1.26× | 1.72× | 5.16× | 0.89×
+| Go optimiert | 0.01× | 0.49× | 0.89× | 1.13× | 1.48× | 0.44×
+| C# optimiert | 0.01× | 0.41× | 0.81× | 1.06× | 1.20× | 0.43×
+| Python optimiert | 0.10× | 1.61× | 22.92× | 78.08× | 278.13× | 10.36×
+| JavaScript optimiert | 0.07× | 1.28× | 2.32× | 2.77× | 11.87× | 1.47×
+|===
+
+Beide Diagramme erzeugt `plot_boxplot.py` aus `bench_results_python_js_opt.json` und für die unoptimierte Blood-Fassung aus `bench_results_baseline.json`.
+include::insights_section.adoc[]
+
+== Skalierung über Eingabegrößen
+
+Zusätzlich zu den Standardgrößen wurden ausgewählte Benchmarks mit mehreren Eingabegrößen gemessen
+(`run_scaling.py`, 3 Läufe je Größe und Variante, Aufwärmlauf, rotierende Reihenfolge). Die Skalierung zeigt,
+ob Vorteile über Eingabegrößen stabil bleiben; Rohdaten inklusive CPU-Zeiten und `perf`-Instruktionszahlen
+stehen in `scaling_results.json`.
+
+Die Skalierungskurven sind nach nativen/kompilierten Sprachen und Runtime/JIT-Sprachen getrennt:
+
+=== Skalierung – Native/kompilierte Sprachen
+
+[role="scaling-diagram"]
+image::scaling_native.svg[Skalierung der Laufzeit über Eingabegrößen – Native/kompilierte Sprachen,width=100%]
+
+=== Skalierung – Runtime/JIT-Sprachen
+
+[role="scaling-diagram"]
+image::scaling_runtime.svg[Skalierung der Laufzeit über Eingabegrößen – Runtime/JIT-Sprachen,width=100%]
+
+include::scaling_table.adoc[]
+
+== Compilervergleich GCC vs. Clang
+
+Ergänzend wurden dieselben C-Quellen (Original und optimiert) auch mit Clang 23.1.7 gebaut
+(`build_c_clang.sh`, `build_c_clang_opt.sh`) und mit GCC 16.2.1 verglichen (`run_compiler_comparison.py`).
+Werte sind Ø-Laufzeiten aus 5 Läufen; `Clang/GCC < 1` bedeutet Clang schneller.
+
+image::compiler_comparison.svg[Compilervergleich GCC vs. Clang,width=100%]
+
+include::compiler_table.adoc[]
+
+== Optimierungsmatrix
+
+Klassifikation jeder Zelle (Benchmark × Variante): O = Original/unoptimiert, A = allgemeine Optimierung,
+B = benchmark-spezifisch (`fasta`, `knucleotide`), F = Fallback/unveränderte Quelle. Die Zuordnung steht
+zusätzlich als `optimization_matrix.json` bereit und wird auf der Website für Markierungen und Filter genutzt.
+
+include::optimization_matrix_table.adoc[]
+
+== Reproduzierbarkeit und Manifest
+
+Der Ablauf ist als `make bench` bzw. `python3 bench_pipeline.py --all` zusammengefasst (bauen, messen,
+verifizieren, JIT prüfen, Skalierung, Compilervergleich, Goose-Compilervergleich, Bericht, Website, Manifest,
+Tests). `make check` bzw. `verify_all.py` prüft Unit-Tests, Output-Verifikation, Manifest-Prüfsummen,
+Optimierungsmatrix sowie die erwarteten Grafiken/Berichtsdateien als Konsistenz-Gate. Pro Lauf werden zusätzlich
+Temperatur, CPU-MHz und Lastmittel erfasst; `BENCH_CPU_AFFINITY` kann die CPU-Affinität pinnen. Das Manifest
+hält Git-Commit, Umgebung, Toolchain-/Bibliotheksversionen und SHA-256-Prüfsummen der Rohdaten fest.
+
+include::manifest_table.adoc[]
+
+== Website-Funktionen
+
+Die Startseite und die Messreihen-Seiten bieten zusätzlich: sortierbare Tabellen, Benchmark-Filter
+(allgemein/benchmark-spezifisch), CI-Schalter, Fallback-Markierung, CSV-Export, Streudiagramm der Einzelwerte,
+interaktive Skalierungskurven inklusive Goose, getrennte Diagramme für native/kompilierte und
+Runtime/JIT-Sprachen (Python, JavaScript; Goose unoptimiert als langsamste native Referenz in den Runtime-Diagrammen der Startseite), Goose und Goose optimiert als klar markierte Referenz aus
+Messreihe 14 auf den älteren Serienseiten (nicht Teil deren Rangfolge), Compilervergleich, Goose-Quellcode-/Compilervergleich mit
+Bootstrap-Signifikanz, Optimierungsmatrix und Manifest-Tabelle.
+
+== Einzelmessungen
+
+Rohdaten:
+`bench_results_baseline.json` (Ausgangsmessung),
+`bench_results_opt1.json` (Runde 1),
+`bench_results_opt2.json` (Runde 2),
+`bench_results_rustopt.json` (Rust-Optimierung) und
+`bench_results_fair.json` (fairer Endvergleich),
+`bench_results_all.json` (unoptimiertes C),
+`bench_results_copt.json` (Zwischenstand mit optimiertem C),
+`bench_results_final.json` (Zwischenstand C, Rust und Blood),
+`bench_results_go_cpp.json` (Zwischenstand mit unoptimiertem Go und C++),
+`bench_results_alle_opt.json` (Zwischenstand ohne C#),
+`bench_results_csharp.json` (Zwischenstand mit unoptimiertem C#),
+`bench_results_csharp_opt.json` (Zwischenstand mit optimiertem C#),
+`bench_results_python_js.json` (Zwischenstand mit Python und JavaScript),
+`bench_results_python_js_opt.json` (aktueller Gesamtstand mit optimierten Python- und JavaScript-Fassungen);
+Benchmark-Skripte: `run_bench.py`, `run_bench_rustopt.py`, `run_bench_all.py`; RSS-Messung: `bench_runner.c`. Jede Ergebnisdatei enthält unter `code_lines` die beim Lauf ermittelten Codezeilen je Variante und Benchmark (bei älteren Messreihen aus dem aktuellen Quellstand ergänzt).
+
+=== Quellen und Repositories
+
+* `rust_repo/` ist ein eigenständiges Git-Repository mit den Rust-Programmen: `original/` und `optimized/` als
+  getrennte Cargo-Workspaces, dazu `build.sh`, `README.md` und `LICENSE`. Die unveränderten Originalquellen liegen
+  zusätzlich in `rust/`, die optimierten Fassungen in `rust_opt/` (Build-Workspace `rust_build/`).
+* Die unoptimierte Blood-Fassung der Ausgangsmessung liegt rekonstruiert in `blood_orig/` (zehn Benchmarks,
+  `common.blood`, `package.blood`, `package.lock`, ursprüngliches `README.md`); Herkunft und Prüfung stehen in
+  `blood_orig/HERKUNFT.txt`. Die optimierte Fassung aus Runde 3 bleibt in `blood/`.
+* Die Python- und JavaScript-Programme liegen unverändert in `python/` und `javascript/`; Start-Wrapper erzeugen
+  `build_python.sh` (CPython 3.14 mit JIT, `python_support/run_fork.py` für `fork`) und `build_javascript.sh`
+  (Node.js; `javascript/package.json` nutzt `mpzjs` 0.7.1). Die optimierten Fassungen liegen in
+  `python_opt/` und `javascript_opt/` (Wrapper `build_python_opt.sh` / `build_javascript_opt.sh`,
+  Maßnahmen in den dortigen `README.md`).
+* Die Ergebnis-Website mit allen Messreihen und Diagrammen liegt in `results/index.html` und wird mit
+  `build_results_site.py` erzeugt (die Diagramme zeichnet `site_charts.js` im Browser).

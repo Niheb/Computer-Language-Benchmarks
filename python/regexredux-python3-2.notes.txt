@@ -1,0 +1,55 @@
+# regex-redux Python 3 #2 program
+# URL: https://benchmarksgame-team.pages.debian.net/benchmarksgame/program/regexredux-python3-2.html
+
+
+
+NOTES:
+64-bit Ubuntu quad core
+Python 3.13.0
+
+
+ Tue, 14 Jan 2025 12:32:49 GMT
+
+MAKE:
+mv regexredux.python3-2.python3 regexredux.py
+pyright .
+/home/dunham/all-benchmarksgame/benchmarksgame_i53330/regexredux/tmp/regexredux.py
+  /home/dunham/all-benchmarksgame/benchmarksgame_i53330/regexredux/tmp/regexredux.py:226:11 - error: Expected 1 more positional argument (reportCallIssue)
+  /home/dunham/all-benchmarksgame/benchmarksgame_i53330/regexredux/tmp/regexredux.py:226:24 - error: Cannot access attribute "recv" for class "int"
+    Attribute "recv" is unknown (reportAttributeAccessIssue)
+  /home/dunham/all-benchmarksgame/benchmarksgame_i53330/regexredux/tmp/regexredux.py:246:18 - error: Cannot access attribute "send" for class "int"
+    Attribute "send" is unknown (reportAttributeAccessIssue)
+  /home/dunham/all-benchmarksgame/benchmarksgame_i53330/regexredux/tmp/regexredux.py:246:23 - error: Argument of type "tuple[int, bytes]" cannot be assigned to parameter "data" of type "ReadableBuffer" in function "send"
+    "tuple[int, bytes]" is incompatible with protocol "Buffer"
+      "__buffer__" is not present (reportArgumentType)
+  /home/dunham/all-benchmarksgame/benchmarksgame_i53330/regexredux/tmp/regexredux.py:255:18 - error: Cannot access attribute "send" for class "int"
+    Attribute "send" is unknown (reportAttributeAccessIssue)
+  /home/dunham/all-benchmarksgame/benchmarksgame_i53330/regexredux/tmp/regexredux.py:255:23 - error: Argument of type "None" cannot be assigned to parameter "data" of type "ReadableBuffer" in function "send"
+    "None" is incompatible with protocol "Buffer"
+      "__buffer__" is not present (reportArgumentType)
+  /home/dunham/all-benchmarksgame/benchmarksgame_i53330/regexredux/tmp/regexredux.py:261:17 - error: Cannot access attribute "decode" for class "int"
+    Attribute "decode" is unknown (reportAttributeAccessIssue)
+  /home/dunham/all-benchmarksgame/benchmarksgame_i53330/regexredux/tmp/regexredux.py:269:8 - error: "postreplace_Length" is possibly unbound (reportPossiblyUnboundVariable)
+8 errors, 0 warnings, 0 informations 
+make: [/home/dunham/all-benchmarksgame/2000-benchmarksgame/nanobench/makefiles/u64q.programs.Makefile:421: regexredux.python3-2.python3_run] Error 1 (ignored)
+
+5.48s to complete and log all make actions
+
+COMMAND LINE:
+ /opt/src/Python-3.13.0/bin/python3 -OO regexredux.py 0 < regexredux-input5000000.txt
+
+PROGRAM OUTPUT:
+agggtaaa|tttaccct 356
+[cgt]gggtaaa|tttaccc[acg] 1250
+a[act]ggtaaa|tttacc[agt]t 4252
+ag[act]gtaaa|tttac[agt]ct 2894
+agg[act]taaa|ttta[agt]cct 5435
+aggg[acg]aaa|ttt[cgt]ccct 1537
+agggt[cgt]aa|tt[acg]accct 1431
+agggta[cgt]a|t[acg]taccct 1608
+agggtaa[cgt]|[acg]ttaccct 2178
+
+50833411
+50000000
+27388361
+    
