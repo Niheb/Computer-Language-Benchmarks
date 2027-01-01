@@ -1,6 +1,38 @@
+# Language Benchmarks Game – C, Rust, Go, C# and C++ sources
+
+Sources downloaded on 2026-12-27 from the
+[Computer Language Benchmarks Game](https://benchmarksgame-team.pages.debian.net/benchmarksgame/index.html)
+(25.03 suite, 10 benchmark tasks).
+
+For each task, the fastest listed **C (gcc)** and **Rust** program from the
+performance pages was downloaded. On 2026-12-27 the fastest listed **C++ (g++)**,
+**Go** and **C# (Native AOT, `naot`)** programs were added the same way, later also
+**Python 3** and **JavaScript (Node.js)** (`scripts/fetch_langs.py`); the Benchmarks Game
+lists C# only in the Native AOT variant. Files keep the original Benchmarks Game
+naming scheme (`<benchmark>.<compiler>-<n>.<ext>`).
+
+## Links
+
+- **Results website:** [results/index.html](results/index.html) (German) / [results/index.en.html](results/index.en.html) (English)
+- Step-by-step guide to running the measurements yourself: [docs/REPRODUCE.md](docs/REPRODUCE.md)
+- User manual (English): [docs/BENUTZERHANDBUCH.html](docs/BENUTZERHANDBUCH.html) (AsciiDoc source: [docs/BENUTZERHANDBUCH.adoc](docs/BENUTZERHANDBUCH.adoc))
+- Benchmark report: [docs/benchmark_results.html](docs/benchmark_results.html) (AsciiDoc source: [docs/benchmark_results.adoc](docs/benchmark_results.adoc))
+
+## Repository layout
+
+- `scripts/` – Python measurement, analysis, plotting, report and website scripts
+- `scripts/build/` – build scripts for the individual language variants
+- `data/` – raw and derived measurement JSON files, verification data and manifest
+- `figures/` – static SVG figures used by the benchmark report
+- `docs/` – benchmark report, English user manual, reproduction guide and generated tables
+- `results/` – generated static results website (German and English)
+- `tests/` – unit and consistency tests
+- language source directories (`c/`, `c_opt/`, `cpp/`, `cpp_opt/`, `rust/`, `rust_opt/`, `go/`, `go_opt/`, `csharp/`, `csharp_opt/`, `blood/`, `blood_orig/`, `goose/`, `goose_opt/`, `python/`, `python_opt/`, `javascript/`, `javascript_opt/`)
+- `build/`, `bench_inputs/`, `rust_build/`, `rust_opt/target/`, `rust_repo/`, `javascript/node_modules/` – generated/ignored build artifacts and inputs
+
+## Results website
+
 Benchmark results website, which provides a detailed, reproducible comparison of ten standard Computer Language Benchmarks Game tasks across a broad set of programming languages.
-====================================================================================================================================================================================
-What the website shows
 
 The site documents 14 measurement series, from the initial baseline measurements through successive optimization rounds to the current overall standings. It covers runtime, peak memory usage (RSS/PSS), output correctness verification (SHA-256), and the effect of optimizations on each benchmark. The data was collected on an AMD Ryzen 5 5500 running Linux, with five runs per benchmark and rotating variant order.
 
@@ -17,7 +49,7 @@ In addition to the per-series result pages, the overview page includes interacti
 
 The website is available in German and English, with a language switcher on every page. The English version starts at results/index.en.html (or results/result.en.html). No web server is required to open it; it can be loaded directly in a modern browser.
 
-Languages tested
+### Languages tested
 
 The comparison includes nine language ecosystems, each with an unoptimized and an optimized version:
 
@@ -35,66 +67,7 @@ For Blood, the reconstructed unoptimized reference version (blood_orig) is also 
 
 The site is intended both as a quick overview for decision-makers and as a detailed technical reference. All raw data, charts, scripts and the full benchmark report are linked from the pages.
 
-
-
-
-
-
-Language Benchmark Results - English Version
-============================================
-
-To start the English version in your browser, open:
-
-    results/index.en.html
-
-(You can also open results/result.en.html; it is an identical copy of the English
-overview page.)
-
-The German version starts at:
-
-    results/index.html
-
-Open the HTML file directly in a modern browser (double-click it or use
-File > Open). No web server is required. Keep the results/assets/ directory
-next to the HTML files: styles, chart data and the JavaScript chart renderer
-are loaded from there.
-
-All result pages have a language switcher in the upper-right corner
-("Deutsch" / "English"). The English overview links to the English versions of
-all measurement series (serie-*.en.html), the English report
-(../docs/benchmark_results.en.html) and the English user manual
-(../docs/BENUTZERHANDBUCH.en.html).
-<<<<<<< HEAD
-git add README.md
-git rebase --continue
-<<<<<<< HEAD
-# Language Benchmarks Game – C, Rust, Go, C# and C++ sources
-
-Sources downloaded on 2026-12-27 from the
-[Computer Language Benchmarks Game](https://benchmarksgame-team.pages.debian.net/benchmarksgame/index.html)
-(25.03 suite, 10 benchmark tasks).
-
-For each task, the fastest listed **C (gcc)** and **Rust** program from the
-performance pages was downloaded. On 2026-12-27 the fastest listed **C++ (g++)**,
-**Go** and **C# (Native AOT, `naot`)** programs were added the same way, later also
-**Python 3** and **JavaScript (Node.js)** (`scripts/fetch_langs.py`); the Benchmarks Game
-lists C# only in the Native AOT variant. Files keep the original Benchmarks Game
-naming scheme (`<benchmark>.<compiler>-<n>.<ext>`).
-
-- Step-by-step guide to running the measurements yourself: [docs/REPRODUCE.md](docs/REPRODUCE.md)
-## Repository layout
-
-- `scripts/` – Python measurement, analysis, plotting, report and website scripts
-- `scripts/build/` – build scripts for the individual language variants
-- `data/` – raw and derived measurement JSON files, verification data and manifest
-- `figures/` – static SVG figures used by the benchmark report
-- `docs/` – benchmark report, English user manual, reproduction guide and generated tables
-- `results/` – generated static results website (German and English)
-- `tests/` – unit and consistency tests
-- language source directories (`c/`, `c_opt/`, `cpp/`, `cpp_opt/`, `rust/`, `rust_opt/`, `go/`, `go_opt/`, `csharp/`, `csharp_opt/`, `blood/`, `blood_orig/`, `goose/`, `goose_opt/`, `python/`, `python_opt/`, `javascript/`, `javascript_opt/`)
-- `build/`, `bench_inputs/`, `rust_build/`, `rust_opt/target/`, `rust_repo/`, `javascript/node_modules/` – generated/ignored build artifacts and inputs
-
-- Benutzerhandbuch: [docs/BENUTZERHANDBUCH.html](docs/BENUTZERHANDBUCH.html) (AsciiDoc-Quelle: [docs/BENUTZERHANDBUCH.adoc](docs/BENUTZERHANDBUCH.adoc))
+## Source directories and variant details
 
 - `blood/` – optimized Blood ports (round 3, plus round 4: raw single-pass `knucleotide`, FMA `mandelbrot`, PCRE2 JIT stack in `regexredux`)
 - `blood_orig/` – original unoptimized Blood sources before round 1 (reconstructed from the session log and verified against the baseline measurements; see `blood_orig/HERKUNFT.txt`)
@@ -300,73 +273,3 @@ The following scripts produce the extended metrics shown on the website (section
 
 - `rust_repo/` – own git repository (`main` branch) with `original/` and `optimized/` Rust workspaces; build with `rust_repo/build.sh`
 - `blood_orig/` – unoptimized Blood sources as measured in `data/bench_results_baseline.json` (reconstructed from the session transcript after the optimization rounds had overwritten `blood/`; validated by rebuilding and comparing outputs and timings with the baseline)
-=======
-=======
-Benchmark results website, which provides a detailed, reproducible comparison of ten standard Computer Language Benchmarks Game tasks across a broad set of programming languages.
-====================================================================================================================================================================================
-What the website shows
-
-The site documents 14 measurement series, from the initial baseline measurements through successive optimization rounds to the current overall standings. It covers runtime, peak memory usage (RSS/PSS), output correctness verification (SHA-256), and the effect of optimizations on each benchmark. The data was collected on an AMD Ryzen 5 5500 running Linux, with five runs per benchmark and rotating variant order.
-
-In addition to the per-series result pages, the overview page includes interactive JavaScript charts and tables with:
-
-- runtime and memory comparisons per benchmark, including confidence intervals and individual runs
-- development across all measurement series
-- optimization potential and an optimization matrix (general vs. benchmark-specific optimizations and fallbacks)
-- compile times, incremental rebuild times, output-token counts and time-to-result
-- scaling across input sizes and multicore scaling (1, 2, 4, 6 and 12 logical CPUs)
-- compiler comparison (GCC vs. Clang) and a dedicated Goose source-code vs. compiler comparison
-- energy consumption / performance per watt, hardware counters (perf stat), thermal behavior, binary size and cold-start latency
-- an interactive weighted score, significance and equivalence analyses, winner/specialist matrices, ranking sensitivity, correlations, and a code-quality/safety profile
-
-The website is available in German and English, with a language switcher on every page. The English version starts at results/index.en.html (or results/result.en.html). No web server is required to open it; it can be loaded directly in a modern browser.
-
-Languages tested
-
-The comparison includes nine language ecosystems, each with an unoptimized and an optimized version:
-
-- C (GCC)
-- C++ (g++)
-- Rust
-- Go
-- C# (.NET Native AOT)
-- Blood
-- Goose (2026.6)
-- Python 3.14 (with experimental JIT enabled)
-- JavaScript (Node.js)
-
-For Blood, the reconstructed unoptimized reference version (blood_orig) is also included separately. All variants are tested on the same ten benchmarks: binarytrees, fannkuchredux, fasta, knucleotide, mandelbrot, nbody, pidigits, regexredux, revcomp, and spectralnorm.
-
-The site is intended both as a quick overview for decision-makers and as a detailed technical reference. All raw data, charts, scripts and the full benchmark report are linked from the pages.
-
-
-
-
-
-
->>>>>>> 0c8fb85 (Enhance README with benchmark results and details)
-Language Benchmark Results - English Version
-============================================
-
-To start the English version in your browser, open:
-
-    results/index.en.html
-
-(You can also open results/result.en.html; it is an identical copy of the English
-overview page.)
-
-The German version starts at:
-
-    results/index.html
-
-Open the HTML file directly in a modern browser (double-click it or use
-File > Open). No web server is required. Keep the results/assets/ directory
-next to the HTML files: styles, chart data and the JavaScript chart renderer
-are loaded from there.
-
-All result pages have a language switcher in the upper-right corner
-("Deutsch" / "English"). The English overview links to the English versions of
-all measurement series (serie-*.en.html), the English report
-(../docs/benchmark_results.en.html) and the English user manual
-(../docs/BENUTZERHANDBUCH.en.html).
->>>>>>> a2e685e (Add README content for language benchmark results)
