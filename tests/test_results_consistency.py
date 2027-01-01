@@ -3,18 +3,20 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+import sys
+sys.path.insert(0, str(ROOT / "scripts"))
 
 
 class ResultsConsistencyTest(unittest.TestCase):
     def test_goose_outputs_identical(self):
-        ov = json.loads((ROOT / "output_verification.json").read_text())
+        ov = json.loads((ROOT / "data" / "output_verification.json").read_text())
         for bench, vs in ov.items():
             self.assertEqual(vs["goose"]["status"], "ok")
             self.assertEqual(vs["goose_opt"]["status"], "ok")
             self.assertEqual(vs["goose"]["sha256"], vs["goose_opt"]["sha256"])
 
     def test_matrix_covers_goose_variants(self):
-        m = json.loads((ROOT / "optimization_matrix.json").read_text())
+        m = json.loads((ROOT / "data" / "optimization_matrix.json").read_text())
         for bench, per in m.items():
             self.assertIn("goose", per)
             self.assertIn("goose_opt", per)
@@ -26,7 +28,7 @@ class ResultsConsistencyTest(unittest.TestCase):
         self.assertGreater(hi, lo)
 
     def test_scaling_includes_goose_variants(self):
-        sc = json.loads((ROOT / "scaling_results.json").read_text())
+        sc = json.loads((ROOT / "data" / "scaling_results.json").read_text())
         self.assertIn("goose", sc["variants"])
         self.assertIn("goose_opt", sc["variants"])
         for bench, data in sc["benchmarks"].items():
@@ -35,7 +37,7 @@ class ResultsConsistencyTest(unittest.TestCase):
                 self.assertIn("goose_opt", pt["timings"])
 
     def test_goose_compiler_comparison(self):
-        d = json.loads((ROOT / "goose_compiler_comparison.json").read_text())
+        d = json.loads((ROOT / "data" / "goose_compiler_comparison.json").read_text())
         for v in ("goose", "goose_opt_gcc", "goose_opt"):
             self.assertIn(v, d["means"]["timings"])
             self.assertTrue(d["means"]["timings"][v])
