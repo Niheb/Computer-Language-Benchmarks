@@ -1,0 +1,217 @@
+{
+  "measured_at": "2027-01-01T15:57:05+01:00",
+  "method": "Wall-Clock-Zeit fuer alle 10 Benchmark-Programme je Variante, sauberer Build ohne vorgewaermten Build-Cache; Median aus 2-3 Messlaeufen.",
+  "unit": "s",
+  "variants": {
+    "c": {
+      "language": "C",
+      "variant": "Original",
+      "command": "sh build_c.sh",
+      "tool": "gcc",
+      "runs": 2,
+      "times": [
+        1.7449,
+        1.7324
+      ],
+      "median": 1.7387,
+      "mean": 1.7387,
+      "min": 1.7324,
+      "max": 1.7449
+    },
+    "c_opt": {
+      "language": "C",
+      "variant": "Optimiert",
+      "command": "sh build_c_opt.sh",
+      "tool": "gcc",
+      "runs": 2,
+      "times": [
+        1.9688,
+        2.0052
+      ],
+      "median": 1.987,
+      "mean": 1.987,
+      "min": 1.9688,
+      "max": 2.0052
+    },
+    "cpp": {
+      "language": "C++",
+      "variant": "Original",
+      "command": "sh build_cpp.sh",
+      "tool": "g++",
+      "runs": 2,
+      "times": [
+        8.3069,
+        7.9037
+      ],
+      "median": 8.1053,
+      "mean": 8.1053,
+      "min": 7.9037,
+      "max": 8.3069
+    },
+    "cpp_opt": {
+      "language": "C++",
+      "variant": "Optimiert",
+      "command": "sh build_cpp_opt.sh",
+      "tool": "g++",
+      "runs": 2,
+      "times": [
+        3.1845,
+        3.2032
+      ],
+      "median": 3.1939,
+      "mean": 3.1939,
+      "min": 3.1845,
+      "max": 3.2032
+    },
+    "rust": {
+      "language": "Rust",
+      "variant": "Original",
+      "command": "cargo build --release --manifest-path rust_build/Cargo.toml (frisches CARGO_TARGET_DIR, RUSTFLAGS=-C target-cpu=native)",
+      "tool": "rustc/cargo",
+      "runs": 2,
+      "times": [
+        7.7219,
+        7.7434
+      ],
+      "median": 7.7326,
+      "mean": 7.7326,
+      "min": 7.7219,
+      "max": 7.7434
+    },
+    "rust_opt": {
+      "language": "Rust",
+      "variant": "Optimiert",
+      "command": "cargo build --release --manifest-path rust_opt/Cargo.toml (frisches CARGO_TARGET_DIR, RUSTFLAGS=-C target-cpu=native)",
+      "tool": "rustc/cargo",
+      "runs": 2,
+      "times": [
+        14.4495,
+        15.0805
+      ],
+      "median": 14.765,
+      "mean": 14.765,
+      "min": 14.4495,
+      "max": 15.0805
+    },
+    "go": {
+      "language": "Go",
+      "variant": "Original",
+      "command": "sh build_go.sh (frischer GOCACHE)",
+      "tool": "go",
+      "runs": 2,
+      "times": [
+        5.1052,
+        4.3919
+      ],
+      "median": 4.7486,
+      "mean": 4.7486,
+      "min": 4.3919,
+      "max": 5.1052
+    },
+    "go_opt": {
+      "language": "Go",
+      "variant": "Optimiert",
+      "command": "sh build_go_opt.sh (frischer GOCACHE)",
+      "tool": "go",
+      "runs": 2,
+      "times": [
+        5.076,
+        5.0836
+      ],
+      "median": 5.0798,
+      "mean": 5.0798,
+      "min": 5.076,
+      "max": 5.0836
+    },
+    "csharp": {
+      "language": "C#",
+      "variant": "Original",
+      "command": "sh build_csharp.sh",
+      "tool": "dotnet",
+      "runs": 2,
+      "times": [
+        34.8731,
+        35.108
+      ],
+      "median": 34.9906,
+      "mean": 34.9906,
+      "min": 34.8731,
+      "max": 35.108
+    },
+    "csharp_opt": {
+      "language": "C#",
+      "variant": "Optimiert",
+      "command": "sh build_csharp_opt.sh",
+      "tool": "dotnet",
+      "runs": 2,
+      "times": [
+        32.5354,
+        32.6432
+      ],
+      "median": 32.5893,
+      "mean": 32.5893,
+      "min": 32.5354,
+      "max": 32.6432
+    },
+    "blood_orig": {
+      "language": "Blood",
+      "variant": "Original",
+      "command": "blood build blood_bench.<bench>.main --release --opt 3 (BLOOD_OBJ_CACHE=0)",
+      "tool": "blood",
+      "runs": 2,
+      "times": [
+        11.2199,
+        3.3308
+      ],
+      "median": 7.2753,
+      "mean": 7.2753,
+      "min": 3.3308,
+      "max": 11.2199
+    },
+    "blood": {
+      "language": "Blood",
+      "variant": "Optimiert",
+      "command": "blood build blood_bench.<bench>.main --release --opt 3 (BLOOD_OBJ_CACHE=0)",
+      "tool": "blood",
+      "runs": 2,
+      "times": [
+        9.3309,
+        3.0163
+      ],
+      "median": 6.1736,
+      "mean": 6.1736,
+      "min": 3.0163,
+      "max": 9.3309
+    },
+    "goose": {
+      "language": "Goose",
+      "variant": "Original",
+      "command": "sh build_goose.sh",
+      "tool": "goose",
+      "runs": 2,
+      "times": [
+        2.5704,
+        2.5116
+      ],
+      "median": 2.541,
+      "mean": 2.541,
+      "min": 2.5116,
+      "max": 2.5704
+    },
+    "goose_opt": {
+      "language": "Goose",
+      "variant": "Optimiert",
+      "command": "sh build_goose_opt.sh",
+      "tool": "goose",
+      "runs": 2,
+      "times": [
+        1.6761,
+        1.5724
+      ],
+      "median": 1.6242,
+      "mean": 1.6242,
+      "min": 1.5724,
+      "max": 1.6761
+    }
+  }
+}

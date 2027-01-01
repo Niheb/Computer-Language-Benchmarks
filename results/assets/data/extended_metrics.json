@@ -1,0 +1,1162 @@
+{
+  "generated_at": "2027-01-01",
+  "note": "Berechnet aus den aktuellen Messdaten (bench_results_python_js_opt.json, blood_orig_0030_results.json, scaling_results.json, compile_times.json, output_tokens.json, output_verification.json, optimization_matrix.json).",
+  "significance_matrix": {
+    "variants": [
+      "rust_opt",
+      "blood",
+      "csharp_opt",
+      "c_opt",
+      "cpp_opt",
+      "go_opt",
+      "goose_opt",
+      "javascript_opt",
+      "python_opt"
+    ],
+    "cells": {
+      "rust_opt|blood": {
+        "wins": 6,
+        "losses": 2,
+        "not_significant": 2,
+        "geo_speedup": 1.1641350051391164
+      },
+      "rust_opt|csharp_opt": {
+        "wins": 8,
+        "losses": 1,
+        "not_significant": 1,
+        "geo_speedup": 1.1792435473613714
+      },
+      "rust_opt|c_opt": {
+        "wins": 8,
+        "losses": 1,
+        "not_significant": 1,
+        "geo_speedup": 1.182274210223297
+      },
+      "rust_opt|cpp_opt": {
+        "wins": 7,
+        "losses": 1,
+        "not_significant": 2,
+        "geo_speedup": 1.2000577076368342
+      },
+      "rust_opt|go_opt": {
+        "wins": 9,
+        "losses": 0,
+        "not_significant": 1,
+        "geo_speedup": 1.2190801450841051
+      },
+      "rust_opt|goose_opt": {
+        "wins": 9,
+        "losses": 1,
+        "not_significant": 0,
+        "geo_speedup": 2.4558800180156446
+      },
+      "rust_opt|javascript_opt": {
+        "wins": 10,
+        "losses": 0,
+        "not_significant": 0,
+        "geo_speedup": 4.064044367170001
+      },
+      "rust_opt|python_opt": {
+        "wins": 10,
+        "losses": 0,
+        "not_significant": 0,
+        "geo_speedup": 28.676264345500186
+      },
+      "blood|rust_opt": {
+        "wins": 2,
+        "losses": 6,
+        "not_significant": 2,
+        "geo_speedup": 0.8590068983283414
+      },
+      "blood|csharp_opt": {
+        "wins": 7,
+        "losses": 3,
+        "not_significant": 0,
+        "geo_speedup": 1.0129783419926022
+      },
+      "blood|c_opt": {
+        "wins": 5,
+        "losses": 4,
+        "not_significant": 1,
+        "geo_speedup": 1.0155817022975038
+      },
+      "blood|cpp_opt": {
+        "wins": 4,
+        "losses": 4,
+        "not_significant": 2,
+        "geo_speedup": 1.0308578492521365
+      },
+      "blood|go_opt": {
+        "wins": 9,
+        "losses": 1,
+        "not_significant": 0,
+        "geo_speedup": 1.0471982542423615
+      },
+      "blood|goose_opt": {
+        "wins": 9,
+        "losses": 1,
+        "not_significant": 0,
+        "geo_speedup": 2.10961787694217
+      },
+      "blood|javascript_opt": {
+        "wins": 10,
+        "losses": 0,
+        "not_significant": 0,
+        "geo_speedup": 3.4910421465114694
+      },
+      "blood|python_opt": {
+        "wins": 10,
+        "losses": 0,
+        "not_significant": 0,
+        "geo_speedup": 24.63310889107174
+      },
+      "csharp_opt|rust_opt": {
+        "wins": 1,
+        "losses": 8,
+        "not_significant": 1,
+        "geo_speedup": 0.8480012481200854
+      },
+      "csharp_opt|blood": {
+        "wins": 3,
+        "losses": 7,
+        "not_significant": 0,
+        "geo_speedup": 0.9871879373382527
+      },
+      "csharp_opt|c_opt": {
+        "wins": 4,
+        "losses": 6,
+        "not_significant": 0,
+        "geo_speedup": 1.0025700058895441
+      },
+      "csharp_opt|cpp_opt": {
+        "wins": 4,
+        "losses": 5,
+        "not_significant": 1,
+        "geo_speedup": 1.0176504338921641
+      },
+      "csharp_opt|go_opt": {
+        "wins": 6,
+        "losses": 3,
+        "not_significant": 1,
+        "geo_speedup": 1.033781484589736
+      },
+      "csharp_opt|goose_opt": {
+        "wins": 8,
+        "losses": 2,
+        "not_significant": 0,
+        "geo_speedup": 2.0825893205104444
+      },
+      "csharp_opt|javascript_opt": {
+        "wins": 10,
+        "losses": 0,
+        "not_significant": 0,
+        "geo_speedup": 3.4463146957755635
+      },
+      "csharp_opt|python_opt": {
+        "wins": 10,
+        "losses": 0,
+        "not_significant": 0,
+        "geo_speedup": 24.31750795640567
+      },
+      "c_opt|rust_opt": {
+        "wins": 1,
+        "losses": 8,
+        "not_significant": 1,
+        "geo_speedup": 0.845827466549515
+      },
+      "c_opt|blood": {
+        "wins": 4,
+        "losses": 5,
+        "not_significant": 1,
+        "geo_speedup": 0.9846573621184254
+      },
+      "c_opt|csharp_opt": {
+        "wins": 6,
+        "losses": 4,
+        "not_significant": 0,
+        "geo_speedup": 0.9974365821095317
+      },
+      "c_opt|cpp_opt": {
+        "wins": 5,
+        "losses": 2,
+        "not_significant": 3,
+        "geo_speedup": 1.015041770563682
+      },
+      "c_opt|go_opt": {
+        "wins": 8,
+        "losses": 2,
+        "not_significant": 0,
+        "geo_speedup": 1.0311314706373038
+      },
+      "c_opt|goose_opt": {
+        "wins": 9,
+        "losses": 1,
+        "not_significant": 0,
+        "geo_speedup": 2.07725077378775
+      },
+      "c_opt|javascript_opt": {
+        "wins": 10,
+        "losses": 0,
+        "not_significant": 0,
+        "geo_speedup": 3.4374803510282295
+      },
+      "c_opt|python_opt": {
+        "wins": 10,
+        "losses": 0,
+        "not_significant": 0,
+        "geo_speedup": 24.255172021458616
+      },
+      "cpp_opt|rust_opt": {
+        "wins": 1,
+        "losses": 7,
+        "not_significant": 2,
+        "geo_speedup": 0.8332932605126216
+      },
+      "cpp_opt|blood": {
+        "wins": 4,
+        "losses": 4,
+        "not_significant": 2,
+        "geo_speedup": 0.9700658541092517
+      },
+      "cpp_opt|csharp_opt": {
+        "wins": 5,
+        "losses": 4,
+        "not_significant": 1,
+        "geo_speedup": 0.9826557005192272
+      },
+      "cpp_opt|c_opt": {
+        "wins": 2,
+        "losses": 5,
+        "not_significant": 3,
+        "geo_speedup": 0.9851811314569557
+      },
+      "cpp_opt|go_opt": {
+        "wins": 8,
+        "losses": 2,
+        "not_significant": 0,
+        "geo_speedup": 1.0158512689233337
+      },
+      "cpp_opt|goose_opt": {
+        "wins": 9,
+        "losses": 1,
+        "not_significant": 0,
+        "geo_speedup": 2.0464682676400523
+      },
+      "cpp_opt|javascript_opt": {
+        "wins": 10,
+        "losses": 0,
+        "not_significant": 0,
+        "geo_speedup": 3.3865407815870436
+      },
+      "cpp_opt|python_opt": {
+        "wins": 10,
+        "losses": 0,
+        "not_significant": 0,
+        "geo_speedup": 23.8957378157837
+      },
+      "go_opt|rust_opt": {
+        "wins": 0,
+        "losses": 10,
+        "not_significant": 0,
+        "geo_speedup": 0.8202906134042642
+      },
+      "go_opt|blood": {
+        "wins": 1,
+        "losses": 9,
+        "not_significant": 0,
+        "geo_speedup": 0.9549290174509419
+      },
+      "go_opt|csharp_opt": {
+        "wins": 3,
+        "losses": 6,
+        "not_significant": 1,
+        "geo_speedup": 0.9673224128180798
+      },
+      "go_opt|c_opt": {
+        "wins": 2,
+        "losses": 8,
+        "not_significant": 0,
+        "geo_speedup": 0.9698084371161104
+      },
+      "go_opt|cpp_opt": {
+        "wins": 2,
+        "losses": 8,
+        "not_significant": 0,
+        "geo_speedup": 0.984396073117934
+      },
+      "go_opt|goose_opt": {
+        "wins": 7,
+        "losses": 2,
+        "not_significant": 1,
+        "geo_speedup": 2.0145353264253285
+      },
+      "go_opt|javascript_opt": {
+        "wins": 10,
+        "losses": 0,
+        "not_significant": 0,
+        "geo_speedup": 3.3336974468480247
+      },
+      "go_opt|python_opt": {
+        "wins": 10,
+        "losses": 0,
+        "not_significant": 0,
+        "geo_speedup": 23.522870470113194
+      },
+      "goose_opt|rust_opt": {
+        "wins": 1,
+        "losses": 9,
+        "not_significant": 0,
+        "geo_speedup": 0.4071860158738544
+      },
+      "goose_opt|blood": {
+        "wins": 1,
+        "losses": 9,
+        "not_significant": 0,
+        "geo_speedup": 0.4740194946818857
+      },
+      "goose_opt|csharp_opt": {
+        "wins": 2,
+        "losses": 8,
+        "not_significant": 0,
+        "geo_speedup": 0.48017148179502767
+      },
+      "goose_opt|c_opt": {
+        "wins": 1,
+        "losses": 9,
+        "not_significant": 0,
+        "geo_speedup": 0.481405525331232
+      },
+      "goose_opt|cpp_opt": {
+        "wins": 1,
+        "losses": 9,
+        "not_significant": 0,
+        "geo_speedup": 0.48864671679135324
+      },
+      "goose_opt|go_opt": {
+        "wins": 2,
+        "losses": 7,
+        "not_significant": 1,
+        "geo_speedup": 0.49639238730771706
+      },
+      "goose_opt|javascript_opt": {
+        "wins": 9,
+        "losses": 1,
+        "not_significant": 0,
+        "geo_speedup": 1.6548220342025326
+      },
+      "goose_opt|python_opt": {
+        "wins": 10,
+        "losses": 0,
+        "not_significant": 0,
+        "geo_speedup": 11.676573828989687
+      },
+      "javascript_opt|rust_opt": {
+        "wins": 0,
+        "losses": 10,
+        "not_significant": 0,
+        "geo_speedup": 0.2460603058564418
+      },
+      "javascript_opt|blood": {
+        "wins": 0,
+        "losses": 10,
+        "not_significant": 0,
+        "geo_speedup": 0.2864474154227214
+      },
+      "javascript_opt|csharp_opt": {
+        "wins": 0,
+        "losses": 10,
+        "not_significant": 0,
+        "geo_speedup": 0.2901650279429745
+      },
+      "javascript_opt|c_opt": {
+        "wins": 0,
+        "losses": 10,
+        "not_significant": 0,
+        "geo_speedup": 0.2909107537737276
+      },
+      "javascript_opt|cpp_opt": {
+        "wins": 0,
+        "losses": 10,
+        "not_significant": 0,
+        "geo_speedup": 0.29528656658649993
+      },
+      "javascript_opt|go_opt": {
+        "wins": 0,
+        "losses": 10,
+        "not_significant": 0,
+        "geo_speedup": 0.29996723336291037
+      },
+      "javascript_opt|goose_opt": {
+        "wins": 1,
+        "losses": 9,
+        "not_significant": 0,
+        "geo_speedup": 0.6042945883796533
+      },
+      "javascript_opt|python_opt": {
+        "wins": 9,
+        "losses": 0,
+        "not_significant": 1,
+        "geo_speedup": 7.056090375673956
+      },
+      "python_opt|rust_opt": {
+        "wins": 0,
+        "losses": 10,
+        "not_significant": 0,
+        "geo_speedup": 0.03487204567344271
+      },
+      "python_opt|blood": {
+        "wins": 0,
+        "losses": 10,
+        "not_significant": 0,
+        "geo_speedup": 0.04059576906926472
+      },
+      "python_opt|csharp_opt": {
+        "wins": 0,
+        "losses": 10,
+        "not_significant": 0,
+        "geo_speedup": 0.04112263484369836
+      },
+      "python_opt|c_opt": {
+        "wins": 0,
+        "losses": 10,
+        "not_significant": 0,
+        "geo_speedup": 0.04122832025744024
+      },
+      "python_opt|cpp_opt": {
+        "wins": 0,
+        "losses": 10,
+        "not_significant": 0,
+        "geo_speedup": 0.04184846719147866
+      },
+      "python_opt|go_opt": {
+        "wins": 0,
+        "losses": 10,
+        "not_significant": 0,
+        "geo_speedup": 0.04251181849896009
+      },
+      "python_opt|goose_opt": {
+        "wins": 0,
+        "losses": 10,
+        "not_significant": 0,
+        "geo_speedup": 0.08564156015673689
+      },
+      "python_opt|javascript_opt": {
+        "wins": 0,
+        "losses": 9,
+        "not_significant": 1,
+        "geo_speedup": 0.14172154079084992
+      }
+    }
+  },
+  "complexity": {
+    "benchmarks": {
+      "binarytrees": {
+        "rust_opt": 7.926027440406585,
+        "blood": 7.964582657575327,
+        "csharp_opt": 7.50830796428058,
+        "c_opt": 1.2311141200649112,
+        "cpp_opt": 4.197244241195773,
+        "go_opt": 8.965270580338004,
+        "goose_opt": 10.553255028524985,
+        "javascript_opt": 3.827042960085728,
+        "python_opt": 9.238285314642503
+      },
+      "fannkuchredux": {
+        "rust_opt": 17.91305334209018,
+        "blood": 17.598022473522345,
+        "csharp_opt": 14.896636200764487,
+        "c_opt": 18.668200720342963,
+        "cpp_opt": 16.580746735390512,
+        "go_opt": 17.679841764541713,
+        "goose_opt": 19.438163825036725,
+        "javascript_opt": 6.946684955795575,
+        "python_opt": 20.77469324315318
+      },
+      "fasta": {
+        "rust_opt": 0.03228168523116151,
+        "blood": 0.03864540777386732,
+        "csharp_opt": 0.03305544878962197,
+        "c_opt": 0.02596721657469321,
+        "cpp_opt": 0.011068246480386146,
+        "go_opt": 0.027648470779476155,
+        "goose_opt": -0.006446423297707333,
+        "javascript_opt": 0.0013416158382517384,
+        "python_opt": 0.04520715668923525
+      },
+      "knucleotide": {
+        "rust_opt": 0.9189112788315045,
+        "blood": 0.9330421119086083,
+        "csharp_opt": 0.8977372355453643,
+        "c_opt": 0.9329193621062851,
+        "cpp_opt": 0.9541042546220941,
+        "go_opt": 0.9552694323630313,
+        "goose_opt": 0.9994703266815805,
+        "javascript_opt": 0.6590036498223577,
+        "python_opt": 0.8228159976034211
+      },
+      "mandelbrot": {
+        "rust_opt": 1.3516542443774608,
+        "blood": 1.3679002377249025,
+        "csharp_opt": 1.1655655233306517,
+        "c_opt": 0.7452063676135691,
+        "cpp_opt": 0.9731564803005843,
+        "go_opt": 1.3142240882579554,
+        "goose_opt": 1.5188488345961995,
+        "javascript_opt": 0.3791632598581039,
+        "python_opt": 1.8383840296995582
+      },
+      "nbody": {
+        "rust_opt": 1.0221880700790553,
+        "blood": 0.9688355591926378,
+        "csharp_opt": 0.9465006178044144,
+        "c_opt": 0.9628106290514022,
+        "cpp_opt": 0.9369097324885252,
+        "go_opt": 0.9590386624347065,
+        "goose_opt": 0.9673419269348017,
+        "javascript_opt": 0.6987115247263934,
+        "python_opt": 0.9941141987249935
+      },
+      "pidigits": {
+        "rust_opt": 1.960460947865003,
+        "blood": 1.947327478338044,
+        "csharp_opt": 1.8466500271021773,
+        "c_opt": 1.9741184592542727,
+        "cpp_opt": 1.8981173551032786,
+        "go_opt": 1.742380850962734,
+        "goose_opt": 1.962635732728683,
+        "javascript_opt": 1.1661262374052799,
+        "python_opt": 1.0442416079324983
+      },
+      "regexredux": {
+        "rust_opt": 1.016967265707021,
+        "blood": 0.9886185704937687,
+        "csharp_opt": 0.9926471085057154,
+        "c_opt": 0.9850335641440695,
+        "cpp_opt": 0.9772480164706883,
+        "go_opt": 0.9879306798840045,
+        "goose_opt": 0.9904136720300498,
+        "javascript_opt": 0.9605583541950768,
+        "python_opt": 0.9692922089418298
+      },
+      "revcomp": {
+        "rust_opt": 1.0325257864330346,
+        "blood": 0.9006644199929518,
+        "csharp_opt": 0.9295074402524455,
+        "c_opt": 0.8413961927343946,
+        "cpp_opt": 0.8519549928271891,
+        "go_opt": 0.9230595109321839,
+        "goose_opt": 0.9803381495559244,
+        "javascript_opt": 0.7926928374914977,
+        "python_opt": 0.7908479381688318
+      },
+      "spectralnorm": {
+        "rust_opt": 1.0895077443350198,
+        "blood": 1.0994949742076436,
+        "csharp_opt": 0.909576051745086,
+        "c_opt": -0.22538380401539457,
+        "cpp_opt": 0.08449516953973671,
+        "go_opt": 0.9184640375370384,
+        "goose_opt": 1.466669446764974,
+        "javascript_opt": 0.3063361107843718,
+        "python_opt": 1.5955196842013768
+      }
+    },
+    "variants": {
+      "rust_opt": 1.0610167653840272,
+      "blood": 1.0440567723507062,
+      "csharp_opt": 0.9695738631550649,
+      "c_opt": 0.9478649955788436,
+      "cpp_opt": 0.9636303674613392,
+      "go_opt": 0.9734846711593554,
+      "goose_opt": 1.2330698867232772,
+      "javascript_opt": 0.7457021811089455,
+      "python_opt": 1.019177903328746
+    }
+  },
+  "memory_efficiency": [
+    {
+      "v": "rust_opt",
+      "time_s": 3.3720734774000003,
+      "rss_mib": 695.8859375000001,
+      "time_x_rss": 2346.5785131393845,
+      "geo": 1.071505953642579,
+      "raw": 0.0013411191107666675,
+      "eff": 100.0
+    },
+    {
+      "v": "blood",
+      "time_s": 3.6903224714666667,
+      "rss_mib": 659.3455729166667,
+      "time_x_rss": 2433.1977841964385,
+      "geo": 1.2473775888502974,
+      "raw": 0.001215875110886906,
+      "eff": 90.66123218480092
+    },
+    {
+      "v": "c_opt",
+      "time_s": 3.561048776533333,
+      "rss_mib": 725.3591145833334,
+      "time_x_rss": 2583.039187534281,
+      "geo": 1.2668138550923407,
+      "raw": 0.001088263649081417,
+      "eff": 81.14593553583003
+    },
+    {
+      "v": "csharp_opt",
+      "time_s": 3.7333163194,
+      "rss_mib": 739.0330729166667,
+      "time_x_rss": 2759.044231696122,
+      "geo": 1.263566481792304,
+      "raw": 0.0010708731479173949,
+      "eff": 79.84921990301196
+    },
+    {
+      "v": "cpp_opt",
+      "time_s": 3.5315233346,
+      "rss_mib": 746.88359375,
+      "time_x_rss": 2637.636839558032,
+      "geo": 1.2858689784475332,
+      "raw": 0.001041238843627918,
+      "eff": 77.63955007938712
+    },
+    {
+      "v": "go_opt",
+      "time_s": 4.3704137116,
+      "rss_mib": 994.36484375,
+      "time_x_rss": 4345.785747457991,
+      "geo": 1.3062516334250776,
+      "raw": 0.0007698877195333629,
+      "eff": 57.40636408448814
+    },
+    {
+      "v": "goose_opt",
+      "time_s": 6.446889812466667,
+      "rss_mib": 529.9033854166667,
+      "time_x_rss": 3416.228737034306,
+      "geo": 2.6314900607356075,
+      "raw": 0.000717136078239094,
+      "eff": 53.47295944721376
+    },
+    {
+      "v": "c",
+      "time_s": 7.1542076539999995,
+      "rss_mib": 554.75,
+      "time_x_rss": 3968.7966960564995,
+      "geo": 3.5400664210690587,
+      "raw": 0.0005092033808368841,
+      "eff": 37.96854259617489
+    },
+    {
+      "v": "rust",
+      "time_s": 6.1611453877999995,
+      "rss_mib": 747.3140625,
+      "time_x_rss": 4604.310589409955,
+      "geo": 3.074861072345922,
+      "raw": 0.00043518242410943816,
+      "eff": 32.44920012068583
+    },
+    {
+      "v": "cpp",
+      "time_s": 6.2074685182,
+      "rss_mib": 850.09453125,
+      "time_x_rss": 5276.935040228361,
+      "geo": 3.2655165161901074,
+      "raw": 0.00036023084184452704,
+      "eff": 26.86046593121744
+    },
+    {
+      "v": "blood_orig",
+      "time_s": 8.9740314486,
+      "rss_mib": 1203.6864583333333,
+      "time_x_rss": 10801.920131337287,
+      "geo": 4.8693889554288114,
+      "raw": 0.0001706130154955881,
+      "eff": 12.72168997711583
+    },
+    {
+      "v": "go",
+      "time_s": 16.878015643,
+      "rss_mib": 1245.97578125,
+      "time_x_rss": 21029.598726736647,
+      "geo": 7.65549091595895,
+      "raw": 0.00010483766842527056,
+      "eff": 7.817178025696673
+    },
+    {
+      "v": "goose",
+      "time_s": 52.5424028534,
+      "rss_mib": 507.26328125000003,
+      "time_x_rss": 26652.831676175047,
+      "geo": 18.921569227328202,
+      "raw": 0.00010418601387211762,
+      "eff": 7.768587669484359
+    },
+    {
+      "v": "javascript_opt",
+      "time_s": 10.564205071,
+      "rss_mib": 2237.4,
+      "time_x_rss": 23636.352425855403,
+      "geo": 4.354647735290244,
+      "raw": 0.00010263685532589403,
+      "eff": 7.653075293753766
+    },
+    {
+      "v": "csharp",
+      "time_s": 11.9069081704,
+      "rss_mib": 1918.4484375,
+      "time_x_rss": 22842.789374959862,
+      "geo": 5.393097720739438,
+      "raw": 9.665216337374737e-05,
+      "eff": 7.206829177051616
+    },
+    {
+      "v": "javascript",
+      "time_s": 26.2517614864,
+      "rss_mib": 3525.05859375,
+      "time_x_rss": 92538.9974287096,
+      "geo": 13.583131252687044,
+      "raw": 2.0884965513905882e-05,
+      "eff": 1.557278943103475
+    },
+    {
+      "v": "python_opt",
+      "time_s": 331.2678953764,
+      "rss_mib": 1767.38046875,
+      "time_x_rss": 585476.4082121679,
+      "geo": 30.726787974431872,
+      "raw": 1.84141970001574e-05,
+      "eff": 1.373047095692395
+    },
+    {
+      "v": "python_jit",
+      "time_s": 481.4378441072,
+      "rss_mib": 2786.9048828125,
+      "time_x_rss": 1341721.478513079,
+      "geo": 88.23422818174313,
+      "raw": 4.0666871404289865e-06,
+      "eff": 0.30323086948661954
+    }
+  ],
+  "reliability": [
+    {
+      "v": "c",
+      "verified": 10,
+      "total": 10,
+      "errors": 0,
+      "original": 10,
+      "general": 0,
+      "benchmark_specific": 0,
+      "fallback": 0
+    },
+    {
+      "v": "c_opt",
+      "verified": 10,
+      "total": 10,
+      "errors": 0,
+      "original": 0,
+      "general": 6,
+      "benchmark_specific": 2,
+      "fallback": 2
+    },
+    {
+      "v": "cpp",
+      "verified": 10,
+      "total": 10,
+      "errors": 0,
+      "original": 10,
+      "general": 0,
+      "benchmark_specific": 0,
+      "fallback": 0
+    },
+    {
+      "v": "cpp_opt",
+      "verified": 10,
+      "total": 10,
+      "errors": 0,
+      "original": 0,
+      "general": 7,
+      "benchmark_specific": 2,
+      "fallback": 1
+    },
+    {
+      "v": "rust",
+      "verified": 10,
+      "total": 10,
+      "errors": 0,
+      "original": 10,
+      "general": 0,
+      "benchmark_specific": 0,
+      "fallback": 0
+    },
+    {
+      "v": "rust_opt",
+      "verified": 10,
+      "total": 10,
+      "errors": 0,
+      "original": 0,
+      "general": 6,
+      "benchmark_specific": 2,
+      "fallback": 2
+    },
+    {
+      "v": "blood_orig",
+      "verified": 10,
+      "total": 10,
+      "errors": 0,
+      "original": 10,
+      "general": 0,
+      "benchmark_specific": 0,
+      "fallback": 0
+    },
+    {
+      "v": "blood",
+      "verified": 10,
+      "total": 10,
+      "errors": 0,
+      "original": 0,
+      "general": 8,
+      "benchmark_specific": 2,
+      "fallback": 0
+    },
+    {
+      "v": "goose",
+      "verified": 10,
+      "total": 10,
+      "errors": 0,
+      "original": 10,
+      "general": 0,
+      "benchmark_specific": 0,
+      "fallback": 0
+    },
+    {
+      "v": "goose_opt",
+      "verified": 10,
+      "total": 10,
+      "errors": 0,
+      "original": 0,
+      "general": 7,
+      "benchmark_specific": 2,
+      "fallback": 1
+    },
+    {
+      "v": "go",
+      "verified": 10,
+      "total": 10,
+      "errors": 0,
+      "original": 10,
+      "general": 0,
+      "benchmark_specific": 0,
+      "fallback": 0
+    },
+    {
+      "v": "go_opt",
+      "verified": 10,
+      "total": 10,
+      "errors": 0,
+      "original": 0,
+      "general": 7,
+      "benchmark_specific": 2,
+      "fallback": 1
+    },
+    {
+      "v": "csharp",
+      "verified": 10,
+      "total": 10,
+      "errors": 0,
+      "original": 10,
+      "general": 0,
+      "benchmark_specific": 0,
+      "fallback": 0
+    },
+    {
+      "v": "csharp_opt",
+      "verified": 10,
+      "total": 10,
+      "errors": 0,
+      "original": 0,
+      "general": 8,
+      "benchmark_specific": 2,
+      "fallback": 0
+    },
+    {
+      "v": "python_jit",
+      "verified": 10,
+      "total": 10,
+      "errors": 0,
+      "original": 10,
+      "general": 0,
+      "benchmark_specific": 0,
+      "fallback": 0
+    },
+    {
+      "v": "python_opt",
+      "verified": 10,
+      "total": 10,
+      "errors": 0,
+      "original": 0,
+      "general": 5,
+      "benchmark_specific": 2,
+      "fallback": 3
+    },
+    {
+      "v": "javascript",
+      "verified": 10,
+      "total": 10,
+      "errors": 0,
+      "original": 10,
+      "general": 0,
+      "benchmark_specific": 0,
+      "fallback": 0
+    },
+    {
+      "v": "javascript_opt",
+      "verified": 10,
+      "total": 10,
+      "errors": 0,
+      "original": 0,
+      "general": 6,
+      "benchmark_specific": 2,
+      "fallback": 2
+    }
+  ],
+  "toolchain": [
+    {
+      "language": "C",
+      "compiler": "gcc",
+      "version": "16.2.1 20261122",
+      "libraries": "OpenMP (libgomp), APR, GMP, PCRE2, libm, pthread",
+      "runtime": "natives ELF-Binary",
+      "build": "build_c.sh / build_c_opt.sh (gcc)"
+    },
+    {
+      "language": "C++",
+      "compiler": "g++",
+      "version": "16.2.1 20261122",
+      "libraries": "OpenMP, oneTBB, GMP/GMPXX, PCRE2, pthread, libstdc++",
+      "runtime": "natives ELF-Binary",
+      "build": "build_cpp.sh / build_cpp_opt.sh (g++)"
+    },
+    {
+      "language": "Rust",
+      "compiler": "rustc / cargo",
+      "version": "1.101.0",
+      "libraries": "Crates: rayon, num_cpus, pcre2-sys, futures, hashbrown, libc, \u2026; System: GMP/PCRE2",
+      "runtime": "natives ELF-Binary (Rust-Std statisch)",
+      "build": "Cargo-Workspaces rust_build / rust_opt"
+    },
+    {
+      "language": "Go",
+      "compiler": "Go",
+      "version": "1.27.5",
+      "libraries": "cgo: GMP (pidigits), PCRE2 (regexredux); Modul github.com/GRbit/go-pcre@v1.0.0",
+      "runtime": "natives ELF-Binary + C-Bibliotheken",
+      "build": "go build (build_go.sh / build_go_opt.sh)"
+    },
+    {
+      "language": "C#",
+      "compiler": ".NET SDK (Native AOT)",
+      "version": "11.0.101",
+      "libraries": "GMP und PCRE2 per P/Invoke; keine NuGet-Pakete (DictionarySlim-Quellen)",
+      "runtime": "Native-AOT-ELF (self-contained)",
+      "build": "dotnet publish -r linux-x64 -c Release (Native AOT)"
+    },
+    {
+      "language": "Blood",
+      "compiler": "Blood",
+      "version": "0.0.30 (#b47e811c)",
+      "libraries": "GMP, PCRE2 (FFI); Blood-Standardbibliothek",
+      "runtime": "natives ELF-Binary (Blood-Runtime)",
+      "build": "blood build --release --opt 3"
+    },
+    {
+      "language": "Goose",
+      "compiler": "Goose",
+      "version": "2026.6",
+      "libraries": "Backend gcc 16.2.1 bzw. Clang 23.1.7; keine externen Laufzeitbibliotheken",
+      "runtime": "natives ELF-Binary",
+      "build": "goose build --cc gcc | goose_opt/goose_cc.sh"
+    },
+    {
+      "language": "Python",
+      "compiler": "CPython (JIT)",
+      "version": "3.14.7",
+      "libraries": "Standardbibliothek (ctypes f\u00fcr GMP/PCRE2 in einzelnen Programmen)",
+      "runtime": "CPython-Interpreter (PYTHON_JIT=1, -OO)",
+      "build": "Wrapper-Skripte (kein Compile)"
+    },
+    {
+      "language": "JavaScript",
+      "compiler": "Node.js",
+      "version": "v26.15.0",
+      "libraries": "npm: mpzjs 0.7.1 (pidigits), System-GMP; sonst Standardbibliothek",
+      "runtime": "Node.js-Runtime",
+      "build": "Wrapper-Skripte (kein Compile)"
+    }
+  ],
+  "time_to_result": [
+    {
+      "language": "C",
+      "opt": "c_opt",
+      "compile_s": 1.987,
+      "run_s": 3.561048776533333,
+      "total_s": 5.548048776533333,
+      "compile_share_pct": 35.81439313231067
+    },
+    {
+      "language": "C++",
+      "opt": "cpp_opt",
+      "compile_s": 3.1939,
+      "run_s": 3.5315233346,
+      "total_s": 6.7254233346,
+      "compile_share_pct": 47.489947340094986
+    },
+    {
+      "language": "Goose",
+      "opt": "goose_opt",
+      "compile_s": 1.6242,
+      "run_s": 6.446889812466667,
+      "total_s": 8.071089812466667,
+      "compile_share_pct": 20.123676451862156
+    },
+    {
+      "language": "Go",
+      "opt": "go_opt",
+      "compile_s": 5.0798,
+      "run_s": 4.3704137116,
+      "total_s": 9.4502137116,
+      "compile_share_pct": 53.753281724884374
+    },
+    {
+      "language": "Blood",
+      "opt": "blood",
+      "compile_s": 6.1736,
+      "run_s": 3.6903224714666667,
+      "total_s": 9.863922471466667,
+      "compile_share_pct": 62.587677649113225
+    },
+    {
+      "language": "JavaScript",
+      "opt": "javascript_opt",
+      "compile_s": null,
+      "run_s": 10.564205071,
+      "total_s": 10.564205071,
+      "compile_share_pct": 0.0
+    },
+    {
+      "language": "Rust",
+      "opt": "rust_opt",
+      "compile_s": 14.765,
+      "run_s": 3.3720734774000003,
+      "total_s": 18.1370734774,
+      "compile_share_pct": 81.4078413388917
+    },
+    {
+      "language": "C#",
+      "opt": "csharp_opt",
+      "compile_s": 32.5893,
+      "run_s": 3.7333163194,
+      "total_s": 36.3226163194,
+      "compile_share_pct": 89.72178576958395
+    },
+    {
+      "language": "Python",
+      "opt": "python_opt",
+      "compile_s": null,
+      "run_s": 331.2678953764,
+      "total_s": 331.2678953764,
+      "compile_share_pct": 0.0
+    }
+  ],
+  "code_quality": [
+    {
+      "language": "Rust",
+      "memory_model": "Ownership/Borrowing, kein GC",
+      "safety": "speichersicher (unsafe nur punktuell)",
+      "unsafe_hits": 32,
+      "ffi_hits": 0,
+      "concurrency": "Rayon, std::thread",
+      "code_lines": 1684,
+      "tokens": 17706
+    },
+    {
+      "language": "Blood",
+      "memory_model": "Ownership/Borrowing, kein GC",
+      "safety": "speichersicher (FFI punktuell)",
+      "unsafe_hits": 0,
+      "ffi_hits": 2,
+      "concurrency": "std.tasks.PoolTasks",
+      "code_lines": 1466,
+      "tokens": 19471
+    },
+    {
+      "language": "C#",
+      "memory_model": ".NET-GC (Native AOT), unsafe-Bl\u00f6cke",
+      "safety": "\u00fcberwiegend sicher, unsafe/FFI m\u00f6glich",
+      "unsafe_hits": 11,
+      "ffi_hits": 16,
+      "concurrency": "Threads, Tasks/Parallel",
+      "code_lines": 1335,
+      "tokens": 15605
+    },
+    {
+      "language": "C",
+      "memory_model": "manuell (malloc/free, keine GC)",
+      "safety": "manuell/unsafe",
+      "unsafe_hits": 0,
+      "ffi_hits": 0,
+      "concurrency": "POSIX pthreads, OpenMP",
+      "code_lines": 1572,
+      "tokens": 20002
+    },
+    {
+      "language": "C++",
+      "memory_model": "manuell (RAII, Smart Pointer, keine GC)",
+      "safety": "manuell/unsafe",
+      "unsafe_hits": 0,
+      "ffi_hits": 0,
+      "concurrency": "OpenMP, oneTBB, pthreads",
+      "code_lines": 1565,
+      "tokens": 20019
+    },
+    {
+      "language": "Go",
+      "memory_model": "Garbage Collector",
+      "safety": "speichersicher",
+      "unsafe_hits": 0,
+      "ffi_hits": 7,
+      "concurrency": "Goroutinen, sync",
+      "code_lines": 1274,
+      "tokens": 12827
+    },
+    {
+      "language": "Goose",
+      "memory_model": "Goose-Runtime (Go-basiert)",
+      "safety": "speichersicher",
+      "unsafe_hits": 0,
+      "ffi_hits": 4,
+      "concurrency": "Thread-Spawn (Goose)",
+      "code_lines": 1027,
+      "tokens": 10877
+    },
+    {
+      "language": "JavaScript",
+      "memory_model": "Garbage Collector (V8)",
+      "safety": "speichersicher",
+      "unsafe_hits": 0,
+      "ffi_hits": 0,
+      "concurrency": "Single-Event-Loop (Worker Threads selten)",
+      "code_lines": 1624,
+      "tokens": 17046
+    },
+    {
+      "language": "Python",
+      "memory_model": "Tracing-GC + Reference Counting",
+      "safety": "speichersicher",
+      "unsafe_hits": 0,
+      "ffi_hits": 9,
+      "concurrency": "multiprocessing",
+      "code_lines": 1377,
+      "tokens": 15628
+    }
+  ]
+}

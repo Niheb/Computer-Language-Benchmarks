@@ -1,0 +1,276 @@
+{
+  "note": "Kaltstart: 3 L\u00e4ufe von pidigits 1 mit bench_runner, Median in ms; Binary-Gr\u00f6\u00dfe: Summe der 10 Programme in build/<variante> (nur kompilierte Varianten); Shared Libraries: Union aus ldd, ohne glibc-Kern (libc/libm/pthread/ld-linux).",
+  "variants": {
+    "c": {
+      "compiled": true,
+      "size_bytes": 183920,
+      "size_mib": 0.1753997802734375,
+      "binaries": 10,
+      "external_libs": [
+        "libapr-1.so.0",
+        "libgmp.so.10",
+        "libgomp.so.1",
+        "libpcre2-8.so.0",
+        "libuuid.so.1"
+      ],
+      "startup_runs_ms": [
+        0.579186,
+        0.522968,
+        0.508841
+      ],
+      "startup_median_ms": 0.522968
+    },
+    "c_opt": {
+      "compiled": true,
+      "size_bytes": 184264,
+      "size_mib": 0.17572784423828125,
+      "binaries": 10,
+      "external_libs": [
+        "libgmp.so.10",
+        "libgomp.so.1",
+        "libpcre2-8.so.0"
+      ],
+      "startup_runs_ms": [
+        0.5785239999999999,
+        0.617989,
+        0.54473
+      ],
+      "startup_median_ms": 0.5785239999999999
+    },
+    "cpp": {
+      "compiled": true,
+      "size_bytes": 616240,
+      "size_mib": 0.5876922607421875,
+      "binaries": 10,
+      "external_libs": [
+        "libgmp.so.10",
+        "libgmpxx.so.4",
+        "libgomp.so.1",
+        "libpcre2-8.so.0",
+        "libstdc++.so.6",
+        "libtbb.so.12"
+      ],
+      "startup_runs_ms": [
+        1.27327,
+        1.414269,
+        1.455808
+      ],
+      "startup_median_ms": 1.414269
+    },
+    "cpp_opt": {
+      "compiled": true,
+      "size_bytes": 189976,
+      "size_mib": 0.18117523193359375,
+      "binaries": 10,
+      "external_libs": [
+        "libgmp.so.10",
+        "libgomp.so.1",
+        "libpcre2-8.so.0",
+        "libstdc++.so.6"
+      ],
+      "startup_runs_ms": [
+        1.216843,
+        1.0932069999999998,
+        1.188719
+      ],
+      "startup_median_ms": 1.188719
+    },
+    "rust": {
+      "compiled": true,
+      "size_bytes": 6170296,
+      "size_mib": 5.884452819824219,
+      "binaries": 10,
+      "external_libs": [
+        "libpcre2-8.so.0"
+      ],
+      "startup_runs_ms": [
+        0.593042,
+        0.648067,
+        0.582622
+      ],
+      "startup_median_ms": 0.593042
+    },
+    "rust_opt": {
+      "compiled": true,
+      "size_bytes": 4821648,
+      "size_mib": 4.5982818603515625,
+      "binaries": 10,
+      "external_libs": [
+        "libpcre2-8.so.0"
+      ],
+      "startup_runs_ms": [
+        0.5719609999999999,
+        0.600355,
+        0.673575
+      ],
+      "startup_median_ms": 0.600355
+    },
+    "blood_orig": {
+      "compiled": true,
+      "size_bytes": 4216368,
+      "size_mib": 4.0210418701171875,
+      "binaries": 10,
+      "external_libs": [],
+      "startup_runs_ms": [
+        0.48251099999999997,
+        0.6163059999999999,
+        0.481459
+      ],
+      "startup_median_ms": 0.48251099999999997
+    },
+    "blood": {
+      "compiled": true,
+      "size_bytes": 3337288,
+      "size_mib": 3.1826858520507812,
+      "binaries": 10,
+      "external_libs": [
+        "libgmp.so.10",
+        "libpcre2-8.so.0"
+      ],
+      "startup_runs_ms": [
+        0.635673,
+        0.641885,
+        0.709744
+      ],
+      "startup_median_ms": 0.641885
+    },
+    "goose": {
+      "compiled": true,
+      "size_bytes": 903984,
+      "size_mib": 0.8621063232421875,
+      "binaries": 10,
+      "external_libs": [],
+      "startup_runs_ms": [
+        0.668897,
+        0.7662720000000001,
+        0.6356130000000001
+      ],
+      "startup_median_ms": 0.668897
+    },
+    "goose_opt": {
+      "compiled": true,
+      "size_bytes": 1018896,
+      "size_mib": 0.9716949462890625,
+      "binaries": 10,
+      "external_libs": [
+        "libgmp.so.10"
+      ],
+      "startup_runs_ms": [
+        0.7991950000000001,
+        0.823993,
+        0.7008570000000001
+      ],
+      "startup_median_ms": 0.7991950000000001
+    },
+    "go": {
+      "compiled": true,
+      "size_bytes": 24879231,
+      "size_mib": 23.726683616638184,
+      "binaries": 10,
+      "external_libs": [
+        "libgmp.so.10",
+        "libpcre.so.1"
+      ],
+      "startup_runs_ms": [
+        1.605283,
+        1.5700560000000001,
+        1.5202309999999999
+      ],
+      "startup_median_ms": 1.5700560000000001
+    },
+    "go_opt": {
+      "compiled": true,
+      "size_bytes": 23635759,
+      "size_mib": 22.54081630706787,
+      "binaries": 10,
+      "external_libs": [
+        "libgmp.so.10",
+        "libpcre2-8.so.0"
+      ],
+      "startup_runs_ms": [
+        1.663054,
+        1.3559080000000001,
+        1.39415
+      ],
+      "startup_median_ms": 1.39415
+    },
+    "csharp": {
+      "compiled": true,
+      "size_bytes": 19592000,
+      "size_mib": 18.68438720703125,
+      "binaries": 10,
+      "external_libs": [],
+      "startup_runs_ms": [
+        4.21287,
+        4.0352310000000005,
+        4.745336
+      ],
+      "startup_median_ms": 4.21287
+    },
+    "csharp_opt": {
+      "compiled": true,
+      "size_bytes": 14138336,
+      "size_mib": 13.483367919921875,
+      "binaries": 10,
+      "external_libs": [],
+      "startup_runs_ms": [
+        1.832146,
+        1.927519,
+        1.849369
+      ],
+      "startup_median_ms": 1.849369
+    },
+    "python_jit": {
+      "compiled": false,
+      "size_bytes": 2522,
+      "size_mib": 0.0024051666259765625,
+      "binaries": 10,
+      "external_libs": "Runtime-Wrapper",
+      "startup_runs_ms": [
+        35.843084,
+        35.628695,
+        35.040402
+      ],
+      "startup_median_ms": 35.628695
+    },
+    "python_opt": {
+      "compiled": false,
+      "size_bytes": 2462,
+      "size_mib": 0.0023479461669921875,
+      "binaries": 10,
+      "external_libs": "Runtime-Wrapper",
+      "startup_runs_ms": [
+        34.319185000000004,
+        35.65811,
+        34.850099
+      ],
+      "startup_median_ms": 34.850099
+    },
+    "javascript": {
+      "compiled": false,
+      "size_bytes": 1262,
+      "size_mib": 0.0012035369873046875,
+      "binaries": 10,
+      "external_libs": "Runtime-Wrapper",
+      "startup_runs_ms": [
+        29.272423999999997,
+        27.225939,
+        28.121778
+      ],
+      "startup_median_ms": 28.121778
+    },
+    "javascript_opt": {
+      "compiled": false,
+      "size_bytes": 2232,
+      "size_mib": 0.00212860107421875,
+      "binaries": 10,
+      "external_libs": "Runtime-Wrapper",
+      "startup_runs_ms": [
+        28.430878,
+        27.126599000000002,
+        27.717306
+      ],
+      "startup_median_ms": 27.717306
+    }
+  }
+}
