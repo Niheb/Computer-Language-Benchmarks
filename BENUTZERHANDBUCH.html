@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de">
 <head>
 <meta charset="UTF-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -434,9 +434,20 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 @media amzn-kf8{#header,#content,#footnotes,#footer{padding:0}}
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-</head>
+<style>
+.lang-switch{display:inline-flex;gap:.35rem;align-items:center;font:600 .78rem/1.2 system-ui,sans-serif}
+.lang-switch a{padding:.28rem .55rem;border:1px solid rgba(255,255,255,.45);border-radius:6px;color:inherit;text-decoration:none}
+.lang-switch a.active{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.8)}
+header.site .wrap{position:relative}
+header.site .lang-switch{position:absolute;right:1rem;top:.9rem;z-index:5}
+.doc-lang-wrap .lang-switch a{color:#1b2733;border-color:#cbd5e1;background:#fff}
+.doc-lang-wrap .lang-switch a.active{background:#1f4e79;color:#fff;border-color:#1f4e79}
+#doc-lang-switch{position:fixed;top:10px;right:12px;z-index:9999;background:rgba(255,255,255,.94);padding:4px 6px;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+#doc-lang-switch a{color:#1b2733;border-color:#cbd5e1;background:#fff}
+#doc-lang-switch a.active{background:#1f4e79;color:#fff;border-color:#1f4e79}
+</style></head>
 <body class="book">
-<div id="header">
+<div></div><div class="lang-switch doc-lang-wrap" id="doc-lang-switch"><a href="BENUTZERHANDBUCH.en.html" lang="en" hreflang="en">English</a><a href="#" class="active" aria-current="true">Deutsch</a></div><div></div><div></div><div id="header">
 <h1>Benutzerhandbuch: Benchmark-Vergleich</h1>
 <div id="toc" class="toc">
 <div id="toctitle">Table of Contents</div>
@@ -473,7 +484,11 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <li><a href="#diagramme">6.2. Diagramme erzeugen</a></li>
 </ul>
 </li>
-<li><a href="#website">7. Website erzeugen und aktualisieren</a></li>
+<li><a href="#website">7. Website erzeugen und aktualisieren</a>
+<ul class="sectlevel2">
+<li><a href="#sprachwahl">7.1. Sprachwahl Deutsch/Englisch</a></li>
+</ul>
+</li>
 <li><a href="#erweitert">8. Erweiterte Messungen und Auswertungen</a>
 <ul class="sectlevel2">
 <li><a href="#energie">8.1. Energie und Multicore-Skalierung</a></li>
@@ -506,7 +521,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <div class="paragraph">
 <p>Dieses Projekt vergleicht zehn Benchmarks aus dem <strong>Computer Language Benchmarks Game</strong> auf einer
 Linux-Maschine (AMD Ryzen 5 5500). Gemessen werden C, C++, Rust, Go, C#, Blood, Python (CPython mit
-experimentellem JIT), JavaScript (Node.js) und Goose&#8201;&#8212;&#8201;jeweils in einer unoptimierten und einer
+experimentellem JIT), JavaScript (Node.js) und Goose — jeweils in einer unoptimierten und einer
 optimierten Fassung. Hinzu kommt die rekonstruierte unoptimierte Blood-Referenz (<code>blood_orig</code>).</p>
 </div>
 <div class="paragraph">
@@ -1279,6 +1294,19 @@ make check</code></pre>
 bleibt auf der Serienseite 01 sichtbar. Die Website verlinkt auf dieses Benutzerhandbuch
 (<code>../BENUTZERHANDBUCH.html</code>).</p>
 </div>
+<div class="sect2">
+<h3 id="sprachwahl"><a class="anchor" href="#sprachwahl"></a>7.1. Sprachwahl Deutsch/Englisch</h3>
+<div class="paragraph">
+<p>Die Ergebniswebsite, der Ergebnisbericht und dieses Handbuch besitzen eine Sprachwahl oben rechts
+(<code>Deutsch</code> / <code>English</code>). Die englischen Fassungen liegen als statische Dateien mit der Endung
+<code>.en.html</code> neben den deutschen Seiten (<code>results/index.en.html</code>, <code>results/result.en.html</code>,
+<code>results/serie-*.en.html</code>, <code>benchmark_results.en.html</code> und <code>BENUTZERHANDBUCH.en.html</code>); alle internen
+Links der englischen Seiten verweisen auf die englischen Entsprechungen. Die Diagramme auf der
+Website werden auch auf den englischen Seiten per JavaScript gerendert und anhand von
+<code>document.documentElement.lang</code> übersetzt. Die Übersetzungen stammen aus dem Katalog <code>i18n_en.json</code>,
+der mit <code>i18n_site.py</code> auf die deutschen Quellseiten angewendet wird.</p>
+</div>
+</div>
 </div>
 </div>
 <div class="sect1">
@@ -1599,10 +1627,10 @@ erweitern.</p>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Messung überspringt unveränderte Tests</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Gewollt: <code>bench_cache.py</code> hat denselben Fingerabdruck
-  gefunden. Für einen erzwungenen Neulauf <code>--force</code> (bzw. <code>--variants &#8230;&#8203; --force</code>) verwenden.</p></td>
+  gefunden. Für einen erzwungenen Neulauf <code>--force</code> (bzw. <code>--variants …​ --force</code>) verwenden.</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FAIL &#8230;&#8203; rc=&#8230;&#8203;</code> oder fehlende Binaries</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FAIL …​ rc=…​</code> oder fehlende Binaries</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Binary fehlt/ist veraltet: betroffenes Build-Skript
   ausführen; Build-Ausgaben prüfen.</p></td>
 </tr>
@@ -1627,11 +1655,11 @@ erweitern.</p>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Energie-Messung nicht verfügbar (<code>RAPL</code>)</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>energy_uj</code> ist nur für <code>root</code> lesbar: <code>sudo python3 measure_energy.py --tests &#8230;&#8203; &amp;&amp; python3 bench_pipeline.py --site</code> ausführen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>energy_uj</code> ist nur für <code>root</code> lesbar: <code>sudo python3 measure_energy.py --tests …​ &amp;&amp; python3 bench_pipeline.py --site</code> ausführen.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">LLM-Benchmark bleibt <code>pending</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Lokales Ollama-Modell antwortet zu langsam oder läuft nicht; <code>ollama ps</code> prüfen, Modell vorladen oder <code>run_llm_benchmark.py --run --timeout &#8230;&#8203;</code> mit realistischem Zeitlimit starten.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Lokales Ollama-Modell antwortet zu langsam oder läuft nicht; <code>ollama ps</code> prüfen, Modell vorladen oder <code>run_llm_benchmark.py --run --timeout …​</code> mit realistischem Zeitlimit starten.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Konflikte bei parallelen Messungen</p></td>
@@ -1693,7 +1721,7 @@ verlinkt.</p>
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2027-01-01 16:01:56 +0100
+Last updated 2027-01-01 16:25:01 +0100
 </div>
 </div>
 </body>

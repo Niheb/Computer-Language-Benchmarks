@@ -51,6 +51,17 @@ SHORT = {
     "python_jit": "Python JIT", "python_opt": "Python opt",
     "javascript": "JavaScript", "javascript_opt": "JS opt",
 }
+LABEL_EN = {
+    "c": "C original", "c_opt": "C optimized",
+    "cpp": "C++ original", "cpp_opt": "C++ optimized",
+    "rust": "Rust original", "rust_opt": "Rust optimized",
+    "go": "Go original", "go_opt": "Go optimized",
+    "blood": "Blood optimized", "csharp": "C# original", "csharp_opt": "C# optimized",
+    "python_jit": "Python 3.14 (JIT)", "python_opt": "Python 3.14 (JIT, optimized)",
+    "javascript": "JavaScript (Node.js)", "javascript_opt": "JavaScript (Node.js, optimized)",
+    "goose": "Goose 2026.6", "goose_opt": "Goose 2026.6 (optimized)",
+}
+SHORT_EN = dict(SHORT)
 COLORS = {
     "c": "#c9d4e3", "c_opt": "#4c78a8", "cpp": "#e3cfe0", "cpp_opt": "#b279a2",
     "rust": "#f6d3b3", "rust_opt": "#f58518", "go": "#c5e3c0", "go_opt": "#54a24b",
@@ -109,6 +120,36 @@ SERIES = [
          short="Py/JS opt", title="Optimierung der Python- und JavaScript-Programme – Gesamtstand",
          desc="Die optimierten Fassungen <code>python_opt/</code> und <code>javascript_opt/</code> kommen hinzu. Unveränderte Tests wurden aus Messreihe 13 übernommen (inkrementelle Messung mit <code>bench_cache.py</code>); nach Profiling wurden <code>csharp_opt/mandelbrot</code>, <code>fasta</code> und <code>knucleotide</code> in C, C++, Rust, Go, C#, Blood, JavaScript und Python überarbeitet und neu gemessen. Aktueller Gesamtstand mit 17 Varianten (inkl. Goose und Goose optimiert) und Grundlage der beiden getrennten Boxplots."),
 ]
+SERIES_EN = {
+    1: ("Initial measurement (before optimization)", "Initial"),
+    2: ("Blood round 1", "Blood R1"),
+    3: ("Blood round 2", "Blood R2"),
+    4: ("Optimization of the Rust programs", "Rust opt"),
+    5: ("Fair final comparison: optimized Rust vs. Blood round 3", "Fair"),
+    6: ("Extension: unoptimized C", "+C"),
+    7: ("Optimization of the C programs", "C opt"),
+    8: ("Transferring the C advantages", "C transfer"),
+    9: ("Extension: Go and C++ (unoptimized)", "+Go/C++"),
+    10: ("Optimization of the Go and C++ programs", "Go/C++ opt"),
+    11: ("Extension: C# (unoptimized)", "+C#"),
+    12: ("Optimization of the C# programs – overall status", "C# opt"),
+    13: ("Extension: Python (with JIT) and JavaScript (Node.js)", "+Python/JS"),
+    14: ("Optimization of the Python and JavaScript programs – overall status", "Py/JS opt"),
+}
+
+def _en_box_text(s):
+    if not isinstance(s, str):
+        return s
+    return (s.replace("Laufzeitunterschiede: unoptimierte Fassungen", "Runtime differences: unoptimized versions")
+             .replace("Laufzeitunterschiede: optimierte Fassungen (relativ zur schnellsten unoptimierten)", "Runtime differences: optimized versions (relative to the fastest unoptimized)")
+             .replace("Laufzeitunterschiede: schnellste Fassung je Sprache (relativ zur schnellsten unoptimierten)", "Runtime differences: fastest version per language (relative to the fastest unoptimized)")
+             .replace("Laufzeit im Verhältnis zur schnellsten unoptimierten Variante (logarithmisch)", "Runtime relative to the fastest unoptimized variant (logarithmic)")
+             .replace("Laufzeit im Verhältnis zur schnellsten unoptimierten Fassung je Benchmark (logarithmisch)", "Runtime relative to the fastest unoptimized version per benchmark (logarithmic)")
+             .replace("Laufzeit im Verhältnis zur schnellsten unoptimierten Fassung (logarithmisch)", "Runtime relative to the fastest unoptimized version (logarithmic)")
+             .replace("beste Fassung", "best version")
+             .replace("optimiert", "optimized")
+             .replace("unoptimiert", "unoptimized"))
+
 
 BENCH = ["binarytrees", "fannkuchredux", "fasta", "knucleotide", "mandelbrot",
          "nbody", "pidigits", "regexredux", "revcomp", "spectralnorm"]
@@ -1745,7 +1786,9 @@ def dump_site_data(series):
         "benchmarks": BENCH,
         "variants": SITE_ORDER,
         "labels": labels,
+        "labelsEn": LABEL_EN,
         "short": SHORT,
+        "shortEn": SHORT_EN,
         "colors": colors,
         "originals": sorted(ORIGINALS | {"blood_orig"}),
         "bloodOriginal": {
@@ -1790,6 +1833,8 @@ def dump_site_data(series):
         out["series"].append({
             "num": s["num"], "slug": s["slug"], "title": s["title"], "short": s["short"],
             "date": s["date"], "file": s["file"], "variants": vs,
+            "titleEn": SERIES_EN.get(s["num"], (s["title"], s["short"]))[0],
+            "shortEn": SERIES_EN.get(s["num"], (s["title"], s["short"]))[1],
             "refVariants": refs,
             "measuredVariants": [v for v in vs if v not in refs],
             "time": {v: {b: T(d, v, b) for b in BENCH} for v in vs},
@@ -1800,6 +1845,16 @@ def dump_site_data(series):
             "codeLines": {v: {b: cl[v]["benchmarks"][b] for b in BENCH} for v in vs},
         })
     out["bestBoxplot"] = best_boxplot_data(series[-1]["data"], BLOOD_ORIG)
+    for bkey, bcfg in out["boxplots"].items():
+        bcfg["titleEn"] = _en_box_text(bcfg["title"])
+        bcfg["ylabelEn"] = _en_box_text(bcfg["ylabel"])
+        bcfg["labelsEn"] = [_en_box_text(x) for x in bcfg["labels"]]
+    bb = out["bestBoxplot"]
+    bb["titleEn"] = _en_box_text(bb["title"])
+    bb["ylabelEn"] = _en_box_text(bb["ylabel"])
+    bb["labelsEn"] = [_en_box_text(x) for x in bb["labels"]]
+    bb["namesEn"] = [_en_box_text(x) for x in bb["names"]]
+    bb["choiceEn"] = {k: {b: _en_box_text(v) for b, v in dct.items()} for k, dct in bb.get("choice", {}).items()}
     out["scaling"] = SCALING
     out["matrix"] = MATRIX
     out["compileTimes"] = COMPILE_TIMES
@@ -1844,6 +1899,12 @@ def main():
     build_index(series)
     # Alias result.html (identischer Inhalt wie index.html, gleiche relativen Assets)
     shutil.copy2(OUT / "index.html", OUT / "result.html")
+    # Sprachwaehler + englische Seiten, falls ein Uebersetzungskatalog vorliegt
+    cat_path = ROOT / "i18n_en.json"
+    if cat_path.exists():
+        import i18n_site
+        mapping = i18n_site.process_result_site(OUT, json.loads(cat_path.read_text(encoding="utf-8")))
+        print("Englische Seiten geschrieben:", len(mapping))
     print("Website geschrieben nach", OUT)
     for p in sorted(OUT.rglob("*")):
         if p.is_file():

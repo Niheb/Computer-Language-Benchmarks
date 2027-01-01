@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de">
 <head>
 <meta charset="UTF-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -433,9 +433,20 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 #footer-text{color:rgba(0,0,0,.6);font-size:.9em}}
 @media amzn-kf8{#header,#content,#footnotes,#footer{padding:0}}
 </style>
-</head>
+<style>
+.lang-switch{display:inline-flex;gap:.35rem;align-items:center;font:600 .78rem/1.2 system-ui,sans-serif}
+.lang-switch a{padding:.28rem .55rem;border:1px solid rgba(255,255,255,.45);border-radius:6px;color:inherit;text-decoration:none}
+.lang-switch a.active{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.8)}
+header.site .wrap{position:relative}
+header.site .lang-switch{position:absolute;right:1rem;top:.9rem;z-index:5}
+.doc-lang-wrap .lang-switch a{color:#1b2733;border-color:#cbd5e1;background:#fff}
+.doc-lang-wrap .lang-switch a.active{background:#1f4e79;color:#fff;border-color:#1f4e79}
+#doc-lang-switch{position:fixed;top:10px;right:12px;z-index:9999;background:rgba(255,255,255,.94);padding:4px 6px;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+#doc-lang-switch a{color:#1b2733;border-color:#cbd5e1;background:#fff}
+#doc-lang-switch a.active{background:#1f4e79;color:#fff;border-color:#1f4e79}
+</style></head>
 <body class="article">
-<div id="header">
+<div></div><div class="lang-switch doc-lang-wrap" id="doc-lang-switch"><a href="benchmark_results.en.html" lang="en" hreflang="en">English</a><a href="#" class="active" aria-current="true">Deutsch</a></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div id="header">
 <h1>Benchmark-Vergleich: C, C++, Rust, Go, Blood, C#, Python und JavaScript</h1>
 <div class="details">
 <span id="revnumber">version 16.7</span>
@@ -469,14 +480,14 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <li><a href="#_speichergewinne">Speichergewinne</a></li>
 </ul>
 </li>
-<li><a href="#_optimierungsmaßnahmen_runde_1_blood">Optimierungsmaßnahmen Runde 1 (Blood)</a></li>
+<li><a href="#_optimierungsma%C3%9Fnahmen_runde_1_blood">Optimierungsmaßnahmen Runde 1 (Blood)</a></li>
 <li><a href="#_optimierung_runde_2">Optimierung Runde 2</a>
 <ul class="sectlevel2">
-<li><a href="#_maßnahmen">Maßnahmen</a></li>
+<li><a href="#_ma%C3%9Fnahmen">Maßnahmen</a></li>
 <li><a href="#_laufzeit_3">Laufzeit</a></li>
 <li><a href="#_speicherverbrauch_3">Speicherverbrauch</a></li>
-<li><a href="#_laufzeitgewinne_gegenüber_runde_1">Laufzeitgewinne gegenüber Runde 1</a></li>
-<li><a href="#_speichergewinne_gegenüber_runde_1">Speichergewinne gegenüber Runde 1</a></li>
+<li><a href="#_laufzeitgewinne_gegen%C3%BCber_runde_1">Laufzeitgewinne gegenüber Runde 1</a></li>
+<li><a href="#_speichergewinne_gegen%C3%BCber_runde_1">Speichergewinne gegenüber Runde 1</a></li>
 <li><a href="#_summen">Summen</a></li>
 </ul>
 </li>
@@ -487,7 +498,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </li>
 <li><a href="#_optimierung_der_rust_programme">Optimierung der Rust-Programme</a>
 <ul class="sectlevel2">
-<li><a href="#_maßnahmen_2">Maßnahmen</a></li>
+<li><a href="#_ma%C3%9Fnahmen_2">Maßnahmen</a></li>
 <li><a href="#_laufzeit_gespart">Laufzeit: gespart</a></li>
 <li><a href="#_speicher_gespart">Speicher: gespart</a></li>
 </ul>
@@ -495,7 +506,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <li><a href="#gesamt2">Zwischenstand: optimiertes Rust vs. Blood Runde 2</a></li>
 <li><a href="#_blood_runde_3_gleiche_technik_wie_das_optimierte_rust">Blood Runde 3: gleiche Technik wie das optimierte Rust</a>
 <ul class="sectlevel2">
-<li><a href="#_gewinne_gegenüber_runde_2">Gewinne gegenüber Runde 2</a></li>
+<li><a href="#_gewinne_gegen%C3%BCber_runde_2">Gewinne gegenüber Runde 2</a></li>
 </ul>
 </li>
 <li><a href="#gesamt3">Fairer Endvergleich: optimiertes Rust vs. Blood Runde 3</a>
@@ -505,39 +516,39 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </li>
 <li><a href="#alle">Zwischenstand: unoptimiertes C, Rust und Blood</a>
 <ul class="sectlevel2">
-<li><a href="#_laufzeit_ø_in_sekunden">Laufzeit (Ø in Sekunden)</a></li>
+<li><a href="#_laufzeit_%C3%B8_in_sekunden">Laufzeit (Ø in Sekunden)</a></li>
 <li><a href="#_laufzeit_minimum_und_maximum_der_c_programme">Laufzeit: Minimum und Maximum der C-Programme</a></li>
-<li><a href="#_speicherverbrauch_ø_peak_rss_in_mib">Speicherverbrauch (Ø Peak RSS in MiB)</a></li>
-<li><a href="#_verhältnis_zu_c">Verhältnis zu C</a></li>
+<li><a href="#_speicherverbrauch_%C3%B8_peak_rss_in_mib">Speicherverbrauch (Ø Peak RSS in MiB)</a></li>
+<li><a href="#_verh%C3%A4ltnis_zu_c">Verhältnis zu C</a></li>
 <li><a href="#_summen_2">Summen</a></li>
 </ul>
 </li>
 <li><a href="#_optimierung_der_c_programme">Optimierung der C-Programme</a>
 <ul class="sectlevel2">
-<li><a href="#_maßnahmen_3">Maßnahmen</a></li>
+<li><a href="#_ma%C3%9Fnahmen_3">Maßnahmen</a></li>
 <li><a href="#_laufzeit_gespart_2">Laufzeit: gespart</a></li>
 <li><a href="#_speicher_gespart_2">Speicher: gespart</a></li>
 </ul>
 </li>
 <li><a href="#alle2">Zwischenstand: C, Rust und Blood optimiert</a>
 <ul class="sectlevel2">
-<li><a href="#_laufzeit_ø_in_sekunden_2">Laufzeit (Ø in Sekunden)</a></li>
-<li><a href="#_speicher_ø_peak_rss_in_mib">Speicher (Ø Peak RSS in MiB)</a></li>
-<li><a href="#_alle_fünf_varianten_ø_laufzeit_in_sekunden">Alle fünf Varianten (Ø Laufzeit in Sekunden)</a></li>
+<li><a href="#_laufzeit_%C3%B8_in_sekunden_2">Laufzeit (Ø in Sekunden)</a></li>
+<li><a href="#_speicher_%C3%B8_peak_rss_in_mib">Speicher (Ø Peak RSS in MiB)</a></li>
+<li><a href="#_alle_f%C3%BCnf_varianten_%C3%B8_laufzeit_in_sekunden">Alle fünf Varianten (Ø Laufzeit in Sekunden)</a></li>
 <li><a href="#_summen_3">Summen</a></li>
 <li><a href="#_einordnung">Einordnung</a></li>
 </ul>
 </li>
-<li><a href="#_übertragung_der_c_vorsprünge">Übertragung der C-Vorsprünge</a>
+<li><a href="#_%C3%BCbertragung_der_c_vorspr%C3%BCnge">Übertragung der C-Vorsprünge</a>
 <ul class="sectlevel2">
-<li><a href="#_gewinne_gegenüber_dem_vorigen_stand">Gewinne gegenüber dem vorigen Stand</a></li>
+<li><a href="#_gewinne_gegen%C3%BCber_dem_vorigen_stand">Gewinne gegenüber dem vorigen Stand</a></li>
 </ul>
 </li>
 <li><a href="#final">Zwischenstand: C, Rust und Blood nach Übertragung der C-Vorsprünge</a>
 <ul class="sectlevel2">
-<li><a href="#_laufzeit_ø_in_sekunden_3">Laufzeit (Ø in Sekunden)</a></li>
-<li><a href="#_speicher_ø_peak_rss_in_mib_2">Speicher (Ø Peak RSS in MiB)</a></li>
-<li><a href="#_alle_fünf_varianten_ø_laufzeit_in_sekunden_2">Alle fünf Varianten (Ø Laufzeit in Sekunden)</a></li>
+<li><a href="#_laufzeit_%C3%B8_in_sekunden_3">Laufzeit (Ø in Sekunden)</a></li>
+<li><a href="#_speicher_%C3%B8_peak_rss_in_mib_2">Speicher (Ø Peak RSS in MiB)</a></li>
+<li><a href="#_alle_f%C3%BCnf_varianten_%C3%B8_laufzeit_in_sekunden_2">Alle fünf Varianten (Ø Laufzeit in Sekunden)</a></li>
 <li><a href="#_summen_4">Summen</a></li>
 <li><a href="#_einordnung_2">Einordnung</a></li>
 </ul>
@@ -549,26 +560,26 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </li>
 <li><a href="#gesamt7">Zwischenstand: Go und C++ unoptimiert</a>
 <ul class="sectlevel2">
-<li><a href="#_laufzeit_ø_in_sekunden_4">Laufzeit (Ø in Sekunden)</a></li>
-<li><a href="#_speicher_ø_peak_rss_in_mib_3">Speicher (Ø Peak RSS in MiB)</a></li>
+<li><a href="#_laufzeit_%C3%B8_in_sekunden_4">Laufzeit (Ø in Sekunden)</a></li>
+<li><a href="#_speicher_%C3%B8_peak_rss_in_mib_3">Speicher (Ø Peak RSS in MiB)</a></li>
 <li><a href="#_summen_und_rang">Summen und Rang</a></li>
 <li><a href="#_einordnung_3">Einordnung</a></li>
 </ul>
 </li>
 <li><a href="#_optimierung_der_go_und_c_programme">Optimierung der Go- und C++-Programme</a>
 <ul class="sectlevel2">
-<li><a href="#_maßnahmen_go">Maßnahmen Go</a></li>
-<li><a href="#_maßnahmen_c">Maßnahmen C++</a></li>
+<li><a href="#_ma%C3%9Fnahmen_go">Maßnahmen Go</a></li>
+<li><a href="#_ma%C3%9Fnahmen_c">Maßnahmen C++</a></li>
 <li><a href="#_go_gespart">Go: gespart</a></li>
 <li><a href="#_c_gespart">C++: gespart</a></li>
 </ul>
 </li>
 <li><a href="#gesamt9">Zwischenstand: C, C++, Rust, Go und Blood optimiert</a>
 <ul class="sectlevel2">
-<li><a href="#_optimierte_fassungen_laufzeit_ø_in_sekunden">Optimierte Fassungen: Laufzeit (Ø in Sekunden)</a></li>
-<li><a href="#_optimierte_fassungen_speicher_ø_peak_rss_in_mib">Optimierte Fassungen: Speicher (Ø Peak RSS in MiB)</a></li>
+<li><a href="#_optimierte_fassungen_laufzeit_%C3%B8_in_sekunden">Optimierte Fassungen: Laufzeit (Ø in Sekunden)</a></li>
+<li><a href="#_optimierte_fassungen_speicher_%C3%B8_peak_rss_in_mib">Optimierte Fassungen: Speicher (Ø Peak RSS in MiB)</a></li>
 <li><a href="#_optimierte_fassungen_summen_und_rang">Optimierte Fassungen: Summen und Rang</a></li>
-<li><a href="#_originale_in_derselben_messreihe_ø_laufzeit_in_sekunden">Originale in derselben Messreihe (Ø Laufzeit in Sekunden)</a></li>
+<li><a href="#_originale_in_derselben_messreihe_%C3%B8_laufzeit_in_sekunden">Originale in derselben Messreihe (Ø Laufzeit in Sekunden)</a></li>
 <li><a href="#_einordnung_4">Einordnung</a></li>
 </ul>
 </li>
@@ -579,8 +590,8 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </li>
 <li><a href="#gesamt10">Zwischenstand: mit unoptimiertem C#</a>
 <ul class="sectlevel2">
-<li><a href="#_laufzeit_ø_in_sekunden_5">Laufzeit (Ø in Sekunden)</a></li>
-<li><a href="#_speicher_ø_peak_rss_in_mib_4">Speicher (Ø Peak RSS in MiB)</a></li>
+<li><a href="#_laufzeit_%C3%B8_in_sekunden_5">Laufzeit (Ø in Sekunden)</a></li>
+<li><a href="#_speicher_%C3%B8_peak_rss_in_mib_4">Speicher (Ø Peak RSS in MiB)</a></li>
 <li><a href="#_summen_und_rang_2">Summen und Rang</a></li>
 <li><a href="#_einordnung_5">Einordnung</a></li>
 </ul>
@@ -588,14 +599,14 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <li><a href="#_optimierung_der_c_programme_2">Optimierung der C#-Programme</a>
 <ul class="sectlevel2">
 <li><a href="#_ersparnis_je_benchmark">Ersparnis je Benchmark</a></li>
-<li><a href="#_maßnahmen_4">Maßnahmen</a></li>
+<li><a href="#_ma%C3%9Fnahmen_4">Maßnahmen</a></li>
 <li><a href="#_beobachtungen_zu_ryujit">Beobachtungen zu RyuJIT</a></li>
 </ul>
 </li>
 <li><a href="#gesamt11">Zwischenstand: alle Sprachen einschließlich optimiertem C#</a>
 <ul class="sectlevel2">
-<li><a href="#_laufzeit_ø_in_sekunden_6">Laufzeit (Ø in Sekunden)</a></li>
-<li><a href="#_speicher_ø_peak_rss_in_mib_5">Speicher (Ø Peak RSS in MiB)</a></li>
+<li><a href="#_laufzeit_%C3%B8_in_sekunden_6">Laufzeit (Ø in Sekunden)</a></li>
+<li><a href="#_speicher_%C3%B8_peak_rss_in_mib_5">Speicher (Ø Peak RSS in MiB)</a></li>
 <li><a href="#_summen_und_rang_3">Summen und Rang</a></li>
 <li><a href="#_vergleich_der_optimierten_fassungen">Vergleich der optimierten Fassungen</a></li>
 <li><a href="#_einordnung_6">Einordnung</a></li>
@@ -609,8 +620,8 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </li>
 <li><a href="#gesamt13">Zwischenstand: C, C++, Rust, Go, Blood, C#, Python und JavaScript</a>
 <ul class="sectlevel2">
-<li><a href="#_laufzeit_ø_in_sekunden_7">Laufzeit (Ø in Sekunden)</a></li>
-<li><a href="#_speicher_ø_peak_rss_in_mib_6">Speicher (Ø Peak RSS in MiB)</a></li>
+<li><a href="#_laufzeit_%C3%B8_in_sekunden_7">Laufzeit (Ø in Sekunden)</a></li>
+<li><a href="#_speicher_%C3%B8_peak_rss_in_mib_6">Speicher (Ø Peak RSS in MiB)</a></li>
 <li><a href="#_summen_und_rang_4">Summen und Rang</a></li>
 <li><a href="#_einordnung_8">Einordnung</a></li>
 </ul>
@@ -618,8 +629,8 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <li><a href="#_optimierung_der_python_und_javascript_programme">Optimierung der Python- und JavaScript-Programme</a>
 <ul class="sectlevel2">
 <li><a href="#_laufzeit_gespart_3">Laufzeit: gespart</a></li>
-<li><a href="#_speicher_ø_peak_rss_in_mib_7">Speicher (Ø Peak RSS in MiB)</a></li>
-<li><a href="#_maßnahmen_5">Maßnahmen</a></li>
+<li><a href="#_speicher_%C3%B8_peak_rss_in_mib_7">Speicher (Ø Peak RSS in MiB)</a></li>
+<li><a href="#_ma%C3%9Fnahmen_5">Maßnahmen</a></li>
 <li><a href="#_einordnung_9">Einordnung</a></li>
 </ul>
 </li>
@@ -627,33 +638,33 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <li><a href="#_goose_original_vs_optimiert">Goose: Original vs. optimiert</a></li>
 <li><a href="#gesamt15">Gesamtstand: alle 17 Varianten</a>
 <ul class="sectlevel2">
-<li><a href="#_laufzeit_ø_in_sekunden_8">Laufzeit (Ø in Sekunden)</a></li>
-<li><a href="#_speicher_ø_peak_rss_bzw_pss_in_mib">Speicher (Ø Peak RSS bzw. PSS in MiB)</a></li>
+<li><a href="#_laufzeit_%C3%B8_in_sekunden_8">Laufzeit (Ø in Sekunden)</a></li>
+<li><a href="#_speicher_%C3%B8_peak_rss_bzw_pss_in_mib">Speicher (Ø Peak RSS bzw. PSS in MiB)</a></li>
 <li><a href="#_summen_und_rang_5">Summen und Rang</a></li>
 <li><a href="#_optimierungspotenzial_der_sprachen">Optimierungspotenzial der Sprachen</a></li>
 <li><a href="#_compilezeiten_der_kompilierten_sprachen">Compilezeiten der kompilierten Sprachen</a></li>
 <li><a href="#_output_token_effizienz_llm_ausgabe_tokens">Output-Token-Effizienz (LLM-Ausgabe-Tokens)</a></li>
 <li><a href="#_pareto_laufzeit_output_tokens_compilezeit">Pareto: Laufzeit × Output-Tokens × Compilezeit</a></li>
-<li><a href="#_parallelitätseffizienz_cpu_zeit_wall_zeit">Parallelitätseffizienz (CPU-Zeit / Wall-Zeit)</a></li>
+<li><a href="#_parallelit%C3%A4tseffizienz_cpu_zeit_wall_zeit">Parallelitätseffizienz (CPU-Zeit / Wall-Zeit)</a></li>
 <li><a href="#_multicore_skalierung">Multicore-Skalierung</a></li>
 <li><a href="#_energieverbrauch_performance_pro_watt">Energieverbrauch / Performance pro Watt</a></li>
-<li><a href="#_stabilität_und_signifikanz">Stabilität und Signifikanz</a></li>
+<li><a href="#_stabilit%C3%A4t_und_signifikanz">Stabilität und Signifikanz</a></li>
 <li><a href="#_signifikanz_matrix_der_optimierten_varianten">Signifikanz-Matrix der optimierten Varianten</a></li>
-<li><a href="#_empirische_komplexität_skalierungsexponent">Empirische Komplexität (Skalierungsexponent)</a></li>
+<li><a href="#_empirische_komplexit%C3%A4t_skalierungsexponent">Empirische Komplexität (Skalierungsexponent)</a></li>
 <li><a href="#_optimierungsgewinn_je_benchmark">Optimierungsgewinn je Benchmark</a></li>
 <li><a href="#_performance_pro_speicher">Performance pro Speicher</a></li>
-<li><a href="#_zuverlässigkeit_und_verifikation">Zuverlässigkeit und Verifikation</a></li>
-<li><a href="#_toolchain_und_abhängigkeitsmatrix">Toolchain- und Abhängigkeitsmatrix</a></li>
+<li><a href="#_zuverl%C3%A4ssigkeit_und_verifikation">Zuverlässigkeit und Verifikation</a></li>
+<li><a href="#_toolchain_und_abh%C3%A4ngigkeitsmatrix">Toolchain- und Abhängigkeitsmatrix</a></li>
 <li><a href="#_gewichteter_gesamtscore_standardgewichtung">Gewichteter Gesamtscore (Standardgewichtung)</a></li>
-<li><a href="#_binary_größe_und_kaltstart_latenz">Binary-Größe und Kaltstart-Latenz</a></li>
+<li><a href="#_binary_gr%C3%B6%C3%9Fe_und_kaltstart_latenz">Binary-Größe und Kaltstart-Latenz</a></li>
 <li><a href="#_compilezeit_je_programm_und_inkrementeller_rebuild">Compilezeit je Programm und inkrementeller Rebuild</a></li>
 <li><a href="#_time_to_result_compilezeit_laufzeit">Time-to-Result (Compilezeit + Laufzeit)</a></li>
-<li><a href="#_hardware_zähler_perf_stat">Hardware-Zähler (perf stat)</a></li>
+<li><a href="#_hardware_z%C3%A4hler_perf_stat">Hardware-Zähler (perf stat)</a></li>
 <li><a href="#_temperatur_und_dauerlastverhalten">Temperatur- und Dauerlastverhalten</a></li>
-<li><a href="#_code_qualität_und_sicherheitsprofil">Code-Qualität und Sicherheitsprofil</a></li>
+<li><a href="#_code_qualit%C3%A4t_und_sicherheitsprofil">Code-Qualität und Sicherheitsprofil</a></li>
 <li><a href="#_llm_generierungsbenchmark">LLM-Generierungsbenchmark</a></li>
 <li><a href="#_einordnung_10">Einordnung</a></li>
-<li><a href="#_codezeilen_je_lösung_ohne_leerzeilen">Codezeilen je Lösung (ohne Leerzeilen)</a></li>
+<li><a href="#_codezeilen_je_l%C3%B6sung_ohne_leerzeilen">Codezeilen je Lösung (ohne Leerzeilen)</a></li>
 <li><a href="#_boxplot_unoptimierte_fassungen">Boxplot: unoptimierte Fassungen</a></li>
 <li><a href="#_boxplot_unoptimierte_fassungen_nativekompilierte_sprachen">Boxplot: unoptimierte Fassungen – Native/kompilierte Sprachen</a></li>
 <li><a href="#_boxplot_unoptimierte_fassungen_runtimejit_sprachen">Boxplot: unoptimierte Fassungen – Runtime/JIT-Sprachen</a></li>
@@ -661,14 +672,14 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <li><a href="#_boxplot_optimierte_fassungen_nativekompilierte_sprachen">Boxplot: optimierte Fassungen – Native/kompilierte Sprachen</a></li>
 <li><a href="#_boxplot_optimierte_fassungen_runtimejit_sprachen">Boxplot: optimierte Fassungen – Runtime/JIT-Sprachen</a></li>
 <li><a href="#_kernaussagen_auf_einen_blick">Kernaussagen auf einen Blick</a></li>
-<li><a href="#_break_even_amortisation_time_to_result_über_n_durchläufe">Break-even / Amortisation: Time-to-Result über N Durchläufe</a></li>
+<li><a href="#_break_even_amortisation_time_to_result_%C3%BCber_n_durchl%C3%A4ufe">Break-even / Amortisation: Time-to-Result über N Durchläufe</a></li>
 <li><a href="#_gewinner_spezialisten_matrix">Gewinner-/Spezialisten-Matrix</a></li>
-<li><a href="#_ranking_sensitivität_des_gewichteten_scores">Ranking-Sensitivität des gewichteten Scores</a></li>
+<li><a href="#_ranking_sensitivit%C3%A4t_des_gewichteten_scores">Ranking-Sensitivität des gewichteten Scores</a></li>
 <li><a href="#_korrelationen_und_aufwandsprofil">Korrelationen und Aufwandsprofil</a></li>
-<li><a href="#_äquivalenztests_tost_für_die_spitzengruppe">Äquivalenztests (TOST) für die Spitzengruppe</a></li>
+<li><a href="#_%C3%A4quivalenztests_tost_f%C3%BCr_die_spitzengruppe">Äquivalenztests (TOST) für die Spitzengruppe</a></li>
 </ul>
 </li>
-<li><a href="#_skalierung_über_eingabegrößen">Skalierung über Eingabegrößen</a>
+<li><a href="#_skalierung_%C3%BCber_eingabegr%C3%B6%C3%9Fen">Skalierung über Eingabegrößen</a>
 <ul class="sectlevel2">
 <li><a href="#_skalierung_nativekompilierte_sprachen">Skalierung – Native/kompilierte Sprachen</a></li>
 <li><a href="#_skalierung_runtimejit_sprachen">Skalierung – Runtime/JIT-Sprachen</a></li>
@@ -9103,9 +9114,9 @@ Cardioid-/Periode-2-Abkürzung. Die Fassungen sind nicht auf allen Benchmarks be
 <div class="sectionbody">
 <div class="paragraph">
 <p>Zusätzlich zu den 15 bisherigen Varianten wurden alle zehn Benchmarks in der Sprache Goose
-(Compiler v2026.6, Laufzeit 7dae532b125a) implementiert. Die unoptimierten Quellen liegen in <code>goose/<strong>.goose</code>
+(Compiler v2026.6, Laufzeit 7dae532b125a) implementiert. Die unoptimierten Quellen liegen in <code>goose/<strong>.goose</strong></code>
 und werden mit <code>build_goose.sh</code> per <code>goose build --cc gcc</code> nach <code>build/goose/</code> gebaut.
-Die optimierten Fassungen liegen in <code>goose_opt/</strong>.goose</code> und werden mit <code>build_goose_opt.sh</code> über
+Die optimierten Fassungen liegen in <code>goose_opt/.goose</code> und werden mit <code>build_goose_opt.sh</code> über
 <code>goose_opt/goose_cc.sh</code> (Clang 23.1.7, <code>-O3 -march=native</code>) nach <code>build/goose_opt/</code> gebaut.
 Maßnahmen der optimierten Fassungen: Thread-Worker für <code>binarytrees</code> (auf 6 begrenzt, ca. 180 statt 285 MiB),
 <code>fannkuchredux</code>, <code>mandelbrot</code> (zusätzlich Cardioid-/Perioden-2-Abkürzung) und <code>spectralnorm</code>;
@@ -10034,7 +10045,7 @@ identisch.</p>
 <p>Blood: unoptimierte Blood-Fassung aus dem separaten Neubau mit Blood 0.0.30 (<code>blood_orig_0030_results.json</code>), Referenz; nicht Teil der Messreihe 14.</p>
 </div>
 <div class="paragraph">
-<p>Blood (unoptimiert) und Blood optimiert wurden mit dem neuen Blood-Compiler 0.0.30 (<code>blood 0.0.30 (<mark>b47e811c, store vintage #0a10e4f8)</code>) neu gebaut und vollständig neu gemessen; C</mark> (Original und optimiert) wurde mit .NET SDK 11.0.101 (Native AOT, <code>net11.0</code>) neu gebaut und vollständig neu gemessen. Blood optimiert erreicht 3.690 s Summenlaufzeit; Schnellste-Werte-Verteilung: Rust optimiert 5, Blood optimiert 3, Goose optimiert 1, C# optimiert 1. Die historische Ausgangsmessung mit Blood 0.0.25 bleibt als Referenz in <code>bench_results_baseline.json</code> erhalten.</p>
+<p>Blood (unoptimiert) und Blood optimiert wurden mit dem neuen Blood-Compiler 0.0.30 (<code>blood 0.0.30 (<mark>b47e811c, store vintage #0a10e4f8)</mark></code>) neu gebaut und vollständig neu gemessen; C (Original und optimiert) wurde mit .NET SDK 11.0.101 (Native AOT, <code>net11.0</code>) neu gebaut und vollständig neu gemessen. Blood optimiert erreicht 3.690 s Summenlaufzeit; Schnellste-Werte-Verteilung: Rust optimiert 5, Blood optimiert 3, Goose optimiert 1, C# optimiert 1. Die historische Ausgangsmessung mit Blood 0.0.25 bleibt als Referenz in <code>bench_results_baseline.json</code> erhalten.</p>
 </div>
 <div class="paragraph">
 <p>Aktualisierung Blood-Runde 4 (Blood 0.0.26, 29.12.2026): Die optimierte Blood-Fassung wurde gezielt an
@@ -13025,7 +13036,7 @@ sind dabei stark vom jeweiligen Benchmark und den genutzten Standardbibliotheksf
 <p>Gezählt werden die nicht-leeren Zeilen der jeweiligen Programmquelle je Benchmark und Variante;
 Kommentare zählen mit, Leerzeilen nicht. Gemeinsame Hilfsdateien, Build-Wrapper und externe
 Bibliotheken werden nicht mitgezählt. Fallbacks zählen die tatsächlich gebaute Datei
-(<code>cpp_opt/nbody</code> &#8594; <code>cpp/nbody-gpp-0.cpp</code>, <code>go_opt/pidigits</code> &#8594; <code>go/pidigits-go-4.go</code>,
+(<code>cpp_opt/nbody</code> → <code>cpp/nbody-gpp-0.cpp</code>, <code>go_opt/pidigits</code> → <code>go/pidigits-go-4.go</code>,
 unveränderte Kopien in <code>python_opt/</code> und <code>javascript_opt/</code>). Die Messskripte
 (<code>run_bench_all.py</code>, <code>run_bench.py</code>, <code>run_bench_rustopt.py</code>) ermitteln die Codezeilen bei jedem
 Messlauf neu und speichern sie im Ergebnis-JSON unter <code>code_lines</code>; Diagramm und Tabelle zeigen den
@@ -13655,7 +13666,7 @@ mit gemeinsamem Bezug; die getrennten Diagramme beziehen sich auf die Gruppe.</p
 <div class="sect2">
 <h3 id="_break_even_amortisation_time_to_result_über_n_durchläufe">Break-even / Amortisation: Time-to-Result über N Durchläufe</h3>
 <div class="paragraph">
-<p>Time-to-Result(N) = Compilezeit + N × Summe Ø-Laufzeit über 10 Benchmarks. Break-even gegen C = (Compile(v) − Compile&#169;) / (Laufzeit&#169; − Laufzeit(v)); nur definiert, wenn v über die 10 Benchmarks schneller läuft als C. Inkrementell nutzt die Rebuild-Zeit für binarytrees aus compile_breakdown.json.</p>
+<p>Time-to-Result(N) = Compilezeit + N × Summe Ø-Laufzeit über 10 Benchmarks. Break-even gegen C = (Compile(v) − Compile©) / (Laufzeit© − Laufzeit(v)); nur definiert, wenn v über die 10 Benchmarks schneller läuft als C. Inkrementell nutzt die Rebuild-Zeit für binarytrees aus compile_breakdown.json.</p>
 </div>
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>

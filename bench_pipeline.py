@@ -103,6 +103,8 @@ def main():
         if (ROOT / "compiler_comparison.json").exists():
             run([py, "plot_compiler.py"])
         run(["asciidoctor", "-v", "benchmark_results.adoc", "-o", "benchmark_results.html"])
+        if (ROOT / "i18n_en.json").exists():
+            run([py, "i18n_site.py", "--docs"])
 
 
 if __name__ == "__main__":

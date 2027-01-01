@@ -48,9 +48,14 @@ def main():
                     "compiler_comparison.svg", "goose_compiler_comparison.svg"):
             if not (ROOT / svg).exists():
                 errors.append(f"fehlende Grafik: {svg}")
-        for f2 in ("benchmark_results.html", "results/index.html"):
+        for f2 in ("benchmark_results.html", "benchmark_results.en.html",
+                   "BENUTZERHANDBUCH.html", "BENUTZERHANDBUCH.en.html",
+                   "results/index.html", "results/index.en.html",
+                   "results/result.html", "results/result.en.html"):
             if not (ROOT / f2).exists():
                 errors.append(f"fehlende Ausgabe: {f2}")
+        if not (ROOT / "i18n_en.json").exists():
+            errors.append("fehlender Uebersetzungskatalog: i18n_en.json")
     man = json.loads((ROOT / "measurement_manifest.json").read_text())
     for f in man.get("data_files", []):
         p = ROOT / f["file"]

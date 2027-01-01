@@ -449,6 +449,18 @@ Die Startseite verwendet für „Blood (unoptimiert)“ den separaten Blood-0.0.
 bleibt auf der Serienseite 01 sichtbar. Die Website verlinkt auf dieses Benutzerhandbuch
 (`../BENUTZERHANDBUCH.html`).
 
+[[sprachwahl]]
+=== Sprachwahl Deutsch/Englisch
+
+Die Ergebniswebsite, der Ergebnisbericht und dieses Handbuch besitzen eine Sprachwahl oben rechts
+(`Deutsch` / `English`). Die englischen Fassungen liegen als statische Dateien mit der Endung
+`.en.html` neben den deutschen Seiten (`results/index.en.html`, `results/result.en.html`,
+`results/serie-*.en.html`, `benchmark_results.en.html` und `BENUTZERHANDBUCH.en.html`); alle internen
+Links der englischen Seiten verweisen auf die englischen Entsprechungen. Die Diagramme auf der
+Website werden auch auf den englischen Seiten per JavaScript gerendert und anhand von
+`document.documentElement.lang` übersetzt. Die Übersetzungen stammen aus dem Katalog `i18n_en.json`,
+der mit `i18n_site.py` auf die deutschen Quellseiten angewendet wird.
+
 [[erweitert]]
 == Erweiterte Messungen und Auswertungen
 
