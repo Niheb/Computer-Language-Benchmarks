@@ -102,7 +102,7 @@ freigegeben; deshalb wird der Speicher für Python-Multiprocessing über eine PS
 | `measure_parallelism.py`, `measure_parallel_scaling.py`, `plot_parallel_scaling.py` | Parallelitäts- und Multicore-Skalierungsmessungen (`parallelism.json`, `parallel_scaling.json`, `parallel_scaling_<test>.svg`)
 | `measure_energy.py`, `energy_results.json` | RAPL-Energie und Performance pro Watt (Mehrtest-Struktur; `energy_uj` benötigt Root)
 | `measure_compile_times.py`, `measure_output_tokens.py`, `plot_pareto.py` | Compilezeiten, Output-Tokens und Pareto-Diagramm (`compile_times.json`, `output_tokens.json`, `pareto.svg`)
-| `compute_extra_metrics.py`, `compute_extended_metrics.py` | Stabilität/Signifikanz sowie erweiterte Kennzahlen (`extra_metrics.json`, `extended_metrics.json`)
+| `compute_extra_metrics.py`, `compute_extended_metrics.py`, `compute_insights.py` | Stabilität/Signifikanz, erweiterte Kennzahlen sowie Kernaussagen, Break-even, Gewinner-Matrix, Ranking-Sensitivität, Korrelationen und TOST-Äquivalenztests (`extra_metrics.json`, `extended_metrics.json`, `insights.json`)
 | `plot_optimization_gain.py`, `measure_binary_metrics.py`, `measure_compile_breakdown.py` | Optimierungsgewinn-Heatmap, Binary-Größe/Kaltstart, Compile-Breakdown inkl. inkrementellem Rebuild (`optimization_gain.svg`, `binary_metrics.json`, `compile_breakdown.json`)
 | `measure_hw_counters.py`, `measure_thermal.py`, `run_llm_benchmark.py` | Hardware-Zähler (`perf stat`), Dauerlast/Thermik und LLM-Harness (`hw_counters.json`, `thermal_results.json`, `llm_results.json`)
 | `results/` | erzeugte statische Website (Startseite, `result.html`-Alias, Serienseiten, Assets, Rohdatenkopien)
@@ -420,8 +420,10 @@ Ausgaben:
   Optimierungsgewinn-Heatmap, Performance pro Speicher, Zuverlässigkeit, Toolchain-Matrix,
   interaktiver gewichteter Score mit Reglern, Energie und Multicore-Skalierung mit Comboboxen,
   Binary-Größe/Kaltstart, Compile-Breakdown, Time-to-Result, Hardware-Zähler, Thermik,
-  Code-Qualität und LLM-Status); alle Diagramme (Boxplots, Skalierung, Pareto, Optimierungsgewinn-Heatmap,
-  Compiler- und Goose-Vergleich, Multicore-Skalierung, Codezeilen, Entwicklung) werden per JavaScript
+  Code-Qualität und LLM-Status sowie Kernaussagen, Break-even/Amortisation, Gewinner-Matrix,
+  Ranking-Sensitivität, Korrelationen und TOST-Äquivalenztests); alle Diagramme (Boxplots, Skalierung,
+  Pareto, Optimierungsgewinn-Heatmap, Compiler- und Goose-Vergleich, Multicore-Skalierung, Break-even,
+  Gewinner-Matrix, Ranking-Sensitivität, Korrelationen, Codezeilen, Entwicklung) werden per JavaScript
   als SVG im Browser gezeichnet und sind interaktiv (Tooltips, teils klickbare Legenden);
 * `results/result.html` – identische Kopie von `results/index.html` für Aufrufe über `result.html`;
 * `results/serie-NN-<slug>.html` – Detailseiten der Messreihen 01–14 mit Tabellen, Diagrammen,
@@ -467,7 +469,7 @@ Ergebnisbericht; die Daten liegen als JSON im Projektwurzelverzeichnis und werde
 | `plot_optimization_gain.py` | `optimization_gain.svg` | Heatmap des Optimierungsgewinns (optimiert/unoptimiert) je Benchmark und Sprache
 | `measure_binary_metrics.py` | `binary_metrics.json` | Binary-Größe, externe Shared Libraries und Kaltstart-Latenz (`pidigits 1`, Median aus 3 Läufen)
 | `measure_compile_breakdown.py` | `compile_breakdown.json` | Compilezeit je Benchmark (optimierte Varianten) und inkrementelle Rebuild-Zeit für `binarytrees`
-| `measure_hw_counters.py` | `hw_counters.json` | `perf stat`-Zähler (Instruktionen, Zyklen, IPC, Branch-/Cache-Misses) für `binarytrees 21`
+| `measure_hw_counters.py` | `hw_counters.json` | `perf stat`-Zähler (Instruktionen, Zyklen, IPC, Branch-/Cache-Misses) für alle zehn Benchmarks (optimierte Varianten, 2 Läufe, Median; `binarytrees` zusätzlich mit unoptimierten Varianten)
 | `measure_thermal.py` | `thermal_results.json` | Dauerlastverhalten über drei aufeinanderfolgende Läufe (Temperatur, MHz, Drift)
 | `run_llm_benchmark.py` | `llm_results.json` | LLM-Generierungsbenchmark über die Ollama-API (Output-Tokens, Generierungsdauer, Compile-/Laufzeit, SHA-256-Verifikation)
 | `plot_pareto.py` | `pareto.svg` | Performance/Speicher-Pareto-Diagramm

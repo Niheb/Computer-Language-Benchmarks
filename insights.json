@@ -1,0 +1,1924 @@
+{
+  "headlines": [
+    "Spitzengruppe eng: Rust 3.37 s, C++ 3.53 s, C 3.56 s, Blood 3.69 s, C# 3.73 s – die Top 5 liegen innerhalb von ~11 % (Summe Ø-Laufzeit über 10 Benchmarks).",
+    "Rust ist nicht pauschal dominant: gegen Blood 6 signifikante Siege, 2 Niederlagen, 2 nicht signifikant (geom. Faktor 1.16×).",
+    "Optimierungsgewinne sind benchmarkabhängig: fasta ~100×, knucleotide ~15.4×, aber nbody nur ~1.2× (geom. Mittel über die Sprachen).",
+    "Time-to-Result: C ist mit 5.55 s am schnellsten; C# braucht 36.32 s (89.7 % Compile-Anteil).",
+    "Blood ist unter den schnellen Sprachen am speichereffizientesten: 659 MiB Summen-RSS gegenüber Rust 696 MiB (-5.3 %) bei +9.4 % Laufzeit.",
+    "Energie auf binarytrees: Rust führt Performance/Watt (100), Blood 94, C 82, C++ 80; absolut am wenigsten Energie verbraucht C++ (5.19 J).",
+    "Hardware-Zähler (binarytrees): Blood braucht 13.1 Mrd. Instruktionen bei IPC 2.48 und 5.3 Mrd. Zyklen; C/C++ kommen mit 6.3–6.4 Mrd. Instruktionen aus, haben aber nur IPC 0.86/0.92.",
+    "Multicore (6 CPUs, Ø über 5 Tests): Rust skaliert mit am besten (Ø 4.64×); mandelbrot skaliert gut (Ø 5.65×), revcomp kaum (Ø 1.70×).",
+    "TOST (5-%-Grenze): 1 von 10 Paaren der Top 5 praktisch gleichwertig (C/C++), 1 mit Unterschied >5 % (Rust/C#), 8 unentschieden.",
+    "Messstabilität: Maximaltemperatur 72.4–74.9 °C, Laufzeitdrift -2.9 bis +1.3 %; keine Thermik-Drosselung erkennbar.",
+    "Ranking-Sensitivität (20.000 Zufallsgewichtungen): C 44.1 % Platz 1, Goose 35.5 % Platz 1, Rust 20.2 % Platz 1; Top-3-Wahrscheinlichkeit: C 96.2 %, Goose 59.1 %, C++ 53.3 %, Rust 49.3 %.",
+    "Korrelationen (Spearman, n≤9, nur indikativ): Laufzeit vs. Tokens -0.65, vs. Codezeilen -0.48, vs. Compilezeit -0.29."
+  ],
+  "break_even": {
+    "baseline": "c_opt",
+    "baseline_language": "C",
+    "note": "Time-to-Result(N) = Compilezeit + N × Summe Ø-Laufzeit über 10 Benchmarks. Break-even gegen C = (Compile(v) − Compile(C)) / (Laufzeit(C) − Laufzeit(v)); nur definiert, wenn v über die 10 Benchmarks schneller läuft als C. Inkrementell nutzt die Rebuild-Zeit für binarytrees aus compile_breakdown.json.",
+    "runs_axis": [
+      1,
+      2,
+      5,
+      10,
+      20,
+      30,
+      50,
+      75,
+      100
+    ],
+    "rows": [
+      {
+        "variant": "rust_opt",
+        "language": "Rust",
+        "run_sum_s": 3.3720734774000003,
+        "compile_s": 13.0219,
+        "incremental_s": 8.113462605997483,
+        "break_even_clean_vs_c_suites": 58.39334585317548,
+        "break_even_incremental_vs_c_suites": 41.716459051262895,
+        "always_better_than_c_clean": false,
+        "always_worse_than_c_clean": false,
+        "total_at": {
+          "1": {
+            "clean": 16.3939734774,
+            "incremental": 11.485536083397484
+          },
+          "5": {
+            "clean": 29.882267387,
+            "incremental": 24.973829992997484
+          },
+          "10": {
+            "clean": 46.742634774,
+            "incremental": 41.834197379997484
+          },
+          "25": {
+            "clean": 97.32373693500001,
+            "incremental": 92.4152995409975
+          },
+          "50": {
+            "clean": 181.62557387,
+            "incremental": 176.7171364759975
+          },
+          "100": {
+            "clean": 350.22924774000006,
+            "incremental": 345.32081034599753
+          }
+        }
+      },
+      {
+        "variant": "blood",
+        "language": "Blood",
+        "run_sum_s": 3.6903224714666667,
+        "compile_s": 6.1736,
+        "incremental_s": 0.040745341997535434,
+        "break_even_clean_vs_c_suites": null,
+        "break_even_incremental_vs_c_suites": null,
+        "always_better_than_c_clean": false,
+        "always_worse_than_c_clean": true,
+        "total_at": {
+          "1": {
+            "clean": 9.863922471466667,
+            "incremental": 3.731067813464202
+          },
+          "5": {
+            "clean": 24.625212357333332,
+            "incremental": 18.492357699330867
+          },
+          "10": {
+            "clean": 43.076824714666664,
+            "incremental": 36.9439700566642
+          },
+          "25": {
+            "clean": 98.43166178666667,
+            "incremental": 92.29880712866421
+          },
+          "50": {
+            "clean": 190.68972357333334,
+            "incremental": 184.55686891533088
+          },
+          "100": {
+            "clean": 375.2058471466667,
+            "incremental": 369.0729924886642
+          }
+        }
+      },
+      {
+        "variant": "c_opt",
+        "language": "C",
+        "run_sum_s": 3.561048776533333,
+        "compile_s": 1.987,
+        "incremental_s": 0.23008227800164605,
+        "break_even_clean_vs_c_suites": null,
+        "break_even_incremental_vs_c_suites": null,
+        "always_better_than_c_clean": false,
+        "always_worse_than_c_clean": false,
+        "total_at": {
+          "1": {
+            "clean": 5.548048776533333,
+            "incremental": 3.7911310545349792
+          },
+          "5": {
+            "clean": 19.792243882666668,
+            "incremental": 18.035326160668312
+          },
+          "10": {
+            "clean": 37.597487765333334,
+            "incremental": 35.84057004333498
+          },
+          "25": {
+            "clean": 91.01321941333333,
+            "incremental": 89.25630169133498
+          },
+          "50": {
+            "clean": 180.03943882666667,
+            "incremental": 178.28252110466832
+          },
+          "100": {
+            "clean": 358.09187765333337,
+            "incremental": 356.334959931335
+          }
+        }
+      },
+      {
+        "variant": "cpp_opt",
+        "language": "C++",
+        "run_sum_s": 3.5315233346,
+        "compile_s": 3.1939,
+        "incremental_s": 0.34095258099841885,
+        "break_even_clean_vs_c_suites": 40.87661084718456,
+        "break_even_incremental_vs_c_suites": 3.7550768332989657,
+        "always_better_than_c_clean": false,
+        "always_worse_than_c_clean": false,
+        "total_at": {
+          "1": {
+            "clean": 6.7254233346,
+            "incremental": 3.872475915598419
+          },
+          "5": {
+            "clean": 20.851516673,
+            "incremental": 17.99856925399842
+          },
+          "10": {
+            "clean": 38.509133346,
+            "incremental": 35.65618592699842
+          },
+          "25": {
+            "clean": 91.481983365,
+            "incremental": 88.62903594599842
+          },
+          "50": {
+            "clean": 179.77006673000002,
+            "incremental": 176.91711931099843
+          },
+          "100": {
+            "clean": 356.34623346,
+            "incremental": 353.49328604099844
+          }
+        }
+      },
+      {
+        "variant": "csharp_opt",
+        "language": "C#",
+        "run_sum_s": 3.7333163194,
+        "compile_s": 32.5893,
+        "incremental_s": 1.7221937579997757,
+        "break_even_clean_vs_c_suites": null,
+        "break_even_incremental_vs_c_suites": null,
+        "always_better_than_c_clean": false,
+        "always_worse_than_c_clean": true,
+        "total_at": {
+          "1": {
+            "clean": 36.3226163194,
+            "incremental": 5.455510077399776
+          },
+          "5": {
+            "clean": 51.255881597,
+            "incremental": 20.388775354999776
+          },
+          "10": {
+            "clean": 69.922463194,
+            "incremental": 39.05535695199978
+          },
+          "25": {
+            "clean": 125.922207985,
+            "incremental": 95.05510174299978
+          },
+          "50": {
+            "clean": 219.25511597000002,
+            "incremental": 188.3880097279998
+          },
+          "100": {
+            "clean": 405.92093194,
+            "incremental": 375.0538256979998
+          }
+        }
+      },
+      {
+        "variant": "go_opt",
+        "language": "Go",
+        "run_sum_s": 4.3704137116,
+        "compile_s": 5.0798,
+        "incremental_s": 0.0511594290001085,
+        "break_even_clean_vs_c_suites": null,
+        "break_even_incremental_vs_c_suites": null,
+        "always_better_than_c_clean": false,
+        "always_worse_than_c_clean": true,
+        "total_at": {
+          "1": {
+            "clean": 9.4502137116,
+            "incremental": 4.421573140600109
+          },
+          "5": {
+            "clean": 26.931868558,
+            "incremental": 21.90322798700011
+          },
+          "10": {
+            "clean": 48.783937116000004,
+            "incremental": 43.755296545000114
+          },
+          "25": {
+            "clean": 114.34014279000002,
+            "incremental": 109.31150221900012
+          },
+          "50": {
+            "clean": 223.60048558000003,
+            "incremental": 218.57184500900013
+          },
+          "100": {
+            "clean": 442.12117116,
+            "incremental": 437.09253058900015
+          }
+        }
+      },
+      {
+        "variant": "goose_opt",
+        "language": "Goose",
+        "run_sum_s": 6.446889812466667,
+        "compile_s": 1.6242,
+        "incremental_s": 0.14985062600317178,
+        "break_even_clean_vs_c_suites": null,
+        "break_even_incremental_vs_c_suites": null,
+        "always_better_than_c_clean": false,
+        "always_worse_than_c_clean": false,
+        "total_at": {
+          "1": {
+            "clean": 8.071089812466667,
+            "incremental": 6.596740438469839
+          },
+          "5": {
+            "clean": 33.858649062333335,
+            "incremental": 32.384299688336505
+          },
+          "10": {
+            "clean": 66.09309812466667,
+            "incremental": 64.61874875066984
+          },
+          "25": {
+            "clean": 162.79644531166667,
+            "incremental": 161.32209593766984
+          },
+          "50": {
+            "clean": 323.9686906233333,
+            "incremental": 322.4943412493365
+          },
+          "100": {
+            "clean": 646.3131812466667,
+            "incremental": 644.8388318726699
+          }
+        }
+      }
+    ]
+  },
+  "winner_matrix": {
+    "variants": [
+      "rust_opt",
+      "blood",
+      "c_opt",
+      "cpp_opt",
+      "csharp_opt",
+      "go_opt",
+      "goose_opt",
+      "javascript_opt",
+      "python_opt"
+    ],
+    "names": {
+      "rust_opt": "Rust",
+      "blood": "Blood",
+      "c_opt": "C",
+      "cpp_opt": "C++",
+      "csharp_opt": "C#",
+      "go_opt": "Go",
+      "goose_opt": "Goose",
+      "javascript_opt": "JavaScript",
+      "python_opt": "Python"
+    },
+    "benchmarks": [
+      {
+        "benchmark": "binarytrees",
+        "winner": "blood",
+        "winner_name": "Blood",
+        "winner_time_s": 0.1610062994,
+        "second": "rust_opt",
+        "second_name": "Rust",
+        "second_time_s": 0.1620572696,
+        "third": "c_opt",
+        "third_name": "C",
+        "third_time_s": 0.1881253368,
+        "margin_second_pct": 0.652750981742023,
+        "margin_third_pct": 16.84346357941322,
+        "ranking": [
+          {
+            "variant": "blood",
+            "language": "Blood",
+            "time_s": 0.1610062994,
+            "ratio_to_winner": 1.0
+          },
+          {
+            "variant": "rust_opt",
+            "language": "Rust",
+            "time_s": 0.1620572696,
+            "ratio_to_winner": 1.0065275098174202
+          },
+          {
+            "variant": "c_opt",
+            "language": "C",
+            "time_s": 0.1881253368,
+            "ratio_to_winner": 1.1684346357941322
+          },
+          {
+            "variant": "cpp_opt",
+            "language": "C++",
+            "time_s": 0.19797319019999998,
+            "ratio_to_winner": 1.2295990339369292
+          },
+          {
+            "variant": "csharp_opt",
+            "language": "C#",
+            "time_s": 0.23175441819999998,
+            "ratio_to_winner": 1.4394121165671607
+          },
+          {
+            "variant": "go_opt",
+            "language": "Go",
+            "time_s": 0.239720532,
+            "ratio_to_winner": 1.4888891483956435
+          },
+          {
+            "variant": "goose_opt",
+            "language": "Goose",
+            "time_s": 0.4093999634,
+            "ratio_to_winner": 2.542757425800447
+          },
+          {
+            "variant": "javascript_opt",
+            "language": "JavaScript",
+            "time_s": 1.0193929508,
+            "ratio_to_winner": 6.33138550851011
+          },
+          {
+            "variant": "python_opt",
+            "language": "Python",
+            "time_s": 11.437986648,
+            "ratio_to_winner": 71.0406157437589
+          }
+        ]
+      },
+      {
+        "benchmark": "fannkuchredux",
+        "winner": "csharp_opt",
+        "winner_name": "C#",
+        "winner_time_s": 0.6096473638,
+        "second": "cpp_opt",
+        "second_name": "C++",
+        "second_time_s": 0.6419908672,
+        "third": "c_opt",
+        "third_name": "C",
+        "third_time_s": 0.6443410079999999,
+        "margin_second_pct": 5.305280613107111,
+        "margin_third_pct": 5.690772446509174,
+        "ranking": [
+          {
+            "variant": "csharp_opt",
+            "language": "C#",
+            "time_s": 0.6096473638,
+            "ratio_to_winner": 1.0
+          },
+          {
+            "variant": "cpp_opt",
+            "language": "C++",
+            "time_s": 0.6419908672,
+            "ratio_to_winner": 1.053052806131071
+          },
+          {
+            "variant": "c_opt",
+            "language": "C",
+            "time_s": 0.6443410079999999,
+            "ratio_to_winner": 1.0569077244650917
+          },
+          {
+            "variant": "rust_opt",
+            "language": "Rust",
+            "time_s": 0.7395616194000001,
+            "ratio_to_winner": 1.2130973794264115
+          },
+          {
+            "variant": "blood",
+            "language": "Blood",
+            "time_s": 0.8269884402000001,
+            "ratio_to_winner": 1.3565029381006242
+          },
+          {
+            "variant": "go_opt",
+            "language": "Go",
+            "time_s": 0.8552603668,
+            "ratio_to_winner": 1.4028771673333693
+          },
+          {
+            "variant": "goose_opt",
+            "language": "Goose",
+            "time_s": 1.9425544756000002,
+            "ratio_to_winner": 3.1863575419925407
+          },
+          {
+            "variant": "javascript_opt",
+            "language": "JavaScript",
+            "time_s": 3.1936541723999996,
+            "ratio_to_winner": 5.238526994513021
+          },
+          {
+            "variant": "python_opt",
+            "language": "Python",
+            "time_s": 91.812694937,
+            "ratio_to_winner": 150.59967513797034
+          }
+        ]
+      },
+      {
+        "benchmark": "fasta",
+        "winner": "blood",
+        "winner_name": "Blood",
+        "winner_time_s": 0.005809619333333333,
+        "second": "c_opt",
+        "second_name": "C",
+        "second_time_s": 0.0061613442,
+        "third": "rust_opt",
+        "third_name": "Rust",
+        "third_time_s": 0.006353416000000001,
+        "margin_second_pct": 6.054180945188725,
+        "margin_third_pct": 9.360280518666242,
+        "ranking": [
+          {
+            "variant": "blood",
+            "language": "Blood",
+            "time_s": 0.005809619333333333,
+            "ratio_to_winner": 1.0
+          },
+          {
+            "variant": "c_opt",
+            "language": "C",
+            "time_s": 0.0061613442,
+            "ratio_to_winner": 1.0605418094518873
+          },
+          {
+            "variant": "rust_opt",
+            "language": "Rust",
+            "time_s": 0.006353416000000001,
+            "ratio_to_winner": 1.0936028051866624
+          },
+          {
+            "variant": "cpp_opt",
+            "language": "C++",
+            "time_s": 0.0067374568,
+            "ratio_to_winner": 1.1597071018651939
+          },
+          {
+            "variant": "go_opt",
+            "language": "Go",
+            "time_s": 0.0068463016,
+            "ratio_to_winner": 1.178442374136045
+          },
+          {
+            "variant": "goose_opt",
+            "language": "Goose",
+            "time_s": 0.006993508066666667,
+            "ratio_to_winner": 1.2037807755390515
+          },
+          {
+            "variant": "csharp_opt",
+            "language": "C#",
+            "time_s": 0.007971496866666667,
+            "ratio_to_winner": 1.3721203420212615
+          },
+          {
+            "variant": "javascript_opt",
+            "language": "JavaScript",
+            "time_s": 0.0423905342,
+            "ratio_to_winner": 7.296611321292537
+          },
+          {
+            "variant": "python_opt",
+            "language": "Python",
+            "time_s": 0.0568928604,
+            "ratio_to_winner": 9.792872327033704
+          }
+        ]
+      },
+      {
+        "benchmark": "knucleotide",
+        "winner": "rust_opt",
+        "winner_name": "Rust",
+        "winner_time_s": 0.045933093800000005,
+        "second": "go_opt",
+        "second_name": "Go",
+        "second_time_s": 0.054131979399999995,
+        "third": "csharp_opt",
+        "third_name": "C#",
+        "third_time_s": 0.085318896,
+        "margin_second_pct": 17.849626318878585,
+        "margin_third_pct": 85.7460252329008,
+        "ranking": [
+          {
+            "variant": "rust_opt",
+            "language": "Rust",
+            "time_s": 0.045933093800000005,
+            "ratio_to_winner": 1.0
+          },
+          {
+            "variant": "go_opt",
+            "language": "Go",
+            "time_s": 0.054131979399999995,
+            "ratio_to_winner": 1.1784962631887859
+          },
+          {
+            "variant": "csharp_opt",
+            "language": "C#",
+            "time_s": 0.085318896,
+            "ratio_to_winner": 1.857460252329008
+          },
+          {
+            "variant": "c_opt",
+            "language": "C",
+            "time_s": 0.1189985568,
+            "ratio_to_winner": 2.590693266126132
+          },
+          {
+            "variant": "cpp_opt",
+            "language": "C++",
+            "time_s": 0.12789443520000002,
+            "ratio_to_winner": 2.7843636171530863
+          },
+          {
+            "variant": "blood",
+            "language": "Blood",
+            "time_s": 0.14116175339999998,
+            "ratio_to_winner": 3.0732036908865905
+          },
+          {
+            "variant": "javascript_opt",
+            "language": "JavaScript",
+            "time_s": 0.2424969092,
+            "ratio_to_winner": 5.279350662854762
+          },
+          {
+            "variant": "goose_opt",
+            "language": "Goose",
+            "time_s": 0.6862252264,
+            "ratio_to_winner": 14.939669193369248
+          },
+          {
+            "variant": "python_opt",
+            "language": "Python",
+            "time_s": 0.7858537338,
+            "ratio_to_winner": 17.108661071726022
+          }
+        ]
+      },
+      {
+        "benchmark": "mandelbrot",
+        "winner": "blood",
+        "winner_name": "Blood",
+        "winner_time_s": 0.1839651714,
+        "second": "rust_opt",
+        "second_name": "Rust",
+        "second_time_s": 0.1918070002,
+        "third": "csharp_opt",
+        "third_name": "C#",
+        "third_time_s": 0.1969233534,
+        "margin_second_pct": 4.262670341523145,
+        "margin_third_pct": 7.04382351365016,
+        "ranking": [
+          {
+            "variant": "blood",
+            "language": "Blood",
+            "time_s": 0.1839651714,
+            "ratio_to_winner": 1.0
+          },
+          {
+            "variant": "rust_opt",
+            "language": "Rust",
+            "time_s": 0.1918070002,
+            "ratio_to_winner": 1.0426267034152314
+          },
+          {
+            "variant": "csharp_opt",
+            "language": "C#",
+            "time_s": 0.1969233534,
+            "ratio_to_winner": 1.0704382351365016
+          },
+          {
+            "variant": "c_opt",
+            "language": "C",
+            "time_s": 0.2152555058,
+            "ratio_to_winner": 1.1700883605406192
+          },
+          {
+            "variant": "cpp_opt",
+            "language": "C++",
+            "time_s": 0.21722947919999996,
+            "ratio_to_winner": 1.1808185079102422
+          },
+          {
+            "variant": "go_opt",
+            "language": "Go",
+            "time_s": 0.23428838179999997,
+            "ratio_to_winner": 1.2735474873696662
+          },
+          {
+            "variant": "goose_opt",
+            "language": "Goose",
+            "time_s": 0.458733151,
+            "ratio_to_winner": 2.4935869518614764
+          },
+          {
+            "variant": "javascript_opt",
+            "language": "JavaScript",
+            "time_s": 0.5130344906000001,
+            "ratio_to_winner": 2.7887587998083427
+          },
+          {
+            "variant": "python_opt",
+            "language": "Python",
+            "time_s": 56.5632860918,
+            "ratio_to_winner": 307.4673627695161
+          }
+        ]
+      },
+      {
+        "benchmark": "nbody",
+        "winner": "rust_opt",
+        "winner_name": "Rust",
+        "winner_time_s": 1.2570566546,
+        "second": "cpp_opt",
+        "second_name": "C++",
+        "second_time_s": 1.3094096044,
+        "third": "c_opt",
+        "third_name": "C",
+        "third_time_s": 1.3464650364000001,
+        "margin_second_pct": 4.164724764665362,
+        "margin_third_pct": 7.112518077273955,
+        "ranking": [
+          {
+            "variant": "rust_opt",
+            "language": "Rust",
+            "time_s": 1.2570566546,
+            "ratio_to_winner": 1.0
+          },
+          {
+            "variant": "cpp_opt",
+            "language": "C++",
+            "time_s": 1.3094096044,
+            "ratio_to_winner": 1.0416472476466536
+          },
+          {
+            "variant": "c_opt",
+            "language": "C",
+            "time_s": 1.3464650364000001,
+            "ratio_to_winner": 1.0711251807727395
+          },
+          {
+            "variant": "blood",
+            "language": "Blood",
+            "time_s": 1.361405039,
+            "ratio_to_winner": 1.0830100887005798
+          },
+          {
+            "variant": "csharp_opt",
+            "language": "C#",
+            "time_s": 1.5073613268000001,
+            "ratio_to_winner": 1.1991196429246445
+          },
+          {
+            "variant": "goose_opt",
+            "language": "Goose",
+            "time_s": 1.7431461976000002,
+            "ratio_to_winner": 1.3866886517972221
+          },
+          {
+            "variant": "go_opt",
+            "language": "Go",
+            "time_s": 1.8858929136,
+            "ratio_to_winner": 1.500244962467581
+          },
+          {
+            "variant": "javascript_opt",
+            "language": "JavaScript",
+            "time_s": 3.6526770400000004,
+            "ratio_to_winner": 2.905737801580865
+          },
+          {
+            "variant": "python_opt",
+            "language": "Python",
+            "time_s": 157.253538802,
+            "ratio_to_winner": 125.09662012969389
+          }
+        ]
+      },
+      {
+        "benchmark": "pidigits",
+        "winner": "rust_opt",
+        "winner_name": "Rust",
+        "winner_time_s": 0.4030070626000001,
+        "second": "blood",
+        "second_name": "Blood",
+        "second_time_s": 0.40439538639999995,
+        "third": "cpp_opt",
+        "third_name": "C++",
+        "third_time_s": 0.4054448896,
+        "margin_second_pct": 0.34449118361428166,
+        "margin_third_pct": 0.604909250044483,
+        "ranking": [
+          {
+            "variant": "rust_opt",
+            "language": "Rust",
+            "time_s": 0.4030070626000001,
+            "ratio_to_winner": 1.0
+          },
+          {
+            "variant": "blood",
+            "language": "Blood",
+            "time_s": 0.40439538639999995,
+            "ratio_to_winner": 1.0034449118361428
+          },
+          {
+            "variant": "cpp_opt",
+            "language": "C++",
+            "time_s": 0.4054448896,
+            "ratio_to_winner": 1.0060490925004448
+          },
+          {
+            "variant": "c_opt",
+            "language": "C",
+            "time_s": 0.42465038499999996,
+            "ratio_to_winner": 1.0537045734642168
+          },
+          {
+            "variant": "csharp_opt",
+            "language": "C#",
+            "time_s": 0.4396504806,
+            "ratio_to_winner": 1.0909250020671968
+          },
+          {
+            "variant": "goose_opt",
+            "language": "Goose",
+            "time_s": 0.46718964080000003,
+            "ratio_to_winner": 1.1592591896179836
+          },
+          {
+            "variant": "go_opt",
+            "language": "Go",
+            "time_s": 0.4700621168,
+            "ratio_to_winner": 1.1663867967161523
+          },
+          {
+            "variant": "javascript_opt",
+            "language": "JavaScript",
+            "time_s": 0.6514409461999999,
+            "ratio_to_winner": 1.6164504462954783
+          },
+          {
+            "variant": "python_opt",
+            "language": "Python",
+            "time_s": 0.6634866201999999,
+            "ratio_to_winner": 1.6463399324059385
+          }
+        ]
+      },
+      {
+        "benchmark": "regexredux",
+        "winner": "goose_opt",
+        "winner_name": "Goose",
+        "winner_time_s": 0.3388443726,
+        "second": "rust_opt",
+        "second_name": "Rust",
+        "second_time_s": 0.48555271740000006,
+        "third": "c_opt",
+        "third_name": "C",
+        "third_time_s": 0.5051811702,
+        "margin_second_pct": 43.29667442144207,
+        "margin_third_pct": 49.0894378217571,
+        "ranking": [
+          {
+            "variant": "goose_opt",
+            "language": "Goose",
+            "time_s": 0.3388443726,
+            "ratio_to_winner": 1.0
+          },
+          {
+            "variant": "rust_opt",
+            "language": "Rust",
+            "time_s": 0.48555271740000006,
+            "ratio_to_winner": 1.4329667442144207
+          },
+          {
+            "variant": "c_opt",
+            "language": "C",
+            "time_s": 0.5051811702,
+            "ratio_to_winner": 1.490894378217571
+          },
+          {
+            "variant": "blood",
+            "language": "Blood",
+            "time_s": 0.5163210308,
+            "ratio_to_winner": 1.5237704166021615
+          },
+          {
+            "variant": "cpp_opt",
+            "language": "C++",
+            "time_s": 0.517247829,
+            "ratio_to_winner": 1.5265055902539726
+          },
+          {
+            "variant": "go_opt",
+            "language": "Go",
+            "time_s": 0.5315020712,
+            "ratio_to_winner": 1.5685728144803195
+          },
+          {
+            "variant": "csharp_opt",
+            "language": "C#",
+            "time_s": 0.5668546426,
+            "ratio_to_winner": 1.6729055827324073
+          },
+          {
+            "variant": "javascript_opt",
+            "language": "JavaScript",
+            "time_s": 0.5829602859999999,
+            "ratio_to_winner": 1.7204366757720206
+          },
+          {
+            "variant": "python_opt",
+            "language": "Python",
+            "time_s": 0.7962300334,
+            "ratio_to_winner": 2.3498399199916356
+          }
+        ]
+      },
+      {
+        "benchmark": "revcomp",
+        "winner": "rust_opt",
+        "winner_name": "Rust",
+        "winner_time_s": 0.022233912,
+        "second": "c_opt",
+        "second_name": "C",
+        "second_time_s": 0.0234407478,
+        "third": "cpp_opt",
+        "third_name": "C++",
+        "third_time_s": 0.0244972206,
+        "margin_second_pct": 5.427905804430644,
+        "margin_third_pct": 10.179533858009338,
+        "ranking": [
+          {
+            "variant": "rust_opt",
+            "language": "Rust",
+            "time_s": 0.022233912,
+            "ratio_to_winner": 1.0
+          },
+          {
+            "variant": "c_opt",
+            "language": "C",
+            "time_s": 0.0234407478,
+            "ratio_to_winner": 1.0542790580443064
+          },
+          {
+            "variant": "cpp_opt",
+            "language": "C++",
+            "time_s": 0.0244972206,
+            "ratio_to_winner": 1.1017953385800934
+          },
+          {
+            "variant": "csharp_opt",
+            "language": "C#",
+            "time_s": 0.024991204333333336,
+            "ratio_to_winner": 1.124012919243961
+          },
+          {
+            "variant": "blood",
+            "language": "Blood",
+            "time_s": 0.028091652333333335,
+            "ratio_to_winner": 1.263459724646447
+          },
+          {
+            "variant": "go_opt",
+            "language": "Go",
+            "time_s": 0.029232181200000002,
+            "ratio_to_winner": 1.3147565394699772
+          },
+          {
+            "variant": "goose_opt",
+            "language": "Goose",
+            "time_s": 0.1394081164,
+            "ratio_to_winner": 6.270066931991095
+          },
+          {
+            "variant": "python_opt",
+            "language": "Python",
+            "time_s": 0.31592216840000004,
+            "ratio_to_winner": 14.209023063507674
+          },
+          {
+            "variant": "javascript_opt",
+            "language": "JavaScript",
+            "time_s": 0.3208001644,
+            "ratio_to_winner": 14.428417473272358
+          }
+        ]
+      },
+      {
+        "benchmark": "spectralnorm",
+        "winner": "rust_opt",
+        "winner_name": "Rust",
+        "winner_time_s": 0.05851073180000001,
+        "second": "blood",
+        "second_name": "Blood",
+        "second_time_s": 0.0611780792,
+        "third": "csharp_opt",
+        "third_name": "C#",
+        "third_time_s": 0.0628431368,
+        "margin_second_pct": 4.5587319077079025,
+        "margin_third_pct": 7.404462167400205,
+        "ranking": [
+          {
+            "variant": "rust_opt",
+            "language": "Rust",
+            "time_s": 0.05851073180000001,
+            "ratio_to_winner": 1.0
+          },
+          {
+            "variant": "blood",
+            "language": "Blood",
+            "time_s": 0.0611780792,
+            "ratio_to_winner": 1.045587319077079
+          },
+          {
+            "variant": "csharp_opt",
+            "language": "C#",
+            "time_s": 0.0628431368,
+            "ratio_to_winner": 1.074044621674002
+          },
+          {
+            "variant": "go_opt",
+            "language": "Go",
+            "time_s": 0.0634768672,
+            "ratio_to_winner": 1.0848756330201972
+          },
+          {
+            "variant": "cpp_opt",
+            "language": "C++",
+            "time_s": 0.0830983624,
+            "ratio_to_winner": 1.4202242878117615
+          },
+          {
+            "variant": "c_opt",
+            "language": "C",
+            "time_s": 0.08842968553333333,
+            "ratio_to_winner": 1.5113413012095214
+          },
+          {
+            "variant": "goose_opt",
+            "language": "Goose",
+            "time_s": 0.2543951606,
+            "ratio_to_winner": 4.3478376149792055
+          },
+          {
+            "variant": "javascript_opt",
+            "language": "JavaScript",
+            "time_s": 0.3453575772,
+            "ratio_to_winner": 5.902465523427276
+          },
+          {
+            "variant": "python_opt",
+            "language": "Python",
+            "time_s": 11.5820034814,
+            "ratio_to_winner": 197.94665226525157
+          }
+        ]
+      }
+    ],
+    "note": "Schnellste optimierte Variante je Benchmark (Ø-Laufzeit aus Messreihe 14). Abstand zu Platz 2/3 = (Zeit / Gewinnerzeit − 1) × 100."
+  },
+  "ranking_sensitivity": {
+    "criteria": [
+      "time",
+      "rss",
+      "compile",
+      "tokens",
+      "energy"
+    ],
+    "criterion_labels": {
+      "time": "Geschwindigkeit",
+      "rss": "Speicher",
+      "compile": "Compilezeit",
+      "tokens": "Output-Tokens",
+      "energy": "Energie (Performance/Watt)"
+    },
+    "normalization": "time/rss/compile/tokens: Minimum = 1; energy: Maximum = 1; Score = gewichteter Mittelwert × 100.",
+    "values": [
+      {
+        "variant": "rust_opt",
+        "name": "Rust",
+        "time": 3.3720734774000003,
+        "rss": 695.8859375000001,
+        "compile": 13.0219,
+        "tokens": 17706,
+        "energy": 100.0
+      },
+      {
+        "variant": "cpp_opt",
+        "name": "C++",
+        "time": 3.5315233346,
+        "rss": 746.88359375,
+        "compile": 3.1939,
+        "tokens": 20019,
+        "energy": 80.0988480489801
+      },
+      {
+        "variant": "c_opt",
+        "name": "C",
+        "time": 3.561048776533333,
+        "rss": 725.3591145833334,
+        "compile": 1.987,
+        "tokens": 20002,
+        "energy": 82.29142099332229
+      },
+      {
+        "variant": "blood",
+        "name": "Blood",
+        "time": 3.6903224714666667,
+        "rss": 659.3455729166667,
+        "compile": 6.1736,
+        "tokens": 19471,
+        "energy": 94.40086209451167
+      },
+      {
+        "variant": "csharp_opt",
+        "name": "C#",
+        "time": 3.7333163194,
+        "rss": 739.0330729166667,
+        "compile": 32.5893,
+        "tokens": 15605,
+        "energy": 48.73800684705856
+      },
+      {
+        "variant": "go_opt",
+        "name": "Go",
+        "time": 4.3704137116,
+        "rss": 994.36484375,
+        "compile": 5.0798,
+        "tokens": 12827,
+        "energy": 43.473341870994204
+      },
+      {
+        "variant": "goose_opt",
+        "name": "Goose",
+        "time": 6.446889812466667,
+        "rss": 529.9033854166667,
+        "compile": 1.6242,
+        "tokens": 10877,
+        "energy": 13.469359385651833
+      }
+    ],
+    "scenarios": {
+      "default": {
+        "label": "Standard (3/1/2/2/2)",
+        "weights": {
+          "time": 3,
+          "rss": 1,
+          "compile": 2,
+          "tokens": 2,
+          "energy": 2
+        },
+        "ranking": [
+          {
+            "variant": "c_opt",
+            "name": "C",
+            "score": 79.39583448355498,
+            "rank": 1
+          },
+          {
+            "variant": "cpp_opt",
+            "name": "C++",
+            "score": 72.79742972463194,
+            "rank": 2
+          },
+          {
+            "variant": "rust_opt",
+            "name": "Rust",
+            "score": 72.39559982543456,
+            "rank": 3
+          },
+          {
+            "variant": "blood",
+            "name": "Blood",
+            "score": 70.76408915616457,
+            "rank": 4
+          },
+          {
+            "variant": "goose_opt",
+            "name": "Goose",
+            "score": 68.38550106030296,
+            "rank": 5
+          },
+          {
+            "variant": "go_opt",
+            "name": "Go",
+            "score": 60.525065249411156,
+            "rank": 6
+          },
+          {
+            "variant": "csharp_opt",
+            "name": "C#",
+            "score": 58.952142062924985,
+            "rank": 7
+          }
+        ]
+      },
+      "equal": {
+        "label": "Gleichgewichtet (1/1/1/1/1)",
+        "weights": {
+          "time": 1,
+          "rss": 1,
+          "compile": 1,
+          "tokens": 1,
+          "energy": 1
+        },
+        "ranking": [
+          {
+            "variant": "c_opt",
+            "name": "C",
+            "score": 77.23190126777023,
+            "rank": 1
+          },
+          {
+            "variant": "goose_opt",
+            "name": "Goose",
+            "score": 73.15495799924543,
+            "rank": 2
+          },
+          {
+            "variant": "cpp_opt",
+            "name": "C++",
+            "score": 70.34379328461499,
+            "rank": 3
+          },
+          {
+            "variant": "rust_opt",
+            "name": "Rust",
+            "score": 70.01040214951036,
+            "rank": 4
+          },
+          {
+            "variant": "blood",
+            "name": "Blood",
+            "score": 69.66328530986948,
+            "rank": 5
+          },
+          {
+            "variant": "go_opt",
+            "name": "Go",
+            "score": 58.13844438199543,
+            "rank": 6
+          },
+          {
+            "variant": "csharp_opt",
+            "name": "C#",
+            "score": 57.08998682191779,
+            "rank": 7
+          }
+        ]
+      },
+      "speed_only": {
+        "label": "Nur Geschwindigkeit",
+        "weights": {
+          "time": 1,
+          "rss": 0,
+          "compile": 0,
+          "tokens": 0,
+          "energy": 0
+        },
+        "ranking": [
+          {
+            "variant": "rust_opt",
+            "name": "Rust",
+            "score": 100.0,
+            "rank": 1
+          },
+          {
+            "variant": "cpp_opt",
+            "name": "C++",
+            "score": 95.48495529853098,
+            "rank": 2
+          },
+          {
+            "variant": "c_opt",
+            "name": "C",
+            "score": 94.69326844443565,
+            "rank": 3
+          },
+          {
+            "variant": "blood",
+            "name": "Blood",
+            "score": 91.37611966088744,
+            "rank": 4
+          },
+          {
+            "variant": "csharp_opt",
+            "name": "C#",
+            "score": 90.32380834908581,
+            "rank": 5
+          },
+          {
+            "variant": "go_opt",
+            "name": "Go",
+            "score": 77.15684829675978,
+            "rank": 6
+          },
+          {
+            "variant": "goose_opt",
+            "name": "Goose",
+            "score": 52.3054306105753,
+            "rank": 7
+          }
+        ]
+      },
+      "time_tokens": {
+        "label": "Geschwindigkeit + Output-Tokens",
+        "weights": {
+          "time": 1,
+          "rss": 0,
+          "compile": 0,
+          "tokens": 1,
+          "energy": 0
+        },
+        "ranking": [
+          {
+            "variant": "go_opt",
+            "name": "Go",
+            "score": 80.97727033221088,
+            "rank": 1
+          },
+          {
+            "variant": "rust_opt",
+            "name": "Rust",
+            "score": 80.71557664068678,
+            "rank": 2
+          },
+          {
+            "variant": "csharp_opt",
+            "name": "C#",
+            "score": 80.01291346643653,
+            "rank": 3
+          },
+          {
+            "variant": "goose_opt",
+            "name": "Goose",
+            "score": 76.15271530528764,
+            "rank": 4
+          },
+          {
+            "variant": "cpp_opt",
+            "name": "C++",
+            "score": 74.9091692922047,
+            "rank": 5
+          },
+          {
+            "variant": "c_opt",
+            "name": "C",
+            "score": 74.53641524411563,
+            "rank": 6
+          },
+          {
+            "variant": "blood",
+            "name": "Blood",
+            "score": 73.61934225045297,
+            "rank": 7
+          }
+        ]
+      },
+      "no_energy": {
+        "label": "Ohne Energie (3/1/2/2/0)",
+        "weights": {
+          "time": 3,
+          "rss": 1,
+          "compile": 2,
+          "tokens": 2,
+          "energy": 0
+        },
+        "ranking": [
+          {
+            "variant": "goose_opt",
+            "name": "Goose",
+            "score": 82.11453647896573,
+            "rank": 1
+          },
+          {
+            "variant": "c_opt",
+            "name": "C",
+            "score": 78.67193785611316,
+            "rank": 2
+          },
+          {
+            "variant": "cpp_opt",
+            "name": "C++",
+            "score": 70.97207514354491,
+            "rank": 3
+          },
+          {
+            "variant": "rust_opt",
+            "name": "Rust",
+            "score": 65.49449978179321,
+            "rank": 4
+          },
+          {
+            "variant": "blood",
+            "name": "Blood",
+            "score": 64.85489592157779,
+            "rank": 5
+          },
+          {
+            "variant": "go_opt",
+            "name": "Go",
+            "score": 64.7879960940154,
+            "rank": 6
+          },
+          {
+            "variant": "csharp_opt",
+            "name": "C#",
+            "score": 61.50567586689159,
+            "rank": 7
+          }
+        ]
+      },
+      "developer": {
+        "label": "Entwicklerfokus (1/1/3/2/0)",
+        "weights": {
+          "time": 1,
+          "rss": 1,
+          "compile": 3,
+          "tokens": 2,
+          "energy": 0
+        },
+        "ranking": [
+          {
+            "variant": "goose_opt",
+            "name": "Goose",
+            "score": 93.18649008722505,
+            "rank": 1
+          },
+          {
+            "variant": "c_opt",
+            "name": "C",
+            "score": 74.53289779010623,
+            "rank": 2
+          },
+          {
+            "variant": "cpp_opt",
+            "name": "C++",
+            "score": 61.09426849180305,
+            "rank": 3
+          },
+          {
+            "variant": "go_opt",
+            "name": "Go",
+            "score": 56.56628170150891,
+            "rank": 4
+          },
+          {
+            "variant": "blood",
+            "name": "Blood",
+            "score": 51.770818115262976,
+            "rank": 5
+          },
+          {
+            "variant": "rust_opt",
+            "name": "Rust",
+            "score": 48.06126178282369,
+            "rank": 6
+          },
+          {
+            "variant": "csharp_opt",
+            "name": "C#",
+            "score": 45.19737637537211,
+            "rank": 7
+          }
+        ]
+      }
+    },
+    "monte_carlo": {
+      "samples": 20000,
+      "seed": 20270101,
+      "weight_range": [
+        0,
+        5
+      ],
+      "note": "20.000 unabhängige Gleichverteilungen der fünf Gewichte in [0, 5].",
+      "ranking": {
+        "rust_opt": {
+          "name": "Rust",
+          "rank_probs": [
+            0.2019,
+            0.1584,
+            0.1328,
+            0.1352,
+            0.30915,
+            0.0622,
+            0.00035
+          ],
+          "top1_pct": 20.19,
+          "top3_pct": 49.309999999999995,
+          "mean_rank": 3.3792999999999997,
+          "best_rank": 1,
+          "worst_rank": 7
+        },
+        "cpp_opt": {
+          "name": "C++",
+          "rank_probs": [
+            0.0,
+            0.11315,
+            0.41945,
+            0.31495,
+            0.1292,
+            0.01455,
+            0.0087
+          ],
+          "top1_pct": 0.0,
+          "top3_pct": 53.26,
+          "mean_rank": 3.53865,
+          "best_rank": 2,
+          "worst_rank": 7
+        },
+        "c_opt": {
+          "name": "C",
+          "rank_probs": [
+            0.4409,
+            0.3789,
+            0.1423,
+            0.02915,
+            0.0055,
+            0.00325,
+            0.0
+          ],
+          "top1_pct": 44.09,
+          "top3_pct": 96.21000000000001,
+          "mean_rank": 1.7892000000000001,
+          "best_rank": 1,
+          "worst_rank": 6
+        },
+        "blood": {
+          "name": "Blood",
+          "rank_probs": [
+            0.0025,
+            0.15435,
+            0.23855,
+            0.4357,
+            0.1427,
+            0.0219,
+            0.0043
+          ],
+          "top1_pct": 0.25,
+          "top3_pct": 39.54,
+          "mean_rank": 3.64465,
+          "best_rank": 1,
+          "worst_rank": 7
+        },
+        "csharp_opt": {
+          "name": "C#",
+          "rank_probs": [
+            0.0,
+            0.00045,
+            0.0031,
+            0.0056,
+            0.1207,
+            0.30345,
+            0.5667
+          ],
+          "top1_pct": 0.0,
+          "top3_pct": 0.355,
+          "mean_rank": 6.4237,
+          "best_rank": 2,
+          "worst_rank": 7
+        },
+        "go_opt": {
+          "name": "Go",
+          "rank_probs": [
+            0.0,
+            0.00635,
+            0.01625,
+            0.04555,
+            0.04875,
+            0.54265,
+            0.34045
+          ],
+          "top1_pct": 0.0,
+          "top3_pct": 2.2600000000000002,
+          "mean_rank": 6.126449999999999,
+          "best_rank": 2,
+          "worst_rank": 7
+        },
+        "goose_opt": {
+          "name": "Goose",
+          "rank_probs": [
+            0.3547,
+            0.1884,
+            0.04755,
+            0.03385,
+            0.244,
+            0.052,
+            0.0795
+          ],
+          "top1_pct": 35.47,
+          "top3_pct": 59.065,
+          "mean_rank": 3.09805,
+          "best_rank": 1,
+          "worst_rank": 7
+        }
+      }
+    }
+  },
+  "effort_profile": {
+    "rows": [
+      {
+        "language": "Rust",
+        "variant": "rust_opt",
+        "time_s": 3.3720734774000003,
+        "rss_mib": 695.8859375000001,
+        "compile_s": 13.0219,
+        "tokens": 17706,
+        "code_lines": 1684,
+        "time_x_tokens": 59705.932990844405,
+        "time_x_lines": 5678.5717359416,
+        "size_mib": 4.608528137207031,
+        "startup_ms": 0.618349,
+        "unsafe_hits": 32,
+        "ffi_hits": 0,
+        "memory_model": "Ownership/Borrowing, kein GC",
+        "safety": "speichersicher (unsafe nur punktuell)",
+        "concurrency": "Rayon, std::thread",
+        "eff_token": 93.89233845033391,
+        "eff_line": 87.76814872045594
+      },
+      {
+        "language": "Blood",
+        "variant": "blood",
+        "time_s": 3.6903224714666667,
+        "rss_mib": 659.3455729166667,
+        "compile_s": 6.1736,
+        "tokens": 19471,
+        "code_lines": 1466,
+        "time_x_tokens": 71854.26884192746,
+        "time_x_lines": 5410.012743170133,
+        "size_mib": 3.1826858520507812,
+        "startup_ms": 0.752276,
+        "unsafe_hits": 0,
+        "ffi_hits": 2,
+        "memory_model": "Ownership/Borrowing, kein GC",
+        "safety": "speichersicher (FFI punktuell)",
+        "concurrency": "std.tasks.PoolTasks",
+        "eff_token": 78.01804622355604,
+        "eff_line": 92.12505631693787
+      },
+      {
+        "language": "C#",
+        "variant": "csharp_opt",
+        "time_s": 3.7333163194,
+        "rss_mib": 739.0330729166667,
+        "compile_s": 32.5893,
+        "tokens": 15605,
+        "code_lines": 1335,
+        "time_x_tokens": 58258.401164237,
+        "time_x_lines": 4983.977286399,
+        "size_mib": 13.483367919921875,
+        "startup_ms": 1.9114659999999999,
+        "unsafe_hits": 11,
+        "ffi_hits": 16,
+        "memory_model": ".NET-GC (Native AOT), unsafe-Blöcke",
+        "safety": "überwiegend sicher, unsafe/FFI möglich",
+        "concurrency": "Threads, Tasks/Parallel",
+        "eff_token": 96.2252577454979,
+        "eff_line": 100.0
+      },
+      {
+        "language": "C",
+        "variant": "c_opt",
+        "time_s": 3.561048776533333,
+        "rss_mib": 725.3591145833334,
+        "compile_s": 1.987,
+        "tokens": 20002,
+        "code_lines": 1572,
+        "time_x_tokens": 71228.09762821974,
+        "time_x_lines": 5597.968676710399,
+        "size_mib": 0.17572784423828125,
+        "startup_ms": 0.578674,
+        "unsafe_hits": 0,
+        "ffi_hits": 0,
+        "memory_model": "manuell (malloc/free, keine GC)",
+        "safety": "manuell/unsafe",
+        "concurrency": "POSIX pthreads, OpenMP",
+        "eff_token": 78.70390835271047,
+        "eff_line": 89.0318894983134
+      },
+      {
+        "language": "C++",
+        "variant": "cpp_opt",
+        "time_s": 3.5315233346,
+        "rss_mib": 746.88359375,
+        "compile_s": 3.1939,
+        "tokens": 20019,
+        "code_lines": 1565,
+        "time_x_tokens": 70697.5656353574,
+        "time_x_lines": 5526.834018649,
+        "size_mib": 0.18117523193359375,
+        "startup_ms": 1.340738,
+        "unsafe_hits": 0,
+        "ffi_hits": 0,
+        "memory_model": "manuell (RAII, Smart Pointer, keine GC)",
+        "safety": "manuell/unsafe",
+        "concurrency": "OpenMP, oneTBB, pthreads",
+        "eff_token": 79.29452191866805,
+        "eff_line": 90.17779925327488
+      },
+      {
+        "language": "Go",
+        "variant": "go_opt",
+        "time_s": 4.3704137116,
+        "rss_mib": 994.36484375,
+        "compile_s": 5.0798,
+        "tokens": 12827,
+        "code_lines": 1274,
+        "time_x_tokens": 56059.2966786932,
+        "time_x_lines": 5567.907068578401,
+        "size_mib": 22.54081630706787,
+        "startup_ms": 1.6941320000000002,
+        "unsafe_hits": 0,
+        "ffi_hits": 7,
+        "memory_model": "Garbage Collector",
+        "safety": "speichersicher",
+        "concurrency": "Goroutinen, sync",
+        "eff_token": 100.0,
+        "eff_line": 89.51258031092661
+      },
+      {
+        "language": "Goose",
+        "variant": "goose_opt",
+        "time_s": 6.446889812466667,
+        "rss_mib": 529.9033854166667,
+        "compile_s": 1.6242,
+        "tokens": 10877,
+        "code_lines": 1027,
+        "time_x_tokens": 70122.82049019994,
+        "time_x_lines": 6620.955837403267,
+        "size_mib": 0.9716949462890625,
+        "startup_ms": 0.836706,
+        "unsafe_hits": 0,
+        "ffi_hits": 4,
+        "memory_model": "Goose-Runtime (Go-basiert)",
+        "safety": "speichersicher",
+        "concurrency": "Thread-Spawn (Goose)",
+        "eff_token": 79.94444074953859,
+        "eff_line": 75.27579716275092
+      },
+      {
+        "language": "JavaScript",
+        "variant": "javascript_opt",
+        "time_s": 10.564205071,
+        "rss_mib": 2237.4,
+        "compile_s": null,
+        "tokens": 17046,
+        "code_lines": 1624,
+        "time_x_tokens": 180077.439640266,
+        "time_x_lines": 17156.269035304,
+        "size_mib": null,
+        "startup_ms": 26.118915,
+        "unsafe_hits": 0,
+        "ffi_hits": 0,
+        "memory_model": "Garbage Collector (V8)",
+        "safety": "speichersicher",
+        "concurrency": "Single-Event-Loop (Worker Threads selten)",
+        "eff_token": 31.130660670587485,
+        "eff_line": 29.050472897941976
+      },
+      {
+        "language": "Python",
+        "variant": "python_opt",
+        "time_s": 331.2678953764,
+        "rss_mib": 1767.38046875,
+        "compile_s": null,
+        "tokens": 15628,
+        "code_lines": 1377,
+        "time_x_tokens": 5177054.66894238,
+        "time_x_lines": 456155.8919333028,
+        "size_mib": null,
+        "startup_ms": 33.980151,
+        "unsafe_hits": 0,
+        "ffi_hits": 9,
+        "memory_model": "Tracing-GC + Reference Counting",
+        "safety": "speichersicher",
+        "concurrency": "multiprocessing",
+        "eff_token": 1.0828415047458935,
+        "eff_line": 1.0926039484606145
+      }
+    ],
+    "correlations": [
+      {
+        "label": "Laufzeit vs. Output-Tokens",
+        "rho": -0.65,
+        "n": 9,
+        "note": "über 9 optimierte Varianten (inkl. JavaScript/Python)"
+      },
+      {
+        "label": "Laufzeit vs. Codezeilen",
+        "rho": -0.48333333333333334,
+        "n": 9,
+        "note": "über 9 optimierte Varianten"
+      },
+      {
+        "label": "Laufzeit vs. Compilezeit",
+        "rho": -0.2857142857142857,
+        "n": 7,
+        "note": "nur kompilierte Varianten (n=7)"
+      },
+      {
+        "label": "Laufzeit vs. Summen-RSS",
+        "rho": 0.4666666666666667,
+        "n": 9,
+        "note": "über 9 optimierte Varianten"
+      },
+      {
+        "label": "Laufzeit vs. Binary-Größe",
+        "rho": 0.32142857142857145,
+        "n": 7,
+        "note": "nur kompilierte Varianten (n=7)"
+      },
+      {
+        "label": "Laufzeit vs. Kaltstart-Latenz",
+        "rho": 0.7666666666666667,
+        "n": 9,
+        "note": "über 9 optimierte Varianten"
+      },
+      {
+        "label": "Output-Tokens vs. Codezeilen",
+        "rho": 0.7333333333333333,
+        "n": 9,
+        "note": "über 9 optimierte Varianten"
+      },
+      {
+        "label": "Compilezeit vs. Output-Tokens",
+        "rho": 0.0,
+        "n": 7,
+        "note": "nur kompilierte Varianten (n=7)"
+      },
+      {
+        "label": "Laufzeit vs. Energie (binarytrees)",
+        "rho": 0.9649122807017544,
+        "n": 18,
+        "note": "alle 18 Varianten, RAPL-Paketenergie"
+      }
+    ],
+    "note": "Leistung pro Token = 1 / (Summe Ø-Laufzeit × Output-Tokens), normiert auf besten Wert = 100; Leistung pro Codezeile analog mit Codezeilen. Höher = besser. Rangkorrelationen (Spearman) sind bei n≤9 nur indikativ, nicht kausal."
+  },
+  "equivalence": {
+    "margin_pct": 5.0,
+    "group": [
+      "rust_opt",
+      "blood",
+      "c_opt",
+      "cpp_opt",
+      "csharp_opt"
+    ],
+    "group_names": [
+      "Rust",
+      "Blood",
+      "C",
+      "C++",
+      "C#"
+    ],
+    "method": "Zwei-einseitige Äquivalenztests (TOST) auf Log-Ratio der Benchmark-Mittelwerte, Bootstrap-90-%-CI über die 10 Benchmarks (2000 Resamples); äquivalent, wenn das 90-%-CI vollständig innerhalb von [1/1,05; 1,05] liegt.",
+    "pairs": [
+      {
+        "a": "rust_opt",
+        "b": "blood",
+        "a_name": "Rust",
+        "b_name": "Blood",
+        "geo_speedup": 1.1641350051391164,
+        "ci90_low": 1.0137550962525217,
+        "ci90_high": 1.423603806895514,
+        "status": "inconclusive"
+      },
+      {
+        "a": "rust_opt",
+        "b": "c_opt",
+        "a_name": "Rust",
+        "b_name": "C",
+        "geo_speedup": 1.182274210223297,
+        "ci90_low": 1.031543200502806,
+        "ci90_high": 1.4059155060611972,
+        "status": "inconclusive"
+      },
+      {
+        "a": "rust_opt",
+        "b": "cpp_opt",
+        "a_name": "Rust",
+        "b_name": "C++",
+        "geo_speedup": 1.2000577076368342,
+        "ci90_low": 1.0447299924734499,
+        "ci90_high": 1.4405245396856106,
+        "status": "inconclusive"
+      },
+      {
+        "a": "rust_opt",
+        "b": "csharp_opt",
+        "a_name": "Rust",
+        "b_name": "C#",
+        "geo_speedup": 1.1792435473613714,
+        "ci90_low": 1.0653729842757056,
+        "ci90_high": 1.3102426704054995,
+        "status": "different_faster"
+      },
+      {
+        "a": "blood",
+        "b": "c_opt",
+        "a_name": "Blood",
+        "b_name": "C",
+        "geo_speedup": 1.0155817022975038,
+        "ci90_low": 0.9293609358627519,
+        "ci90_high": 1.1195585657445966,
+        "status": "inconclusive"
+      },
+      {
+        "a": "blood",
+        "b": "cpp_opt",
+        "a_name": "Blood",
+        "b_name": "C++",
+        "geo_speedup": 1.0308578492521365,
+        "ci90_low": 0.9448296188434127,
+        "ci90_high": 1.1264265188728715,
+        "status": "inconclusive"
+      },
+      {
+        "a": "blood",
+        "b": "csharp_opt",
+        "a_name": "Blood",
+        "b_name": "C#",
+        "geo_speedup": 1.0129783419926022,
+        "ci90_low": 0.8881908526389408,
+        "ci90_high": 1.1452329806490595,
+        "status": "inconclusive"
+      },
+      {
+        "a": "c_opt",
+        "b": "cpp_opt",
+        "a_name": "C",
+        "b_name": "C++",
+        "geo_speedup": 1.015041770563682,
+        "ci90_low": 0.9902860892067711,
+        "ci90_high": 1.0403303354893427,
+        "status": "equivalent"
+      },
+      {
+        "a": "c_opt",
+        "b": "csharp_opt",
+        "a_name": "C",
+        "b_name": "C#",
+        "geo_speedup": 0.9974365821095317,
+        "ci90_low": 0.8968098393913886,
+        "ci90_high": 1.1012284945526432,
+        "status": "inconclusive"
+      },
+      {
+        "a": "cpp_opt",
+        "b": "csharp_opt",
+        "a_name": "C++",
+        "b_name": "C#",
+        "geo_speedup": 0.9826557005192272,
+        "ci90_low": 0.8859284551070162,
+        "ci90_high": 1.0766010480438266,
+        "status": "inconclusive"
+      }
+    ],
+    "summary": {
+      "equivalent": 1,
+      "different": 1,
+      "inconclusive": 8
+    }
+  }
+}

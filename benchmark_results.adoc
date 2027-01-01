@@ -2503,6 +2503,8 @@ mit gemeinsamem Bezug; die getrennten Diagramme beziehen sich auf die Gruppe.
 |===
 
 Beide Diagramme erzeugt `plot_boxplot.py` aus `bench_results_python_js_opt.json` und für die unoptimierte Blood-Fassung aus `bench_results_baseline.json`.
+include::insights_section.adoc[]
+
 == Skalierung über Eingabegrößen
 
 Zusätzlich zu den Standardgrößen wurden ausgewählte Benchmarks mit mehreren Eingabegrößen gemessen

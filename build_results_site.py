@@ -135,6 +135,7 @@ EXTRA_METRICS = _load_json("extra_metrics.json", {})
 PARALLELISM = _load_json("parallelism.json", {})
 PARALLEL_SCALING = _load_json("parallel_scaling.json", {})
 ENERGY = _load_json("energy_results.json", {})
+INSIGHTS = _load_json("insights.json", {})
 
 BASELINE = json.loads((ROOT / "bench_results_baseline.json").read_text())
 BLOOD_ORIG_CURRENT_FILE = "blood_orig_0030_results.json"
@@ -1809,6 +1810,7 @@ def dump_site_data(series):
     out["energy"] = ENERGY
     out["compiler"] = COMPILER
     out["gooseCompiler"] = GOOSE_COMPILER
+    out["insights"] = INSIGHTS
     (OUT / "assets" / "site-data.js").write_text(
         "window.BENCH_SITE = " + json.dumps(out, ensure_ascii=False) + ";\n", encoding="utf-8")
 
@@ -1831,7 +1833,7 @@ def main():
                  "compile_times.json", "output_tokens.json", "extra_metrics.json", "parallelism.json",
                  "parallel_scaling.json", "energy_results.json", "extended_metrics.json",
                  "binary_metrics.json", "compile_breakdown.json", "hw_counters.json",
-                 "thermal_results.json", "llm_results.json"):
+                 "thermal_results.json", "llm_results.json", "insights.json"):
         f = ROOT / name
         if f.exists():
             shutil.copy2(f, DATA / f.name)

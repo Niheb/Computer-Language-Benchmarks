@@ -53,7 +53,7 @@ def main():
     for pattern in ("bench_results*.json", "scaling_results.json", "compiler_comparison.json",
                     "goose_compiler_comparison.json", "goose_significance.json",
                     "optimization_matrix.json", "code_lines.json", "output_verification.json",
-                    "jit_verification.json", "rss_tree_verification.json", "compile_times.json", "output_tokens.json", "extra_metrics.json", "parallelism.json", "parallel_scaling.json", "energy_results.json", "extended_metrics.json", "binary_metrics.json", "compile_breakdown.json", "hw_counters.json", "thermal_results.json", "llm_results.json"):
+                    "jit_verification.json", "rss_tree_verification.json", "compile_times.json", "output_tokens.json", "extra_metrics.json", "parallelism.json", "parallel_scaling.json", "energy_results.json", "extended_metrics.json", "binary_metrics.json", "compile_breakdown.json", "hw_counters.json", "thermal_results.json", "llm_results.json", "insights.json"):
         for p in sorted(ROOT.glob(pattern)):
             files.append({"file": p.name, "bytes": p.stat().st_size, "sha256": sha256(p)})
     env = bench_common.collect_environment()

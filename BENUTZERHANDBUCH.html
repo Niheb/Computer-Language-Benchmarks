@@ -743,8 +743,8 @@ freigegeben; deshalb wird der Speicher für Python-Multiprocessing über eine PS
 <td class="tableblock halign-left valign-top"><p class="tableblock">Compilezeiten, Output-Tokens und Pareto-Diagramm (<code>compile_times.json</code>, <code>output_tokens.json</code>, <code>pareto.svg</code>)</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>compute_extra_metrics.py</code>, <code>compute_extended_metrics.py</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Stabilität/Signifikanz sowie erweiterte Kennzahlen (<code>extra_metrics.json</code>, <code>extended_metrics.json</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>compute_extra_metrics.py</code>, <code>compute_extended_metrics.py</code>, <code>compute_insights.py</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Stabilität/Signifikanz, erweiterte Kennzahlen sowie Kernaussagen, Break-even, Gewinner-Matrix, Ranking-Sensitivität, Korrelationen und TOST-Äquivalenztests (<code>extra_metrics.json</code>, <code>extended_metrics.json</code>, <code>insights.json</code>)</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>plot_optimization_gain.py</code>, <code>measure_binary_metrics.py</code>, <code>measure_compile_breakdown.py</code></p></td>
@@ -1236,8 +1236,10 @@ den Abschnitt <strong>Erweitert</strong> mit den 16 erweiterten Auswertungen (Si
 Optimierungsgewinn-Heatmap, Performance pro Speicher, Zuverlässigkeit, Toolchain-Matrix,
 interaktiver gewichteter Score mit Reglern, Energie und Multicore-Skalierung mit Comboboxen,
 Binary-Größe/Kaltstart, Compile-Breakdown, Time-to-Result, Hardware-Zähler, Thermik,
-Code-Qualität und LLM-Status); alle Diagramme (Boxplots, Skalierung, Pareto, Optimierungsgewinn-Heatmap,
-Compiler- und Goose-Vergleich, Multicore-Skalierung, Codezeilen, Entwicklung) werden per JavaScript
+Code-Qualität und LLM-Status sowie Kernaussagen, Break-even/Amortisation, Gewinner-Matrix,
+Ranking-Sensitivität, Korrelationen und TOST-Äquivalenztests); alle Diagramme (Boxplots, Skalierung,
+Pareto, Optimierungsgewinn-Heatmap, Compiler- und Goose-Vergleich, Multicore-Skalierung, Break-even,
+Gewinner-Matrix, Ranking-Sensitivität, Korrelationen, Codezeilen, Entwicklung) werden per JavaScript
 als SVG im Browser gezeichnet und sind interaktiv (Tooltips, teils klickbare Legenden);</p>
 </li>
 <li>
@@ -1350,7 +1352,7 @@ Ergebnisbericht; die Daten liegen als JSON im Projektwurzelverzeichnis und werde
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>measure_hw_counters.py</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>hw_counters.json</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>perf stat</code>-Zähler (Instruktionen, Zyklen, IPC, Branch-/Cache-Misses) für <code>binarytrees 21</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>perf stat</code>-Zähler (Instruktionen, Zyklen, IPC, Branch-/Cache-Misses) für alle zehn Benchmarks (optimierte Varianten, 2 Läufe, Median; <code>binarytrees</code> zusätzlich mit unoptimierten Varianten)</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>measure_thermal.py</code></p></td>
@@ -1690,7 +1692,7 @@ verlinkt.</p>
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2027-01-01 15:38:14 +0100
+Last updated 2027-01-01 15:58:25 +0100
 </div>
 </div>
 </body>

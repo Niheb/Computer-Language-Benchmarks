@@ -31,7 +31,17 @@ def render_extended_html(d, st, cl):
     hw = _load("hw_counters.json", {})
     thm = _load("thermal_results.json", {})
     llm = _load("llm_results.json", {})
+    ins = _load("insights.json", {})
     out = []
+
+    # 0) Kernaussagen
+    headlines = ins.get("headlines", [])
+    if headlines:
+        items = "".join(f"<li>{E(h)}</li>" for h in headlines)
+        out.append(f"""<h3 id="kernaussagen">Kernaussagen auf einen Blick</h3>
+<p>Automatisch aus den aktuellen Messdaten erzeugte Kernaussagen (Details und Methodik in den folgenden
+Abschnitten; Berechnung: <code>compute_insights.py</code> → <code>insights.json</code>).</p>
+<ul class="insight-list">{items}</ul>""")
 
     # 1) Signifikanz-Matrix
     sm = ext.get("significance_matrix", {})
@@ -271,31 +281,73 @@ Time-to-Result dort der Laufzeit. Sortiert nach Time-to-Result aufsteigend.</p>
 <th class="num">Summe Ø-Laufzeit opt. [s]</th><th class="num">Time-to-Result [s]</th><th class="num">Compile-Anteil</th></tr></thead>
 <tbody>{rows}</tbody></table></div>""")
 
-    # 13) Hardware-Zaehler
-    hwc = hw.get("variants", {})
-    if hwc:
-        rows = []
-        for v in site.SITE_ORDER:
-            if v not in hwc:
-                continue
-            r = hwc[v]
-            c = r.get("counts", {})
-            ins = c.get("instructions:u")
-            cyc = c.get("cycles:u")
-            def fmt(x): return f"{x/1e9:.2f}" if x is not None else "–"
-            def pct(x): return f"{x:.2f}" if x is not None else "–"
-            rows.append(f"<tr><td>{badge(v)}</td><td>{fmt(ins)}</td><td>{fmt(cyc)}</td>"
-                        f"<td>{r.get('ipc'):.2f}</td><td>{pct(r.get('branch_miss_pct'))}</td><td>{pct(r.get('cache_miss_pct'))}</td></tr>"
-                        if r.get("ipc") is not None else
-                        f"<tr><td>{badge(v)}</td><td>{fmt(ins)}</td><td>{fmt(cyc)}</td><td>–</td><td>–</td><td>–</td></tr>")
-        out.append(f"""<h3 id="hardwarezaehler">Hardware-Zähler (perf stat, binarytrees 21)</h3>
-<p>Gemessen mit <code>perf stat -e instructions:u,cycles:u,branches:u,branch-misses:u,cache-references:u,cache-misses:u</code>
-ein Lauf je Variante. Instruktionen und Zyklen in Milliarden, IPC = Instruktionen / Zyklen,
-Branch-Misses und Cache-Misses jeweils in Prozent der Referenzereignisse.
-<span class="muted small">Messung: <code>measure_hw_counters.py</code> → <code>hw_counters.json</code>.</span></p>
-<div class="table-wrap"><table><thead><tr><th>Variante</th><th class="num">Instruktionen [Mrd]</th><th class="num">Zyklen [Mrd]</th>
+    # 13) Hardware-Zaehler (Mehrtest-Struktur mit Combobox)
+    hw_bench = hw.get("benchmarks", {}) if hw else {}
+    if not hw_bench and hw.get("variants"):
+        hw_bench = {hw.get("benchmark", "binarytrees"): {
+            "args": hw.get("args", []), "stdin": None, "variants": hw.get("variants", {})}}
+    hw_tests = [t for t in (hw.get("tests") or list(hw_bench.keys())) if t in hw_bench and hw_bench[t].get("variants")]
+    if hw_tests:
+        hw_options = "".join(f'<option value="{E(t)}">{E(t)}</option>' for t in hw_tests)
+        hw_panels = []
+        for idx, test in enumerate(hw_tests):
+            binfo = hw_bench[test]
+            hwc = binfo.get("variants", {})
+            rows = []
+            for v in site.SITE_ORDER:
+                if v not in hwc:
+                    continue
+                r = hwc[v]
+                c = r.get("counts", {})
+                ins_c = c.get("instructions:u")
+                cyc_c = c.get("cycles:u")
+                def fmt(x): return f"{x/1e9:.2f}" if x is not None else "–"
+                def pct(x): return f"{x:.2f}" if x is not None else "–"
+                n_runs = r.get("n_runs") or len(r.get("runs") or []) or 1
+                ipc = r.get("ipc")
+                rows.append(f"<tr><td>{badge(v)}</td><td class=\"num\">{n_runs}</td>"
+                            f"<td class=\"num\">{fmt(ins_c)}</td><td class=\"num\">{fmt(cyc_c)}</td>"
+                            f"<td class=\"num\">{ipc:.2f}</td><td class=\"num\">{pct(r.get('branch_miss_pct'))}</td>"
+                            f"<td class=\"num\">{pct(r.get('cache_miss_pct'))}</td></tr>" if ipc is not None else
+                            f"<tr><td>{badge(v)}</td><td class=\"num\">{n_runs}</td>"
+                            f"<td class=\"num\">{fmt(ins_c)}</td><td class=\"num\">{fmt(cyc_c)}</td>"
+                            f"<td class=\"num\">–</td><td class=\"num\">–</td><td class=\"num\">–</td></tr>")
+            args_txt = " ".join(map(str, binfo.get("args") or [])) or "–"
+            stdin_txt = binfo.get("stdin") or "–"
+            hidden = "" if idx == 0 else " hidden"
+            hw_panels.append(f"""<div class="hw-test-panel" data-test="{E(test)}"{hidden}>
+<p class="muted small">Test: <code>{E(test)}</code> · Argument(e): <code>{E(args_txt)}</code> · stdin: <code>{E(stdin_txt)}</code> ·
+{len(hwc)} Varianten; Zähler = Median der Läufe, n = Anzahl Läufe.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Variante</th><th class="num">n</th><th class="num">Instruktionen [Mrd]</th><th class="num">Zyklen [Mrd]</th>
 <th class="num">IPC</th><th class="num">Branch-Misses [%]</th><th class="num">Cache-Misses [%]</th></tr></thead>
-<tbody>{''.join(rows)}</tbody></table></div>""")
+<tbody>{''.join(rows)}</tbody></table></div></div>""")
+        hw_block = f"""<h3 id="hardwarezaehler">Hardware-Zähler (perf stat)</h3>
+<p>Gemessen mit <code>perf stat -e instructions:u,cycles:u,branches:u,branch-misses:u,cache-references:u,cache-misses:u</code>.
+Instruktionen und Zyklen in Milliarden, IPC = Instruktionen / Zyklen, Branch-/Cache-Misses in Prozent der Referenzereignisse.
+Standardmessung: alle zehn Benchmarks für die sieben optimierten kompilierten Varianten mit 2 Läufen je Zelle (Median);
+für <code>binarytrees</code> kommen die 11 unoptimierten Varianten aus der ersten Ein-Run-Messung hinzu. Test über die Combobox wählbar.
+<span class="muted small">Messung: <code>measure_hw_counters.py</code> → <code>hw_counters.json</code>.</span></p>
+<div class="parallel-picker" style="display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:.5rem 0 .9rem">
+<label for="hw-test-select"><strong>Benchmark-Test wählen:</strong></label>
+<select id="hw-test-select" style="font:inherit;padding:.35rem .6rem;border:1px solid #cbd5e1;border-radius:7px;background:#fff;color:#1b2733">{hw_options}</select>
+</div>
+{''.join(hw_panels)}
+<script>
+(function() {{
+  var sel = document.getElementById("hw-test-select");
+  if (!sel) return;
+  var panels = document.querySelectorAll(".hw-test-panel");
+  function update() {{
+    for (var i = 0; i < panels.length; i++) {{
+      panels[i].hidden = panels[i].getAttribute("data-test") !== sel.value;
+    }}
+  }}
+  sel.addEventListener("change", update);
+  update();
+}})();
+</script>"""
+        out.append(hw_block)
 
     # 14) Thermik / Dauerlast
     tv = thm.get("variants", {})
@@ -313,22 +365,34 @@ MHz als Ø / Min / Max. <span class="muted small">Messung: <code>measure_thermal
 <th class="num">Start [°C]</th><th class="num">Max [°C]</th><th class="num">Anstieg [°C]</th><th class="num">CPU-MHz Ø/Min/Max</th></tr></thead>
 <tbody>{rows}</tbody></table></div>""")
 
-    # 15) Code-Qualitaet / Sicherheitsprofil
+    # 15) Code-Qualitaet, Sicherheits- und Aufwandsprofil
     cq = ext.get("code_quality", [])
     if cq:
-        rows = "".join(
-            f"<tr><td><strong>{E(r['language'])}</strong></td><td>{E(r['memory_model'])}</td><td>{E(r['safety'])}</td>"
-            f"<td>{r['unsafe_hits']}</td><td>{r['ffi_hits']}</td><td>{E(r['concurrency'])}</td>"
-            f"<td>{r['code_lines']}</td><td>{r['tokens'] if r.get('tokens') is not None else '–'}</td></tr>"
-            for r in cq)
-        out.append(f"""<h3 id="codequalitaet">Code-Qualität und Sicherheitsprofil</h3>
-<p>Qualitatives Profil je Sprache (Speichermodell, Typsicherheit, Parallelitätsmodell) sowie rohe
-Markerzählungen in den optimierten Quellen: <code>unsafe</code>-Treffer (Rust/C#) und FFI-/Extern-Marker
-(<code>extern</code>, <code>DllImport</code>, <code>ctypes</code>, <code>#cgo</code>, <code>import "C"</code> u. a.).
-<span class="muted small">Berechnet mit <code>compute_extended_metrics.py</code> → <code>extended_metrics.json</code>.</span></p>
+        eff_map = {r["language"]: r for r in ins.get("effort_profile", {}).get("rows", [])}
+        rows = []
+        for r in cq:
+            e = eff_map.get(r.get("language"), {})
+            def f2(x, fmt="{:.2f}"):
+                return fmt.format(x) if x is not None else "–"
+            rows.append(
+                f"<tr><td><strong>{E(r['language'])}</strong></td><td>{E(r['memory_model'])}</td><td>{E(r['safety'])}</td>"
+                f"<td class='num'>{r['unsafe_hits']}</td><td class='num'>{r['ffi_hits']}</td><td>{E(r['concurrency'])}</td>"
+                f"<td class='num'>{r['code_lines']}</td><td class='num'>{r['tokens'] if r.get('tokens') is not None else '–'}</td>"
+                f"<td class='num'>{f2(e.get('time_s'), '{:.3f}')}</td>"
+                f"<td class='num'>{f2(e.get('time_x_tokens'), '{:,.0f}').replace(',', '.')}</td>"
+                f"<td class='num'><strong>{f2(e.get('eff_token'), '{:.1f}')}</strong></td>"
+                f"<td class='num'><strong>{f2(e.get('eff_line'), '{:.1f}')}</strong></td></tr>")
+        out.append(f"""<h3 id="codequalitaet">Code-Qualität, Sicherheits- und Aufwandsprofil</h3>
+<p>Qualitatives Profil je Sprache (Speichermodell, Typsicherheit, Parallelitätsmodell), rohe Markerzählungen in den
+optimierten Quellen (<code>unsafe</code>-Treffer in Rust/C#, FFI-/Extern-Marker wie <code>extern</code>, <code>DllImport</code>,
+<code>ctypes</code>, <code>#cgo</code>, <code>import "C"</code> u. a.) sowie Aufwands-/Leistungskennzahlen:
+Summe Ø-Laufzeit, Zeit×Tokens und die auf den besten Wert normierten Effizienzen pro Token bzw. pro Codezeile (höher = besser).
+<span class="muted small">Berechnet mit <code>compute_extended_metrics.py</code> und <code>compute_insights.py</code>.</span></p>
 <div class="table-wrap"><table><thead><tr><th>Sprache</th><th style='text-align:left'>Speichermodell</th><th style='text-align:left'>Typsicherheit</th>
 <th class="num">Unsafe-Treffer</th><th class="num">FFI-Treffer</th><th style='text-align:left'>Parallelität</th>
-<th class="num">Codezeilen</th><th class="num">Output-Tokens</th></tr></thead><tbody>{rows}</tbody></table></div>""")
+<th class="num">Codezeilen</th><th class="num">Output-Tokens</th><th class="num">Laufzeit [s]</th>
+<th class="num">Zeit×Tokens</th><th class="num">Eff./Token</th><th class="num">Eff./Zeile</th></tr></thead>
+<tbody>{''.join(rows)}</tbody></table></div>""")
 
     # 16) LLM-Generierungsbenchmark
     runs = llm.get("runs", [])
@@ -354,5 +418,123 @@ Der Harness <code>run_llm_benchmark.py</code> ist vorbereitet und kann mit einem
 <code>python3 run_llm_benchmark.py --run --model qwen3.8:27b --benchmarks fannkuchredux --languages c,python,javascript --trials 1</code><br>
 Er misst Output-Tokens (<code>eval_count</code>), Generierungsdauer, Compile-/Laufzeit und prüft die Ausgabe per SHA-256.
 Sobald <code>llm_results.json</code> Ergebnisse enthält, erscheint hier automatisch die Tabelle.</div>""")
+
+
+    # 17) Break-even / Amortisation
+    be = ins.get("break_even", {})
+    if be.get("rows"):
+        def be_txt(x):
+            return f"{x:.1f} Durchläufe" if x is not None else "nie"
+        be_rows = []
+        for r in be["rows"]:
+            base_run = next((x["run_sum_s"] for x in be["rows"] if x["variant"] == be.get("baseline")), None)
+            if r["variant"] == be.get("baseline"):
+                clean = "Baseline"
+                inc = "Baseline"
+            else:
+                clean = be_txt(r.get("break_even_clean_vs_c_suites"))
+                inc = be_txt(r.get("break_even_incremental_vs_c_suites"))
+                slower = base_run is not None and r["run_sum_s"] >= base_run
+                if r.get("break_even_clean_vs_c_suites") is None and slower:
+                    clean = "nie (C dominiert)" if r.get("always_worse_than_c_clean") else "nie (langsamer als C)"
+                if r.get("break_even_incremental_vs_c_suites") is None and slower:
+                    inc = "nie (langsamer als C)"
+            inc_val = f"{r['incremental_s']:.2f}" if r.get("incremental_s") is not None else "–"
+            be_rows.append(
+                f"<tr><td><strong>{E(r['language'])}</strong></td>"
+                f"<td class='num'>{r['compile_s']:.2f}</td><td class='num'>{inc_val}</td>"
+                f"<td class='num'>{r['run_sum_s']:.3f}</td><td>{E(clean)}</td><td>{E(inc)}</td></tr>")
+        out.append(f"""<h3 id="break_even">Break-even / Amortisation: Time-to-Result über N Durchläufe</h3>
+<p>{E(be.get('note', ''))}</p>
+<figure class="chart"><div class="chart-host" data-chart="break-even"></div>
+<figcaption>Time-to-Result(N) = Compilezeit + N × Summe Ø-Laufzeit über die zehn Benchmarks; links Clean-Build, rechts
+inkrementeller Rebuild. Logarithmische Achsen; Linien = kompilierte optimierte Sprachen, Baseline C.</figcaption></figure>
+<div class="table-wrap"><table><thead><tr><th>Sprache</th><th class="num">Compile clean [s]</th>
+<th class="num">Inkrementell [s]</th><th class="num">Summe Ø-Laufzeit [s]</th>
+<th>Break-even vs. C (clean)</th><th>Break-even vs. C (inkrementell)</th></tr></thead>
+<tbody>{''.join(be_rows)}</tbody></table></div>""")
+
+    # 18) Gewinner-/Spezialisten-Matrix
+    wm = ins.get("winner_matrix", {})
+    if wm.get("benchmarks"):
+        wm_rows = []
+        for b in wm["benchmarks"]:
+            wm_rows.append(
+                f"<tr><td><strong>{E(b['benchmark'])}</strong></td><td>{E(b['winner_name'])}</td>"
+                f"<td class='num'>{b['winner_time_s']:.4f}</td>"
+                f"<td>{E(b['second_name'])}</td><td class='num'>{b['second_time_s']:.4f}</td>"
+                f"<td class='num'>+{b['margin_second_pct']:.1f} %</td>"
+                f"<td>{E(b['third_name'])}</td><td class='num'>{b['third_time_s']:.4f}</td>"
+                f"<td class='num'>+{b['margin_third_pct']:.1f} %</td></tr>")
+        out.append(f"""<h3 id="gewinner_matrix">Gewinner-/Spezialisten-Matrix</h3>
+<p>{E(wm.get('note', ''))}</p>
+<figure class="chart"><div class="chart-host" data-chart="winner-matrix"></div>
+<figcaption>Zeit relativ zum schnellsten Kandidaten je Benchmark (logarithmische Farbskala; 1,00× = Gewinner).</figcaption></figure>
+<div class="table-wrap"><table><thead><tr><th>Benchmark</th><th>Gewinner</th><th class="num">Zeit [s]</th>
+<th>Platz 2</th><th class="num">Zeit [s]</th><th class="num">Abstand</th>
+<th>Platz 3</th><th class="num">Zeit [s]</th><th class="num">Abstand</th></tr></thead>
+<tbody>{''.join(wm_rows)}</tbody></table></div>""")
+
+    # 19) Ranking-Sensitivitaet
+    rs = ins.get("ranking_sensitivity", {})
+    if rs.get("scenarios"):
+        mc = rs.get("monte_carlo", {}).get("ranking", {})
+        mc_rows = "".join(
+            f"<tr><td><strong>{E(x['name'])}</strong></td><td class='num'>{x['top1_pct']:.1f} %</td>"
+            f"<td class='num'>{x['top3_pct']:.1f} %</td><td class='num'>{x['mean_rank']:.2f}</td>"
+            f"<td class='num'>{x['best_rank'] or '–'}</td><td class='num'>{x['worst_rank'] or '–'}</td></tr>"
+            for _v, x in sorted(mc.items(), key=lambda kv: kv[1]["mean_rank"]))
+        sc_rows = []
+        for key, sc in rs["scenarios"].items():
+            w = sc["weights"]
+            wtxt = "/".join(str(w.get(k, 0)) for k in rs["criteria"])
+            top = " · ".join(f"{i}. {E(x['name'])} ({x['score']:.1f})" for i, x in enumerate(sc["ranking"][:3], 1))
+            sc_rows.append(f"<tr><td>{E(sc['label'])}</td><td><code>{E(wtxt)}</code></td><td>{top}</td></tr>")
+        out.append(f"""<h3 id="ranking_sensitivitaet">Ranking-Sensitivität des gewichteten Scores</h3>
+<p>Der gewichtete Score aus Geschwindigkeit, Speicher, Compilezeit, Output-Tokens und Energie wird unter
+verschiedenen Gewichtungen und 20.000 Zufallsgewichtungen (unabhängig gleichverteilt in [0; 5]) ausgewertet.
+{rs.get('normalization', '')} <span class="muted small">Berechnung: <code>compute_insights.py</code> → <code>insights.json</code>.</span></p>
+<figure class="chart"><div class="chart-host" data-chart="ranking-sensitivity"></div>
+<figcaption>Rangverteilung je Sprache unter 20.000 Zufallsgewichtungen; Sortierung nach mittlerem Rang.</figcaption></figure>
+<div class="table-wrap"><table><thead><tr><th>Sprache</th><th class="num">P(Platz 1)</th><th class="num">P(Top 3)</th>
+<th class="num">Ø Rang</th><th class="num">Bester Rang</th><th class="num">Schlechtester Rang</th></tr></thead>
+<tbody>{mc_rows}</tbody></table></div>
+<h4>Szenarien (Gewichte Geschwindigkeit/Speicher/Compile/Tokens/Energie)</h4>
+<div class="table-wrap"><table><thead><tr><th>Szenario</th><th>Gewichte</th><th>Top 3 (Score)</th></tr></thead>
+<tbody>{''.join(sc_rows)}</tbody></table></div>""")
+
+    # 20) Korrelationen
+    ep = ins.get("effort_profile", {})
+    if ep.get("rows"):
+        corr_rows = "".join(
+            f"<tr><td>{E(c['label'])}</td><td class='num'>{c['rho']:.2f}</td><td class='num'>{c['n']}</td>"
+            f"<td>{E(c['note'])}</td></tr>" for c in ep.get("correlations", []) if c.get("rho") is not None)
+        out.append(f"""<h3 id="korrelationen">Korrelationen: Laufzeit, Compilezeit, Tokens und Aufwand</h3>
+<p>Spearman-Rangkorrelationen zwischen Gesamtlaufzeit und Aufwands-/Toolchain-Kennzahlen der optimierten Fassungen.
+{ep.get('note', '')}</p>
+<figure class="chart"><div class="chart-host" data-chart="effort-correlation"></div>
+<figcaption>Links: Compilezeit vs. Laufzeit der kompilierten Varianten; rechts: Output-Tokens vs. Laufzeit aller neun
+optimierten Varianten (Python rechts oben mit 331 s).</figcaption></figure>
+<div class="table-wrap"><table><thead><tr><th>Paar</th><th class="num">Spearman ρ</th><th class="num">n</th><th>Hinweis</th></tr></thead>
+<tbody>{corr_rows}</tbody></table></div>""")
+
+    # 21) TOST-Aequivalenz
+    eq = ins.get("equivalence", {})
+    if eq.get("pairs"):
+        status_txt = {"equivalent": "praktisch gleichwertig", "different_faster": "Unterschied >5 % (A schneller)",
+                      "different_slower": "Unterschied >5 % (B schneller)", "inconclusive": "unentschieden"}
+        eq_rows = "".join(
+            f"<tr><td><strong>{E(p['a_name'])}</strong></td><td><strong>{E(p['b_name'])}</strong></td>"
+            f"<td class='num'>{p['geo_speedup']:.3f}×</td>"
+            f"<td class='num'>{p['ci90_low']:.3f}×–{p['ci90_high']:.3f}×</td>"
+            f"<td>{E(status_txt.get(p['status'], p['status']))}</td></tr>" for p in eq["pairs"])
+        out.append(f"""<h3 id="aequivalenz">Äquivalenztests (TOST) für die Spitzengruppe</h3>
+<p>{E(eq.get('method', ''))} Spitzengruppe: {E(', '.join(eq.get('group_names', [])))}.
+Ergebnis: {eq.get('summary', {}).get('equivalent', 0)} äquivalent, {eq.get('summary', {}).get('different', 0)}
+mit Unterschied &gt;5 %, {eq.get('summary', {}).get('inconclusive', 0)} unentschieden.
+<span class="muted small">Berechnung: <code>compute_insights.py</code> → <code>insights.json</code>.</span></p>
+<div class="table-wrap"><table><thead><tr><th>A</th><th>B</th><th class="num">Geom. Faktor A/B</th>
+<th class="num">90-%-CI</th><th>Ergebnis (5-%-Grenze)</th></tr></thead>
+<tbody>{eq_rows}</tbody></table></div>""")
 
     return "\n".join(out)

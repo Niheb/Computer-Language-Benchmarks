@@ -34,6 +34,8 @@ def timed(cmd, cwd=None, env=None):
 
 def base_env():
     env = os.environ.copy()
+    if not env.get("RUSTFLAGS"):
+        env["RUSTFLAGS"] = "-C target-cpu=native"
     env["PATH"] = os.path.expanduser("~/.blood/bin") + os.pathsep + env.get("PATH", "")
     env.setdefault("DOTNET_CLI_TELEMETRY_OPTOUT", "1")
     env.setdefault("DOTNET_NOLOGO", "1")

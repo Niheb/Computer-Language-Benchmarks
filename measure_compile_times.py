@@ -34,6 +34,8 @@ TMPBASE = Path("/tmp/opencode") if Path("/tmp/opencode").is_dir() else None
 
 def base_env():
     env = os.environ.copy()
+    if not env.get("RUSTFLAGS"):
+        env["RUSTFLAGS"] = "-C target-cpu=native"
     env["PATH"] = os.path.expanduser("~/.blood/bin") + os.pathsep + env.get("PATH", "")
     if Path("/usr/share/dotnet/dotnet").exists():
         env["DOTNET_ROOT"] = "/usr/share/dotnet"
@@ -157,9 +159,9 @@ VARIANTS = [
     dict(kind="cpp_opt", language="C++", variant="Optimiert", script="build_cpp_opt.sh",
          command="sh build_cpp_opt.sh", tool="g++"),
     dict(kind="rust", language="Rust", variant="Original", workspace="rust_build",
-         command="cargo build --release --manifest-path rust_build/Cargo.toml (frisches CARGO_TARGET_DIR)", tool="rustc/cargo"),
+         command="cargo build --release --manifest-path rust_build/Cargo.toml (frisches CARGO_TARGET_DIR, RUSTFLAGS=-C target-cpu=native)", tool="rustc/cargo"),
     dict(kind="rust_opt", language="Rust", variant="Optimiert", workspace="rust_opt",
-         command="cargo build --release --manifest-path rust_opt/Cargo.toml (frisches CARGO_TARGET_DIR)", tool="rustc/cargo"),
+         command="cargo build --release --manifest-path rust_opt/Cargo.toml (frisches CARGO_TARGET_DIR, RUSTFLAGS=-C target-cpu=native)", tool="rustc/cargo"),
     dict(kind="go", language="Go", variant="Original", script="build_go.sh",
          command="sh build_go.sh (frischer GOCACHE)", tool="go"),
     dict(kind="go_opt", language="Go", variant="Optimiert", script="build_go_opt.sh",
