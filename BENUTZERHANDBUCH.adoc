@@ -49,7 +49,7 @@ Für einen vollständigen Bau und Messlauf werden benötigt:
 | Rust | `rustc`, `cargo`
 | Go | `go` (Modulabhängigkeiten werden über `go.mod`/`go.sum` aufgelöst)
 | C# | `.NET SDK` mit Native-AOT-Unterstützung
-| Blood | `blood` im `PATH` (getestet mit Blood 0.0.26)
+| Blood | `blood` im `PATH` (getestet mit Blood 0.0.30)
 | Goose | `goose` im `PATH` (Goose 2026.6, Wrapper z. B. unter `~/.local/bin/goose`)
 | Python | CPython 3.14 mit experimentellem JIT unter `/home/niheb/.local/bin/python3.14`
   (kann über `PYTHON_JIT` in `bench_common.py` angepasst werden), `uv` nur für den ursprünglichen Build
@@ -195,7 +195,7 @@ done
 cd ..
 ----
 
-Mit Blood 0.0.26 zeigt `blood_orig/package.lock` auf `regex` v0.0.26. Die Quelle selbst bleibt die
+Mit Blood 0.0.30 zeigt `blood_orig/package.lock` auf `regex` v0.0.30. Die Quelle selbst bleibt die
 rekonstruierte Ausgangsfassung aus `blood_orig/HERKUNFT.txt`.
 
 [[bau-goose]]
@@ -284,7 +284,7 @@ Quellcode- oder Toolchain-Änderungen müssen die betroffenen Binaries zuerst ge
 
 Nur Tests, deren Fingerabdruck keinen Cache-Eintrag haben, werden neu gemessen. Unveränderte Tests
 werden mit ihren bisherigen Werten übernommen; die Ergebnisdatei dokumentiert den Status je Test als
-`cached` oder `measured`. Nach einem Toolchain-Wechsel (z. B. Blood 0.0.25 → 0.0.26) ändern sich die
+`cached` oder `measured`. Nach einem Toolchain-Wechsel (z. B. Blood 0.0.26 → 0.0.30) ändern sich die
 Fingerabdrücke automatisch, sodass die betroffenen Tests neu gemessen werden.
 
 [[mess-ablauf]]
@@ -319,7 +319,7 @@ Messreihe 01 und die aktuelle Messreihe getrennt bleiben. Für einen eigenen Lau
 python3 run_blood_orig.py --force
 ----
 
-Standardziel ist `blood_orig_0026_results.json`. Die Website verwendet diesen Lauf auf der aktuellen
+Standardziel ist `blood_orig_0030_results.json`. Die Website verwendet diesen Lauf auf der aktuellen
 Übersichtsseite als Referenz für „Blood (unoptimiert)“; die historische Ausgangsmessung in
 `bench_results_baseline.json` (Messreihe 01) bleibt unverändert erhalten.
 
@@ -376,7 +376,7 @@ python3 significance.py        # Goose-Signifikanz (goose_significance.json)
 ----
 
 Die Diagramme lesen `bench_results_python_js_opt.json`, für die unoptimierte Blood-Referenz
-`bench_results_baseline.json` bzw. `blood_orig_0026_results.json`. `make report` führt die
+`bench_results_baseline.json` bzw. `blood_orig_0030_results.json`. `make report` führt die
 Diagrammerzeugung und den AsciiDoc-Build des Ergebnisberichts aus:
 
 [source,bash]
@@ -418,8 +418,8 @@ make site
 make check
 ----
 
-Die Startseite verwendet für „Blood (unoptimiert)“ den separaten Blood-0.0.26-Neubau
-(`blood_orig_0026_results.json`), sofern vorhanden; die historische Ausgangsmessung mit Blood 0.0.25
+Die Startseite verwendet für „Blood (unoptimiert)“ den separaten Blood-0.0.30-Neubau
+(`blood_orig_0030_results.json`), sofern vorhanden; die historische Ausgangsmessung mit Blood 0.0.25
 bleibt auf der Serienseite 01 sichtbar. Die Website verlinkt auf dieses Benutzerhandbuch
 (`../BENUTZERHANDBUCH.html`).
 

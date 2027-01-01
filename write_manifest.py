@@ -53,7 +53,7 @@ def main():
     for pattern in ("bench_results*.json", "scaling_results.json", "compiler_comparison.json",
                     "goose_compiler_comparison.json", "goose_significance.json",
                     "optimization_matrix.json", "code_lines.json", "output_verification.json",
-                    "jit_verification.json", "rss_tree_verification.json"):
+                    "jit_verification.json", "rss_tree_verification.json", "compile_times.json", "output_tokens.json", "extra_metrics.json", "parallelism.json", "parallel_scaling.json", "energy_results.json"):
         for p in sorted(ROOT.glob(pattern)):
             files.append({"file": p.name, "bytes": p.stat().st_size, "sha256": sha256(p)})
     env = bench_common.collect_environment()
@@ -85,13 +85,13 @@ def main():
              "[options=\"header\",cols=\"2,3\"]", "|===",
              "| Werkzeug/Variante | Version"]
     for k, v in data["tools"].items():
-        lines.append(f"| {k} | {bt}{str(v).replace(chr(124), chr(92)+chr(124))}{bt} |")
+        lines.append(f"| {k} | {bt}{str(v).replace(chr(10), chr(32)).replace(chr(124), chr(92)+chr(124))}{bt} |")
     lines += ["|===", "",
               "[options=\"header\",cols=\"2,3\"]", "|===",
               "| Bibliothek | Version"]
     for k, v in data["libraries"].items():
         if v:
-            lines.append(f"| {k} | {bt}{str(v).replace(chr(124), chr(92)+chr(124))}{bt} |")
+            lines.append(f"| {k} | {bt}{str(v).replace(chr(10), chr(32)).replace(chr(124), chr(92)+chr(124))}{bt} |")
     lines += ["|===", "",
               f"Historische Messreihen: {data['historical_series_note']}", "",
               "Rohdaten-Snapshots (SHA-256):", "",

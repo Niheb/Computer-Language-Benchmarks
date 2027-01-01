@@ -128,9 +128,15 @@ MANIFEST = _load_json("measurement_manifest.json")
 MATRIX = _load_json("optimization_matrix.json", {})
 GOOSE_COMPILER = _load_json("goose_compiler_comparison.json")
 GOOSE_SIG = _load_json("goose_significance.json")
+COMPILE_TIMES = _load_json("compile_times.json", {})
+OUTPUT_TOKENS = _load_json("output_tokens.json", {})
+EXTRA_METRICS = _load_json("extra_metrics.json", {})
+PARALLELISM = _load_json("parallelism.json", {})
+PARALLEL_SCALING = _load_json("parallel_scaling.json", {})
+ENERGY = _load_json("energy_results.json", {})
 
 BASELINE = json.loads((ROOT / "bench_results_baseline.json").read_text())
-BLOOD_ORIG_CURRENT_FILE = "blood_orig_0026_results.json"
+BLOOD_ORIG_CURRENT_FILE = "blood_orig_0030_results.json"
 BLOOD_ORIG_CURRENT = _load_json(BLOOD_ORIG_CURRENT_FILE)
 if not (BLOOD_ORIG_CURRENT and "blood_orig" in BLOOD_ORIG_CURRENT.get("means", {}).get("timings", {})):
     BLOOD_ORIG_CURRENT = None
@@ -536,6 +542,14 @@ def site_header(kicker, title, subtitle, prefix=""):
 <nav><a href="{prefix}index.html">Übersicht aller Messreihen</a>
 <a href="{prefix}index.html#entwicklung">Entwicklung</a>
 <a href="{prefix}index.html#gesamtstand">Gesamtstand</a>
+<a href="{prefix}index.html#optimierungspotenzial">Optimierungspotenzial</a>
+<a href="{prefix}index.html#compilezeiten">Compilezeiten</a>
+<a href="{prefix}index.html#outputtokens">Output-Tokens</a>
+<a href="{prefix}index.html#pareto">Pareto</a>
+<a href="{prefix}index.html#parallelitaet">Parallelität</a>
+<a href="{prefix}index.html#skalierung_threads">Skalierung</a>
+<a href="{prefix}index.html#energie">Energie</a>
+<a href="{prefix}index.html#stabilitaet">Stabilität</a>
 <a href="{prefix}index.html#codezeilen">Codezeilen</a>
 <a href="{prefix}index.html#methodik">Methodik</a>
 <a href="{prefix}index.html#quellen">Quellen</a>
@@ -547,10 +561,10 @@ COMPILERS = [
     ("GCC", "16.2.1 20261122", "alle C-Programme (Original und optimiert)"),
     ("g++", "16.2.1 20261122", "alle C++-Programme"),
     ("Go", "go 1.27.5 linux/amd64", "alle Go-Programme"),
-    (".NET SDK", "10.0.404", "alle C#-Programme (Native AOT)"),
+    (".NET SDK", "11.0.101", "alle C#-Programme (Native AOT)"),
     ("rustc", "1.101.0 (4fe83d837, 2026-12-22), LLVM 23.1.7", "alle Rust-Programme"),
     ("Cargo", "1.101.0 (6b5fa4792, 2026-12-16)", "Bau der Rust-Programme"),
-    ("Blood", "0.0.26 (#9278c48e, Store-Vintage #33f2e756)", "alle Blood-Programme (optimiert und unoptimiert)"),
+    ("Blood", "0.0.30 (#b47e811c, Store-Vintage #0a10e4f8)", "alle Blood-Programme (optimiert und unoptimiert)"),
     ("Goose", "v2026.6 (runtime 7dae532b125a); Clang 23.1.7 für goose_opt", "alle Goose-Programme (goose/, goose_opt/)"),
     ("clang / LLVM", "23.1.7", "Code-Erzeugung für Blood"),
     ("Python", "3.14.7 (uv-Build, Clang 22.1.3; experimentelles JIT)", "alle Python-Programme (<code>PYTHON_JIT=1</code>, <code>-OO</code>)"),
@@ -568,7 +582,7 @@ BUILD = [
     ("Go", "<code>go build</code>, <code>GOAMD64=v3</code>, <code>CGO_ENABLED=1</code> (<code>build_go.sh</code>)"),
     ("C++ optimiert", "wie C++, zusätzlich <code>-flto -std=c++20</code>; <code>mandelbrot</code> mit <code>-mno-fma -fno-finite-math-only -fopenmp</code> (<code>build_cpp_opt.sh</code>)"),
     ("Go optimiert", "wie Go, zusätzlich <code>GOEXPERIMENT=simd</code> (<code>build_go_opt.sh</code>)"),
-    ("C#", "<code>dotnet publish -r linux-x64 -c Release</code> mit <code>PublishAot</code>, <code>OptimizationPreference=Speed</code>, <code>IlcInstructionSet=native</code>, <code>net10.0</code> (<code>build_csharp.sh</code>)"),
+    ("C#", "<code>dotnet publish -r linux-x64 -c Release</code> mit <code>PublishAot</code>, <code>OptimizationPreference=Speed</code>, <code>IlcInstructionSet=native</code>, <code>net11.0</code> (<code>build_csharp.sh</code>)"),
     ("C# optimiert", "wie C#, aber ohne Server- und Hintergrund-GC, mit <code>InvariantGlobalization</code> (<code>build_csharp_opt.sh</code>)"),
     ("Python (JIT)", "<code>PYTHON_JIT=1 python3.14 -OO</code> über <code>python_support/run_fork.py</code> (setzt <code>multiprocessing</code> auf <code>fork</code> wie unter Python 3.13; Python 3.14 nutzt sonst <code>forkserver</code>); Wrapper aus <code>build_python.sh</code>"),
     ("JavaScript", "<code>node</code> mit den Quellen aus <code>javascript/</code>; Wrapper aus <code>build_javascript.sh</code>; npm-Modul <code>mpzjs</code> 0.7.1"),
@@ -661,7 +675,7 @@ steht für übergreifende Optimierungen. Fallback-Zellen sind schraffiert.</p>""
                     f"<td>{st[v]['wins']}</td><td>{st[v]['geo']:.2f}×</td></tr>")
     bo_note = ""
     if is_latest:
-        bo_note = (f'<p class="muted small">Blood (unoptimiert): separater Neubau mit Blood 0.0.26 '
+        bo_note = (f'<p class="muted small">Blood (unoptimiert): separater Neubau mit Blood 0.0.30 '
                    f'(<code>{E(BLOOD_ORIG["file"])}</code>), Referenz; nicht in dieser Messreihe neu gemessen. '
                    f'Die historische Ausgangsmessung (Blood 0.0.25) bleibt in Messreihe 01 erhalten.</p>')
     sum_table = f"""<div class="table-wrap"><table>
@@ -1003,6 +1017,136 @@ def goose_compare_html():
     return "".join(parts)
 
 
+
+LANG_PAIRS = [
+    ("Rust", "rust", "rust_opt"),
+    ("C++", "cpp", "cpp_opt"),
+    ("C", "c", "c_opt"),
+    ("Blood", "blood_orig", "blood"),
+    ("C#", "csharp", "csharp_opt"),
+    ("Go", "go", "go_opt"),
+    ("Goose", "goose", "goose_opt"),
+    ("JavaScript", "javascript", "javascript_opt"),
+    ("Python", "python_jit", "python_opt"),
+]
+
+
+def optimization_potential_rows(d, st):
+    """Sprachen nach optimierter Leistung (geom. Mittel Zeitfaktor) sortiert."""
+    rows = []
+    for name, unopt, opt in LANG_PAIRS:
+        if unopt not in d["versions"] or opt not in d["versions"]:
+            continue
+        su = sum(T(d, unopt, n) for n in BENCH)
+        so = sum(T(d, opt, n) for n in BENCH)
+        speedups = [T(d, unopt, n) / T(d, opt, n) for n in BENCH]
+        geo_speedup = math.exp(sum(math.log(x) for x in speedups) / len(speedups))
+        rows.append({
+            "name": name, "unopt": unopt, "opt": opt,
+            "sum_unopt": su, "sum_opt": so,
+            "speedup_sum": su / so,
+            "speedup_geo": geo_speedup,
+            "saving_pct": (1.0 - so / su) * 100.0,
+            "opt_geo": st[opt]["geo"],
+            "wins": st[opt]["wins"],
+        })
+    rows.sort(key=lambda r: r["opt_geo"])
+    return rows
+
+
+COMPILE_TOOLS = {
+    "C": "gcc 16.2.1",
+    "C++": "g++ 16.2.1",
+    "Rust": "rustc/cargo 1.101.0",
+    "Go": "Go 1.27.5",
+    "C#": ".NET 11.0.101 (Native AOT)",
+    "Blood": "Blood 0.0.30",
+    "Goose": "Goose 2026.6 (gcc / Clang 23)",
+}
+
+
+def compile_time_rows():
+    """Compilezeiten je Sprache aus compile_times.json, sortiert nach Gesamtzeit aufsteigend."""
+    variants = (COMPILE_TIMES or {}).get("variants", {})
+    rows = []
+    for name, unopt, opt in LANG_PAIRS:
+        a = variants.get(unopt)
+        b = variants.get(opt)
+        if not a or not b:
+            continue
+        rows.append({
+            "name": name, "tool": COMPILE_TOOLS.get(name, ""),
+            "orig": a["median"], "opt": b["median"],
+            "total": a["median"] + b["median"],
+            "runs_orig": a.get("runs"), "runs_opt": b.get("runs"),
+        })
+    rows.sort(key=lambda r: r["total"])
+    return rows
+
+
+def output_token_rows(d, st, cl):
+    """LLM-Output-Tokens je Sprache (Original/Optimiert) und relative Output-Token-Effizienz."""
+    tokens = (OUTPUT_TOKENS or {}).get("variants", {})
+    rows = []
+    for name, unopt, opt in LANG_PAIRS:
+        if unopt not in tokens or opt not in tokens:
+            continue
+        tu = tokens[unopt]["total"]
+        to = tokens[opt]["total"]
+        lines = cl[opt]["total"]
+        raw = 1.0 / (st[opt]["geo"] * to)
+        rows.append({
+            "name": name, "unopt": unopt, "opt": opt,
+            "tokens_orig": tu, "tokens_opt": to,
+            "delta_pct": (to - tu) / tu * 100.0,
+            "lines_opt": lines, "tokens_per_line": to / lines,
+            "time_opt": st[opt]["tsum"], "opt_geo": st[opt]["geo"],
+            "raw": raw,
+        })
+    rows.sort(key=lambda r: r["raw"], reverse=True)
+    if rows:
+        best = rows[0]["raw"]
+        for r in rows:
+            r["eff"] = r["raw"] / best * 100.0
+    return rows
+
+
+def parallel_rows(extra, parall):
+    pv = (parall or {}).get("variants", {})
+    rows = []
+    for v, r in pv.items():
+        rows.append({"v": v, "wall": r["median_wall_s"], "cpu": r["median_cpu_s"],
+                     "ratio": r["median_ratio"]})
+    rows.sort(key=lambda r: r["ratio"], reverse=True)
+    return rows
+
+
+def stability_rows(extra):
+    rows = []
+    for v, r in (extra or {}).get("stability", {}).items():
+        rows.append({"v": v, **r})
+    rows.sort(key=lambda r: r["median_spread"])
+    return rows
+
+
+def significance_rows(extra):
+    rows = list((extra or {}).get("significance", []))
+    rows.sort(key=lambda r: r["geo_speedup"], reverse=True)
+    return rows
+
+
+def parallel_scaling_rows(ps):
+    rows = []
+    for v, levels in (ps or {}).get("variants", {}).items():
+        rows.append({
+            "v": v,
+            "times": {n: levels[str(n)]["wall_median_s"] for n in (1, 2, 4, 6, 12)},
+            "s6": levels["6"]["speedup"], "e6": levels["6"]["efficiency_pct"],
+            "s12": levels["12"]["speedup"], "e12": levels["12"]["efficiency_pct"],
+        })
+    rows.sort(key=lambda r: r["s6"], reverse=True)
+    return rows
+
 def build_index(series):
     last = series[-1]
     last_num = last["num"]
@@ -1032,7 +1176,209 @@ def build_index(series):
 <th class="num">Schnellste Werte</th><th class="num">Geom. Mittel Zeitfaktor</th>
 <th class="num">Codezeilen (Summe)</th></tr></thead>
 <tbody>{frows}</tbody></table></div>
-<p class="muted small">Blood (unoptimiert): separater Neubau mit Blood 0.0.26 (<code>{E(BLOOD_ORIG["file"])}</code>), Referenz; nicht in Messreihe {last_num} neu gemessen. Die historische Ausgangsmessung (Blood 0.0.25) bleibt in Messreihe 01 erhalten. Blood optimiert: Neumessung mit Blood 0.0.26 in Messreihe {last_num}.</p>"""
+<p class="muted small">Blood (unoptimiert): separater Neubau mit Blood 0.0.30 (<code>{E(BLOOD_ORIG["file"])}</code>), Referenz; nicht in Messreihe {last_num} neu gemessen. Die historische Ausgangsmessung (Blood 0.0.25) bleibt in Messreihe 01 erhalten. Blood optimiert: Neumessung mit Blood 0.0.30 in Messreihe {last_num}.</p>"""
+
+    # Optimierungspotenzial der Sprachen: (unoptimiert -> optimiert), sortiert nach optimierter Leistung
+    pot_rows = optimization_potential_rows(d, st)
+    pot_html_rows = ""
+    for place, r in enumerate(pot_rows, 1):
+        pot_html_rows += (
+            f"<tr><td><strong>{place}</strong></td><td><strong>{E(r['name'])}</strong></td>"
+            f"<td>{r['sum_unopt']:.3f}</td><td>{r['sum_opt']:.3f}</td>"
+            f"<td>{r['speedup_sum']:.2f}×</td><td>{r['speedup_geo']:.2f}×</td>"
+            f"<td>{r['saving_pct']:.1f} %</td><td>{r['wins']}</td>"
+            f"<td>{r['opt_geo']:.2f}×</td></tr>")
+    opt_potential_table = f"""<h3 id="optimierungspotenzial">Optimierungspotenzial der Sprachen</h3>
+<p>Vergleich der unoptimierten mit der optimierten Fassung je Sprache, sortiert nach dem
+geom. Mittel Zeitfaktor der optimierten Fassung (kleiner = schneller, wie in der Rangliste oben).
+<span class="muted small">Speedup Summe = Summe Ø-Zeit unoptimiert / Summe Ø-Zeit optimiert;
+Optimierungspotenzial (geom. Mittel) = geom. Mittel der Speedups je Benchmark;
+Zeitersparnis = (1 − Summe optimiert / Summe unoptimiert) × 100.</span></p>
+<div class="table-wrap"><table>
+<thead><tr><th>Rang</th><th>Sprache</th><th class="num">Summe unoptimiert [s]</th>
+<th class="num">Summe optimiert [s]</th><th class="num">Speedup Summe</th>
+<th class="num">Optimierungspotenzial (geom. Mittel)</th><th class="num">Zeitersparnis</th>
+<th class="num">Bestwerte</th><th class="num">Opt. Zeitfaktor (geom. Mittel)</th></tr></thead>
+<tbody>{pot_html_rows}</tbody></table></div>"""
+
+    ct_rows = compile_time_rows()
+    ct_html_rows = ""
+    for place, r in enumerate(ct_rows, 1):
+        ct_html_rows += (
+            f"<tr><td><strong>{place}</strong></td><td><strong>{E(r['name'])}</strong></td>"
+            f"<td style='text-align:left'>{E(r['tool'])}</td>"
+            f"<td>{r['orig']:.2f}</td><td>{r['opt']:.2f}</td><td><strong>{r['total']:.2f}</strong></td></tr>")
+    ct_measured = (COMPILE_TIMES or {}).get("measured_at", "")
+    ct_method = (COMPILE_TIMES or {}).get("method", "")
+    compile_table = f"""<h3 id="compilezeiten">Compilezeiten der kompilierten Sprachen</h3>
+<p>Wall-Clock-Zeit zum Bauen aller <strong>10 Benchmark-Programme je Variante</strong> mit den vorhandenen
+Build-Skripten/Befehlen, sortiert nach der Gesamtzeit beider Varianten (kürzeste zuerst).
+<span class="muted small">Sauberer Build ohne vorgewärmten Build-Cache: C/C++/Goose mit frischem Ausgabeverzeichnis,
+Go mit frischem <code>GOCACHE</code>, Rust mit frischem <code>CARGO_TARGET_DIR</code>, C# mit frischen
+Projekt-/Ausgabeverzeichnissen und beendeten Build-Servern, Blood mit <code>BLOOD_OBJ_CACHE=0</code>.
+Angegeben ist der Median aus 2–3 Läufen. Keine Python-/JavaScript-Wrapper (nicht kompiliert).</span></p>
+<div class="table-wrap"><table>
+<thead><tr><th>Rang</th><th>Sprache</th><th>Toolchain</th><th class="num">Original [s]</th>
+<th class="num">Optimiert [s]</th><th class="num">Gesamt [s]</th></tr></thead>
+<tbody>{ct_html_rows}</tbody></table></div>
+<p class="muted small">Messung: <code>measure_compile_times.py</code> → <code>compile_times.json</code>{(' · ' + E(ct_measured)) if ct_measured else ''}. {E(ct_method)}</p>"""
+
+    ot_rows = output_token_rows(d, st, cl_last)
+    ot_html_rows = ""
+    for place, r in enumerate(ot_rows, 1):
+        ot_html_rows += (
+            f"<tr><td><strong>{place}</strong></td><td><strong>{E(r['name'])}</strong></td>"
+            f"<td>{r['tokens_orig']}</td><td>{r['tokens_opt']}</td>"
+            f"<td>{r['delta_pct']:+.1f} %</td><td>{r['lines_opt']}</td>"
+            f"<td>{r['tokens_per_line']:.2f}</td><td>{r['time_opt']:.3f}</td>"
+            f"<td>{r['opt_geo']:.2f}×</td><td><strong>{r['eff']:.1f}</strong></td></tr>")
+    tokenizer = E((OUTPUT_TOKENS or {}).get("tokenizer", "tiktoken o200k_base"))
+    output_token_table = f"""<h3 id="outputtokens">Output-Token-Effizienz (LLM-Ausgabe-Tokens)</h3>
+<p>Tokenisierung der Quelltexte mit <code>{tokenizer}</code> als standardisierter Proxy für die
+Ausgabe-Tokens, die ein LLM zum Erzeugen der zehn Programme ausgeben müsste, kombiniert mit der
+gemessenen Performance. Sortiert nach Output-Token-Effizienz (höher = besser).
+<span class="muted small">Tokens = Summe über die zehn Programmquellen je Variante (inkl. Kommentare/Leerzeilen;
+gemeinsame Hilfsdateien und Build-Wrapper nicht gezählt). Δ Tokens = Optimiert gegenüber Original.
+Output-Token-Effizienz = 1 / (opt. Zeitfaktor × Output-Tokens optimiert), normiert auf den besten Wert = 100.
+Andere LLM-Tokenizer können leicht abweichende Tokenzahlen liefern.</span></p>
+<div class="table-wrap"><table>
+<thead><tr><th>Rang</th><th>Sprache</th><th class="num">Tokens Original</th>
+<th class="num">Tokens Optimiert</th><th class="num">Δ Tokens</th><th class="num">Zeilen optimiert</th>
+<th class="num">Tokens/Zeile</th><th class="num">Summe Ø-Laufzeit opt. [s]</th>
+<th class="num">Opt. Zeitfaktor</th><th class="num">Output-Token-Effizienz</th></tr></thead>
+<tbody>{ot_html_rows}</tbody></table></div>
+<p class="muted small">Messung: <code>measure_output_tokens.py</code> → <code>output_tokens.json</code> ({tokenizer}).</p>"""
+
+    pareto_block = f"""<h3 id="pareto">Pareto: Laufzeit × Output-Tokens × Compilezeit</h3>
+<figure class="chart"><img src="assets/pareto.svg" alt="Pareto-Diagramm: Laufzeit, Output-Tokens und Compilezeit der optimierten Fassungen">
+<figcaption>Optimierte Fassungen: X = Output-Tokens (<code>tiktoken o200k_base</code>), Y = Summe Ø-Laufzeit (logarithmisch),
+Blasengröße = Compilezeit optimiert; gestrichelt die Pareto-Front (Goose → Go → C# → Rust).
+Python und JavaScript sind nicht kompiliert und haben eine kleine Blase. Erzeugt mit <code>plot_pareto.py</code> aus
+<code>bench_results_python_js_opt.json</code>, <code>output_tokens.json</code> und <code>compile_times.json</code>.</figcaption></figure>"""
+
+    pr_rows = parallel_rows(EXTRA_METRICS, PARALLELISM)
+    pr_html = "".join(
+        f"<tr><td><strong>{i}</strong></td><td>{badge(r['v'])}</td>"
+        f"<td>{r['wall']:.3f}</td><td>{r['cpu']:.3f}</td><td><strong>{r['ratio']:.2f}×</strong></td></tr>"
+        for i, r in enumerate(pr_rows, 1))
+    pdata = PARALLELISM or {}
+    parallel_table = f"""<h3 id="parallelitaet">Parallelitätseffizienz (CPU-Zeit / Wall-Zeit)</h3>
+<p>Dedizierte Messung am Benchmark <code>{E(str(pdata.get('benchmark', 'binarytrees')))}</code>
+(Argument {E(' '.join(map(str, pdata.get('args', []))))}), 2 Läufe je Variante, Median.
+CPU-Zeit = User + System; ein Verhältnis über 1 zeigt parallele CPU-Nutzung, ca. 1 bedeutet Single-Thread.
+<span class="muted small">Gemessen mit <code>bench_runner</code> über <code>measure_parallelism.py</code> → <code>parallelism.json</code>.
+Sortiert nach CPU/Wall absteigend.</span></p>
+<div class="table-wrap"><table>
+<thead><tr><th>Rang</th><th>Variante</th><th class="num">Wall-Zeit [s]</th>
+<th class="num">CPU-Zeit [s]</th><th class="num">CPU / Wall</th></tr></thead>
+<tbody>{pr_html}</tbody></table></div>"""
+
+    st_rows = stability_rows(EXTRA_METRICS)
+    st_html = "".join(
+        f"<tr><td><strong>{i}</strong></td><td>{badge(r['v'])}</td>"
+        f"<td>{r['median_spread']:.3f}×</td><td>{r['max_spread']:.3f}×</td>"
+        f"<td>{r['median_ci95_pct']:.2f} %</td><td>{r['median_bootstrap_ci95_pct']:.2f} %</td>"
+        f"<td>{r['runs_total']}</td><td>{r['benchmarks_over_1_25']}</td></tr>"
+        for i, r in enumerate(st_rows, 1))
+    sg_rows = significance_rows(EXTRA_METRICS)
+    sg_html = ""
+    for r in sg_rows:
+        slower = [x["benchmark"] for x in r["rows"] if x["verdict"] == "langsamer"]
+        ns = [x["benchmark"] for x in r["rows"] if x["verdict"] == "nicht signifikant"]
+        detail = []
+        if slower:
+            detail.append("signifikant langsamer: " + ", ".join(slower))
+        if ns:
+            detail.append("nicht signifikant: " + ", ".join(ns))
+        detail_txt = "; ".join(detail) if detail else "alle 10 Benchmarks signifikant schneller"
+        sg_html += (
+            f"<tr><td><strong>{E(r['language'])}</strong></td><td>{r['geo_speedup']:.2f}×</td>"
+            f"<td class='num'>{r['faster']}</td><td class='num'>{r['not_significant']}</td>"
+            f"<td class='num'>{r['slower']}</td><td style='text-align:left' class='muted small'>{E(detail_txt)}</td></tr>")
+    stability_block = f"""<h3 id="stabilitaet">Stabilität und Signifikanz</h3>
+<h4>Stabilität der Zeitmessungen</h4>
+<p>Streuung der Einzelwerte je Variante über die zehn Benchmarks, sortiert nach medianer Streuung
+(max/min; 1,000× = keine Streuung; kleinere Werte = stabiler). Die KI-Spalten zeigen die mediane
+Halbbreite des 95-%-Konfidenzintervalls bzw. des Bootstrap-95-%-KI in Prozent des Mittelwerts.
+<span class="muted small">Berechnet mit <code>compute_extra_metrics.py</code> → <code>extra_metrics.json</code>.</span></p>
+<div class="table-wrap"><table>
+<thead><tr><th>Rang</th><th>Variante</th><th class="num">Median Streuung (max/min)</th>
+<th class="num">Max Streuung</th><th class="num">Median 95-%-KI (±)</th>
+<th class="num">Median Bootstrap-KI (±)</th><th class="num">Läufe gesamt</th>
+<th class="num">Benchmarks &gt; 1,25×</th></tr></thead>
+<tbody>{st_html}</tbody></table></div>
+<h4>Signifikanz der Optimierung (Bootstrap-95-%-CI)</h4>
+<p>Vergleich der optimierten gegen die unoptimierte Fassung je Sprache. Für jeden Benchmark wurde der
+Speedup mit 2000 Bootstrap-Resamples aus den Einzelwerten geschätzt; ein Benchmark gilt als signifikant,
+wenn das 95-%-CI den Wert 1,00 nicht enthält. Sortiert nach geometrischem Mittel des Speedups.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Sprache</th><th class="num">Speedup (geom. Mittel)</th>
+<th class="num">Signifikant schneller</th><th class="num">Nicht signifikant</th>
+<th class="num">Signifikant langsamer</th><th>Details</th></tr></thead>
+<tbody>{sg_html}</tbody></table></div>"""
+
+    ps = PARALLEL_SCALING or {}
+    ps_rows = parallel_scaling_rows(ps)
+    ps_html = "".join(
+        f"<tr><td>{i}</td><td>{badge(r['v'])}</td>" +
+        "".join(f"<td>{r['times'][n]:.3f}</td>" for n in (1, 2, 4, 6, 12)) +
+        f"<td><strong>{r['s6']:.2f}×</strong></td><td>{r['e6']:.0f} %</td>"
+        f"<td><strong>{r['s12']:.2f}×</strong></td><td>{r['e12']:.0f} %</td></tr>"
+        for i, r in enumerate(ps_rows, 1))
+    scaling_block = f"""<h3 id="skalierung_threads">Multicore-Skalierung: binarytrees 21</h3>
+<p>Optimierte Fassungen der nativen/kompilierten Sprachen bei 1, 2, 4, 6 und 12 logischen CPUs.
+Die CPU-Bindung erfolgt über <code>taskset</code>, zusätzlich werden die Thread-Limits der Laufzeiten gesetzt
+(<code>OMP_NUM_THREADS</code>, <code>RAYON_NUM_THREADS</code>, <code>BLOOD_THREADS</code>, <code>GOMAXPROCS</code>,
+<code>DOTNET_PROCESSOR_COUNT</code>). CPUs 0–5 sind die 6 physischen Kerne, CPUs 0–11 schließen die
+SMT-Geschwister ein. Speedup = T(1)/T(n), Effizienz = Speedup/n. Median aus 2 Läufen je Stufe.
+<span class="muted small">Messung: <code>measure_parallel_scaling.py</code> → <code>parallel_scaling.json</code>;
+Grafik: <code>plot_parallel_scaling.py</code> → <code>parallel_scaling.svg</code>.
+Sortiert nach Speedup bei 6 CPUs.</span></p>
+<figure class="chart"><img src="assets/parallel_scaling.svg" alt="Multicore-Skalierung: Speedup und Effizienz bei 1, 2, 4, 6 und 12 Threads">
+<figcaption>Speedup und parallele Effizienz der optimierten Fassungen am Benchmark binarytrees (21).
+6 CPUs entsprechen den physischen Kernen; 12 logische CPUs bringen durch SMT/Overhead meist keinen
+zusätzlichen Gewinn und können die Laufzeit sogar wieder erhöhen.</figcaption></figure>
+<div class="table-wrap"><table>
+<thead><tr><th>Rang</th><th>Variante</th><th class="num">1 CPU [s]</th><th class="num">2 CPUs [s]</th>
+<th class="num">4 CPUs [s]</th><th class="num">6 CPUs [s]</th><th class="num">12 CPUs [s]</th>
+<th class="num">Speedup 6</th><th class="num">Effizienz 6</th>
+<th class="num">Speedup 12</th><th class="num">Effizienz 12</th></tr></thead>
+<tbody>{ps_html}</tbody></table></div>"""
+
+    energy = ENERGY or {}
+    if energy.get("available") and energy.get("variants"):
+        en_rows = []
+        for v, r in energy["variants"].items():
+            en_rows.append((r.get("perf_per_watt_rel") or 0.0, v, r))
+        en_rows.sort(key=lambda x: -x[0])
+        en_html = "".join(
+            f"<tr><td>{i}</td><td>{badge(v)}</td><td>{r['wall_median_s']:.3f}</td>"
+            f"<td>{r['energy_median_j']:.2f}</td><td>{r['power_median_w']:.1f}</td>"
+            f"<td><strong>{r['perf_per_watt_rel']:.1f}</strong></td></tr>"
+            for i, (_, v, r) in enumerate(en_rows, 1))
+        energy_block = f"""<h3 id="energie">Energieverbrauch / Performance pro Watt</h3>
+<p>RAPL-Paketenergie um den Lauf von <code>{E(str(energy.get('benchmark', 'binarytrees')))}</code>
+({E(' '.join(map(str, energy.get('args', []))))}), Median aus 2 Läufen. Leistung = Energie / Wall-Zeit;
+Performance pro Watt = 1 / (Wall-Zeit × Energie), normiert auf den besten Wert = 100 (höher = besser).
+<span class="muted small">Messung: <code>measure_energy.py</code> → <code>energy_results.json</code>.</span></p>
+<div class="table-wrap"><table>
+<thead><tr><th>Rang</th><th>Variante</th><th class="num">Wall-Zeit [s]</th>
+<th class="num">Energie [J]</th><th class="num">Leistung [W]</th>
+<th class="num">Performance pro Watt (relativ)</th></tr></thead>
+<tbody>{en_html}</tbody></table></div>"""
+    else:
+        reason = E(str(energy.get("reason", "RAPL-Schnittstelle nicht verfügbar")))
+        hint = E(str(energy.get("hint", "")))
+        energy_block = f"""<h3 id="energie">Energieverbrauch / Performance pro Watt</h3>
+<div class="note"><strong>Derzeit nicht messbar:</strong> {reason}.<br>
+Die RAPL-Energiedateien (<code>energy_uj</code>) sind auf diesem System nur für <code>root</code> lesbar;
+<code>perf stat -e power/energy-pkg/</code> unterstützt keine Energieevents auf dieser CPU.
+Das Messskript ist vorbereitet und schreibt bei fehlender Berechtigung keine Schätzung, sondern
+<code>available=false</code>. Für eine echte Messung mit Root-Rechten:<br>
+<code>sudo python3 measure_energy.py && python3 bench_pipeline.py --site</code>
+<span class="muted small">({hint})</span></div>
+<p class="muted small">Sobald <code>energy_results.json</code> eine echte RAPL-Messung enthält, erscheint hier
+automatisch die Tabelle mit Energie [J], Leistung [W] und Performance pro Watt.</p>"""
 
     # series cards
     scards = []
@@ -1072,6 +1418,14 @@ Laufzeit und Peak RSS je Benchmark, Summen, Boxplots und die Einzelmessungen. St
 17 Varianten sowie Blood (unoptimiert) als Referenz; Goose 2026.6 ist mit einer unoptimierten und einer optimierten Fassung vertreten. Blood optimiert steht für die optimierte Fassung aus Runde 3.</p>
 {cards}
 {final_table}
+{opt_potential_table}
+{compile_table}
+{output_token_table}
+{pareto_block}
+{parallel_table}
+{scaling_block}
+{energy_block}
+{stability_block}
 <h3>Unoptimierte Fassungen – Native/kompilierte Sprachen</h3>
 <figure class="chart"><div class="chart-host" data-chart="boxplot" data-set="unoptimized" data-group="native"></div>
 <figcaption>Nur unoptimierte native/kompilierte Fassungen (C, C++, Rust, Blood, Goose, Go, C#). Bezug: 1× = schnellste unoptimierte Variante der Gruppe je Benchmark.</figcaption></figure>
@@ -1086,13 +1440,13 @@ Laufzeit und Peak RSS je Benchmark, Summen, Boxplots und die Einzelmessungen. St
 <figcaption>Optimierte Runtime/JIT-Fassungen (Python optimiert, JavaScript optimiert) mit Goose (unoptimiert) als Referenz. Bezug: 1× = schnellste unoptimierte Runtime/JIT-Fassung je Benchmark.</figcaption></figure>
 <h3>Schnellste Fassung je Sprache – Native/kompilierte Sprachen</h3>
 <figure class="chart"><div class="chart-host" data-chart="boxplot" data-set="best" data-group="native"></div>
-<figcaption>Je Sprache und Benchmark wird die schnellere Fassung aus Original und optimiert gewählt (Blood (unoptimiert) aus dem separaten Blood-0.0.26-Neubau). Bezug: 1× = schnellste unoptimierte native/kompilierte Fassung je Benchmark.</figcaption></figure>
+<figcaption>Je Sprache und Benchmark wird die schnellere Fassung aus Original und optimiert gewählt (Blood (unoptimiert) aus dem separaten Blood-0.0.30-Neubau). Bezug: 1× = schnellste unoptimierte native/kompilierte Fassung je Benchmark.</figcaption></figure>
 <h3>Schnellste Fassung je Sprache – Runtime/JIT-Sprachen</h3>
 <figure class="chart"><div class="chart-host" data-chart="boxplot" data-set="best" data-group="runtime" data-include-ref="goose"></div>
 <figcaption>Schnellste Fassung je Sprache (Python, JavaScript) mit Goose (unoptimiert) als Referenz. Bezug: 1× = schnellste unoptimierte Runtime/JIT-Fassung je Benchmark.</figcaption></figure>
 <p class="note">Alle Boxplots sind zusätzlich nach nativen/kompilierten Sprachen und Runtime/JIT-Sprachen getrennt
 und nutzen je Gruppe den Bezug 1× = schnellste unoptimierte Fassung derselben Gruppe je Benchmark; Werte unter 1× sind
-schneller als diese. Die unoptimierte Blood-Fassung stammt aus dem separaten Neubau mit Blood 0.0.26
+schneller als diese. Die unoptimierte Blood-Fassung stammt aus dem separaten Neubau mit Blood 0.0.30
 (<code>{E(BLOOD_ORIG["file"])}</code>); die historische Ausgangsmessung steht unverändert in Messreihe 01
 (<code>bench_results_baseline.json</code>). Alle übrigen Werte stammen aus Messreihe {last_num}.</p>
 <p><a href="serie-{last_num:02d}-{last["slug"]}.html">Zur vollständigen Messreihe {last_num} mit allen Tabellen und Diagrammen →</a></p>
@@ -1209,7 +1563,7 @@ Streuung der Messungen.</p>
   (AsciiDoc-Quelle <code>benchmark_results.adoc</code>) und
   <a href="../BENUTZERHANDBUCH.html"><code>BENUTZERHANDBUCH.html</code></a>
   (AsciiDoc-Quelle <code>BENUTZERHANDBUCH.adoc</code>).</li>
-<li>Blood-Neubau mit 0.0.26: <a href="assets/data/blood_orig_0026_results.json"><code>blood_orig_0026_results.json</code></a>
+<li>Blood-Neubau mit 0.0.30: <a href="assets/data/blood_orig_0030_results.json"><code>blood_orig_0030_results.json</code></a>
   (unoptimierte Fassung, separat gemessen; die historische Ausgangsmessung bleibt in Messreihe 01).</li>
 </ul>
 </section>
@@ -1300,6 +1654,12 @@ def dump_site_data(series):
     out["bestBoxplot"] = best_boxplot_data(series[-1]["data"], BLOOD_ORIG)
     out["scaling"] = SCALING
     out["matrix"] = MATRIX
+    out["compileTimes"] = COMPILE_TIMES
+    out["outputTokens"] = OUTPUT_TOKENS
+    out["extraMetrics"] = EXTRA_METRICS
+    out["parallelism"] = PARALLELISM
+    out["parallelScaling"] = PARALLEL_SCALING
+    out["energy"] = ENERGY
     (OUT / "assets" / "site-data.js").write_text(
         "window.BENCH_SITE = " + json.dumps(out, ensure_ascii=False) + ";\n", encoding="utf-8")
 
@@ -1318,11 +1678,13 @@ def main():
     for name in ("scaling_results.json", "compiler_comparison.json", "goose_compiler_comparison.json",
                  "goose_significance.json", "measurement_manifest.json",
                  "optimization_matrix.json", "code_lines.json", "jit_verification.json",
-                 "output_verification.json", "rss_tree_verification.json", "blood_orig_0026_results.json"):
+                 "output_verification.json", "rss_tree_verification.json", "blood_orig_0030_results.json",
+                 "compile_times.json", "output_tokens.json", "extra_metrics.json", "parallelism.json",
+                 "parallel_scaling.json", "energy_results.json"):
         f = ROOT / name
         if f.exists():
             shutil.copy2(f, DATA / f.name)
-    for svg in ("compiler_comparison.svg", "scaling.svg", "goose_compiler_comparison.svg"):
+    for svg in ("compiler_comparison.svg", "scaling.svg", "goose_compiler_comparison.svg", "pareto.svg", "parallel_scaling.svg"):
         f = ROOT / svg
         if f.exists():
             shutil.copy2(f, OUT / "assets" / svg)
@@ -1332,6 +1694,8 @@ def main():
     for s in series:
         build_series_page(s, series, OUT)
     build_index(series)
+    # Alias result.html (identischer Inhalt wie index.html, gleiche relativen Assets)
+    shutil.copy2(OUT / "index.html", OUT / "result.html")
     print("Website geschrieben nach", OUT)
     for p in sorted(OUT.rglob("*")):
         if p.is_file():

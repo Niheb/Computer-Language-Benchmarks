@@ -583,7 +583,7 @@ ausdrücklich ein Unterverzeichnis genannt ist.</p>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Blood</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>blood</code> im <code>PATH</code> (getestet mit Blood 0.0.26)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>blood</code> im <code>PATH</code> (getestet mit Blood 0.0.30)</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Goose</p></td>
@@ -862,7 +862,7 @@ cd ..</code></pre>
 </div>
 </div>
 <div class="paragraph">
-<p>Mit Blood 0.0.26 zeigt <code>blood_orig/package.lock</code> auf <code>regex</code> v0.0.26. Die Quelle selbst bleibt die
+<p>Mit Blood 0.0.30 zeigt <code>blood_orig/package.lock</code> auf <code>regex</code> v0.0.30. Die Quelle selbst bleibt die
 rekonstruierte Ausgangsfassung aus <code>blood_orig/HERKUNFT.txt</code>.</p>
 </div>
 </div>
@@ -1001,7 +1001,7 @@ Build-Skript, <code>Cargo.toml</code>/<code>Cargo.lock</code>, <code>go.mod</cod
 <div class="paragraph">
 <p>Nur Tests, deren Fingerabdruck keinen Cache-Eintrag haben, werden neu gemessen. Unveränderte Tests
 werden mit ihren bisherigen Werten übernommen; die Ergebnisdatei dokumentiert den Status je Test als
-<code>cached</code> oder <code>measured</code>. Nach einem Toolchain-Wechsel (z. B. Blood 0.0.25 → 0.0.26) ändern sich die
+<code>cached</code> oder <code>measured</code>. Nach einem Toolchain-Wechsel (z. B. Blood 0.0.26 → 0.0.30) ändern sich die
 Fingerabdrücke automatisch, sodass die betroffenen Tests neu gemessen werden.</p>
 </div>
 </div>
@@ -1053,7 +1053,7 @@ python3 run_blood_orig.py --force</code></pre>
 </div>
 </div>
 <div class="paragraph">
-<p>Standardziel ist <code>blood_orig_0026_results.json</code>. Die Website verwendet diesen Lauf auf der aktuellen
+<p>Standardziel ist <code>blood_orig_0030_results.json</code>. Die Website verwendet diesen Lauf auf der aktuellen
 Übersichtsseite als Referenz für „Blood (unoptimiert)“; die historische Ausgangsmessung in
 <code>bench_results_baseline.json</code> (Messreihe 01) bleibt unverändert erhalten.</p>
 </div>
@@ -1158,7 +1158,7 @@ python3 significance.py        # Goose-Signifikanz (goose_significance.json)</co
 </div>
 <div class="paragraph">
 <p>Die Diagramme lesen <code>bench_results_python_js_opt.json</code>, für die unoptimierte Blood-Referenz
-<code>bench_results_baseline.json</code> bzw. <code>blood_orig_0026_results.json</code>. <code>make report</code> führt die
+<code>bench_results_baseline.json</code> bzw. <code>blood_orig_0030_results.json</code>. <code>make report</code> führt die
 Diagrammerzeugung und den AsciiDoc-Build des Ergebnisberichts aus:</p>
 </div>
 <div class="listingblock">
@@ -1220,8 +1220,8 @@ make check</code></pre>
 </div>
 </div>
 <div class="paragraph">
-<p>Die Startseite verwendet für „Blood (unoptimiert)“ den separaten Blood-0.0.26-Neubau
-(<code>blood_orig_0026_results.json</code>), sofern vorhanden; die historische Ausgangsmessung mit Blood 0.0.25
+<p>Die Startseite verwendet für „Blood (unoptimiert)“ den separaten Blood-0.0.30-Neubau
+(<code>blood_orig_0030_results.json</code>), sofern vorhanden; die historische Ausgangsmessung mit Blood 0.0.25
 bleibt auf der Serienseite 01 sichtbar. Die Website verlinkt auf dieses Benutzerhandbuch
 (<code>../BENUTZERHANDBUCH.html</code>).</p>
 </div>
@@ -1481,7 +1481,7 @@ verlinkt.</p>
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-12-29 17:41:40 +0100
+Last updated 2027-01-01 09:58:59 +0100
 </div>
 </div>
 </body>

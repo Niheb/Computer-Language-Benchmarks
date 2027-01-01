@@ -106,7 +106,7 @@ def _tool_version_cached(variant):
     if variant in ("go", "go_opt"):
         return _run(["go", "version"])
     if variant in ("csharp", "csharp_opt"):
-        return "dotnet " + _run(["dotnet", "--version"])
+        return "dotnet " + _run(["/usr/bin/dotnet" if Path("/usr/bin/dotnet").exists() else "dotnet", "--version"])
     if variant in ("python_jit", "python_opt"):
         py = PYTHON_JIT if Path(PYTHON_JIT).exists() else "python3.14"
         out = _run([py, "-c",
@@ -116,7 +116,7 @@ def _tool_version_cached(variant):
     if variant == "goose":
         return _run(["goose", "--version"])
     if variant == "goose_opt":
-        return _run(["goose", "--version"]) + " | " + _run(["clang", "--version"]) + " -O3 -march=native"
+        return _run(["goose", "--version"]) + " | " + _run(["clang", "--version"]).splitlines()[0] + " -O3 -march=native"
     if variant in ("javascript", "javascript_opt"):
         return "node " + _run(["node", "--version"])
     raise KeyError(variant)

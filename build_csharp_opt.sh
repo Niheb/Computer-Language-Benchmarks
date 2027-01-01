@@ -3,6 +3,7 @@
 # Wie build_csharp.sh, aber Workstation-GC ohne Hintergrund-GC und ohne ICU.
 set -e
 cd "$(dirname "$0")"
+DOTNET="${DOTNET:-/usr/bin/dotnet}"
 mkdir -p build/csharp_opt build/csharp_opt_proj
 for name in binarytrees fannkuchredux fasta knucleotide mandelbrot nbody pidigits regexredux revcomp spectralnorm; do
   echo "== $name"
@@ -13,7 +14,7 @@ for name in binarytrees fannkuchredux fasta knucleotide mandelbrot nbody pidigit
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>Exe</OutputType>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
@@ -26,6 +27,6 @@ for name in binarytrees fannkuchredux fasta knucleotide mandelbrot nbody pidigit
   </PropertyGroup>
 </Project>
 EOF
-  (cd "$d" && dotnet publish -r linux-x64 -c Release -o out > build.log 2>&1) || { echo "FAIL $name"; grep -E 'error' "$d/build.log" | head -20; continue; }
+  (cd "$d" && "$DOTNET" publish -r linux-x64 -c Release -o out > build.log 2>&1) || { echo "FAIL $name"; grep -E 'error' "$d/build.log" | head -20; continue; }
   cp "$d/out/program" "build/csharp_opt/$name"
 done

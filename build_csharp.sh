@@ -1,8 +1,9 @@
 #!/bin/sh
 # Baut die C#-Programme aus csharp/ (Benchmarks Game "C# naot") mit Native AOT.
-# Die notes nennen .NET SDK 9.0.100 und net9.0; hier ist SDK 10 installiert, daher net10.0.
+# Die notes nennen .NET SDK 9.0.100 und net9.0; hier ist .NET SDK 11.0.101 installiert, daher net11.0.
 set -e
 cd "$(dirname "$0")"
+DOTNET="${DOTNET:-/usr/bin/dotnet}"
 mkdir -p build/csharp build/csharp_proj
 build() {
   name=$1; src=$2
@@ -16,7 +17,7 @@ build() {
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>Exe</OutputType>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
@@ -28,7 +29,7 @@ build() {
   </PropertyGroup>
 </Project>
 EOF
-  (cd "$d" && dotnet publish -r linux-x64 -c Release -o out >/dev/null 2>&1) || { echo "FAIL $name"; (cd "$d" && dotnet publish -r linux-x64 -c Release -o out 2>&1 | tail -15); exit 1; }
+  (cd "$d" && "$DOTNET" publish -r linux-x64 -c Release -o out >/dev/null 2>&1) || { echo "FAIL $name"; (cd "$d" && "$DOTNET" publish -r linux-x64 -c Release -o out 2>&1 | tail -15); exit 1; }
   cp "$d/out/program" "build/csharp/$name"
 }
 build binarytrees   binarytrees-csharpaot-2.cs

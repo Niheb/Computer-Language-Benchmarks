@@ -1,0 +1,288 @@
+{
+  "tokenizer": "tiktoken o200k_base",
+  "note": "LLM-Ausgabe-Tokens als Tokenisierung der jeweiligen Programmquelle je Benchmark (inkl. Kommentare/Leerzeilen); gemeinsame Hilfsdateien und Build-Wrapper nicht gezaehlt.",
+  "benchmarks": [
+    "binarytrees",
+    "fannkuchredux",
+    "fasta",
+    "knucleotide",
+    "mandelbrot",
+    "nbody",
+    "pidigits",
+    "regexredux",
+    "revcomp",
+    "spectralnorm"
+  ],
+  "variants": {
+    "c": {
+      "total": 22930,
+      "benchmarks": {
+        "binarytrees": 1757,
+        "fannkuchredux": 1744,
+        "fasta": 2116,
+        "knucleotide": 2368,
+        "mandelbrot": 1615,
+        "nbody": 2469,
+        "pidigits": 550,
+        "regexredux": 2003,
+        "revcomp": 6050,
+        "spectralnorm": 2258
+      }
+    },
+    "c_opt": {
+      "total": 20002,
+      "benchmarks": {
+        "binarytrees": 1241,
+        "fannkuchredux": 1792,
+        "fasta": 1630,
+        "knucleotide": 2101,
+        "mandelbrot": 969,
+        "nbody": 2469,
+        "pidigits": 550,
+        "regexredux": 2069,
+        "revcomp": 6564,
+        "spectralnorm": 617
+      }
+    },
+    "cpp": {
+      "total": 24194,
+      "benchmarks": {
+        "binarytrees": 761,
+        "fannkuchredux": 3129,
+        "fasta": 2523,
+        "knucleotide": 1854,
+        "mandelbrot": 4458,
+        "nbody": 2638,
+        "pidigits": 449,
+        "regexredux": 3290,
+        "revcomp": 3939,
+        "spectralnorm": 1153
+      }
+    },
+    "cpp_opt": {
+      "total": 20019,
+      "benchmarks": {
+        "binarytrees": 927,
+        "fannkuchredux": 1792,
+        "fasta": 1636,
+        "knucleotide": 2130,
+        "mandelbrot": 973,
+        "nbody": 2638,
+        "pidigits": 617,
+        "regexredux": 2116,
+        "revcomp": 6564,
+        "spectralnorm": 626
+      }
+    },
+    "rust": {
+      "total": 19407,
+      "benchmarks": {
+        "binarytrees": 667,
+        "fannkuchredux": 2528,
+        "fasta": 2549,
+        "knucleotide": 1676,
+        "mandelbrot": 1555,
+        "nbody": 2745,
+        "pidigits": 754,
+        "regexredux": 2633,
+        "revcomp": 2872,
+        "spectralnorm": 1428
+      }
+    },
+    "rust_opt": {
+      "total": 17706,
+      "benchmarks": {
+        "binarytrees": 1125,
+        "fannkuchredux": 1317,
+        "fasta": 1345,
+        "knucleotide": 2095,
+        "mandelbrot": 1555,
+        "nbody": 2745,
+        "pidigits": 754,
+        "regexredux": 2633,
+        "revcomp": 3429,
+        "spectralnorm": 708
+      }
+    },
+    "go": {
+      "total": 12448,
+      "benchmarks": {
+        "binarytrees": 1140,
+        "fannkuchredux": 1138,
+        "fasta": 1691,
+        "knucleotide": 2299,
+        "mandelbrot": 1101,
+        "nbody": 1433,
+        "pidigits": 724,
+        "regexredux": 812,
+        "revcomp": 1446,
+        "spectralnorm": 664
+      }
+    },
+    "go_opt": {
+      "total": 12827,
+      "benchmarks": {
+        "binarytrees": 851,
+        "fannkuchredux": 1235,
+        "fasta": 1162,
+        "knucleotide": 1675,
+        "mandelbrot": 964,
+        "nbody": 2687,
+        "pidigits": 724,
+        "regexredux": 1415,
+        "revcomp": 1481,
+        "spectralnorm": 633
+      }
+    },
+    "blood": {
+      "total": 19471,
+      "benchmarks": {
+        "binarytrees": 1969,
+        "fannkuchredux": 1893,
+        "fasta": 1562,
+        "knucleotide": 2266,
+        "mandelbrot": 1208,
+        "nbody": 1971,
+        "pidigits": 1217,
+        "regexredux": 2165,
+        "revcomp": 4350,
+        "spectralnorm": 870
+      }
+    },
+    "goose": {
+      "total": 8553,
+      "benchmarks": {
+        "binarytrees": 493,
+        "fannkuchredux": 627,
+        "fasta": 983,
+        "knucleotide": 1382,
+        "mandelbrot": 414,
+        "nbody": 1374,
+        "pidigits": 1354,
+        "regexredux": 883,
+        "revcomp": 551,
+        "spectralnorm": 492
+      }
+    },
+    "goose_opt": {
+      "total": 10877,
+      "benchmarks": {
+        "binarytrees": 941,
+        "fannkuchredux": 1198,
+        "fasta": 1103,
+        "knucleotide": 1418,
+        "mandelbrot": 840,
+        "nbody": 1374,
+        "pidigits": 312,
+        "regexredux": 2096,
+        "revcomp": 556,
+        "spectralnorm": 1039
+      }
+    },
+    "csharp": {
+      "total": 15512,
+      "benchmarks": {
+        "binarytrees": 601,
+        "fannkuchredux": 1783,
+        "fasta": 1814,
+        "knucleotide": 1946,
+        "mandelbrot": 823,
+        "nbody": 3187,
+        "pidigits": 1636,
+        "regexredux": 1709,
+        "revcomp": 1263,
+        "spectralnorm": 750
+      }
+    },
+    "csharp_opt": {
+      "total": 15605,
+      "benchmarks": {
+        "binarytrees": 1281,
+        "fannkuchredux": 1708,
+        "fasta": 1251,
+        "knucleotide": 1724,
+        "mandelbrot": 1060,
+        "nbody": 2832,
+        "pidigits": 959,
+        "regexredux": 1796,
+        "revcomp": 2222,
+        "spectralnorm": 772
+      }
+    },
+    "python_jit": {
+      "total": 13759,
+      "benchmarks": {
+        "binarytrees": 393,
+        "fannkuchredux": 853,
+        "fasta": 1642,
+        "knucleotide": 1748,
+        "mandelbrot": 531,
+        "nbody": 1267,
+        "pidigits": 781,
+        "regexredux": 2700,
+        "revcomp": 3445,
+        "spectralnorm": 399
+      }
+    },
+    "python_opt": {
+      "total": 15628,
+      "benchmarks": {
+        "binarytrees": 519,
+        "fannkuchredux": 1097,
+        "fasta": 1004,
+        "knucleotide": 1353,
+        "mandelbrot": 616,
+        "nbody": 2820,
+        "pidigits": 781,
+        "regexredux": 2700,
+        "revcomp": 3445,
+        "spectralnorm": 1293
+      }
+    },
+    "javascript": {
+      "total": 11457,
+      "benchmarks": {
+        "binarytrees": 561,
+        "fannkuchredux": 1346,
+        "fasta": 1950,
+        "knucleotide": 1599,
+        "mandelbrot": 1083,
+        "nbody": 1430,
+        "pidigits": 479,
+        "regexredux": 630,
+        "revcomp": 1384,
+        "spectralnorm": 995
+      }
+    },
+    "javascript_opt": {
+      "total": 17046,
+      "benchmarks": {
+        "binarytrees": 1117,
+        "fannkuchredux": 1346,
+        "fasta": 1590,
+        "knucleotide": 2967,
+        "mandelbrot": 1307,
+        "nbody": 2824,
+        "pidigits": 479,
+        "regexredux": 2423,
+        "revcomp": 1760,
+        "spectralnorm": 1233
+      }
+    },
+    "blood_orig": {
+      "total": 15133,
+      "benchmarks": {
+        "binarytrees": 1070,
+        "fannkuchredux": 1741,
+        "fasta": 2405,
+        "knucleotide": 1404,
+        "mandelbrot": 1431,
+        "nbody": 1818,
+        "pidigits": 915,
+        "regexredux": 1257,
+        "revcomp": 1892,
+        "spectralnorm": 1200
+      }
+    }
+  }
+}
