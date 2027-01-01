@@ -11,6 +11,27 @@ performance pages was downloaded. On 2026-12-27 the fastest listed **C++ (g++)**
 lists C# only in the Native AOT variant. Files keep the original Benchmarks Game
 naming scheme (`<benchmark>.<compiler>-<n>.<ext>`).
 
+## Quick Start
+
+1. **Start all tests (all languages):** run all 17 variants on all ten benchmarks (build the variants first with `make build` if needed):
+
+   ```bash
+   python3 scripts/run_bench_all.py data/test_run.json --force
+   ```
+
+   The results are written to `data/test_run.json` without overwriting the main results file.
+
+2. **View the results:** open the results website in a browser:
+   - English: [`results/index.en.html`](results/index.en.html) (or `results/result.en.html`)
+   - German: [`results/index.html`](results/index.html) (or `results/result.html`)
+
+   The JSON result file is at `data/test_run.json`; the main overview data is `data/bench_results_python_js_opt.json`. To regenerate the website and report from the current data:
+
+   ```bash
+   python3 scripts/bench_pipeline.py --site
+   python3 scripts/bench_pipeline.py --report
+   ```
+
 ## Links
 
 - **Results website:** [results/index.html](results/index.html) (German) / [results/index.en.html](results/index.en.html) (English)
