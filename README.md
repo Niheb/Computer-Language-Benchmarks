@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Language Benchmarks Game – C, Rust, Go, C# and C++ sources
 
 Sources downloaded on 2026-12-27 from the
@@ -218,3 +219,29 @@ The following scripts produce the extended metrics shown on the website (section
 
 - `rust_repo/` – own git repository (`main` branch) with `original/` and `optimized/` Rust workspaces; build with `rust_repo/build.sh`
 - `blood_orig/` – unoptimized Blood sources as measured in `bench_results_baseline.json` (reconstructed from the session transcript after the optimization rounds had overwritten `blood/`; validated by rebuilding and comparing outputs and timings with the baseline)
+=======
+Language Benchmark Results - English Version
+============================================
+
+To start the English version in your browser, open:
+
+    results/index.en.html
+
+(You can also open results/result.en.html; it is an identical copy of the English
+overview page.)
+
+The German version starts at:
+
+    results/index.html
+
+Open the HTML file directly in a modern browser (double-click it or use
+File > Open). No web server is required. Keep the results/assets/ directory
+next to the HTML files: styles, chart data and the JavaScript chart renderer
+are loaded from there.
+
+All result pages have a language switcher in the upper-right corner
+("Deutsch" / "English"). The English overview links to the English versions of
+all measurement series (serie-*.en.html), the English report
+(../benchmark_results.en.html) and the English user manual
+(../BENUTZERHANDBUCH.en.html).
+>>>>>>> a2e685e (Add README content for language benchmark results)
