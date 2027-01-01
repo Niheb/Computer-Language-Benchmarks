@@ -1,4 +1,7 @@
 <<<<<<< HEAD
+git add README.md
+git rebase --continue
+<<<<<<< HEAD
 # Language Benchmarks Game – C, Rust, Go, C# and C++ sources
 
 Sources downloaded on 2026-12-27 from the
@@ -220,6 +223,50 @@ The following scripts produce the extended metrics shown on the website (section
 - `rust_repo/` – own git repository (`main` branch) with `original/` and `optimized/` Rust workspaces; build with `rust_repo/build.sh`
 - `blood_orig/` – unoptimized Blood sources as measured in `bench_results_baseline.json` (reconstructed from the session transcript after the optimization rounds had overwritten `blood/`; validated by rebuilding and comparing outputs and timings with the baseline)
 =======
+=======
+Benchmark results website, which provides a detailed, reproducible comparison of ten standard Computer Language Benchmarks Game tasks across a broad set of programming languages.
+====================================================================================================================================================================================
+What the website shows
+
+The site documents 14 measurement series, from the initial baseline measurements through successive optimization rounds to the current overall standings. It covers runtime, peak memory usage (RSS/PSS), output correctness verification (SHA-256), and the effect of optimizations on each benchmark. The data was collected on an AMD Ryzen 5 5500 running Linux, with five runs per benchmark and rotating variant order.
+
+In addition to the per-series result pages, the overview page includes interactive JavaScript charts and tables with:
+
+- runtime and memory comparisons per benchmark, including confidence intervals and individual runs
+- development across all measurement series
+- optimization potential and an optimization matrix (general vs. benchmark-specific optimizations and fallbacks)
+- compile times, incremental rebuild times, output-token counts and time-to-result
+- scaling across input sizes and multicore scaling (1, 2, 4, 6 and 12 logical CPUs)
+- compiler comparison (GCC vs. Clang) and a dedicated Goose source-code vs. compiler comparison
+- energy consumption / performance per watt, hardware counters (perf stat), thermal behavior, binary size and cold-start latency
+- an interactive weighted score, significance and equivalence analyses, winner/specialist matrices, ranking sensitivity, correlations, and a code-quality/safety profile
+
+The website is available in German and English, with a language switcher on every page. The English version starts at results/index.en.html (or results/result.en.html). No web server is required to open it; it can be loaded directly in a modern browser.
+
+Languages tested
+
+The comparison includes nine language ecosystems, each with an unoptimized and an optimized version:
+
+- C (GCC)
+- C++ (g++)
+- Rust
+- Go
+- C# (.NET Native AOT)
+- Blood
+- Goose (2026.6)
+- Python 3.14 (with experimental JIT enabled)
+- JavaScript (Node.js)
+
+For Blood, the reconstructed unoptimized reference version (blood_orig) is also included separately. All variants are tested on the same ten benchmarks: binarytrees, fannkuchredux, fasta, knucleotide, mandelbrot, nbody, pidigits, regexredux, revcomp, and spectralnorm.
+
+The site is intended both as a quick overview for decision-makers and as a detailed technical reference. All raw data, charts, scripts and the full benchmark report are linked from the pages.
+
+
+
+
+
+
+>>>>>>> 0c8fb85 (Enhance README with benchmark results and details)
 Language Benchmark Results - English Version
 ============================================
 
