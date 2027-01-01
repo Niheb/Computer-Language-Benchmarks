@@ -1397,8 +1397,9 @@ python3 plot_pareto.py</code></pre>
 <li>
 <p><strong>Energie:</strong> <code>measure_energy.py</code> liest die RAPL-Paketenergie aus <code>/sys/class/powercap</code> (Domain
 <code>package-0</code>). Die Dateien <code>energy_uj</code> sind nur für <code>root</code> lesbar; ohne Root-Rechte schreibt das Skript
-<code>available: false</code> und die Website zeigt einen Hinweis statt geschätzter Werte. Aktuell sind echte Daten
-für <code>binarytrees</code> hinterlegt; weitere Tests werden mit Root-Rechten ergänzt:</p>
+<code>available: false</code> und die Website zeigt einen Hinweis statt geschätzter Werte; eine vorhandene echte
+Messung wird dabei nicht überschrieben. Bereits gemessene Tests bleiben erhalten, neue Tests werden
+ergänzt. Aktuell sind echte Daten für <code>binarytrees</code> hinterlegt; weitere Tests mit Root-Rechten:</p>
 </li>
 </ul>
 </div>
@@ -1692,7 +1693,7 @@ verlinkt.</p>
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2027-01-01 15:58:25 +0100
+Last updated 2027-01-01 16:01:56 +0100
 </div>
 </div>
 </body>

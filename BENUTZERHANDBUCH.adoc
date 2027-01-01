@@ -496,8 +496,9 @@ python3 plot_pareto.py
   über eine Combobox; CPUs 0–5 entsprechen den sechs physischen Kernen, CPUs 0–11 schließen SMT ein.
 * **Energie:** `measure_energy.py` liest die RAPL-Paketenergie aus `/sys/class/powercap` (Domain
   `package-0`). Die Dateien `energy_uj` sind nur für `root` lesbar; ohne Root-Rechte schreibt das Skript
-  `available: false` und die Website zeigt einen Hinweis statt geschätzter Werte. Aktuell sind echte Daten
-  für `binarytrees` hinterlegt; weitere Tests werden mit Root-Rechten ergänzt:
+  `available: false` und die Website zeigt einen Hinweis statt geschätzter Werte; eine vorhandene echte
+  Messung wird dabei nicht überschrieben. Bereits gemessene Tests bleiben erhalten, neue Tests werden
+  ergänzt. Aktuell sind echte Daten für `binarytrees` hinterlegt; weitere Tests mit Root-Rechten:
 
 [source,bash]
 ----

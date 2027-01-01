@@ -3,13 +3,17 @@
 
 Liest die Energie vor/nach jedem Lauf aus /sys/class/powercap/intel-rapl:* (bevorzugt
 package-0). energy_uj ist auf vielen Systemen nur fuer root lesbar; ohne Leserecht wird
-keine Schaetzung erfunden, sondern available=false geschrieben.
+keine Schaetzung erfunden und eine vorhandene echte Messung nicht ueberschrieben.
 Mit Root-Rechten:  sudo python3 measure_energy.py --tests binarytrees,mandelbrot,...
+Vorhandene Tests in energy_results.json bleiben erhalten; neue Tests werden ergaenzt.
 
 Ausgabe: energy_results.json (Struktur: tests -> benchmarks -> variants)
 """
-import argparse, json, statistics
+import argparse
+import json
+import statistics
 from pathlib import Path
+
 import bench_common
 
 ROOT = Path(__file__).resolve().parent
@@ -56,6 +60,18 @@ def energy_delta(domain, before, after):
     return delta
 
 
+def load_existing():
+    if not OUT.exists():
+        return None
+    try:
+        d = json.loads(OUT.read_text(encoding="utf-8"))
+    except Exception:
+        return None
+    if not d.get("available") or not isinstance(d.get("benchmarks"), dict):
+        return None
+    return d
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--tests", default="binarytrees", help="kommagetrennte Benchmarks")
@@ -67,17 +83,32 @@ def main():
     package = next((d for d in readable if d["name"] == "package-0"), None) or (readable[0] if readable else None)
     if package is None:
         reasons = [d["reason"] for d in domains if d.get("reason")] or ["keine RAPL-Domains unter /sys/class/powercap gefunden"]
+        existing = load_existing()
+        if existing:
+            print("Energie nicht messbar (", "; ".join(reasons), ") – vorhandene energy_results.json bleibt unverändert.")
+            print("Fuer weitere Tests mit Root-Rechten: sudo python3 measure_energy.py --tests",
+                  ",".join(tests))
+            return 1
         payload = {"available": False, "reason": "; ".join(reasons), "domains": domains,
                    "hint": "energy_uj ist nur fuer root lesbar: sudo python3 measure_energy.py --tests binarytrees,mandelbrot && python3 bench_pipeline.py --site"}
-        OUT.write_text(json.dumps(payload, indent=2) + "
-", encoding="utf-8")
+        OUT.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
         print("Energie nicht verfuegbar:", payload["reason"])
-        return
+        return 0
     meta_all = json.loads((ROOT / "bench_results_python_js_opt.json").read_text())["meta"]
-    payload = {"available": True, "method": "RAPL-package-Energie um den bench_runner-Lauf, 2 Laeufe, Median; Leistung = Energie / Wall-Zeit; Performance pro Watt = 1 / (Wall-Zeit x Energie), normiert auf besten Wert = 100.",
-               "tests": tests, "benchmarks": {}}
+    old = load_existing() or {}
+    payload = {
+        "available": True,
+        "method": ("RAPL-package-Energie um den bench_runner-Lauf, 2 Laeufe, Median; "
+                   "Leistung = Energie / Wall-Zeit; Performance pro Watt = 1 / (Wall-Zeit x Energie), "
+                   "normiert auf besten Wert = 100."),
+        "tests": list(old.get("tests") or []),
+        "benchmarks": dict(old.get("benchmarks") or {}),
+    }
     e_path = Path(package["energy_path"])
     for bench in tests:
+        if bench not in meta_all:
+            print("Unbekannter Benchmark:", bench)
+            continue
         meta = meta_all[bench]
         argv, stdin_file = meta["args"], meta["stdin"]
         entry = {"args": argv, "stdin": stdin_file, "variants": {}}
@@ -102,10 +133,12 @@ def main():
             for r in entry["variants"].values():
                 r["perf_per_watt_rel"] = (r["score_raw"] / best * 100.0) if r["score_raw"] is not None else None
         payload["benchmarks"][bench] = entry
-        OUT.write_text(json.dumps(payload, indent=2) + "
-", encoding="utf-8")
+        if bench not in payload["tests"]:
+            payload["tests"].append(bench)
+        OUT.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
     print("geschrieben:", OUT)
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

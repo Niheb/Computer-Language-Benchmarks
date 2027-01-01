@@ -1,5 +1,5 @@
 {
-  "measured_at": "2027-01-01T10:06:45+01:00",
+  "measured_at": "2027-01-01T15:57:05+01:00",
   "method": "Wall-Clock-Zeit fuer alle 10 Benchmark-Programme je Variante, sauberer Build ohne vorgewaermten Build-Cache; Median aus 2-3 Messlaeufen.",
   "unit": "s",
   "variants": {
@@ -66,32 +66,32 @@
     "rust": {
       "language": "Rust",
       "variant": "Original",
-      "command": "cargo build --release --manifest-path rust_build/Cargo.toml (frisches CARGO_TARGET_DIR)",
+      "command": "cargo build --release --manifest-path rust_build/Cargo.toml (frisches CARGO_TARGET_DIR, RUSTFLAGS=-C target-cpu=native)",
       "tool": "rustc/cargo",
       "runs": 2,
       "times": [
-        7.4313,
-        6.8932
+        7.7219,
+        7.7434
       ],
-      "median": 7.1622,
-      "mean": 7.1622,
-      "min": 6.8932,
-      "max": 7.4313
+      "median": 7.7326,
+      "mean": 7.7326,
+      "min": 7.7219,
+      "max": 7.7434
     },
     "rust_opt": {
       "language": "Rust",
       "variant": "Optimiert",
-      "command": "cargo build --release --manifest-path rust_opt/Cargo.toml (frisches CARGO_TARGET_DIR)",
+      "command": "cargo build --release --manifest-path rust_opt/Cargo.toml (frisches CARGO_TARGET_DIR, RUSTFLAGS=-C target-cpu=native)",
       "tool": "rustc/cargo",
       "runs": 2,
       "times": [
-        13.1176,
-        12.9263
+        14.4495,
+        15.0805
       ],
-      "median": 13.0219,
-      "mean": 13.0219,
-      "min": 12.9263,
-      "max": 13.1176
+      "median": 14.765,
+      "mean": 14.765,
+      "min": 14.4495,
+      "max": 15.0805
     },
     "go": {
       "language": "Go",

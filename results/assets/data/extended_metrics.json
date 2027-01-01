@@ -1045,10 +1045,10 @@
     {
       "language": "Rust",
       "opt": "rust_opt",
-      "compile_s": 13.0219,
+      "compile_s": 14.765,
       "run_s": 3.3720734774000003,
-      "total_s": 16.3939734774,
-      "compile_share_pct": 79.4310178551369
+      "total_s": 18.1370734774,
+      "compile_share_pct": 81.4078413388917
     },
     {
       "language": "C#",

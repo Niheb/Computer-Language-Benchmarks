@@ -8,11 +8,11 @@
 * Time-to-Result: C ist mit 5.55 s am schnellsten; C# braucht 36.32 s (89.7 % Compile-Anteil).
 * Blood ist unter den schnellen Sprachen am speichereffizientesten: 659 MiB Summen-RSS gegenüber Rust 696 MiB (-5.3 %) bei +9.4 % Laufzeit.
 * Energie auf binarytrees: Rust führt Performance/Watt (100), Blood 94, C 82, C++ 80; absolut am wenigsten Energie verbraucht C++ (5.19 J).
-* Hardware-Zähler (binarytrees): Blood braucht 13.1 Mrd. Instruktionen bei IPC 2.48 und 5.3 Mrd. Zyklen; C/C++ kommen mit 6.3–6.4 Mrd. Instruktionen aus, haben aber nur IPC 0.86/0.92.
-* Multicore (6 CPUs, Ø über 5 Tests): Rust skaliert mit am besten (Ø 4.64×); mandelbrot skaliert gut (Ø 5.65×), revcomp kaum (Ø 1.70×).
+* Hardware-Zähler (binarytrees): Blood braucht 13.1 Mrd. Instruktionen bei IPC 2.38 und 5.5 Mrd. Zyklen; C/C++ kommen mit 6.2–6.4 Mrd. Instruktionen aus, haben aber nur IPC 0.90/0.93.
+* Multicore (6 CPUs, Ø über 5 Tests): Rust skaliert mit am besten (Ø 4.40×); mandelbrot skaliert gut (Ø 5.64×), revcomp kaum (Ø 1.47×).
 * TOST (5-%-Grenze): 1 von 10 Paaren der Top 5 praktisch gleichwertig (C/C++), 1 mit Unterschied >5 % (Rust/C#), 8 unentschieden.
-* Messstabilität: Maximaltemperatur 72.4–74.9 °C, Laufzeitdrift -2.9 bis +1.3 %; keine Thermik-Drosselung erkennbar.
-* Ranking-Sensitivität (20.000 Zufallsgewichtungen): C 44.1 % Platz 1, Goose 35.5 % Platz 1, Rust 20.2 % Platz 1; Top-3-Wahrscheinlichkeit: C 96.2 %, Goose 59.1 %, C++ 53.3 %, Rust 49.3 %.
+* Messstabilität: Maximaltemperatur 65.5–75.8 °C, Laufzeitdrift +0.3 bis +7.3 %; keine Thermik-Drosselung erkennbar.
+* Ranking-Sensitivität (20.000 Zufallsgewichtungen): C 44.5 % Platz 1, Goose 35.5 % Platz 1, Rust 19.7 % Platz 1; Top-3-Wahrscheinlichkeit: C 96.2 %, Goose 59.3 %, C++ 54.0 %, Rust 46.4 %.
 * Korrelationen (Spearman, n≤9, nur indikativ): Laufzeit vs. Tokens -0.65, vs. Codezeilen -0.48, vs. Compilezeit -0.29.
 
 Automatisch aus den Messdaten erzeugt mit `compute_insights.py` → `insights.json`.
@@ -24,12 +24,12 @@ Time-to-Result(N) = Compilezeit + N × Summe Ø-Laufzeit über 10 Benchmarks. Br
 [options="header",cols="2,1,1,1,3,3"]
 |===
 | Sprache | Compile clean [s] | Inkrementell [s] | Summe Ø-Laufzeit [s] | Break-even vs. C (clean) | Break-even vs. C (inkrementell)
-| Rust | 13.02 | 8.11 | 3.372 | 58.4 Durchläufe | 41.7 Durchläufe
+| Rust | 14.77 | 4.95 | 3.372 | 67.6 Durchläufe | 25.0 Durchläufe
 | Blood | 6.17 | 0.04 | 3.690 | nie (C dominiert) | nie (langsamer als C)
 | C | 1.99 | 0.23 | 3.561 | Baseline | Baseline
 | C++ | 3.19 | 0.34 | 3.532 | 40.9 Durchläufe | 3.8 Durchläufe
-| C# | 32.59 | 1.72 | 3.733 | nie (C dominiert) | nie (langsamer als C)
-| Go | 5.08 | 0.05 | 4.370 | nie (C dominiert) | nie (langsamer als C)
+| C# | 32.59 | 1.75 | 3.733 | nie (C dominiert) | nie (langsamer als C)
+| Go | 5.08 | 0.11 | 4.370 | nie (C dominiert) | nie (langsamer als C)
 | Goose | 1.62 | 0.15 | 6.447 | nie (langsamer als C) | nie (langsamer als C)
 |===
 
@@ -63,19 +63,19 @@ Monte-Carlo: 20.000 unabhängige Gleichverteilungen der fünf Gewichte in [0; 5]
 [options="header",cols="2,1,1,1,1,1"]
 |===
 | Sprache | P(Platz 1) | P(Top 3) | Ø Rang | Bester Rang | Schlechtester Rang
-| C | 44.1 % | 96.2 % | 1.79 | 1 | 6
-| Goose | 35.5 % | 59.1 % | 3.10 | 1 | 7
-| Rust | 20.2 % | 49.3 % | 3.38 | 1 | 7
-| C++ | 0.0 % | 53.3 % | 3.54 | 2 | 7
-| Blood | 0.2 % | 39.5 % | 3.64 | 1 | 7
-| Go | 0.0 % | 2.3 % | 6.13 | 2 | 7
+| C | 44.5 % | 96.2 % | 1.78 | 1 | 6
+| Goose | 35.5 % | 59.3 % | 3.09 | 1 | 7
+| Rust | 19.7 % | 46.4 % | 3.47 | 1 | 7
+| C++ | 0.0 % | 54.0 % | 3.52 | 2 | 7
+| Blood | 0.3 % | 41.3 % | 3.59 | 1 | 7
+| Go | 0.0 % | 2.3 % | 6.12 | 2 | 7
 | C# | 0.0 % | 0.4 % | 6.42 | 2 | 7
 |===
 
 [options="header",cols="3,2,5"]
 |===
 | Szenario | Gewichte (Zeit/RSS/Compile/Tokens/Energie) | Top 3 (Score)
-| Standard (3/1/2/2/2) | 3/1/2/2/2 | 1. C (79.4) · 2. C++ (72.8) · 3. Rust (72.4)
+| Standard (3/1/2/2/2) | 3/1/2/2/2 | 1. C (79.4) · 2. C++ (72.8) · 3. Rust (72.1)
 | Gleichgewichtet (1/1/1/1/1) | 1/1/1/1/1 | 1. C (77.2) · 2. Goose (73.2) · 3. C++ (70.3)
 | Nur Geschwindigkeit | 1/0/0/0/0 | 1. Rust (100.0) · 2. C++ (95.5) · 3. C (94.7)
 | Geschwindigkeit + Output-Tokens | 1/0/0/1/0 | 1. Go (81.0) · 2. Rust (80.7) · 3. C# (80.0)

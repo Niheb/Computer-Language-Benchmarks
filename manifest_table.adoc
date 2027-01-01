@@ -1,9 +1,9 @@
 [options="header",cols="2,3"]
 |===
 | Feld | Wert
-| Git-Commit | `4494da08e02a578f4a6381c325ed38c2e1fc480c` 
-| Erzeugt | 2027-01-01T15:26:13+01:00 
-| CPU | AMD Ryzen 5 5500 (12 Threads, Governor powersave, Boost 1, 63.5 °C) 
+| Git-Commit | `ccd77cb86f40308ca43368498ccf7cc2dca5893c` 
+| Erzeugt | 2027-01-01T16:06:06+01:00 
+| CPU | AMD Ryzen 5 5500 (12 Threads, Governor powersave, Boost 1, 68.375 °C) 
 | Kernel | 7.4.0-6-cachyos 
 |===
 
@@ -73,16 +73,17 @@ Rohdaten-Snapshots (SHA-256):
 | `output_verification.json` | 30027 | `b0e81b383ecd55ee261298cf1d0e0deb743935271744c11e2d89573a58175b60` 
 | `jit_verification.json` | 2123 | `1c83334b6abb9269eb6fe32a0b003fe650c21af698c63170c455b55432619bb9` 
 | `rss_tree_verification.json` | 6599 | `1365a5e4678975e1826bd98767f34c643af59e5d138f7362d7e6584ec0d4408e` 
-| `compile_times.json` | 4734 | `080eabd373543f95ac729817bb55144b716de0f0d3e22fc36b4912f0f9e1d4a1` 
+| `compile_times.json` | 4796 | `92ffdeb8c7438d77b11b479f165c97c11c1204f6b520f90daa5a3297c6ee7cdb` 
 | `output_tokens.json` | 6629 | `1cb98894ebaf270e7290a1ca144e1511e8a6bbbd026b4b519297702a77e197c9` 
-| `extra_metrics.json` | 111624 | `3905160ced097088dc84ca45e98d007dc1d7cd75becbe982aa9d67f06dead6f6` 
-| `parallelism.json` | 68245 | `0962c825f2d5b3b2317b116e1859081f20e1f6b2886a775c4acef6280de67a98` 
-| `parallel_scaling.json` | 119139 | `d96ec1fbd9b5d1f2a12ee417ea5f44670ef3843c229618018bcd46f2c5d9d855` 
+| `extra_metrics.json` | 111523 | `e2f03f4d1b5daededba3c8531ccbaed8b6daeeb8e61d140cbf8aa6e653da424d` 
+| `parallelism.json` | 68144 | `b80f1d071a710c29ee3731c16f27a45d24575d6cba894a3f2aaed263363d8ce2` 
+| `parallel_scaling.json` | 118948 | `722431a5ce97cee1570fa81bffff821623976a22c353946f5833414eac745220` 
 | `energy_results.json` | 12397 | `7df5f98e1b2335c252f3a069bdad53b0a2b082a4e6b8dcfacd4cc65a5066d427` 
-| `extended_metrics.json` | 30374 | `05cf42e7e308e0559104ec2f8d8304fcdf93a7e9f7d8c580b95588da62a3c995` 
-| `binary_metrics.json` | 6393 | `cc09760440a170e33d7adaa2c40347ef6cd47a64912a512aea6ffef26ac670e0` 
-| `compile_breakdown.json` | 4107 | `ad98cedf2b7551a66e516c79ac23cc8027073fd4cd5e6cbd7a1de840976609fd` 
-| `hw_counters.json` | 8557 | `37892b8efca1041608aece9d2abd9ddc7f37c63c03a2ac21eeb05795820b2b22` 
-| `thermal_results.json` | 3714 | `eb482abdec6ec9beacd22492bd98a7840ca5919579cac7353a2839e4f3b98631` 
+| `extended_metrics.json` | 30373 | `a28784461ca78f03e10ace3e4397372702cf5580c1af1473ab4d856b28631008` 
+| `binary_metrics.json` | 6489 | `45a366679767d218aa499cab29245d2590821ae3b2f37243a3224f76edd76f7c` 
+| `compile_breakdown.json` | 4096 | `0c40730e5c531358f2a5e18b4782d6a590ad6d196cef88e0206d507863a2845c` 
+| `hw_counters.json` | 131420 | `f726312b743ea5ca4b1e231767bd251831833aa36ab91468603ae364e8ccbca7` 
+| `thermal_results.json` | 3701 | `f08d69c9f196c42c8ffb65c666dbc413273ea072f1304f303a0a9f8415f11188` 
 | `llm_results.json` | 582 | `6a9e5bcf7ef2eaf65772636f56db1fcaa7ffe863d32151741df614c7774e8c7d` 
+| `insights.json` | 55282 | `e4da9c1d85f02014deec1a497e962c7b14e9f67d125b379c5da2d0db44e583b3` 
 |===

@@ -1347,11 +1347,11 @@
     const cTimes = compiled.map(r => r.time_s), cComp = compiled.map(r => r.compile_s);
     const xl0 = Math.min.apply(null, cComp) * 0.72, xl1 = Math.max.apply(null, cComp) * 1.25;
     const yl0 = Math.min.apply(null, cTimes) * 0.82, yl1 = Math.max.apply(null, cTimes) * 1.18;
-    function panel(offset, title, xLabel, xTicks, xScaleFn, xDomainTicks, yDomain, yLabel, pts, rhoLabel, rho) {
+    function panel(offset, title, xLabel, xTicks, xScaleFn, yDomain, yTicks, yLabel, pts, rhoLabel, rho) {
       el("rect", { x: offset, y: plotT, width: panelW, height: plotB - plotT, fill: "#f8fafc", stroke: "#e2e8f0" }, svg);
       text(svg, offset + panelW / 2, plotT - 10, title, { "text-anchor": "middle", "font-size": 12, "font-weight": 700, fill: "#0f172a" });
       const y = logScale(yDomain[0], yDomain[1], plotB, plotT);
-      yDomainTicks.forEach(t => {
+      yTicks.forEach(t => {
         const ty = y(t);
         el("line", { x1: offset, x2: offset + panelW, y1: ty, y2: ty, stroke: "#dbe2ea", "stroke-width": 0.8 }, svg);
         text(svg, offset - 9, ty, tickStr(t), { "text-anchor": "end", "dominant-baseline": "middle", "font-size": 9.5, fill: "#5d6d7e" });
@@ -1394,7 +1394,7 @@
     const corrComp = corrMap["Laufzeit vs. Compilezeit"] || {};
     panel(marginL, "Compilezeit vs. Laufzeit (kompiliert)", "Compilezeit [s] (log)",
           logTicksFor(xl0, xl1), (t, off) => off + (Math.log(t) - Math.log(xl0)) / (Math.log(xl1) - Math.log(xl0)) * (panelW - 8),
-          logTicksFor(xl0, xl1), logTicksFor(yl0, yl1), "Summe Ø-Laufzeit [s] (log)", leftPts,
+          [yl0, yl1], logTicksFor(yl0, yl1), "Summe Ø-Laufzeit [s] (log)", leftPts,
           "Spearman (n=" + (corrComp.n || compiled.length) + "): ", corrComp.rho);
     // Rechtes Panel: Output-Tokens vs Laufzeit (alle 9)
     const tks = rows.map(r => r.tokens), tms = rows.map(r => r.time_s);
@@ -1416,7 +1416,7 @@
     const corrTok = corrMap["Laufzeit vs. Output-Tokens"] || {};
     const xTicks = [10000, 12000, 14000, 16000, 18000, 20000].filter(t => t >= xr0 && t <= xr1);
     panel(marginL + panelW + gap, "Output-Tokens vs. Laufzeit (alle 9)", "Output-Tokens (Summe über 10 Programme)",
-          xTicks, xlin, xTicks, logTicksFor(yr0, yr1), "Summe Ø-Laufzeit [s] (log)", rightPts,
+          xTicks, xlin, [yr0, yr1], logTicksFor(yr0, yr1), "Summe Ø-Laufzeit [s] (log)", rightPts,
           "Spearman (n=" + (corrTok.n || rows.length) + "): ", corrTok.rho);
   }
 

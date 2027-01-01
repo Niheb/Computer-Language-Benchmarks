@@ -158,65 +158,84 @@
           "n_runs": 2
         },
         "rust": {
-          "elapsed_s": 0.3624704789981479,
+          "elapsed_s": 0.36662500799866393,
           "counts": {
-            "instructions:u": 25433028027,
-            "cycles:u": 12782717666,
-            "branches:u": 4955819835,
-            "branch-misses:u": 12046504,
-            "cache-references:u": 367050669,
-            "cache-misses:u": 9556008
+            "instructions:u": 25123298234,
+            "cycles:u": 12681616302,
+            "branches:u": 4956240386,
+            "branch-misses:u": 12269293,
+            "cache-references:u": 362946046,
+            "cache-misses:u": 8910867
           },
-          "ipc": 1.9896416936945902,
-          "branch_miss_pct": 0.24307792456301028,
-          "cache_miss_pct": 2.603457453444936,
-          "cpi": 0.5026030582135056
-        },
-        "rust_opt": {
-          "elapsed_s": 0.143426124999678,
-          "counts": {
-            "instructions:u": 10898399664,
-            "cycles:u": 4954163971,
-            "branches:u": 2061990273,
-            "branch-misses:u": 1980830,
-            "cache-references:u": 156292918,
-            "cache-misses:u": 2004150
-          },
-          "ipc": 2.1998463772688077,
-          "branch_miss_pct": 0.09606398371210939,
-          "cache_miss_pct": 1.2823037829519568,
-          "cpi": 0.4545771969957001,
+          "ipc": 1.9810801427604965,
+          "branch_miss_pct": 0.24755241966586886,
+          "cache_miss_pct": 2.455149215208698,
+          "cpi": 0.5047751367628015,
           "runs": [
             {
-              "elapsed_s": 0.1472030149998318,
+              "elapsed_s": 0.36662500799866393,
               "counts": {
-                "instructions:u": 10897957864,
-                "cycles:u": 5146454297,
-                "branches:u": 2061875807,
-                "branch-misses:u": 1980232,
-                "cache-references:u": 152398858,
-                "cache-misses:u": 1869325
+                "instructions:u": 25123298234,
+                "cycles:u": 12681616302,
+                "branches:u": 4956240386,
+                "branch-misses:u": 12269293,
+                "cache-references:u": 362946046,
+                "cache-misses:u": 8910867
               },
-              "ipc": 2.117566237856751,
-              "branch_miss_pct": 0.09604031403235724,
-              "cache_miss_pct": 1.2266003988035135,
-              "cpi": 0.47224024548678506,
+              "ipc": 1.9810801427604965,
+              "branch_miss_pct": 0.24755241966586886,
+              "cache_miss_pct": 2.455149215208698,
+              "cpi": 0.5047751367628015,
+              "returncode": 0
+            }
+          ],
+          "n_runs": 1
+        },
+        "rust_opt": {
+          "elapsed_s": 0.16699267600051826,
+          "counts": {
+            "instructions:u": 10785648613,
+            "cycles:u": 5817001951,
+            "branches:u": 2062017871,
+            "branch-misses:u": 1942281,
+            "cache-references:u": 154785172,
+            "cache-misses:u": 1840559
+          },
+          "ipc": 1.854159359727538,
+          "branch_miss_pct": 0.0941932185611014,
+          "cache_miss_pct": 1.189105504240419,
+          "cpi": 0.5393279680916673,
+          "runs": [
+            {
+              "elapsed_s": 0.1936256549997779,
+              "counts": {
+                "instructions:u": 10785741859,
+                "cycles:u": 6614446128,
+                "branches:u": 2062053548,
+                "branch-misses:u": 1966362,
+                "cache-references:u": 154443304,
+                "cache-misses:u": 1769268
+              },
+              "ipc": 1.6306341680435257,
+              "branch_miss_pct": 0.09535940528349461,
+              "cache_miss_pct": 1.14557766777639,
+              "cpi": 0.6132583381346806,
               "returncode": 0
             },
             {
-              "elapsed_s": 0.1396492349995242,
+              "elapsed_s": 0.1403596970012586,
               "counts": {
-                "instructions:u": 10898841465,
-                "cycles:u": 4761873646,
-                "branches:u": 2062104740,
-                "branch-misses:u": 1981428,
-                "cache-references:u": 160186978,
-                "cache-misses:u": 2138976
+                "instructions:u": 10785555368,
+                "cycles:u": 5019557775,
+                "branches:u": 2061982195,
+                "branch-misses:u": 1918201,
+                "cache-references:u": 155127040,
+                "cache-misses:u": 1911851
               },
-              "ipc": 2.28877166326223,
-              "branch_miss_pct": 0.09608765071748974,
-              "cache_miss_pct": 1.335299552251994,
-              "cpi": 0.43691558054973506,
+              "ipc": 2.1487062907648276,
+              "branch_miss_pct": 0.09302703993523087,
+              "cache_miss_pct": 1.232442132590166,
+              "cpi": 0.4653963197753064,
               "returncode": 0
             }
           ],
@@ -651,50 +670,50 @@
           "n_runs": 2
         },
         "rust_opt": {
-          "elapsed_s": 2.3418714685012674,
+          "elapsed_s": 0.7554778590001661,
           "counts": {
-            "instructions:u": 122988925868,
-            "cycles:u": 101634156811,
-            "branches:u": 29326847580,
-            "branch-misses:u": 443536917,
-            "cache-references:u": 1846828,
-            "cache-misses:u": 258435
+            "instructions:u": 42188448767,
+            "cycles:u": 32991198747,
+            "branches:u": 4936977653,
+            "branch-misses:u": 439073743,
+            "cache-references:u": 421284,
+            "cache-misses:u": 97070
           },
-          "ipc": 1.2101140967471355,
-          "branch_miss_pct": 1.5123920693831356,
-          "cache_miss_pct": 13.993452557574393,
-          "cpi": 0.8263683587258955,
+          "ipc": 1.278778897685139,
+          "branch_miss_pct": 8.893573636761204,
+          "cache_miss_pct": 23.04146371568823,
+          "cpi": 0.7819960133923167,
           "runs": [
             {
-              "elapsed_s": 2.321466266999778,
+              "elapsed_s": 0.7631382020008459,
               "counts": {
-                "instructions:u": 122988731259,
-                "cycles:u": 101698954383,
-                "branches:u": 29326802854,
-                "branch-misses:u": 443565958,
-                "cache-references:u": 1935496,
-                "cache-misses:u": 251506
+                "instructions:u": 42188400804,
+                "cycles:u": 32984510844,
+                "branches:u": 4936966476,
+                "branch-misses:u": 439135720,
+                "cache-references:u": 435927,
+                "cache-misses:u": 99020
               },
-              "ipc": 1.2093411579810578,
-              "branch_miss_pct": 1.5124934013715725,
-              "cache_miss_pct": 12.994395235123193,
-              "cpi": 0.8268965241119026,
+              "ipc": 1.2790367273757592,
+              "branch_miss_pct": 8.89484913731466,
+              "cache_miss_pct": 22.71481234243348,
+              "cpi": 0.7818383777389506,
               "returncode": 0
             },
             {
-              "elapsed_s": 2.362276670002757,
+              "elapsed_s": 0.7478175159994862,
               "counts": {
-                "instructions:u": 122989120477,
-                "cycles:u": 101569359240,
-                "branches:u": 29326892307,
-                "branch-misses:u": 443507876,
-                "cache-references:u": 1758160,
-                "cache-misses:u": 265365
+                "instructions:u": 42188496731,
+                "cycles:u": 32997886650,
+                "branches:u": 4936988831,
+                "branch-misses:u": 439011767,
+                "cache-references:u": 406641,
+                "cache-misses:u": 95121
               },
-              "ipc": 1.2108880217151599,
-              "branch_miss_pct": 1.5122907376522117,
-              "cache_miss_pct": 15.093336215134004,
-              "cpi": 0.82584019501948,
+              "ipc": 1.2785211725369692,
+              "branch_miss_pct": 8.892298160437138,
+              "cache_miss_pct": 23.391886209211567,
+              "cpi": 0.7821536486687196,
               "returncode": 0
             }
           ],
@@ -1009,50 +1028,50 @@
           "n_runs": 2
         },
         "rust_opt": {
-          "elapsed_s": 0.014980900501541328,
+          "elapsed_s": 0.016101667499242467,
           "counts": {
-            "instructions:u": 30558919,
-            "cycles:u": 15461647,
-            "branches:u": 5259807,
-            "branch-misses:u": 17959,
-            "cache-references:u": 518393,
-            "cache-misses:u": 14711
+            "instructions:u": 29607134,
+            "cycles:u": 15389046,
+            "branches:u": 5106949,
+            "branch-misses:u": 17917,
+            "cache-references:u": 539136,
+            "cache-misses:u": 24166
           },
-          "ipc": 1.9764336231450634,
-          "branch_miss_pct": 0.34143838357567113,
-          "cache_miss_pct": 2.837808380900205,
-          "cpi": 0.5059618437419203,
+          "ipc": 1.923909643261837,
+          "branch_miss_pct": 0.35083569465839587,
+          "cache_miss_pct": 4.48235695631529,
+          "cpi": 0.5197749299206063,
           "runs": [
             {
-              "elapsed_s": 0.015055578001920367,
+              "elapsed_s": 0.017339639998681378,
               "counts": {
-                "instructions:u": 30558727,
-                "cycles:u": 15479776,
-                "branches:u": 5259759,
-                "branch-misses:u": 18027,
-                "cache-references:u": 545051,
-                "cache-misses:u": 13930
+                "instructions:u": 29607645,
+                "cycles:u": 15379722,
+                "branches:u": 5107076,
+                "branch-misses:u": 17919,
+                "cache-references:u": 515995,
+                "cache-misses:u": 24236
               },
-              "ipc": 1.97410653745894,
-              "branch_miss_pct": 0.3427343344058159,
-              "cache_miss_pct": 2.555724143245311,
-              "cpi": 0.5065582738443261,
+              "ipc": 1.9251092444973972,
+              "branch_miss_pct": 0.35086613161817054,
+              "cache_miss_pct": 4.696944737836607,
+              "cpi": 0.5194510404322937,
               "returncode": 0
             },
             {
-              "elapsed_s": 0.014906223001162289,
+              "elapsed_s": 0.014863694999803556,
               "counts": {
-                "instructions:u": 30559112,
-                "cycles:u": 15443519,
-                "branches:u": 5259856,
-                "branch-misses:u": 17891,
-                "cache-references:u": 491736,
-                "cache-misses:u": 15493
+                "instructions:u": 29606623,
+                "cycles:u": 15398371,
+                "branches:u": 5106822,
+                "branch-misses:u": 17915,
+                "cache-references:u": 562277,
+                "cache-misses:u": 24096
               },
-              "ipc": 1.9787661089418804,
-              "branch_miss_pct": 0.3401423917308763,
-              "cache_miss_pct": 3.150674345583809,
-              "cpi": 0.5053654373202991,
+              "ipc": 1.9227113699234808,
+              "branch_miss_pct": 0.3508052561847662,
+              "cache_miss_pct": 4.28543226914848,
+              "cpi": 0.5200988643655847,
               "returncode": 0
             }
           ],
@@ -1365,50 +1384,50 @@
           "n_runs": 2
         },
         "rust_opt": {
-          "elapsed_s": 0.055590650999874924,
+          "elapsed_s": 0.05316339199816866,
           "counts": {
-            "instructions:u": 3795308012,
-            "cycles:u": 1599900863,
-            "branches:u": 761651360,
-            "branch-misses:u": 3479396,
-            "cache-references:u": 8171239,
-            "cache-misses:u": 108597
+            "instructions:u": 3795305767,
+            "cycles:u": 1714452516,
+            "branches:u": 761651106,
+            "branch-misses:u": 3393174,
+            "cache-references:u": 8176912,
+            "cache-misses:u": 107416
           },
-          "ipc": 2.372214491392521,
-          "branch_miss_pct": 0.45682265964837243,
-          "cache_miss_pct": 1.3290150979551572,
-          "cpi": 0.4215470412260179,
+          "ipc": 2.213712967597873,
+          "branch_miss_pct": 0.4455024056644644,
+          "cache_miss_pct": 1.3136499451137544,
+          "cpi": 0.45172974754948114,
           "runs": [
             {
-              "elapsed_s": 0.05278443399947719,
+              "elapsed_s": 0.05425750999711454,
               "counts": {
-                "instructions:u": 3795307218,
-                "cycles:u": 1715982470,
-                "branches:u": 761651211,
-                "branch-misses:u": 3399601,
-                "cache-references:u": 8178522,
-                "cache-misses:u": 107536
+                "instructions:u": 3795306072,
+                "cycles:u": 1705813446,
+                "branches:u": 761651200,
+                "branch-misses:u": 3390023,
+                "cache-references:u": 8181151,
+                "cache-misses:u": 108106
               },
-              "ipc": 2.211740087298211,
-              "branch_miss_pct": 0.4463461688108575,
-              "cache_miss_pct": 1.3148586015908497,
-              "cpi": 0.45213269214718943,
+              "ipc": 2.2249244669161787,
+              "branch_miss_pct": 0.4450886442508067,
+              "cache_miss_pct": 1.3214033086542467,
+              "cpi": 0.4494534600475827,
               "returncode": 0
             },
             {
-              "elapsed_s": 0.05839686800027266,
+              "elapsed_s": 0.05206927399922279,
               "counts": {
-                "instructions:u": 3795308807,
-                "cycles:u": 1483819257,
-                "branches:u": 761651510,
-                "branch-misses:u": 3559192,
-                "cache-references:u": 8163957,
-                "cache-misses:u": 109659
+                "instructions:u": 3795305462,
+                "cycles:u": 1723091586,
+                "branches:u": 761651013,
+                "branch-misses:u": 3396326,
+                "cache-references:u": 8172674,
+                "cache-misses:u": 106726
               },
-              "ipc": 2.5577972445737034,
-              "branch_miss_pct": 0.4672992770670146,
-              "cache_miss_pct": 1.3432089365487838,
-              "cpi": 0.390961403262699,
+              "ipc": 2.202613890542206,
+              "branch_miss_pct": 0.44591629788851866,
+              "cache_miss_pct": 1.3058883787607336,
+              "cpi": 0.45400603541723566,
               "returncode": 0
             }
           ],
@@ -1723,50 +1742,50 @@
           "n_runs": 2
         },
         "rust_opt": {
-          "elapsed_s": 0.3197374130013486,
+          "elapsed_s": 0.20589952649970655,
           "counts": {
-            "instructions:u": 31805242314,
-            "cycles:u": 13638221335,
-            "branches:u": 566619585,
-            "branch-misses:u": 1168041,
-            "cache-references:u": 38302728,
-            "cache-misses:u": 1431273
+            "instructions:u": 13129961350,
+            "cycles:u": 8925928926,
+            "branches:u": 566565921,
+            "branch-misses:u": 1149319,
+            "cache-references:u": 36104009,
+            "cache-misses:u": 857676
           },
-          "ipc": 2.332066736032335,
-          "branch_miss_pct": 0.20614200972244898,
-          "cache_miss_pct": 3.736739064643124,
-          "cpi": 0.42880419524415136,
+          "ipc": 1.4709910261277381,
+          "branch_miss_pct": 0.2028570652416632,
+          "cache_miss_pct": 2.3755699817158806,
+          "cpi": 0.6798138005181561,
           "runs": [
             {
-              "elapsed_s": 0.3168953380009043,
+              "elapsed_s": 0.20428302199798054,
               "counts": {
-                "instructions:u": 31805542019,
-                "cycles:u": 13680900699,
-                "branches:u": 566680746,
-                "branch-misses:u": 1170369,
-                "cache-references:u": 38286467,
-                "cache-misses:u": 1372551
+                "instructions:u": 13129732670,
+                "cycles:u": 8938689561,
+                "branches:u": 566515420,
+                "branch-misses:u": 1146086,
+                "cache-references:u": 35778197,
+                "cache-misses:u": 760717
               },
-              "ipc": 2.3248134548133086,
-              "branch_miss_pct": 0.20653057444799794,
-              "cache_miss_pct": 3.584950786919044,
-              "cpi": 0.43014203910838245,
+              "ipc": 1.4688654953725828,
+              "branch_miss_pct": 0.20230446684046127,
+              "cache_miss_pct": 2.1262027262022176,
+              "cpi": 0.6807975292158024,
               "returncode": 0
             },
             {
-              "elapsed_s": 0.3225794880017929,
+              "elapsed_s": 0.20751603100143257,
               "counts": {
-                "instructions:u": 31804942610,
-                "cycles:u": 13595541972,
-                "branches:u": 566558424,
-                "branch-misses:u": 1165713,
-                "cache-references:u": 38318989,
-                "cache-misses:u": 1489995
+                "instructions:u": 13130190030,
+                "cycles:u": 8913168291,
+                "branches:u": 566616422,
+                "branch-misses:u": 1152553,
+                "cache-references:u": 36429821,
+                "cache-misses:u": 954636
               },
-              "ipc": 2.339365556408287,
-              "branch_miss_pct": 0.20575336110437922,
-              "cache_miss_pct": 3.8883985169859256,
-              "cpi": 0.4274663261843251,
+              "ipc": 1.473122642961662,
+              "branch_miss_pct": 0.20340974162587894,
+              "cache_miss_pct": 2.6204795241788315,
+              "cpi": 0.6788301060864387,
               "returncode": 0
             }
           ],
@@ -2081,50 +2100,50 @@
           "n_runs": 2
         },
         "rust_opt": {
-          "elapsed_s": 49.828598517999126,
+          "elapsed_s": 1.2657281660012814,
           "counts": {
-            "instructions:u": 130400356930,
-            "cycles:u": 210236324960,
-            "branches:u": 16750117221,
-            "branch-misses:u": 141266,
-            "cache-references:u": 8950665,
-            "cache-misses:u": 277296
+            "instructions:u": 9350302964,
+            "cycles:u": 5255149474,
+            "branches:u": 50065416,
+            "branch-misses:u": 5333,
+            "cache-references:u": 62216,
+            "cache-misses:u": 8439
           },
-          "ipc": 0.620256071137137,
-          "branch_miss_pct": 0.0008433732023253643,
-          "cache_miss_pct": 3.0980491393656227,
-          "cpi": 1.6122373428230463,
+          "ipc": 1.779264892513693,
+          "branch_miss_pct": 0.010652063692030443,
+          "cache_miss_pct": 13.564034974926065,
+          "cpi": 0.5620298608754256,
           "runs": [
             {
-              "elapsed_s": 49.84434210600011,
+              "elapsed_s": 1.2728953380028543,
               "counts": {
-                "instructions:u": 130400358105,
-                "cycles:u": 210228231648,
-                "branches:u": 16750118594,
-                "branch-misses:u": 147994,
-                "cache-references:u": 9678092,
-                "cache-misses:u": 316460
+                "instructions:u": 9350303121,
+                "cycles:u": 5272462240,
+                "branches:u": 50065459,
+                "branch-misses:u": 5305,
+                "cache-references:u": 59311,
+                "cache-misses:u": 8236
               },
-              "ipc": 0.6202799551838429,
-              "branch_miss_pct": 0.00088354001298243,
-              "cache_miss_pct": 3.2698593896400245,
-              "cpi": 1.6121752631900106,
+              "ipc": 1.7734224913102459,
+              "branch_miss_pct": 0.010596127761457255,
+              "cache_miss_pct": 13.88612567651869,
+              "cpi": 0.5638814241389127,
               "returncode": 0
             },
             {
-              "elapsed_s": 49.81285492999814,
+              "elapsed_s": 1.2585609939997084,
               "counts": {
-                "instructions:u": 130400355755,
-                "cycles:u": 210244418273,
-                "branches:u": 16750115848,
-                "branch-misses:u": 134538,
-                "cache-references:u": 8223238,
-                "cache-misses:u": 238132
+                "instructions:u": 9350302808,
+                "cycles:u": 5237836708,
+                "branches:u": 50065374,
+                "branch-misses:u": 5361,
+                "cache-references:u": 65121,
+                "cache-misses:u": 8642
               },
-              "ipc": 0.6202321889263029,
-              "branch_miss_pct": 0.0008032063850833851,
-              "cache_miss_pct": 2.895842246083599,
-              "cpi": 1.6122994224648692,
+              "ipc": 1.7851459160074297,
+              "branch_miss_pct": 0.010707999504807454,
+              "cache_miss_pct": 13.27068073278973,
+              "cpi": 0.5601782974898496,
               "returncode": 0
             }
           ],
@@ -2439,50 +2458,50 @@
           "n_runs": 2
         },
         "rust_opt": {
-          "elapsed_s": 0.41084452099858026,
+          "elapsed_s": 0.40959450650007057,
           "counts": {
-            "instructions:u": 3996032695,
-            "cycles:u": 1668824368,
-            "branches:u": 371133940,
-            "branch-misses:u": 664215,
-            "cache-references:u": 303809363,
-            "cache-misses:u": 4146561
+            "instructions:u": 3996085672,
+            "cycles:u": 1666507084,
+            "branches:u": 371155761,
+            "branch-misses:u": 661711,
+            "cache-references:u": 306966362,
+            "cache-misses:u": 4954195
           },
-          "ipc": 2.3945196220912326,
-          "branch_miss_pct": 0.17896908054272803,
-          "cache_miss_pct": 1.3648562239999167,
-          "cpi": 0.41762029877485773,
+          "ipc": 2.397880999346535,
+          "branch_miss_pct": 0.1782839092183726,
+          "cache_miss_pct": 1.6139211370658262,
+          "cpi": 0.4170348738208934,
           "runs": [
             {
-              "elapsed_s": 0.41329920099815354,
+              "elapsed_s": 0.41072212899962324,
               "counts": {
-                "instructions:u": 3996032540,
-                "cycles:u": 1673995762,
-                "branches:u": 371133902,
-                "branch-misses:u": 665780,
-                "cache-references:u": 304368058,
-                "cache-misses:u": 3962486
+                "instructions:u": 3996085323,
+                "cycles:u": 1670757673,
+                "branches:u": 371155643,
+                "branch-misses:u": 657708,
+                "cache-references:u": 306747371,
+                "cache-misses:u": 6282578
               },
-              "ipc": 2.387122256047862,
-              "branch_miss_pct": 0.1793907795575086,
-              "cache_miss_pct": 1.3018731420233327,
-              "cpi": 0.4189144470780511,
+              "ipc": 2.3917803207359563,
+              "branch_miss_pct": 0.17720544262343332,
+              "cache_miss_pct": 2.048127740922024,
+              "cpi": 0.418098598491812,
               "returncode": 0
             },
             {
-              "elapsed_s": 0.408389840999007,
+              "elapsed_s": 0.4084668840005179,
               "counts": {
-                "instructions:u": 3996032850,
-                "cycles:u": 1663652975,
-                "branches:u": 371133978,
-                "branch-misses:u": 662650,
-                "cache-references:u": 303250669,
-                "cache-misses:u": 4330637
+                "instructions:u": 3996086022,
+                "cycles:u": 1662256495,
+                "branches:u": 371155880,
+                "branch-misses:u": 665714,
+                "cache-references:u": 307185353,
+                "cache-misses:u": 3625813
               },
-              "ipc": 2.4019629754817107,
-              "branch_miss_pct": 0.17854738161430211,
-              "cache_miss_pct": 1.4280717052597829,
-              "cpi": 0.41632615082230867,
+              "ipc": 2.404012878890872,
+              "branch_miss_pct": 0.17936237464431387,
+              "cache_miss_pct": 1.1803339464560996,
+              "cpi": 0.4159711492316819,
               "returncode": 0
             }
           ],
@@ -2795,50 +2814,50 @@
           "n_runs": 2
         },
         "rust_opt": {
-          "elapsed_s": 0.49114039550113375,
+          "elapsed_s": 0.5026170010005444,
           "counts": {
-            "instructions:u": 15973775203,
-            "cycles:u": 8393343443,
-            "branches:u": 2949308435,
-            "branch-misses:u": 102052520,
-            "cache-references:u": 32944762,
-            "cache-misses:u": 548663
+            "instructions:u": 15973727388,
+            "cycles:u": 8367393513,
+            "branches:u": 2949297717,
+            "branch-misses:u": 101941818,
+            "cache-references:u": 33239635,
+            "cache-misses:u": 554932
           },
-          "ipc": 1.9031480495799367,
-          "branch_miss_pct": 3.4602186325758093,
-          "cache_miss_pct": 1.6654028339922442,
-          "cpi": 0.5254451960375444,
+          "ipc": 1.90904459831875,
+          "branch_miss_pct": 3.456477703569863,
+          "cache_miss_pct": 1.6694888496820135,
+          "cpi": 0.5238222307015122,
           "runs": [
             {
-              "elapsed_s": 0.5030364260019269,
+              "elapsed_s": 0.49975278499914566,
               "counts": {
-                "instructions:u": 15973773772,
-                "cycles:u": 8357730299,
-                "branches:u": 2949308227,
-                "branch-misses:u": 102330572,
-                "cache-references:u": 32886270,
-                "cache-misses:u": 550597
+                "instructions:u": 15973788078,
+                "cycles:u": 8319103926,
+                "branches:u": 2949311540,
+                "branch-misses:u": 102069313,
+                "cache-references:u": 32910089,
+                "cache-misses:u": 546674
               },
-              "ipc": 1.9112573869380851,
-              "branch_miss_pct": 3.4696465789229967,
-              "cache_miss_pct": 1.6742458174794528,
-              "cpi": 0.5232157671877162,
+              "ipc": 1.920133252341822,
+              "branch_miss_pct": 3.4607843768176485,
+              "cache_miss_pct": 1.6611137089298056,
+              "cpi": 0.5207971888307156,
               "returncode": 0
             },
             {
-              "elapsed_s": 0.4792443650003406,
+              "elapsed_s": 0.5054812170019432,
               "counts": {
-                "instructions:u": 15973776634,
-                "cycles:u": 8428956587,
-                "branches:u": 2949308644,
-                "branch-misses:u": 101774469,
-                "cache-references:u": 33003255,
-                "cache-misses:u": 546729
+                "instructions:u": 15973666699,
+                "cycles:u": 8415683100,
+                "branches:u": 2949283894,
+                "branch-misses:u": 101814324,
+                "cache-references:u": 33569181,
+                "cache-misses:u": 563190
               },
-              "ipc": 1.8951072376664502,
-              "branch_miss_pct": 3.450790720294651,
-              "cache_miss_pct": 1.6565911453279383,
-              "cpi": 0.5276746244879287,
+              "ipc": 1.898083198855242,
+              "branch_miss_pct": 3.4521710238587153,
+              "cache_miss_pct": 1.677699554242923,
+              "cpi": 0.5268472955258824,
               "returncode": 0
             }
           ],
@@ -3151,50 +3170,50 @@
           "n_runs": 2
         },
         "rust_opt": {
-          "elapsed_s": 0.03867883500060998,
+          "elapsed_s": 0.0326015485006792,
           "counts": {
-            "instructions:u": 461107378,
-            "cycles:u": 473833591,
-            "branches:u": 49004052,
-            "branch-misses:u": 32193,
-            "cache-references:u": 5430477,
-            "cache-misses:u": 147554
+            "instructions:u": 202333586,
+            "cycles:u": 178658141,
+            "branches:u": 24267896,
+            "branch-misses:u": 31802,
+            "cache-references:u": 5468918,
+            "cache-misses:u": 147424
           },
-          "ipc": 0.9731420202330062,
-          "branch_miss_pct": 0.06569456746148257,
-          "cache_miss_pct": 2.717146210176381,
-          "cpi": 1.027599239585362,
+          "ipc": 1.1325181425681576,
+          "branch_miss_pct": 0.13104555912057642,
+          "cache_miss_pct": 2.695670331864548,
+          "cpi": 0.8829880621005748,
           "runs": [
             {
-              "elapsed_s": 0.038911127998289885,
+              "elapsed_s": 0.032330786998500116,
               "counts": {
-                "instructions:u": 461088387,
-                "cycles:u": 483538625,
-                "branches:u": 48999520,
-                "branch-misses:u": 31816,
-                "cache-references:u": 5338685,
-                "cache-misses:u": 144577
+                "instructions:u": 202219741,
+                "cycles:u": 179819523,
+                "branches:u": 24241792,
+                "branch-misses:u": 31106,
+                "cache-references:u": 5480657,
+                "cache-misses:u": 138469
               },
-              "ipc": 0.9535709520619992,
-              "branch_miss_pct": 0.06493124830610586,
-              "cache_miss_pct": 2.7081013395620834,
-              "cpi": 1.0486896626177662,
+              "ipc": 1.1245705562237533,
+              "branch_miss_pct": 0.12831559647075594,
+              "cache_miss_pct": 2.5265036655276916,
+              "cpi": 0.889228332064771,
               "returncode": 0
             },
             {
-              "elapsed_s": 0.03844654200293007,
+              "elapsed_s": 0.032872310002858285,
               "counts": {
-                "instructions:u": 461126369,
-                "cycles:u": 464128557,
-                "branches:u": 49008584,
-                "branch-misses:u": 32570,
-                "cache-references:u": 5522269,
-                "cache-misses:u": 150532
+                "instructions:u": 202447432,
+                "cycles:u": 177496759,
+                "branches:u": 24294001,
+                "branch-misses:u": 32499,
+                "cache-references:u": 5457180,
+                "cache-misses:u": 156380
               },
-              "ipc": 0.993531559403702,
-              "branch_miss_pct": 0.06645774544312483,
-              "cache_miss_pct": 2.7259084988435007,
-              "cpi": 1.0065105537263257,
+              "ipc": 1.14056973851562,
+              "branch_miss_pct": 0.13377376579510308,
+              "cache_miss_pct": 2.865582590275564,
+              "cpi": 0.8767548061562964,
               "returncode": 0
             }
           ],
@@ -3509,50 +3528,50 @@
           "n_runs": 2
         },
         "rust_opt": {
-          "elapsed_s": 0.947553528498247,
+          "elapsed_s": 0.07110275000013644,
           "counts": {
-            "instructions:u": 25475933907,
-            "cycles:u": 42172097571,
-            "branches:u": 3340538776,
-            "branch-misses:u": 476967,
-            "cache-references:u": 44900418,
-            "cache-misses:u": 1944460
+            "instructions:u": 1667142752,
+            "cycles:u": 2577488526,
+            "branches:u": 45844983,
+            "branch-misses:u": 270466,
+            "cache-references:u": 36498709,
+            "cache-misses:u": 940040
           },
-          "ipc": 0.6040945405693726,
-          "branch_miss_pct": 0.01427814589151771,
-          "cache_miss_pct": 4.3306055636274925,
-          "cpi": 1.655370033732597,
+          "ipc": 0.6468089906833595,
+          "branch_miss_pct": 0.5899576841374333,
+          "cache_miss_pct": 2.5755431514029716,
+          "cpi": 1.5460514841382942,
           "runs": [
             {
-              "elapsed_s": 0.9433846069987339,
+              "elapsed_s": 0.07174914899951546,
               "counts": {
-                "instructions:u": 25478517273,
-                "cycles:u": 42168826003,
-                "branches:u": 3341126671,
-                "branch-misses:u": 485204,
-                "cache-references:u": 44675938,
-                "cache-misses:u": 1860253
+                "instructions:u": 1669667708,
+                "cycles:u": 2531356960,
+                "branches:u": 46416783,
+                "branch-misses:u": 285823,
+                "cache-references:u": 37331821,
+                "cache-misses:u": 985327
               },
-              "ipc": 0.6042026702661201,
-              "branch_miss_pct": 0.014522167154314397,
-              "cache_miss_pct": 4.163881237367641,
-              "cpi": 1.6550737843636998,
+              "ipc": 0.6595939388967094,
+              "branch_miss_pct": 0.6157751173751098,
+              "cache_miss_pct": 2.6393756682804197,
+              "cpi": 1.5160842770518503,
               "returncode": 0
             },
             {
-              "elapsed_s": 0.9517224499977601,
+              "elapsed_s": 0.07045635100075742,
               "counts": {
-                "instructions:u": 25473350542,
-                "cycles:u": 42175369140,
-                "branches:u": 3339950881,
-                "branch-misses:u": 468731,
-                "cache-references:u": 45124898,
-                "cache-misses:u": 2028667
+                "instructions:u": 1664617797,
+                "cycles:u": 2623620093,
+                "branches:u": 45273184,
+                "branch-misses:u": 255110,
+                "cache-references:u": 35665597,
+                "cache-misses:u": 894754
               },
-              "ipc": 0.6039864276573822,
-              "branch_miss_pct": 0.014034068664496626,
-              "cache_miss_pct": 4.495671103788423,
-              "cpi": 1.6556663431636924,
+              "ipc": 0.6344736425221454,
+              "branch_miss_pct": 0.563490299246459,
+              "cache_miss_pct": 2.508731313259666,
+              "cpi": 1.57610960169255,
               "returncode": 0
             }
           ],

@@ -6,11 +6,11 @@
     "Time-to-Result: C ist mit 5.55 s am schnellsten; C# braucht 36.32 s (89.7 % Compile-Anteil).",
     "Blood ist unter den schnellen Sprachen am speichereffizientesten: 659 MiB Summen-RSS gegenüber Rust 696 MiB (-5.3 %) bei +9.4 % Laufzeit.",
     "Energie auf binarytrees: Rust führt Performance/Watt (100), Blood 94, C 82, C++ 80; absolut am wenigsten Energie verbraucht C++ (5.19 J).",
-    "Hardware-Zähler (binarytrees): Blood braucht 13.1 Mrd. Instruktionen bei IPC 2.48 und 5.3 Mrd. Zyklen; C/C++ kommen mit 6.3–6.4 Mrd. Instruktionen aus, haben aber nur IPC 0.86/0.92.",
-    "Multicore (6 CPUs, Ø über 5 Tests): Rust skaliert mit am besten (Ø 4.64×); mandelbrot skaliert gut (Ø 5.65×), revcomp kaum (Ø 1.70×).",
+    "Hardware-Zähler (binarytrees): Blood braucht 13.1 Mrd. Instruktionen bei IPC 2.38 und 5.5 Mrd. Zyklen; C/C++ kommen mit 6.2–6.4 Mrd. Instruktionen aus, haben aber nur IPC 0.90/0.93.",
+    "Multicore (6 CPUs, Ø über 5 Tests): Rust skaliert mit am besten (Ø 4.40×); mandelbrot skaliert gut (Ø 5.64×), revcomp kaum (Ø 1.47×).",
     "TOST (5-%-Grenze): 1 von 10 Paaren der Top 5 praktisch gleichwertig (C/C++), 1 mit Unterschied >5 % (Rust/C#), 8 unentschieden.",
-    "Messstabilität: Maximaltemperatur 72.4–74.9 °C, Laufzeitdrift -2.9 bis +1.3 %; keine Thermik-Drosselung erkennbar.",
-    "Ranking-Sensitivität (20.000 Zufallsgewichtungen): C 44.1 % Platz 1, Goose 35.5 % Platz 1, Rust 20.2 % Platz 1; Top-3-Wahrscheinlichkeit: C 96.2 %, Goose 59.1 %, C++ 53.3 %, Rust 49.3 %.",
+    "Messstabilität: Maximaltemperatur 65.5–75.8 °C, Laufzeitdrift +0.3 bis +7.3 %; keine Thermik-Drosselung erkennbar.",
+    "Ranking-Sensitivität (20.000 Zufallsgewichtungen): C 44.5 % Platz 1, Goose 35.5 % Platz 1, Rust 19.7 % Platz 1; Top-3-Wahrscheinlichkeit: C 96.2 %, Goose 59.3 %, C++ 54.0 %, Rust 46.4 %.",
     "Korrelationen (Spearman, n≤9, nur indikativ): Laufzeit vs. Tokens -0.65, vs. Codezeilen -0.48, vs. Compilezeit -0.29."
   ],
   "break_even": {
@@ -33,36 +33,36 @@
         "variant": "rust_opt",
         "language": "Rust",
         "run_sum_s": 3.3720734774000003,
-        "compile_s": 13.0219,
-        "incremental_s": 8.113462605997483,
-        "break_even_clean_vs_c_suites": 58.39334585317548,
-        "break_even_incremental_vs_c_suites": 41.716459051262895,
+        "compile_s": 14.765,
+        "incremental_s": 4.948252591999335,
+        "break_even_clean_vs_c_suites": 67.6173026771313,
+        "break_even_incremental_vs_c_suites": 24.972249794773337,
         "always_better_than_c_clean": false,
         "always_worse_than_c_clean": false,
         "total_at": {
           "1": {
-            "clean": 16.3939734774,
-            "incremental": 11.485536083397484
+            "clean": 18.1370734774,
+            "incremental": 8.320326069399336
           },
           "5": {
-            "clean": 29.882267387,
-            "incremental": 24.973829992997484
+            "clean": 31.625367387,
+            "incremental": 21.808619978999335
           },
           "10": {
-            "clean": 46.742634774,
-            "incremental": 41.834197379997484
+            "clean": 48.485734774,
+            "incremental": 38.668987365999335
           },
           "25": {
-            "clean": 97.32373693500001,
-            "incremental": 92.4152995409975
+            "clean": 99.06683693500001,
+            "incremental": 89.25008952699935
           },
           "50": {
-            "clean": 181.62557387,
-            "incremental": 176.7171364759975
+            "clean": 183.36867387,
+            "incremental": 173.55192646199936
           },
           "100": {
-            "clean": 350.22924774000006,
-            "incremental": 345.32081034599753
+            "clean": 351.97234774000003,
+            "incremental": 342.1556003319994
           }
         }
       },
@@ -71,7 +71,7 @@
         "language": "Blood",
         "run_sum_s": 3.6903224714666667,
         "compile_s": 6.1736,
-        "incremental_s": 0.040745341997535434,
+        "incremental_s": 0.0424025120009901,
         "break_even_clean_vs_c_suites": null,
         "break_even_incremental_vs_c_suites": null,
         "always_better_than_c_clean": false,
@@ -79,27 +79,27 @@
         "total_at": {
           "1": {
             "clean": 9.863922471466667,
-            "incremental": 3.731067813464202
+            "incremental": 3.732724983467657
           },
           "5": {
             "clean": 24.625212357333332,
-            "incremental": 18.492357699330867
+            "incremental": 18.494014869334322
           },
           "10": {
             "clean": 43.076824714666664,
-            "incremental": 36.9439700566642
+            "incremental": 36.94562722666765
           },
           "25": {
             "clean": 98.43166178666667,
-            "incremental": 92.29880712866421
+            "incremental": 92.30046429866766
           },
           "50": {
             "clean": 190.68972357333334,
-            "incremental": 184.55686891533088
+            "incremental": 184.55852608533434
           },
           "100": {
             "clean": 375.2058471466667,
-            "incremental": 369.0729924886642
+            "incremental": 369.0746496586677
           }
         }
       },
@@ -108,7 +108,7 @@
         "language": "C",
         "run_sum_s": 3.561048776533333,
         "compile_s": 1.987,
-        "incremental_s": 0.23008227800164605,
+        "incremental_s": 0.2291142169997329,
         "break_even_clean_vs_c_suites": null,
         "break_even_incremental_vs_c_suites": null,
         "always_better_than_c_clean": false,
@@ -116,27 +116,27 @@
         "total_at": {
           "1": {
             "clean": 5.548048776533333,
-            "incremental": 3.7911310545349792
+            "incremental": 3.790162993533066
           },
           "5": {
             "clean": 19.792243882666668,
-            "incremental": 18.035326160668312
+            "incremental": 18.0343580996664
           },
           "10": {
             "clean": 37.597487765333334,
-            "incremental": 35.84057004333498
+            "incremental": 35.839601982333065
           },
           "25": {
             "clean": 91.01321941333333,
-            "incremental": 89.25630169133498
+            "incremental": 89.25533363033307
           },
           "50": {
             "clean": 180.03943882666667,
-            "incremental": 178.28252110466832
+            "incremental": 178.2815530436664
           },
           "100": {
             "clean": 358.09187765333337,
-            "incremental": 356.334959931335
+            "incremental": 356.3339918703331
           }
         }
       },
@@ -145,35 +145,35 @@
         "language": "C++",
         "run_sum_s": 3.5315233346,
         "compile_s": 3.1939,
-        "incremental_s": 0.34095258099841885,
+        "incremental_s": 0.3421897820007871,
         "break_even_clean_vs_c_suites": 40.87661084718456,
-        "break_even_incremental_vs_c_suites": 3.7550768332989657,
+        "break_even_incremental_vs_c_suites": 3.8297670617893895,
         "always_better_than_c_clean": false,
         "always_worse_than_c_clean": false,
         "total_at": {
           "1": {
             "clean": 6.7254233346,
-            "incremental": 3.872475915598419
+            "incremental": 3.873713116600787
           },
           "5": {
             "clean": 20.851516673,
-            "incremental": 17.99856925399842
+            "incremental": 17.999806455000787
           },
           "10": {
             "clean": 38.509133346,
-            "incremental": 35.65618592699842
+            "incremental": 35.65742312800079
           },
           "25": {
             "clean": 91.481983365,
-            "incremental": 88.62903594599842
+            "incremental": 88.63027314700079
           },
           "50": {
             "clean": 179.77006673000002,
-            "incremental": 176.91711931099843
+            "incremental": 176.9183565120008
           },
           "100": {
             "clean": 356.34623346,
-            "incremental": 353.49328604099844
+            "incremental": 353.4945232420008
           }
         }
       },
@@ -182,7 +182,7 @@
         "language": "C#",
         "run_sum_s": 3.7333163194,
         "compile_s": 32.5893,
-        "incremental_s": 1.7221937579997757,
+        "incremental_s": 1.754940937000356,
         "break_even_clean_vs_c_suites": null,
         "break_even_incremental_vs_c_suites": null,
         "always_better_than_c_clean": false,
@@ -190,27 +190,27 @@
         "total_at": {
           "1": {
             "clean": 36.3226163194,
-            "incremental": 5.455510077399776
+            "incremental": 5.488257256400356
           },
           "5": {
             "clean": 51.255881597,
-            "incremental": 20.388775354999776
+            "incremental": 20.421522534000356
           },
           "10": {
             "clean": 69.922463194,
-            "incremental": 39.05535695199978
+            "incremental": 39.08810413100036
           },
           "25": {
             "clean": 125.922207985,
-            "incremental": 95.05510174299978
+            "incremental": 95.08784892200036
           },
           "50": {
             "clean": 219.25511597000002,
-            "incremental": 188.3880097279998
+            "incremental": 188.42075690700037
           },
           "100": {
             "clean": 405.92093194,
-            "incremental": 375.0538256979998
+            "incremental": 375.0865728770004
           }
         }
       },
@@ -219,7 +219,7 @@
         "language": "Go",
         "run_sum_s": 4.3704137116,
         "compile_s": 5.0798,
-        "incremental_s": 0.0511594290001085,
+        "incremental_s": 0.107369617002405,
         "break_even_clean_vs_c_suites": null,
         "break_even_incremental_vs_c_suites": null,
         "always_better_than_c_clean": false,
@@ -227,27 +227,27 @@
         "total_at": {
           "1": {
             "clean": 9.4502137116,
-            "incremental": 4.421573140600109
+            "incremental": 4.477783328602405
           },
           "5": {
             "clean": 26.931868558,
-            "incremental": 21.90322798700011
+            "incremental": 21.959438175002408
           },
           "10": {
             "clean": 48.783937116000004,
-            "incremental": 43.755296545000114
+            "incremental": 43.81150673300241
           },
           "25": {
             "clean": 114.34014279000002,
-            "incremental": 109.31150221900012
+            "incremental": 109.36771240700241
           },
           "50": {
             "clean": 223.60048558000003,
-            "incremental": 218.57184500900013
+            "incremental": 218.62805519700242
           },
           "100": {
             "clean": 442.12117116,
-            "incremental": 437.09253058900015
+            "incremental": 437.14874077700244
           }
         }
       },
@@ -256,7 +256,7 @@
         "language": "Goose",
         "run_sum_s": 6.446889812466667,
         "compile_s": 1.6242,
-        "incremental_s": 0.14985062600317178,
+        "incremental_s": 0.1513864089974959,
         "break_even_clean_vs_c_suites": null,
         "break_even_incremental_vs_c_suites": null,
         "always_better_than_c_clean": false,
@@ -264,27 +264,27 @@
         "total_at": {
           "1": {
             "clean": 8.071089812466667,
-            "incremental": 6.596740438469839
+            "incremental": 6.598276221464163
           },
           "5": {
             "clean": 33.858649062333335,
-            "incremental": 32.384299688336505
+            "incremental": 32.38583547133083
           },
           "10": {
             "clean": 66.09309812466667,
-            "incremental": 64.61874875066984
+            "incremental": 64.62028453366416
           },
           "25": {
             "clean": 162.79644531166667,
-            "incremental": 161.32209593766984
+            "incremental": 161.32363172066417
           },
           "50": {
             "clean": 323.9686906233333,
-            "incremental": 322.4943412493365
+            "incremental": 322.49587703233084
           },
           "100": {
             "clean": 646.3131812466667,
-            "incremental": 644.8388318726699
+            "incremental": 644.8403676556642
           }
         }
       }
@@ -1039,7 +1039,7 @@
         "name": "Rust",
         "time": 3.3720734774000003,
         "rss": 695.8859375000001,
-        "compile": 13.0219,
+        "compile": 14.765,
         "tokens": 17706,
         "energy": 100.0
       },
@@ -1124,7 +1124,7 @@
           {
             "variant": "rust_opt",
             "name": "Rust",
-            "score": 72.39559982543456,
+            "score": 72.10110070808501,
             "rank": 3
           },
           {
@@ -1184,7 +1184,7 @@
           {
             "variant": "rust_opt",
             "name": "Rust",
-            "score": 70.01040214951036,
+            "score": 69.71590303216082,
             "rank": 4
           },
           {
@@ -1346,7 +1346,7 @@
           {
             "variant": "rust_opt",
             "name": "Rust",
-            "score": 65.49449978179321,
+            "score": 65.12637588510627,
             "rank": 4
           },
           {
@@ -1412,7 +1412,7 @@
           {
             "variant": "rust_opt",
             "name": "Rust",
-            "score": 48.06126178282369,
+            "score": 47.4301922456461,
             "rank": 6
           },
           {
@@ -1436,17 +1436,17 @@
         "rust_opt": {
           "name": "Rust",
           "rank_probs": [
-            0.2019,
-            0.1584,
-            0.1328,
-            0.1352,
-            0.30915,
-            0.0622,
-            0.00035
+            0.1971,
+            0.1496,
+            0.11775,
+            0.131,
+            0.33075,
+            0.073,
+            0.0008
           ],
-          "top1_pct": 20.19,
-          "top3_pct": 49.309999999999995,
-          "mean_rank": 3.3792999999999997,
+          "top1_pct": 19.71,
+          "top3_pct": 46.445,
+          "mean_rank": 3.4709,
           "best_rank": 1,
           "worst_rank": 7
         },
@@ -1454,50 +1454,50 @@
           "name": "C++",
           "rank_probs": [
             0.0,
-            0.11315,
-            0.41945,
-            0.31495,
-            0.1292,
-            0.01455,
+            0.1183,
+            0.42215,
+            0.3124,
+            0.124,
+            0.01445,
             0.0087
           ],
           "top1_pct": 0.0,
-          "top3_pct": 53.26,
-          "mean_rank": 3.53865,
+          "top3_pct": 54.045,
+          "mean_rank": 3.5202500000000003,
           "best_rank": 2,
           "worst_rank": 7
         },
         "c_opt": {
           "name": "C",
           "rank_probs": [
-            0.4409,
-            0.3789,
-            0.1423,
-            0.02915,
+            0.445,
+            0.37595,
+            0.14145,
+            0.02885,
             0.0055,
             0.00325,
             0.0
           ],
-          "top1_pct": 44.09,
-          "top3_pct": 96.21000000000001,
-          "mean_rank": 1.7892000000000001,
+          "top1_pct": 44.5,
+          "top3_pct": 96.24000000000001,
+          "mean_rank": 1.78365,
           "best_rank": 1,
           "worst_rank": 6
         },
         "blood": {
           "name": "Blood",
           "rank_probs": [
-            0.0025,
-            0.15435,
-            0.23855,
-            0.4357,
-            0.1427,
-            0.0219,
-            0.0043
+            0.0027,
+            0.1598,
+            0.2509,
+            0.4418,
+            0.12255,
+            0.018,
+            0.00425
           ],
-          "top1_pct": 0.25,
-          "top3_pct": 39.54,
-          "mean_rank": 3.64465,
+          "top1_pct": 0.27,
+          "top3_pct": 41.339999999999996,
+          "mean_rank": 3.5927000000000002,
           "best_rank": 1,
           "worst_rank": 7
         },
@@ -1506,15 +1506,15 @@
           "rank_probs": [
             0.0,
             0.00045,
-            0.0031,
-            0.0056,
-            0.1207,
-            0.30345,
-            0.5667
+            0.0032,
+            0.00555,
+            0.12075,
+            0.30375,
+            0.5663
           ],
           "top1_pct": 0.0,
-          "top3_pct": 0.355,
-          "mean_rank": 6.4237,
+          "top3_pct": 0.365,
+          "mean_rank": 6.423050000000001,
           "best_rank": 2,
           "worst_rank": 7
         },
@@ -1522,33 +1522,33 @@
           "name": "Go",
           "rank_probs": [
             0.0,
-            0.00635,
-            0.01625,
-            0.04555,
-            0.04875,
-            0.54265,
+            0.0064,
+            0.0165,
+            0.04625,
+            0.05485,
+            0.53555,
             0.34045
           ],
           "top1_pct": 0.0,
-          "top3_pct": 2.2600000000000002,
-          "mean_rank": 6.126449999999999,
+          "top3_pct": 2.29,
+          "mean_rank": 6.117999999999999,
           "best_rank": 2,
           "worst_rank": 7
         },
         "goose_opt": {
           "name": "Goose",
           "rank_probs": [
-            0.3547,
-            0.1884,
-            0.04755,
-            0.03385,
-            0.244,
+            0.3552,
+            0.1895,
+            0.04805,
+            0.03415,
+            0.2416,
             0.052,
             0.0795
           ],
-          "top1_pct": 35.47,
-          "top3_pct": 59.065,
-          "mean_rank": 3.09805,
+          "top1_pct": 35.52,
+          "top3_pct": 59.275,
+          "mean_rank": 3.09145,
           "best_rank": 1,
           "worst_rank": 7
         }
@@ -1562,13 +1562,13 @@
         "variant": "rust_opt",
         "time_s": 3.3720734774000003,
         "rss_mib": 695.8859375000001,
-        "compile_s": 13.0219,
+        "compile_s": 14.765,
         "tokens": 17706,
         "code_lines": 1684,
         "time_x_tokens": 59705.932990844405,
         "time_x_lines": 5678.5717359416,
-        "size_mib": 4.608528137207031,
-        "startup_ms": 0.618349,
+        "size_mib": 4.5982818603515625,
+        "startup_ms": 0.600355,
         "unsafe_hits": 32,
         "ffi_hits": 0,
         "memory_model": "Ownership/Borrowing, kein GC",
@@ -1588,7 +1588,7 @@
         "time_x_tokens": 71854.26884192746,
         "time_x_lines": 5410.012743170133,
         "size_mib": 3.1826858520507812,
-        "startup_ms": 0.752276,
+        "startup_ms": 0.641885,
         "unsafe_hits": 0,
         "ffi_hits": 2,
         "memory_model": "Ownership/Borrowing, kein GC",
@@ -1608,7 +1608,7 @@
         "time_x_tokens": 58258.401164237,
         "time_x_lines": 4983.977286399,
         "size_mib": 13.483367919921875,
-        "startup_ms": 1.9114659999999999,
+        "startup_ms": 1.849369,
         "unsafe_hits": 11,
         "ffi_hits": 16,
         "memory_model": ".NET-GC (Native AOT), unsafe-Blöcke",
@@ -1628,7 +1628,7 @@
         "time_x_tokens": 71228.09762821974,
         "time_x_lines": 5597.968676710399,
         "size_mib": 0.17572784423828125,
-        "startup_ms": 0.578674,
+        "startup_ms": 0.5785239999999999,
         "unsafe_hits": 0,
         "ffi_hits": 0,
         "memory_model": "manuell (malloc/free, keine GC)",
@@ -1648,7 +1648,7 @@
         "time_x_tokens": 70697.5656353574,
         "time_x_lines": 5526.834018649,
         "size_mib": 0.18117523193359375,
-        "startup_ms": 1.340738,
+        "startup_ms": 1.188719,
         "unsafe_hits": 0,
         "ffi_hits": 0,
         "memory_model": "manuell (RAII, Smart Pointer, keine GC)",
@@ -1668,7 +1668,7 @@
         "time_x_tokens": 56059.2966786932,
         "time_x_lines": 5567.907068578401,
         "size_mib": 22.54081630706787,
-        "startup_ms": 1.6941320000000002,
+        "startup_ms": 1.39415,
         "unsafe_hits": 0,
         "ffi_hits": 7,
         "memory_model": "Garbage Collector",
@@ -1688,7 +1688,7 @@
         "time_x_tokens": 70122.82049019994,
         "time_x_lines": 6620.955837403267,
         "size_mib": 0.9716949462890625,
-        "startup_ms": 0.836706,
+        "startup_ms": 0.7991950000000001,
         "unsafe_hits": 0,
         "ffi_hits": 4,
         "memory_model": "Goose-Runtime (Go-basiert)",
@@ -1708,7 +1708,7 @@
         "time_x_tokens": 180077.439640266,
         "time_x_lines": 17156.269035304,
         "size_mib": null,
-        "startup_ms": 26.118915,
+        "startup_ms": 27.717306,
         "unsafe_hits": 0,
         "ffi_hits": 0,
         "memory_model": "Garbage Collector (V8)",
@@ -1728,7 +1728,7 @@
         "time_x_tokens": 5177054.66894238,
         "time_x_lines": 456155.8919333028,
         "size_mib": null,
-        "startup_ms": 33.980151,
+        "startup_ms": 34.850099,
         "unsafe_hits": 0,
         "ffi_hits": 9,
         "memory_model": "Tracing-GC + Reference Counting",
