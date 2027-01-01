@@ -1,11 +1,8 @@
 Language Benchmark Results - English Version
 ============================================
 
-<<<<<<< HEAD
 Repository / website: https://github.com/Niheb/Computer-Language-Benchmarks/
 
-=======
->>>>>>> e57e4dd (initial commit)
 To start the English version in your browser, open:
 
     results/index.en.html
