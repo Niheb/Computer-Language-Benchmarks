@@ -77,8 +77,8 @@ The site is intended both as a quick overview for decision-makers and as a detai
 - `cpp/`, `go/`, `csharp/` – C++, Go and C# programs (`.cpp`, `.go`, `.cs`)
 - `python/` – Python 3 programs (`.py`), measured as variant `python_jit` (CPython 3.14 with experimental JIT); `javascript/` – JavaScript/Node.js programs (`.js`), measured as `javascript`
 - `python_opt/`, `javascript_opt/` – optimized versions (variants `python_opt` and `javascript_opt`); changes and fallbacks are listed in `python_opt/README.md` and `javascript_opt/README.md`
-- `goose/` – die zehn Benchmarks, neu in Goose 2026.6 geschrieben (Variante `goose`, unoptimierte Original-Implementierung; Build mit `scripts/build/build_goose.sh` nach `build/goose/`; Details in `goose/README.md`)
-- `goose_opt/` – optimierte Goose-Programme (Variante `goose_opt`; Build mit `scripts/build/build_goose_opt.sh` über `goose_opt/goose_cc.sh` mit Clang 23.1.7 `-O3 -march=native` nach `build/goose_opt/`; Details in `goose/README.md`)
+- `goose/` – the ten benchmarks rewritten in Goose 2026.6 (variant `goose`, unoptimized original implementation; build with `scripts/build/build_goose.sh` into `build/goose/`; details in `goose/README.md`)
+- `goose_opt/` – optimized Goose programs (variant `goose_opt`; build with `scripts/build/build_goose_opt.sh` via `goose_opt/goose_cc.sh` using Clang 23.1.7 `-O3 -march=native` into `build/goose_opt/`; details in `goose/README.md`)
 - `*.notes.txt` – original build command (MAKE), compiler version and command line from the source page
 - License: [3-Clause BSD](https://benchmarksgame-team.pages.debian.net/benchmarksgame/license.html)
 
@@ -181,8 +181,8 @@ Extra dependencies from the original MAKE commands:
 - `scripts/build/build_python.sh` – wrappers for the Python programs (`python/`) in `build/python_jit/` (CPython 3.14 via uv, `PYTHON_JIT=1`, `-OO`, `python_support/run_fork.py` forces `fork`)
 - `scripts/build/build_javascript.sh` – wrappers for the Node.js programs (`javascript/`) in `build/javascript/` (`javascript/package.json` uses `mpzjs` 0.7.1; needs libgmp)
 - `scripts/build/build_python_opt.sh` / `scripts/build/build_javascript_opt.sh` – wrappers for the optimized versions in `python_opt/` and `javascript_opt/` (built to `build/python_opt/` and `build/javascript_opt/`; measured as variants `python_opt` and `javascript_opt`)
-- `scripts/build/build_goose.sh` – baut die Goose-Programme (`goose/*.goose`) mit `goose build --cc gcc` nach `build/goose/` (Variante `goose`)
-- `scripts/build/build_goose_opt.sh` – baut die optimierten Goose-Programme (`goose_opt/*.goose`) mit `goose_opt/goose_cc.sh` (Clang 23.1.7, `-O3 -march=native`) nach `build/goose_opt/` (Variante `goose_opt`)
+- `scripts/build/build_goose.sh` – builds the Goose programs (`goose/*.goose`) with `goose build --cc gcc` into `build/goose/` (variant `goose`)
+- `scripts/build/build_goose_opt.sh` – builds the optimized Goose programs (`goose_opt/*.goose`) with `goose_opt/goose_cc.sh` (Clang 23.1.7, `-O3 -march=native`) into `build/goose_opt/` (variant `goose_opt`)
 
 ## Incremental measurements
 
@@ -204,12 +204,17 @@ exactly. Fingerprints and per-test status (`cached` / `measured`) are stored in 
 python3 scripts/run_bench_all.py [out.json] [--force] [--variants NAME[,NAME...]]
 ~~~
 
-Mit `--variants blood` werden nur die zehn Tests der Variante `blood` gemessen; die übrigen Varianten
-bleiben mit ihren bisherigen Werten in der Ergebnisdatei erhalten. `--force --variants blood` erzwingt
-dabei einen kompletten neuen Blood-Messlauf (Warmup + 5 bzw. bis zu 15 Läufe) mit den vorhandenen
-Binaries aus `build/blood/`. Die Blood-Binaries werden nach Quelländerungen mit
-`BLOOD_CPU=native blood build blood_bench.<bench>.main -o build/blood/<bench> --release --opt 3`
-(im Verzeichnis `blood/`, auch über `make build`) neu gebaut.
+With `--variants blood`, only the ten tests of the `blood` variant are measured; all other variants keep their existing values in the result file. `--force --variants blood` forces a complete new Blood measurement run (warm-up plus 5 or up to 15 runs) using the existing binaries from `build/blood/`. After source changes, rebuild the Blood binaries with `BLOOD_CPU=native blood build blood_bench.<bench>.main -o build/blood/<bench> --release --opt 3` (in the `blood/` directory, or via `make build`).
+
+### Test run across all languages
+
+To verify all nine language ecosystems end to end without overwriting the main result file, run all 17 variants on all ten benchmarks into a separate test file:
+
+~~~sh
+python3 scripts/run_bench_all.py data/test_run.json --force
+~~~
+
+This runs the complete timing and output-verification suite (warm-up plus five scored runs per test, extended to up to 15 runs for noisy or very short tests) for C, C++, Rust, Go, C#, Blood, Goose, Python 3.14 (JIT) and JavaScript, including both unoptimized and optimized versions. Without `--force`, unchanged tests are reused from the cache. The separate reconstructed unoptimized Blood reference can be measured with `python3 scripts/run_blood_orig.py --force` (writes `data/blood_orig_0030_results.json`).
 
 `scripts/run_bench_all.py` performs one unweighted warmup run per new test, extends tests with `max/min > 1.25` up to 15 runs, stores mean/median/stdev/95%-CI under `stats`, and captures stdout SHA-256 during the warmup run, comparing it with the reference hashes in `data/output_verification.json` (`output_sha256` / `output_verified`); environment data (CPU model/temperature/MHz, boost, governor, load, kernel, timestamp, startup overhead) is stored under `environment` (`--no-warmup` / `--no-verify-outputs` disable these). `scripts/run_bench.py` and `scripts/run_bench_rustopt.py` use the same shared `bench_common.run_suite` engine; unit tests for the helpers live in `tests/test_bench_common.py` (run with `python3 -m unittest discover -s tests`). `python_support/measure_tree_rss.py --runs 5` measures aggregate PSS over the process tree for Python multiprocessing tests (`--runs` defaults to 5).
 
