@@ -1,0 +1,143 @@
+{
+  "note": "Compilezeiten je Programm (optimierte Fassungen; sauberer Build) und inkrementelle Rebuild-Zeit f\u00fcr binarytrees (Quelle per mtime ber\u00fchrt).",
+  "variants": [
+    "c_opt",
+    "cpp_opt",
+    "rust_opt",
+    "go_opt",
+    "csharp_opt",
+    "blood",
+    "goose_opt"
+  ],
+  "per_program_s": {
+    "binarytrees": {
+      "c_opt": 0.2296047109994106,
+      "cpp_opt": 0.3387753979986883,
+      "go_opt": 3.1355739569989964,
+      "blood": 0.3310101749993919,
+      "goose_opt": 0.1457411340015824,
+      "csharp_opt": 5.330954927998391,
+      "rust_opt": 7.96
+    },
+    "fannkuchredux": {
+      "c_opt": 0.11360532600156148,
+      "cpp_opt": 0.1577039749972755,
+      "go_opt": 0.1283984479996434,
+      "blood": 0.3292073460033862,
+      "goose_opt": 0.1578346150017751,
+      "csharp_opt": 5.546549132999644,
+      "rust_opt": 7.08
+    },
+    "fasta": {
+      "c_opt": 0.08757441700072377,
+      "cpp_opt": 0.12041207200309145,
+      "go_opt": 0.11803911600145511,
+      "blood": 0.21931216699886136,
+      "goose_opt": 0.1269456670015643,
+      "csharp_opt": 5.215176064000843,
+      "rust_opt": 6.25
+    },
+    "knucleotide": {
+      "c_opt": 0.14545817299949704,
+      "cpp_opt": 0.1786568069983332,
+      "go_opt": 0.18994562300213147,
+      "blood": 0.35489758500261814,
+      "goose_opt": 0.185493258999486,
+      "csharp_opt": 5.734082497001509,
+      "rust_opt": 6.61
+    },
+    "mandelbrot": {
+      "c_opt": 0.30851596199863707,
+      "cpp_opt": 0.47502906099907705,
+      "go_opt": 0.13079039200238185,
+      "blood": 0.33484367900018697,
+      "goose_opt": 0.15483198600122705,
+      "csharp_opt": 5.579079743998591,
+      "rust_opt": 6.71
+    },
+    "nbody": {
+      "c_opt": 0.3428628949986887,
+      "cpp_opt": 0.494172451999475,
+      "go_opt": 0.13306154399833758,
+      "blood": 0.22643440399770043,
+      "goose_opt": 0.18949875099860947,
+      "csharp_opt": 5.502787760000501,
+      "rust_opt": 7.21
+    },
+    "pidigits": {
+      "c_opt": 0.06282470200312673,
+      "cpp_opt": 0.3349563429983391,
+      "go_opt": 0.6463817650001147,
+      "blood": 0.1976413849988603,
+      "goose_opt": 0.11746131400286686,
+      "csharp_opt": 5.555401834000804,
+      "rust_opt": 6.78
+    },
+    "regexredux": {
+      "c_opt": 0.09167285500006983,
+      "cpp_opt": 0.12354117200084147,
+      "go_opt": 0.4793666379991919,
+      "blood": 0.36230467700079316,
+      "goose_opt": 0.14833954999994603,
+      "csharp_opt": 5.626129372998548,
+      "rust_opt": 8.26
+    },
+    "revcomp": {
+      "c_opt": 0.3248515049999696,
+      "cpp_opt": 0.48311183099940536,
+      "go_opt": 0.12591130399960093,
+      "blood": 0.339635881002323,
+      "goose_opt": 0.11211373200058006,
+      "csharp_opt": 5.709615743999166,
+      "rust_opt": 7.78
+    },
+    "spectralnorm": {
+      "c_opt": 0.3516640149973682,
+      "cpp_opt": 0.5923403289998532,
+      "go_opt": 0.13009830100054387,
+      "blood": 0.3364893879988813,
+      "goose_opt": 0.25720635799734737,
+      "csharp_opt": 5.500842650002596,
+      "rust_opt": 6.83
+    }
+  },
+  "incremental_s": {
+    "c_opt": {
+      "clean_binarytrees_s": 0.2296047109994106,
+      "incremental_s": 0.23008227800164605
+    },
+    "cpp_opt": {
+      "clean_binarytrees_s": 0.3387753979986883,
+      "incremental_s": 0.34095258099841885
+    },
+    "go_opt": {
+      "clean_binarytrees_s": 3.1355739569989964,
+      "incremental_s": 0.0511594290001085
+    },
+    "csharp_opt": {
+      "clean_binarytrees_s": 5.330954927998391,
+      "incremental_s": 1.7221937579997757
+    },
+    "blood": {
+      "clean_binarytrees_s": 0.3310101749993919,
+      "incremental_s": 0.040745341997535434
+    },
+    "goose_opt": {
+      "clean_binarytrees_s": 0.1457411340015824,
+      "incremental_s": 0.14985062600317178
+    },
+    "rust_opt": {
+      "clean_binarytrees_s": 7.96,
+      "incremental_s": 8.113462605997483
+    }
+  },
+  "labels": {
+    "c_opt": "C optimiert",
+    "cpp_opt": "C++ optimiert",
+    "rust_opt": "Rust optimiert",
+    "go_opt": "Go optimiert",
+    "csharp_opt": "C# optimiert",
+    "blood": "Blood optimiert",
+    "goose_opt": "Goose optimiert"
+  }
+}

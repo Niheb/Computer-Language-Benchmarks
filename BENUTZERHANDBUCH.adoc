@@ -25,7 +25,12 @@ Die wichtigsten Merkmale:
 * byteweise Ausgabeverifikation per SHA-256;
 * inkrementelle Messung über Fingerabdrücke aus Quellcode, Toolchain- und Bibliotheksversionen;
 * getrennte Auswertung für native/kompilierte Sprachen und Runtime/JIT-Sprachen;
-* statische Website in `results/`, Ergebnisbericht in `benchmark_results.html`, Manifest mit
+* erweiterte Auswertungen: Signifikanz-Matrix, empirische Komplexitätsexponenten, Optimierungsgewinn-Heatmap,
+  Performance pro Speicher, Zuverlässigkeit/Verifikation, Toolchain-Matrix, interaktiver gewichteter Score,
+  Multicore-Skalierung und Energie/Performance pro Watt (jeweils mit Test-Combobox), Binary-Größe und
+  Kaltstart, Compilezeit je Programm inkl. inkrementellem Rebuild, Time-to-Result, Hardware-Zähler,
+  Thermik/Dauerlast, Code-Qualität/Sicherheitsprofil und ein LLM-Generierungsbenchmark;
+* statische Website in `results/` (inkl. `results/result.html` als Kopie der Startseite), Ergebnisbericht in `benchmark_results.html`, Manifest mit
   Prüfsummen und dieses Benutzerhandbuch in `BENUTZERHANDBUCH.html`;
 * keine PGO-Optimierungen. Optimierungen bleiben nur erhalten, wenn sie reproduzierbar schneller sind
   (mindestens 5 % Mittelwertverbesserung und Bootstrap-95-%-CI des Speedups oberhalb von 1), sonst
@@ -93,8 +98,14 @@ freigegeben; deshalb wird der Speicher für Python-Multiprocessing über eine PS
 | `verify_outputs.py`, `verify_all.py` | Ausgabe- und Konsistenzprüfung
 | `compare_results.py`, `significance.py` | Vergleich zweier Messreihen, Bootstrap-Signifikanz
 | `plot_boxplot.py`, `plot_code_lines.py`, `plot_scaling.py`, `plot_compiler.py`, `plot_goose.py` | Diagramme
-| `build_results_site.py`, `site_charts.js` | Generator und JavaScript-Renderer der Website
-| `results/` | erzeugte statische Website (Startseite, Serienseiten, Assets, Rohdatenkopien)
+| `build_results_site.py`, `extended_site.py`, `site_charts.js` | Generator, erweiterte Abschnitte (Ideen 1–16) und JavaScript-Renderer der Website
+| `measure_parallelism.py`, `measure_parallel_scaling.py`, `plot_parallel_scaling.py` | Parallelitäts- und Multicore-Skalierungsmessungen (`parallelism.json`, `parallel_scaling.json`, `parallel_scaling_<test>.svg`)
+| `measure_energy.py`, `energy_results.json` | RAPL-Energie und Performance pro Watt (Mehrtest-Struktur; `energy_uj` benötigt Root)
+| `measure_compile_times.py`, `measure_output_tokens.py`, `plot_pareto.py` | Compilezeiten, Output-Tokens und Pareto-Diagramm (`compile_times.json`, `output_tokens.json`, `pareto.svg`)
+| `compute_extra_metrics.py`, `compute_extended_metrics.py` | Stabilität/Signifikanz sowie erweiterte Kennzahlen (`extra_metrics.json`, `extended_metrics.json`)
+| `plot_optimization_gain.py`, `measure_binary_metrics.py`, `measure_compile_breakdown.py` | Optimierungsgewinn-Heatmap, Binary-Größe/Kaltstart, Compile-Breakdown inkl. inkrementellem Rebuild (`optimization_gain.svg`, `binary_metrics.json`, `compile_breakdown.json`)
+| `measure_hw_counters.py`, `measure_thermal.py`, `run_llm_benchmark.py` | Hardware-Zähler (`perf stat`), Dauerlast/Thermik und LLM-Harness (`hw_counters.json`, `thermal_results.json`, `llm_results.json`)
+| `results/` | erzeugte statische Website (Startseite, `result.html`-Alias, Serienseiten, Assets, Rohdatenkopien)
 | `benchmark_results.adoc`, `benchmark_results.html` | Ergebnisbericht
 | `BENUTZERHANDBUCH.adoc`, `BENUTZERHANDBUCH.html` | dieses Handbuch
 | `tests/` | Unit- und Konsistenztests
@@ -373,6 +384,9 @@ python3 plot_scaling.py        # scaling*.svg + scaling_table.adoc
 python3 plot_compiler.py       # compiler_comparison.svg + compiler_table.adoc
 python3 plot_goose.py          # goose_compiler_comparison.svg
 python3 significance.py        # Goose-Signifikanz (goose_significance.json)
+python3 plot_optimization_gain.py  # optimization_gain.svg
+python3 plot_parallel_scaling.py   # parallel_scaling_<test>.svg
+python3 plot_pareto.py             # pareto.svg
 ----
 
 Die Diagramme lesen `bench_results_python_js_opt.json`, für die unoptimierte Blood-Referenz
@@ -401,12 +415,19 @@ python3 build_results_site.py
 Ausgaben:
 
 * `results/index.html` – Übersicht aller Messreihen, Gesamtstand, Entwicklung, Skalierung,
-  Compilervergleich, Goose-Vergleich, Optimierungsmatrix, Manifest, Methodik und Quellen;
+  Compilervergleich, Goose-Vergleich, Optimierungsmatrix, Manifest, Methodik und Quellen sowie
+  den Abschnitt *Erweitert* mit den 16 erweiterten Auswertungen (Signifikanz-Matrix, Komplexität,
+  Optimierungsgewinn-Heatmap, Performance pro Speicher, Zuverlässigkeit, Toolchain-Matrix,
+  interaktiver gewichteter Score mit Reglern, Energie und Multicore-Skalierung mit Comboboxen,
+  Binary-Größe/Kaltstart, Compile-Breakdown, Time-to-Result, Hardware-Zähler, Thermik,
+  Code-Qualität und LLM-Status);
+* `results/result.html` – identische Kopie von `results/index.html` für Aufrufe über `result.html`;
 * `results/serie-NN-<slug>.html` – Detailseiten der Messreihen 01–14 mit Tabellen, Diagrammen,
   Einzelmessungen und Codezeilen;
 * `results/assets/site-data.js` – Messdaten für die interaktiven Diagramme;
 * `results/assets/data/*.json` – Kopien der Rohdaten;
-* `results/assets/style.css`, `results/assets/charts.js` und SVG-Kopien.
+* `results/assets/style.css`, `results/assets/charts.js` und SVG-Kopien (inkl. `optimization_gain.svg`
+  und `parallel_scaling_<test>.svg`).
 
 Nach Änderungen an Ergebnisdateien, Manifest, Skalierung oder Bericht immer neu erzeugen:
 
@@ -422,6 +443,79 @@ Die Startseite verwendet für „Blood (unoptimiert)“ den separaten Blood-0.0.
 (`blood_orig_0030_results.json`), sofern vorhanden; die historische Ausgangsmessung mit Blood 0.0.25
 bleibt auf der Serienseite 01 sichtbar. Die Website verlinkt auf dieses Benutzerhandbuch
 (`../BENUTZERHANDBUCH.html`).
+
+[[erweitert]]
+== Erweiterte Messungen und Auswertungen
+
+Zusätzlich zu den Hauptmessreihen und Diagrammen erzeugt das Projekt eine Reihe weiterer Kennzahlen.
+Die Ergebnisse stehen im Abschnitt *Erweitert* der Website (`results/index.html#erweitert`) und im
+Ergebnisbericht; die Daten liegen als JSON im Projektwurzelverzeichnis und werden von
+`build_results_site.py` nach `results/assets/data/` kopiert.
+
+[cols="2,3,4",options="header"]
+|===
+| Skript | Ergebnisdatei | Inhalt
+| `compute_extra_metrics.py` | `extra_metrics.json` | Stabilität/Signifikanz und eingebettete Parallelitätsdaten
+| `measure_parallelism.py` | `parallelism.json` | Parallel-Speedup für sechs wählbare Tests (`binarytrees`, `fasta`, `knucleotide`, `pidigits`, `regexredux`, `revcomp`)
+| `measure_parallel_scaling.py`, `plot_parallel_scaling.py` | `parallel_scaling.json`, `parallel_scaling_<test>.svg` | Multicore-Skalierung (1/2/4/6/12 CPUs) der sieben optimierten kompilierten Varianten für fünf Tests
+| `measure_energy.py` | `energy_results.json` | RAPL-Paketenergie, Leistung und Performance pro Watt (Mehrtest-Struktur)
+| `measure_compile_times.py`, `measure_output_tokens.py` | `compile_times.json`, `output_tokens.json` | Compilezeit-Median bzw. Output-Tokens je Variante
+| `compute_extended_metrics.py` | `extended_metrics.json` | Signifikanz-Matrix, Komplexitätsexponenten, Speichereffizienz, Zuverlässigkeit, Toolchain-Matrix, Time-to-Result, Code-Qualität
+| `plot_optimization_gain.py` | `optimization_gain.svg` | Heatmap des Optimierungsgewinns (optimiert/unoptimiert) je Benchmark und Sprache
+| `measure_binary_metrics.py` | `binary_metrics.json` | Binary-Größe, externe Shared Libraries und Kaltstart-Latenz (`pidigits 1`, Median aus 3 Läufen)
+| `measure_compile_breakdown.py` | `compile_breakdown.json` | Compilezeit je Benchmark (optimierte Varianten) und inkrementelle Rebuild-Zeit für `binarytrees`
+| `measure_hw_counters.py` | `hw_counters.json` | `perf stat`-Zähler (Instruktionen, Zyklen, IPC, Branch-/Cache-Misses) für `binarytrees 21`
+| `measure_thermal.py` | `thermal_results.json` | Dauerlastverhalten über drei aufeinanderfolgende Läufe (Temperatur, MHz, Drift)
+| `run_llm_benchmark.py` | `llm_results.json` | LLM-Generierungsbenchmark über die Ollama-API (Output-Tokens, Generierungsdauer, Compile-/Laufzeit, SHA-256-Verifikation)
+| `plot_pareto.py` | `pareto.svg` | Performance/Speicher-Pareto-Diagramm
+|===
+
+Typischer Ablauf zur Aktualisierung der erweiterten Daten:
+
+[source,bash]
+----
+python3 compute_extra_metrics.py
+python3 compute_extended_metrics.py
+python3 plot_optimization_gain.py
+python3 measure_parallel_scaling.py --tests binarytrees,mandelbrot,spectralnorm,knucleotide,revcomp
+python3 plot_parallel_scaling.py
+python3 plot_pareto.py
+----
+
+[[energie]]
+=== Energie und Multicore-Skalierung
+
+* **Multicore-Skalierung:** `measure_parallel_scaling.py` misst je Test bei 1, 2, 4, 6 und 12 logischen CPUs
+  (CPU-Bindung über `taskset`, zusätzlich `OMP_NUM_THREADS`, `RAYON_NUM_THREADS`, `BLOOD_THREADS`,
+  `GOMAXPROCS`, `DOTNET_PROCESSOR_COUNT`), 2 Läufe je Stufe, Median. Die Website zeigt die fünf Tests
+  über eine Combobox; CPUs 0–5 entsprechen den sechs physischen Kernen, CPUs 0–11 schließen SMT ein.
+* **Energie:** `measure_energy.py` liest die RAPL-Paketenergie aus `/sys/class/powercap` (Domain
+  `package-0`). Die Dateien `energy_uj` sind nur für `root` lesbar; ohne Root-Rechte schreibt das Skript
+  `available: false` und die Website zeigt einen Hinweis statt geschätzter Werte. Aktuell sind echte Daten
+  für `binarytrees` hinterlegt; weitere Tests werden mit Root-Rechten ergänzt:
+
+[source,bash]
+----
+sudo python3 measure_energy.py --tests binarytrees,mandelbrot,spectralnorm
+python3 bench_pipeline.py --site
+----
+
+[[llm-benchmark]]
+=== LLM-Generierungsbenchmark
+
+`run_llm_benchmark.py` fragt ein lokales Ollama-Modell nach vollständigen Lösungen je Sprache und Benchmark,
+misst `eval_count` (Output-Tokens), Generierungsdauer, Compile- und Laufzeit und verifiziert die Ausgabe per
+SHA-256 gegen die Referenz. Ohne `--run` wird nur der Status (`pending`) geschrieben; der aktuelle Stand ist
+`pending`, weil das lokale 27B-Modell im Test nicht innerhalb von 30 s antwortete. Ein echter Lauf startet z. B. mit:
+
+[source,bash]
+----
+python3 run_llm_benchmark.py --run --model qwen3.8:27b \
+  --benchmarks fannkuchredux --languages c,python,javascript --trials 1
+----
+
+Sobald `llm_results.json` Ergebnisse enthält, zeigt die Website automatisch die Ergebnistabelle statt des
+Status-Hinweises.
 
 [[qualitaet]]
 == Qualitätssicherung, Verifikation und Manifest
@@ -530,6 +624,8 @@ werden, bevor `verify_all.py` läuft.
 | Website veraltet | `make manifest && make report && make site` ausführen; `results/` wird komplett neu
   aufgebaut.
 | `verify_all.py` meldet Manifest-Hash veraltet | Nach Datenänderung `make manifest` ausführen.
+| Energie-Messung nicht verfügbar (`RAPL`) | `energy_uj` ist nur für `root` lesbar: `sudo python3 measure_energy.py --tests ... && python3 bench_pipeline.py --site` ausführen.
+| LLM-Benchmark bleibt `pending` | Lokales Ollama-Modell antwortet zu langsam oder läuft nicht; `ollama ps` prüfen, Modell vorladen oder `run_llm_benchmark.py --run --timeout ...` mit realistischem Zeitlimit starten.
 | Konflikte bei parallelen Messungen | Messläufe nicht gleichzeitig starten; die Messumgebung sollte
   unbelastet sein.
 |===
@@ -547,7 +643,7 @@ Weiterführende Dokumente:
 
 * `README.md` – Projektdokumentation, Varianten, Build-/Messeinstellungen und Methodik;
 * `benchmark_results.adoc` / `benchmark_results.html` – detaillierter Ergebnisbericht;
-* `results/index.html` – interaktive Website mit allen Messreihen;
+* `results/index.html` / `results/result.html` – interaktive Website mit allen Messreihen und erweiterten Auswertungen;
 * `measurement_manifest.json` – Toolchain-, Umgebungs- und Prüfsummendaten;
 * `goose_opt/README.md`, `python_opt/README.md`, `javascript_opt/README.md` – Optimierungsdetails.
 

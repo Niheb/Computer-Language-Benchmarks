@@ -1,18 +1,18 @@
 {
-  "generated_at": "2027-01-01T10:08:01+01:00",
-  "git_commit": "87417fe7e638f456faf8b6543d0980a0c2e2e23c",
+  "generated_at": "2027-01-01T15:26:13+01:00",
+  "git_commit": "4494da08e02a578f4a6381c325ed38c2e1fc480c",
   "worktree_dirty": true,
   "environment": {
     "cpu_model": "AMD Ryzen 5 5500",
     "cpu_count": 12,
-    "cpu_mhz": 2391.429,
+    "cpu_mhz": 3392.39,
     "boost": "1",
-    "cpu_temp_c": 50.375,
+    "cpu_temp_c": 63.5,
     "governor": "powersave",
     "loadavg": [
-      1.63037109375,
-      2.84033203125,
-      2.048828125
+      0.71826171875,
+      2.20361328125,
+      2.09033203125
     ],
     "affinity": [
       0,
@@ -30,12 +30,12 @@
     ],
     "affinity_requested": null,
     "kernel": "7.4.0-6-cachyos",
-    "timestamp": "2027-01-01T10:08:01+0100",
-    "startup_overhead_true_s": 0.000442854,
+    "timestamp": "2027-01-01T15:26:13+0100",
+    "startup_overhead_true_s": 0.000503511,
     "startup_overhead_by_runtime_s": {
-      "compiled": 0.000442854,
-      "python_jit": 0.00894849,
-      "node": 0.020979586
+      "compiled": 0.000503511,
+      "python_jit": 0.008773979,
+      "node": 0.021780453
     },
     "cgroup_memory_peak_supported": false
   },
@@ -201,23 +201,53 @@
     },
     {
       "file": "extra_metrics.json",
-      "bytes": 49469,
-      "sha256": "506b866d28fe1d89de0f0c6c023bc64e6f88d96f9bca489c41e3412246b6d211"
+      "bytes": 111624,
+      "sha256": "3905160ced097088dc84ca45e98d007dc1d7cd75becbe982aa9d67f06dead6f6"
     },
     {
       "file": "parallelism.json",
-      "bytes": 9962,
-      "sha256": "7ffb326915410eadf12687cdc43f32ec46173c2c7ba3905c4bf8e0a455d66f5e"
+      "bytes": 68245,
+      "sha256": "0962c825f2d5b3b2317b116e1859081f20e1f6b2886a775c4acef6280de67a98"
     },
     {
       "file": "parallel_scaling.json",
-      "bytes": 20841,
-      "sha256": "3e2ef3b8832832fccf88cf2fe6f8f54268e07cf8aca24497ea01bd89e790284e"
+      "bytes": 119139,
+      "sha256": "d96ec1fbd9b5d1f2a12ee417ea5f44670ef3843c229618018bcd46f2c5d9d855"
     },
     {
       "file": "energy_results.json",
-      "bytes": 10778,
-      "sha256": "921cf49879769d910d75fabcff15de346ce3dde116121477dd73459139603926"
+      "bytes": 12397,
+      "sha256": "7df5f98e1b2335c252f3a069bdad53b0a2b082a4e6b8dcfacd4cc65a5066d427"
+    },
+    {
+      "file": "extended_metrics.json",
+      "bytes": 30374,
+      "sha256": "05cf42e7e308e0559104ec2f8d8304fcdf93a7e9f7d8c580b95588da62a3c995"
+    },
+    {
+      "file": "binary_metrics.json",
+      "bytes": 6393,
+      "sha256": "cc09760440a170e33d7adaa2c40347ef6cd47a64912a512aea6ffef26ac670e0"
+    },
+    {
+      "file": "compile_breakdown.json",
+      "bytes": 4107,
+      "sha256": "ad98cedf2b7551a66e516c79ac23cc8027073fd4cd5e6cbd7a1de840976609fd"
+    },
+    {
+      "file": "hw_counters.json",
+      "bytes": 8557,
+      "sha256": "37892b8efca1041608aece9d2abd9ddc7f37c63c03a2ac21eeb05795820b2b22"
+    },
+    {
+      "file": "thermal_results.json",
+      "bytes": 3714,
+      "sha256": "eb482abdec6ec9beacd22492bd98a7840ca5919579cac7353a2839e4f3b98631"
+    },
+    {
+      "file": "llm_results.json",
+      "bytes": 582,
+      "sha256": "6a9e5bcf7ef2eaf65772636f56db1fcaa7ffe863d32151741df614c7774e8c7d"
     }
   ],
   "historical_series_note": "Serien 01-13 wurden mit frueheren Toolchain-/Bibliotheksstaenden gemessen; die exakten Versionen dieser historischen Laeufe wurden nicht separat archiviert. Dieses Manifest beschreibt den aktuellen Stand (Serie 14 sowie Scaling-/Compiler-Messungen)."

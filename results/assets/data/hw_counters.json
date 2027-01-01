@@ -1,0 +1,279 @@
+{
+  "benchmark": "binarytrees",
+  "args": [
+    "21"
+  ],
+  "method": "perf stat -x, mit Events instructions:u, cycles:u, branches:u, branch-misses:u, cache-references:u, cache-misses:u; ein Lauf je Variante.",
+  "variants": {
+    "c": {
+      "elapsed_s": 0.5146387079985288,
+      "counts": {
+        "instructions:u": 26824379179,
+        "cycles:u": 11978120636,
+        "branches:u": 5115862986,
+        "branch-misses:u": 4570579,
+        "cache-references:u": 338120391,
+        "cache-misses:u": 6622140
+      },
+      "ipc": 2.2394480732127433,
+      "branch_miss_pct": 0.08934130981435162,
+      "cache_miss_pct": 1.958515421212795,
+      "cpi": 0.4465385967022607
+    },
+    "c_opt": {
+      "elapsed_s": 0.21865082399745006,
+      "counts": {
+        "instructions:u": 6339664689,
+        "cycles:u": 7372665934,
+        "branches:u": 763961706,
+        "branch-misses:u": 656935,
+        "cache-references:u": 156056468,
+        "cache-misses:u": 2042055
+      },
+      "ipc": 0.8598876913388709,
+      "branch_miss_pct": 0.08599056665282645,
+      "cache_miss_pct": 1.3085359589196905,
+      "cpi": 1.1629425680497532
+    },
+    "cpp": {
+      "elapsed_s": 0.312079981998977,
+      "counts": {
+        "instructions:u": 24731410390,
+        "cycles:u": 10475196231,
+        "branches:u": 4096643435,
+        "branch-misses:u": 3837168,
+        "cache-references:u": 373208800,
+        "cache-misses:u": 7164471
+      },
+      "ipc": 2.3609496036752575,
+      "branch_miss_pct": 0.093666145489179,
+      "cache_miss_pct": 1.9196950875756413,
+      "cpi": 0.42355838449211874
+    },
+    "cpp_opt": {
+      "elapsed_s": 0.20382458200037945,
+      "counts": {
+        "instructions:u": 6356821479,
+        "cycles:u": 6920167479,
+        "branches:u": 506291111,
+        "branch-misses:u": 335367,
+        "cache-references:u": 166432131,
+        "cache-misses:u": 1871244
+      },
+      "ipc": 0.9185935887087221,
+      "branch_miss_pct": 0.06623995419109778,
+      "cache_miss_pct": 1.1243285709055784,
+      "cpi": 1.0886207048382646
+    },
+    "rust": {
+      "elapsed_s": 0.3624704789981479,
+      "counts": {
+        "instructions:u": 25433028027,
+        "cycles:u": 12782717666,
+        "branches:u": 4955819835,
+        "branch-misses:u": 12046504,
+        "cache-references:u": 367050669,
+        "cache-misses:u": 9556008
+      },
+      "ipc": 1.9896416936945902,
+      "branch_miss_pct": 0.24307792456301028,
+      "cache_miss_pct": 2.603457453444936,
+      "cpi": 0.5026030582135056
+    },
+    "rust_opt": {
+      "elapsed_s": 0.18799109700194094,
+      "counts": {
+        "instructions:u": 10898530728,
+        "cycles:u": 6640148091,
+        "branches:u": 2062042108,
+        "branch-misses:u": 2025852,
+        "cache-references:u": 149888152,
+        "cache-misses:u": 1678499
+      },
+      "ipc": 1.6413083832831643,
+      "branch_miss_pct": 0.09824493845884161,
+      "cache_miss_pct": 1.119834341542886,
+      "cpi": 0.6092700251732501
+    },
+    "blood_orig": {
+      "elapsed_s": 0.5592121590016177,
+      "counts": {
+        "instructions:u": 40851001665,
+        "cycles:u": 20278203620,
+        "branches:u": 5840115563,
+        "branch-misses:u": 14920482,
+        "cache-references:u": 370079990,
+        "cache-misses:u": 8262824
+      },
+      "ipc": 2.014527639159785,
+      "branch_miss_pct": 0.2554826499415282,
+      "cache_miss_pct": 2.2327129872652667,
+      "cpi": 0.4963942814987031
+    },
+    "blood": {
+      "elapsed_s": 0.15914888699990115,
+      "counts": {
+        "instructions:u": 13059626287,
+        "cycles:u": 5260031619,
+        "branches:u": 2125415004,
+        "branch-misses:u": 1337972,
+        "cache-references:u": 159257418,
+        "cache-misses:u": 2124878
+      },
+      "ipc": 2.4828037610699387,
+      "branch_miss_pct": 0.06295109413841327,
+      "cache_miss_pct": 1.3342411466196193,
+      "cpi": 0.402770454789814
+    },
+    "goose": {
+      "elapsed_s": 2.01277217200186,
+      "counts": {
+        "instructions:u": 28539014888,
+        "cycles:u": 8314988716,
+        "branches:u": 4450567809,
+        "branch-misses:u": 10980467,
+        "cache-references:u": 148015865,
+        "cache-misses:u": 3907767
+      },
+      "ipc": 3.4322373562677484,
+      "branch_miss_pct": 0.24672058647876677,
+      "cache_miss_pct": 2.6401001000804882,
+      "cpi": 0.29135514132606805
+    },
+    "goose_opt": {
+      "elapsed_s": 0.41740236900295713,
+      "counts": {
+        "instructions:u": 32987053406,
+        "cycles:u": 8596118335,
+        "branches:u": 4145162807,
+        "branch-misses:u": 5377068,
+        "cache-references:u": 151121817,
+        "cache-misses:u": 3541949
+      },
+      "ipc": 3.8374359356699106,
+      "branch_miss_pct": 0.12971910273149376,
+      "cache_miss_pct": 2.343770787245101,
+      "cpi": 0.26059066959392185
+    },
+    "go": {
+      "elapsed_s": 3.1517467069970735,
+      "counts": {
+        "instructions:u": 266398224168,
+        "cycles:u": 119485385457,
+        "branches:u": 48382550008,
+        "branch-misses:u": 60200331,
+        "cache-references:u": 2022814951,
+        "cache-misses:u": 298393383
+      },
+      "ipc": 2.229546510220453,
+      "branch_miss_pct": 0.12442570924857402,
+      "cache_miss_pct": 14.751392995809432,
+      "cpi": 0.44852170403977
+    },
+    "go_opt": {
+      "elapsed_s": 0.2434805109987792,
+      "counts": {
+        "instructions:u": 14444281603,
+        "cycles:u": 8663616980,
+        "branches:u": 3054844710,
+        "branch-misses:u": 2867285,
+        "cache-references:u": 170730247,
+        "cache-misses:u": 1859800
+      },
+      "ipc": 1.6672345553069452,
+      "branch_miss_pct": 0.09386025386540843,
+      "cache_miss_pct": 1.0893207458430023,
+      "cpi": 0.5997956297252341
+    },
+    "csharp": {
+      "elapsed_s": 4.17807795599947,
+      "counts": {
+        "instructions:u": 89247892249,
+        "cycles:u": 70420401076,
+        "branches:u": 19327923648,
+        "branch-misses:u": 62690046,
+        "cache-references:u": 1855648876,
+        "cache-misses:u": 184400369
+      },
+      "ipc": 1.2673584768805954,
+      "branch_miss_pct": 0.3243496153115598,
+      "cache_miss_pct": 9.93724466869453,
+      "cpi": 0.7890427359284672
+    },
+    "csharp_opt": {
+      "elapsed_s": 0.24368454100113013,
+      "counts": {
+        "instructions:u": 10222941840,
+        "cycles:u": 7872309942,
+        "branches:u": 922263434,
+        "branch-misses:u": 646524,
+        "cache-references:u": 159324877,
+        "cache-misses:u": 1894459
+      },
+      "ipc": 1.2985949378668404,
+      "branch_miss_pct": 0.07010187937256981,
+      "cache_miss_pct": 1.189054111116621,
+      "cpi": 0.7700630665037609
+    },
+    "python_jit": {
+      "elapsed_s": 11.676270727002702,
+      "counts": {
+        "instructions:u": 694125864988,
+        "cycles:u": 376606756876,
+        "branches:u": 110161576716,
+        "branch-misses:u": 589327830,
+        "cache-references:u": 7327795596,
+        "cache-misses:u": 1188278221
+      },
+      "ipc": 1.8431051815051345,
+      "branch_miss_pct": 0.5349667711449934,
+      "cache_miss_pct": 16.21603940001604,
+      "cpi": 0.5425626329059366
+    },
+    "python_opt": {
+      "elapsed_s": 11.34141699400061,
+      "counts": {
+        "instructions:u": 690859223781,
+        "cycles:u": 370891335351,
+        "branches:u": 109305488745,
+        "branch-misses:u": 573597901,
+        "cache-references:u": 7194185857,
+        "cache-misses:u": 1136443665
+      },
+      "ipc": 1.8626998204937637,
+      "branch_miss_pct": 0.5247658718567674,
+      "cache_miss_pct": 15.796695937376033,
+      "cpi": 0.5368551545438601
+    },
+    "javascript": {
+      "elapsed_s": 3.3634932630011463,
+      "counts": {
+        "instructions:u": 99240428640,
+        "cycles:u": 62035269303,
+        "branches:u": 19054884190,
+        "branch-misses:u": 26066335,
+        "cache-references:u": 1773456860,
+        "cache-misses:u": 273188586
+      },
+      "ipc": 1.5997420460170513,
+      "branch_miss_pct": 0.13679608199182658,
+      "cache_miss_pct": 15.40429835998379,
+      "cpi": 0.6251007795223888
+    },
+    "javascript_opt": {
+      "elapsed_s": 1.0143575059992145,
+      "counts": {
+        "instructions:u": 91912954245,
+        "cycles:u": 38422310336,
+        "branches:u": 17546740761,
+        "branch-misses:u": 18511500,
+        "cache-references:u": 139600539,
+        "cache-misses:u": 13988080
+      },
+      "ipc": 2.3921766661408084,
+      "branch_miss_pct": 0.10549822472526811,
+      "cache_miss_pct": 10.020075925351549,
+      "cpi": 0.4180293262425535
+    }
+  }
+}

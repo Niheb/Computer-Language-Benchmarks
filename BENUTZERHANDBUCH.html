@@ -474,22 +474,28 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </ul>
 </li>
 <li><a href="#website">7. Website erzeugen und aktualisieren</a></li>
-<li><a href="#qualitaet">8. Qualitätssicherung, Verifikation und Manifest</a>
+<li><a href="#erweitert">8. Erweiterte Messungen und Auswertungen</a>
 <ul class="sectlevel2">
-<li><a href="#verify-outputs">8.1. Ausgaben verifizieren</a></li>
-<li><a href="#tests">8.2. Unit-Tests und Konsistenzprüfung</a></li>
-<li><a href="#manifest">8.3. Manifest und Reproduzierbarkeit</a></li>
+<li><a href="#energie">8.1. Energie und Multicore-Skalierung</a></li>
+<li><a href="#llm-benchmark">8.2. LLM-Generierungsbenchmark</a></li>
 </ul>
 </li>
-<li><a href="#erweitern">9. Neue Benchmarks oder Varianten hinzufügen</a>
+<li><a href="#qualitaet">9. Qualitätssicherung, Verifikation und Manifest</a>
 <ul class="sectlevel2">
-<li><a href="#neue-variante">9.1. Neue Sprachvariante</a></li>
-<li><a href="#neuer-benchmark">9.2. Neuer Benchmark</a></li>
+<li><a href="#verify-outputs">9.1. Ausgaben verifizieren</a></li>
+<li><a href="#tests">9.2. Unit-Tests und Konsistenzprüfung</a></li>
+<li><a href="#manifest">9.3. Manifest und Reproduzierbarkeit</a></li>
 </ul>
 </li>
-<li><a href="#fehler">10. Fehlerbehebung</a></li>
-<li><a href="#lizenz">11. Herkunft, Lizenz und weitere Dokumente</a></li>
-<li><a href="#handbuch-bauen">12. Dieses Handbuch als HTML erzeugen</a></li>
+<li><a href="#erweitern">10. Neue Benchmarks oder Varianten hinzufügen</a>
+<ul class="sectlevel2">
+<li><a href="#neue-variante">10.1. Neue Sprachvariante</a></li>
+<li><a href="#neuer-benchmark">10.2. Neuer Benchmark</a></li>
+</ul>
+</li>
+<li><a href="#fehler">11. Fehlerbehebung</a></li>
+<li><a href="#lizenz">12. Herkunft, Lizenz und weitere Dokumente</a></li>
+<li><a href="#handbuch-bauen">13. Dieses Handbuch als HTML erzeugen</a></li>
 </ul>
 </div>
 </div>
@@ -529,7 +535,14 @@ kurzen Tests bis zu 15 Läufe;</p>
 <p>getrennte Auswertung für native/kompilierte Sprachen und Runtime/JIT-Sprachen;</p>
 </li>
 <li>
-<p>statische Website in <code>results/</code>, Ergebnisbericht in <code>benchmark_results.html</code>, Manifest mit
+<p>erweiterte Auswertungen: Signifikanz-Matrix, empirische Komplexitätsexponenten, Optimierungsgewinn-Heatmap,
+Performance pro Speicher, Zuverlässigkeit/Verifikation, Toolchain-Matrix, interaktiver gewichteter Score,
+Multicore-Skalierung und Energie/Performance pro Watt (jeweils mit Test-Combobox), Binary-Größe und
+Kaltstart, Compilezeit je Programm inkl. inkrementellem Rebuild, Time-to-Result, Hardware-Zähler,
+Thermik/Dauerlast, Code-Qualität/Sicherheitsprofil und ein LLM-Generierungsbenchmark;</p>
+</li>
+<li>
+<p>statische Website in <code>results/</code> (inkl. <code>results/result.html</code> als Kopie der Startseite), Ergebnisbericht in <code>benchmark_results.html</code>, Manifest mit
 Prüfsummen und dieses Benutzerhandbuch in <code>BENUTZERHANDBUCH.html</code>;</p>
 </li>
 <li>
@@ -714,12 +727,36 @@ freigegeben; deshalb wird der Speicher für Python-Multiprocessing über eine PS
 <td class="tableblock halign-left valign-top"><p class="tableblock">Diagramme</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>build_results_site.py</code>, <code>site_charts.js</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Generator und JavaScript-Renderer der Website</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>build_results_site.py</code>, <code>extended_site.py</code>, <code>site_charts.js</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Generator, erweiterte Abschnitte (Ideen 1–16) und JavaScript-Renderer der Website</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>measure_parallelism.py</code>, <code>measure_parallel_scaling.py</code>, <code>plot_parallel_scaling.py</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Parallelitäts- und Multicore-Skalierungsmessungen (<code>parallelism.json</code>, <code>parallel_scaling.json</code>, <code>parallel_scaling_&lt;test&gt;.svg</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>measure_energy.py</code>, <code>energy_results.json</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">RAPL-Energie und Performance pro Watt (Mehrtest-Struktur; <code>energy_uj</code> benötigt Root)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>measure_compile_times.py</code>, <code>measure_output_tokens.py</code>, <code>plot_pareto.py</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Compilezeiten, Output-Tokens und Pareto-Diagramm (<code>compile_times.json</code>, <code>output_tokens.json</code>, <code>pareto.svg</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>compute_extra_metrics.py</code>, <code>compute_extended_metrics.py</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Stabilität/Signifikanz sowie erweiterte Kennzahlen (<code>extra_metrics.json</code>, <code>extended_metrics.json</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>plot_optimization_gain.py</code>, <code>measure_binary_metrics.py</code>, <code>measure_compile_breakdown.py</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Optimierungsgewinn-Heatmap, Binary-Größe/Kaltstart, Compile-Breakdown inkl. inkrementellem Rebuild (<code>optimization_gain.svg</code>, <code>binary_metrics.json</code>, <code>compile_breakdown.json</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>measure_hw_counters.py</code>, <code>measure_thermal.py</code>, <code>run_llm_benchmark.py</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Hardware-Zähler (<code>perf stat</code>), Dauerlast/Thermik und LLM-Harness (<code>hw_counters.json</code>, <code>thermal_results.json</code>, <code>llm_results.json</code>)</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>results/</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">erzeugte statische Website (Startseite, Serienseiten, Assets, Rohdatenkopien)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">erzeugte statische Website (Startseite, <code>result.html</code>-Alias, Serienseiten, Assets, Rohdatenkopien)</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>benchmark_results.adoc</code>, <code>benchmark_results.html</code></p></td>
@@ -1153,7 +1190,10 @@ python3 plot_code_lines.py     # code_lines.svg
 python3 plot_scaling.py        # scaling*.svg + scaling_table.adoc
 python3 plot_compiler.py       # compiler_comparison.svg + compiler_table.adoc
 python3 plot_goose.py          # goose_compiler_comparison.svg
-python3 significance.py        # Goose-Signifikanz (goose_significance.json)</code></pre>
+python3 significance.py        # Goose-Signifikanz (goose_significance.json)
+python3 plot_optimization_gain.py  # optimization_gain.svg
+python3 plot_parallel_scaling.py   # parallel_scaling_&lt;test&gt;.svg
+python3 plot_pareto.py             # pareto.svg</code></pre>
 </div>
 </div>
 <div class="paragraph">
@@ -1191,7 +1231,15 @@ python3 build_results_site.py</code></pre>
 <ul>
 <li>
 <p><code>results/index.html</code> – Übersicht aller Messreihen, Gesamtstand, Entwicklung, Skalierung,
-Compilervergleich, Goose-Vergleich, Optimierungsmatrix, Manifest, Methodik und Quellen;</p>
+Compilervergleich, Goose-Vergleich, Optimierungsmatrix, Manifest, Methodik und Quellen sowie
+den Abschnitt <strong>Erweitert</strong> mit den 16 erweiterten Auswertungen (Signifikanz-Matrix, Komplexität,
+Optimierungsgewinn-Heatmap, Performance pro Speicher, Zuverlässigkeit, Toolchain-Matrix,
+interaktiver gewichteter Score mit Reglern, Energie und Multicore-Skalierung mit Comboboxen,
+Binary-Größe/Kaltstart, Compile-Breakdown, Time-to-Result, Hardware-Zähler, Thermik,
+Code-Qualität und LLM-Status);</p>
+</li>
+<li>
+<p><code>results/result.html</code> – identische Kopie von <code>results/index.html</code> für Aufrufe über <code>result.html</code>;</p>
 </li>
 <li>
 <p><code>results/serie-NN-&lt;slug&gt;.html</code> – Detailseiten der Messreihen 01–14 mit Tabellen, Diagrammen,
@@ -1204,7 +1252,8 @@ Einzelmessungen und Codezeilen;</p>
 <p><code>results/assets/data/*.json</code> – Kopien der Rohdaten;</p>
 </li>
 <li>
-<p><code>results/assets/style.css</code>, <code>results/assets/charts.js</code> und SVG-Kopien.</p>
+<p><code>results/assets/style.css</code>, <code>results/assets/charts.js</code> und SVG-Kopien (inkl. <code>optimization_gain.svg</code>
+und <code>parallel_scaling_&lt;test&gt;.svg</code>).</p>
 </li>
 </ul>
 </div>
@@ -1228,10 +1277,159 @@ bleibt auf der Serienseite 01 sichtbar. Die Website verlinkt auf dieses Benutzer
 </div>
 </div>
 <div class="sect1">
-<h2 id="qualitaet"><a class="anchor" href="#qualitaet"></a>8. Qualitätssicherung, Verifikation und Manifest</h2>
+<h2 id="erweitert"><a class="anchor" href="#erweitert"></a>8. Erweiterte Messungen und Auswertungen</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Zusätzlich zu den Hauptmessreihen und Diagrammen erzeugt das Projekt eine Reihe weiterer Kennzahlen.
+Die Ergebnisse stehen im Abschnitt <strong>Erweitert</strong> der Website (<code>results/index.html#erweitert</code>) und im
+Ergebnisbericht; die Daten liegen als JSON im Projektwurzelverzeichnis und werden von
+<code>build_results_site.py</code> nach <code>results/assets/data/</code> kopiert.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 22.2222%;">
+<col style="width: 33.3333%;">
+<col style="width: 44.4445%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Skript</th>
+<th class="tableblock halign-left valign-top">Ergebnisdatei</th>
+<th class="tableblock halign-left valign-top">Inhalt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>compute_extra_metrics.py</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>extra_metrics.json</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Stabilität/Signifikanz und eingebettete Parallelitätsdaten</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>measure_parallelism.py</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>parallelism.json</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Parallel-Speedup für sechs wählbare Tests (<code>binarytrees</code>, <code>fasta</code>, <code>knucleotide</code>, <code>pidigits</code>, <code>regexredux</code>, <code>revcomp</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>measure_parallel_scaling.py</code>, <code>plot_parallel_scaling.py</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>parallel_scaling.json</code>, <code>parallel_scaling_&lt;test&gt;.svg</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Multicore-Skalierung (1/2/4/6/12 CPUs) der sieben optimierten kompilierten Varianten für fünf Tests</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>measure_energy.py</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>energy_results.json</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">RAPL-Paketenergie, Leistung und Performance pro Watt (Mehrtest-Struktur)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>measure_compile_times.py</code>, <code>measure_output_tokens.py</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>compile_times.json</code>, <code>output_tokens.json</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Compilezeit-Median bzw. Output-Tokens je Variante</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>compute_extended_metrics.py</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>extended_metrics.json</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Signifikanz-Matrix, Komplexitätsexponenten, Speichereffizienz, Zuverlässigkeit, Toolchain-Matrix, Time-to-Result, Code-Qualität</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>plot_optimization_gain.py</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>optimization_gain.svg</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Heatmap des Optimierungsgewinns (optimiert/unoptimiert) je Benchmark und Sprache</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>measure_binary_metrics.py</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>binary_metrics.json</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Binary-Größe, externe Shared Libraries und Kaltstart-Latenz (<code>pidigits 1</code>, Median aus 3 Läufen)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>measure_compile_breakdown.py</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>compile_breakdown.json</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Compilezeit je Benchmark (optimierte Varianten) und inkrementelle Rebuild-Zeit für <code>binarytrees</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>measure_hw_counters.py</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>hw_counters.json</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>perf stat</code>-Zähler (Instruktionen, Zyklen, IPC, Branch-/Cache-Misses) für <code>binarytrees 21</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>measure_thermal.py</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>thermal_results.json</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Dauerlastverhalten über drei aufeinanderfolgende Läufe (Temperatur, MHz, Drift)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>run_llm_benchmark.py</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>llm_results.json</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">LLM-Generierungsbenchmark über die Ollama-API (Output-Tokens, Generierungsdauer, Compile-/Laufzeit, SHA-256-Verifikation)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>plot_pareto.py</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>pareto.svg</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Performance/Speicher-Pareto-Diagramm</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Typischer Ablauf zur Aktualisierung der erweiterten Daten:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code class="language-bash" data-lang="bash">python3 compute_extra_metrics.py
+python3 compute_extended_metrics.py
+python3 plot_optimization_gain.py
+python3 measure_parallel_scaling.py --tests binarytrees,mandelbrot,spectralnorm,knucleotide,revcomp
+python3 plot_parallel_scaling.py
+python3 plot_pareto.py</code></pre>
+</div>
+</div>
+<div class="sect2">
+<h3 id="energie"><a class="anchor" href="#energie"></a>8.1. Energie und Multicore-Skalierung</h3>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Multicore-Skalierung:</strong> <code>measure_parallel_scaling.py</code> misst je Test bei 1, 2, 4, 6 und 12 logischen CPUs
+(CPU-Bindung über <code>taskset</code>, zusätzlich <code>OMP_NUM_THREADS</code>, <code>RAYON_NUM_THREADS</code>, <code>BLOOD_THREADS</code>,
+<code>GOMAXPROCS</code>, <code>DOTNET_PROCESSOR_COUNT</code>), 2 Läufe je Stufe, Median. Die Website zeigt die fünf Tests
+über eine Combobox; CPUs 0–5 entsprechen den sechs physischen Kernen, CPUs 0–11 schließen SMT ein.</p>
+</li>
+<li>
+<p><strong>Energie:</strong> <code>measure_energy.py</code> liest die RAPL-Paketenergie aus <code>/sys/class/powercap</code> (Domain
+<code>package-0</code>). Die Dateien <code>energy_uj</code> sind nur für <code>root</code> lesbar; ohne Root-Rechte schreibt das Skript
+<code>available: false</code> und die Website zeigt einen Hinweis statt geschätzter Werte. Aktuell sind echte Daten
+für <code>binarytrees</code> hinterlegt; weitere Tests werden mit Root-Rechten ergänzt:</p>
+</li>
+</ul>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code class="language-bash" data-lang="bash">sudo python3 measure_energy.py --tests binarytrees,mandelbrot,spectralnorm
+python3 bench_pipeline.py --site</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="llm-benchmark"><a class="anchor" href="#llm-benchmark"></a>8.2. LLM-Generierungsbenchmark</h3>
+<div class="paragraph">
+<p><code>run_llm_benchmark.py</code> fragt ein lokales Ollama-Modell nach vollständigen Lösungen je Sprache und Benchmark,
+misst <code>eval_count</code> (Output-Tokens), Generierungsdauer, Compile- und Laufzeit und verifiziert die Ausgabe per
+SHA-256 gegen die Referenz. Ohne <code>--run</code> wird nur der Status (<code>pending</code>) geschrieben; der aktuelle Stand ist
+<code>pending</code>, weil das lokale 27B-Modell im Test nicht innerhalb von 30 s antwortete. Ein echter Lauf startet z. B. mit:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code class="language-bash" data-lang="bash">python3 run_llm_benchmark.py --run --model qwen3.8:27b \
+  --benchmarks fannkuchredux --languages c,python,javascript --trials 1</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Sobald <code>llm_results.json</code> Ergebnisse enthält, zeigt die Website automatisch die Ergebnistabelle statt des
+Status-Hinweises.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="qualitaet"><a class="anchor" href="#qualitaet"></a>9. Qualitätssicherung, Verifikation und Manifest</h2>
 <div class="sectionbody">
 <div class="sect2">
-<h3 id="verify-outputs"><a class="anchor" href="#verify-outputs"></a>8.1. Ausgaben verifizieren</h3>
+<h3 id="verify-outputs"><a class="anchor" href="#verify-outputs"></a>9.1. Ausgaben verifizieren</h3>
 <div class="paragraph">
 <p><code>verify_outputs.py</code> startet jede Variante mit den Standardargumenten, schreibt stdout in eine
 temporäre Datei, bildet den SHA-256 und vergleicht die Hashes mit den übrigen Varianten:</p>
@@ -1249,7 +1447,7 @@ wird als <code>known_exception</code> geführt. Alle anderen Abweichungen werden
 </div>
 </div>
 <div class="sect2">
-<h3 id="tests"><a class="anchor" href="#tests"></a>8.2. Unit-Tests und Konsistenzprüfung</h3>
+<h3 id="tests"><a class="anchor" href="#tests"></a>9.2. Unit-Tests und Konsistenzprüfung</h3>
 <div class="listingblock">
 <div class="content">
 <pre class="highlight"><code class="language-bash" data-lang="bash">python3 -m unittest discover -s tests -v
@@ -1284,7 +1482,7 @@ make check</code></pre>
 </div>
 </div>
 <div class="sect2">
-<h3 id="manifest"><a class="anchor" href="#manifest"></a>8.3. Manifest und Reproduzierbarkeit</h3>
+<h3 id="manifest"><a class="anchor" href="#manifest"></a>9.3. Manifest und Reproduzierbarkeit</h3>
 <div class="listingblock">
 <div class="content">
 <pre class="highlight"><code class="language-bash" data-lang="bash">make manifest
@@ -1302,10 +1500,10 @@ werden, bevor <code>verify_all.py</code> läuft.</p>
 </div>
 </div>
 <div class="sect1">
-<h2 id="erweitern"><a class="anchor" href="#erweitern"></a>9. Neue Benchmarks oder Varianten hinzufügen</h2>
+<h2 id="erweitern"><a class="anchor" href="#erweitern"></a>10. Neue Benchmarks oder Varianten hinzufügen</h2>
 <div class="sectionbody">
 <div class="sect2">
-<h3 id="neue-variante"><a class="anchor" href="#neue-variante"></a>9.1. Neue Sprachvariante</h3>
+<h3 id="neue-variante"><a class="anchor" href="#neue-variante"></a>10.1. Neue Sprachvariante</h3>
 <div class="olist arabic">
 <ol class="arabic">
 <li>
@@ -1342,7 +1540,7 @@ lassen.</p>
 </div>
 </div>
 <div class="sect2">
-<h3 id="neuer-benchmark"><a class="anchor" href="#neuer-benchmark"></a>9.2. Neuer Benchmark</h3>
+<h3 id="neuer-benchmark"><a class="anchor" href="#neuer-benchmark"></a>10.2. Neuer Benchmark</h3>
 <div class="olist arabic">
 <ol class="arabic">
 <li>
@@ -1368,7 +1566,7 @@ erweitern.</p>
 </div>
 </div>
 <div class="sect1">
-<h2 id="fehler"><a class="anchor" href="#fehler"></a>10. Fehlerbehebung</h2>
+<h2 id="fehler"><a class="anchor" href="#fehler"></a>11. Fehlerbehebung</h2>
 <div class="sectionbody">
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
@@ -1422,6 +1620,14 @@ erweitern.</p>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Nach Datenänderung <code>make manifest</code> ausführen.</p></td>
 </tr>
 <tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Energie-Messung nicht verfügbar (<code>RAPL</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>energy_uj</code> ist nur für <code>root</code> lesbar: <code>sudo python3 measure_energy.py --tests &#8230;&#8203; &amp;&amp; python3 bench_pipeline.py --site</code> ausführen.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">LLM-Benchmark bleibt <code>pending</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Lokales Ollama-Modell antwortet zu langsam oder läuft nicht; <code>ollama ps</code> prüfen, Modell vorladen oder <code>run_llm_benchmark.py --run --timeout &#8230;&#8203;</code> mit realistischem Zeitlimit starten.</p></td>
+</tr>
+<tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Konflikte bei parallelen Messungen</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Messläufe nicht gleichzeitig starten; die Messumgebung sollte
   unbelastet sein.</p></td>
@@ -1431,7 +1637,7 @@ erweitern.</p>
 </div>
 </div>
 <div class="sect1">
-<h2 id="lizenz"><a class="anchor" href="#lizenz"></a>11. Herkunft, Lizenz und weitere Dokumente</h2>
+<h2 id="lizenz"><a class="anchor" href="#lizenz"></a>12. Herkunft, Lizenz und weitere Dokumente</h2>
 <div class="sectionbody">
 <div class="paragraph">
 <p>Die Benchmarks basieren auf den Programmen des
@@ -1452,7 +1658,7 @@ unoptimierten Blood-Fassung sind in <code>README.md</code>, den jeweiligen Varia
 <p><code>benchmark_results.adoc</code> / <code>benchmark_results.html</code> – detaillierter Ergebnisbericht;</p>
 </li>
 <li>
-<p><code>results/index.html</code> – interaktive Website mit allen Messreihen;</p>
+<p><code>results/index.html</code> / <code>results/result.html</code> – interaktive Website mit allen Messreihen und erweiterten Auswertungen;</p>
 </li>
 <li>
 <p><code>measurement_manifest.json</code> – Toolchain-, Umgebungs- und Prüfsummendaten;</p>
@@ -1465,7 +1671,7 @@ unoptimierten Blood-Fassung sind in <code>README.md</code>, den jeweiligen Varia
 </div>
 </div>
 <div class="sect1">
-<h2 id="handbuch-bauen"><a class="anchor" href="#handbuch-bauen"></a>12. Dieses Handbuch als HTML erzeugen</h2>
+<h2 id="handbuch-bauen"><a class="anchor" href="#handbuch-bauen"></a>13. Dieses Handbuch als HTML erzeugen</h2>
 <div class="sectionbody">
 <div class="listingblock">
 <div class="content">
@@ -1481,7 +1687,7 @@ verlinkt.</p>
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2027-01-01 09:58:59 +0100
+Last updated 2027-01-01 15:29:04 +0100
 </div>
 </div>
 </body>

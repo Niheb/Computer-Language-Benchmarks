@@ -20,6 +20,7 @@ import statistics
 from pathlib import Path
 
 import code_lines
+import extended_site
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "results"
@@ -550,6 +551,7 @@ def site_header(kicker, title, subtitle, prefix=""):
 <a href="{prefix}index.html#skalierung_threads">Skalierung</a>
 <a href="{prefix}index.html#energie">Energie</a>
 <a href="{prefix}index.html#stabilitaet">Stabilität</a>
+<a href="{prefix}index.html#erweitert">Erweitert</a>
 <a href="{prefix}index.html#codezeilen">Codezeilen</a>
 <a href="{prefix}index.html#methodik">Methodik</a>
 <a href="{prefix}index.html#quellen">Quellen</a>
@@ -1111,12 +1113,30 @@ def output_token_rows(d, st, cl):
     return rows
 
 
-def parallel_rows(extra, parall):
-    pv = (parall or {}).get("variants", {})
+def parallel_tests(parall):
+    p = parall or {}
+    if "benchmarks" in p:
+        tests = p.get("tests") or list(p["benchmarks"].keys())
+        return [t for t in tests if t in p["benchmarks"] and p["benchmarks"][t].get("variants")]
+    if "variants" in p:
+        return [p.get("benchmark", "binarytrees")]
+    return []
+
+
+def parallel_rows(extra, parall, bench=None):
+    p = parall or {}
+    if "benchmarks" in p:
+        tests = parallel_tests(p)
+        if not tests:
+            return []
+        bench = bench if bench in p["benchmarks"] else tests[0]
+        pv = p["benchmarks"][bench].get("variants", {})
+    else:
+        pv = p.get("variants", {})
     rows = []
     for v, r in pv.items():
         rows.append({"v": v, "wall": r["median_wall_s"], "cpu": r["median_cpu_s"],
-                     "ratio": r["median_ratio"]})
+                     "ratio": r["median_ratio"] or 0.0})
     rows.sort(key=lambda r: r["ratio"], reverse=True)
     return rows
 
@@ -1135,9 +1155,28 @@ def significance_rows(extra):
     return rows
 
 
-def parallel_scaling_rows(ps):
+def parallel_scaling_tests(ps):
+    p = ps or {}
+    if "benchmarks" in p:
+        tests = p.get("tests") or list(p["benchmarks"].keys())
+        return [t for t in tests if t in p["benchmarks"] and p["benchmarks"][t].get("variants")]
+    if "variants" in p:
+        return [p.get("benchmark", "binarytrees")]
+    return []
+
+
+def parallel_scaling_rows(ps, bench=None):
+    p = ps or {}
+    if "benchmarks" in p:
+        tests = parallel_scaling_tests(p)
+        if not tests:
+            return []
+        bench = bench if bench in p["benchmarks"] else tests[0]
+        data = p["benchmarks"][bench].get("variants", {})
+    else:
+        data = p.get("variants", {})
     rows = []
-    for v, levels in (ps or {}).get("variants", {}).items():
+    for v, levels in data.items():
         rows.append({
             "v": v,
             "times": {n: levels[str(n)]["wall_median_s"] for n in (1, 2, 4, 6, 12)},
@@ -1145,6 +1184,29 @@ def parallel_scaling_rows(ps):
             "s12": levels["12"]["speedup"], "e12": levels["12"]["efficiency_pct"],
         })
     rows.sort(key=lambda r: r["s6"], reverse=True)
+    return rows
+
+
+def energy_tests(e):
+    p = e or {}
+    if "benchmarks" in p:
+        tests = p.get("tests") or list(p["benchmarks"].keys())
+        return [t for t in tests if t in p["benchmarks"] and p["benchmarks"][t].get("variants")]
+    if p.get("available") and p.get("variants"):
+        return [p.get("benchmark", "binarytrees")]
+    return []
+
+
+def energy_rows(e, bench=None):
+    p = e or {}
+    if "benchmarks" in p:
+        tests = energy_tests(p)
+        bench = bench if bench in p["benchmarks"] else tests[0]
+        pv = p["benchmarks"][bench].get("variants", {})
+    else:
+        pv = p.get("variants", {})
+    rows = [(r.get("perf_per_watt_rel") or 0.0, v, r) for v, r in pv.items()]
+    rows.sort(key=lambda x: -x[0])
     return rows
 
 def build_index(series):
@@ -1256,22 +1318,54 @@ Blasengröße = Compilezeit optimiert; gestrichelt die Pareto-Front (Goose → G
 Python und JavaScript sind nicht kompiliert und haben eine kleine Blase. Erzeugt mit <code>plot_pareto.py</code> aus
 <code>bench_results_python_js_opt.json</code>, <code>output_tokens.json</code> und <code>compile_times.json</code>.</figcaption></figure>"""
 
-    pr_rows = parallel_rows(EXTRA_METRICS, PARALLELISM)
-    pr_html = "".join(
-        f"<tr><td><strong>{i}</strong></td><td>{badge(r['v'])}</td>"
-        f"<td>{r['wall']:.3f}</td><td>{r['cpu']:.3f}</td><td><strong>{r['ratio']:.2f}×</strong></td></tr>"
-        for i, r in enumerate(pr_rows, 1))
-    pdata = PARALLELISM or {}
-    parallel_table = f"""<h3 id="parallelitaet">Parallelitätseffizienz (CPU-Zeit / Wall-Zeit)</h3>
-<p>Dedizierte Messung am Benchmark <code>{E(str(pdata.get('benchmark', 'binarytrees')))}</code>
-(Argument {E(' '.join(map(str, pdata.get('args', []))))}), 2 Läufe je Variante, Median.
-CPU-Zeit = User + System; ein Verhältnis über 1 zeigt parallele CPU-Nutzung, ca. 1 bedeutet Single-Thread.
-<span class="muted small">Gemessen mit <code>bench_runner</code> über <code>measure_parallelism.py</code> → <code>parallelism.json</code>.
-Sortiert nach CPU/Wall absteigend.</span></p>
+    ptests = parallel_tests(PARALLELISM)
+    if ptests:
+        p_options = "".join(f'<option value="{E(t)}">{E(t)}</option>' for t in ptests)
+        panels = []
+        for idx, test in enumerate(ptests):
+            pr_rows = parallel_rows(EXTRA_METRICS, PARALLELISM, test)
+            pr_html = "".join(
+                f"<tr><td><strong>{i}</strong></td><td>{badge(r['v'])}</td>"
+                f"<td>{r['wall']:.3f}</td><td>{r['cpu']:.3f}</td><td><strong>{r['ratio']:.2f}×</strong></td></tr>"
+                for i, r in enumerate(pr_rows, 1))
+            binfo = PARALLELISM["benchmarks"][test]
+            args_txt = " ".join(map(str, binfo.get("args") or [])) or "–"
+            stdin_txt = binfo.get("stdin") or "–"
+            hidden = "" if idx == 0 else " hidden"
+            panels.append(f"""<div class="parallel-test-panel" data-test="{E(test)}"{hidden}>
+<p class="muted small">Test: <code>{E(test)}</code> · Argument(e): <code>{E(args_txt)}</code> · stdin: <code>{E(stdin_txt)}</code>
+· {len(pr_rows)} Varianten · Median aus 2 Läufen je Variante.</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Rang</th><th>Variante</th><th class="num">Wall-Zeit [s]</th>
 <th class="num">CPU-Zeit [s]</th><th class="num">CPU / Wall</th></tr></thead>
-<tbody>{pr_html}</tbody></table></div>"""
+<tbody>{pr_html}</tbody></table></div></div>""")
+        parallel_table = f"""<h3 id="parallelitaet">Parallelitätseffizienz (CPU-Zeit / Wall-Zeit)</h3>
+<p>Dedizierte Messung mit auswählbarem Benchmark-Test (Combobox unten): CPU-Zeit = User + System;
+ein Verhältnis über 1 zeigt parallele CPU-Nutzung, ca. 1 bedeutet Single-Thread. Pro Test und Variante
+2 Läufe mit <code>bench_runner</code>, Median; sortiert nach CPU/Wall absteigend.
+<span class="muted small">Gemessen mit <code>measure_parallelism.py</code> → <code>parallelism.json</code>
+(Tests: {E(", ".join(ptests))}).</span></p>
+<div class="parallel-picker" style="display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:.5rem 0 .9rem">
+<label for="parallel-test-select"><strong>Benchmark-Test wählen:</strong></label>
+<select id="parallel-test-select" style="font:inherit;padding:.35rem .6rem;border:1px solid #cbd5e1;border-radius:7px;background:#fff;color:#1b2733">{p_options}</select>
+</div>
+{"".join(panels)}
+<script>
+(function() {{
+  var sel = document.getElementById("parallel-test-select");
+  if (!sel) return;
+  var panels = document.querySelectorAll(".parallel-test-panel");
+  function update() {{
+    for (var i = 0; i < panels.length; i++) {{
+      panels[i].hidden = panels[i].getAttribute("data-test") !== sel.value;
+    }}
+  }}
+  sel.addEventListener("change", update);
+  update();
+}})();
+</script>"""
+    else:
+        parallel_table = ""
 
     st_rows = stability_rows(EXTRA_METRICS)
     st_html = "".join(
@@ -1318,68 +1412,121 @@ wenn das 95-%-CI den Wert 1,00 nicht enthält. Sortiert nach geometrischem Mitte
 <tbody>{sg_html}</tbody></table></div>"""
 
     ps = PARALLEL_SCALING or {}
-    ps_rows = parallel_scaling_rows(ps)
-    ps_html = "".join(
-        f"<tr><td>{i}</td><td>{badge(r['v'])}</td>" +
-        "".join(f"<td>{r['times'][n]:.3f}</td>" for n in (1, 2, 4, 6, 12)) +
-        f"<td><strong>{r['s6']:.2f}×</strong></td><td>{r['e6']:.0f} %</td>"
-        f"<td><strong>{r['s12']:.2f}×</strong></td><td>{r['e12']:.0f} %</td></tr>"
-        for i, r in enumerate(ps_rows, 1))
-    scaling_block = f"""<h3 id="skalierung_threads">Multicore-Skalierung: binarytrees 21</h3>
-<p>Optimierte Fassungen der nativen/kompilierten Sprachen bei 1, 2, 4, 6 und 12 logischen CPUs.
-Die CPU-Bindung erfolgt über <code>taskset</code>, zusätzlich werden die Thread-Limits der Laufzeiten gesetzt
-(<code>OMP_NUM_THREADS</code>, <code>RAYON_NUM_THREADS</code>, <code>BLOOD_THREADS</code>, <code>GOMAXPROCS</code>,
-<code>DOTNET_PROCESSOR_COUNT</code>). CPUs 0–5 sind die 6 physischen Kerne, CPUs 0–11 schließen die
-SMT-Geschwister ein. Speedup = T(1)/T(n), Effizienz = Speedup/n. Median aus 2 Läufen je Stufe.
-<span class="muted small">Messung: <code>measure_parallel_scaling.py</code> → <code>parallel_scaling.json</code>;
-Grafik: <code>plot_parallel_scaling.py</code> → <code>parallel_scaling.svg</code>.
-Sortiert nach Speedup bei 6 CPUs.</span></p>
-<figure class="chart"><img src="assets/parallel_scaling.svg" alt="Multicore-Skalierung: Speedup und Effizienz bei 1, 2, 4, 6 und 12 Threads">
-<figcaption>Speedup und parallele Effizienz der optimierten Fassungen am Benchmark binarytrees (21).
-6 CPUs entsprechen den physischen Kernen; 12 logische CPUs bringen durch SMT/Overhead meist keinen
-zusätzlichen Gewinn und können die Laufzeit sogar wieder erhöhen.</figcaption></figure>
+    stests = parallel_scaling_tests(ps)
+    if stests:
+        s_options = "".join(f'<option value="{E(t)}">{E(t)}</option>' for t in stests)
+        s_panels = []
+        for idx, test in enumerate(stests):
+            s_rows = parallel_scaling_rows(ps, test)
+            s_html = "".join(
+                f"<tr><td>{i}</td><td>{badge(r['v'])}</td>" +
+                "".join(f"<td>{r['times'][n]:.3f}</td>" for n in (1, 2, 4, 6, 12)) +
+                f"<td><strong>{r['s6']:.2f}×</strong></td><td>{r['e6']:.0f} %</td>"
+                f"<td><strong>{r['s12']:.2f}×</strong></td><td>{r['e12']:.0f} %</td></tr>"
+                for i, r in enumerate(s_rows, 1))
+            info = ps["benchmarks"][test]
+            args_txt = " ".join(map(str, info.get("args") or [])) or "–"
+            stdin_txt = info.get("stdin") or "–"
+            hidden = "" if idx == 0 else " hidden"
+            s_panels.append(f"""<div class="scaling-test-panel" data-test="{E(test)}"{hidden}>
+<p class="muted small">Test: <code>{E(test)}</code> · Argument(e): <code>{E(args_txt)}</code> · stdin: <code>{E(stdin_txt)}</code> · 7 optimierte Varianten, Median aus 2 Läufen je Stufe.</p>
+<figure class="chart"><img src="assets/parallel_scaling_{E(test)}.svg" alt="Multicore-Skalierung {E(test)}: Speedup und Effizienz">
+<figcaption>Speedup und parallele Effizienz der optimierten Fassungen am Benchmark <code>{E(test)}</code>.
+6 CPUs entsprechen den physischen Kernen; 12 logische CPUs bringen durch SMT/Overhead meist keinen zusätzlichen Gewinn.</figcaption></figure>
 <div class="table-wrap"><table>
 <thead><tr><th>Rang</th><th>Variante</th><th class="num">1 CPU [s]</th><th class="num">2 CPUs [s]</th>
 <th class="num">4 CPUs [s]</th><th class="num">6 CPUs [s]</th><th class="num">12 CPUs [s]</th>
-<th class="num">Speedup 6</th><th class="num">Effizienz 6</th>
-<th class="num">Speedup 12</th><th class="num">Effizienz 12</th></tr></thead>
-<tbody>{ps_html}</tbody></table></div>"""
+<th class="num">Speedup 6</th><th class="num">Effizienz 6</th><th class="num">Speedup 12</th><th class="num">Effizienz 12</th></tr></thead>
+<tbody>{s_html}</tbody></table></div></div>""")
+        scaling_block = f"""<h3 id="skalierung_threads">Multicore-Skalierung</h3>
+<p>Optimierte Fassungen der nativen/kompilierten Sprachen bei 1, 2, 4, 6 und 12 logischen CPUs.
+CPU-Bindung über <code>taskset</code>, zusätzlich Thread-Limits der Laufzeiten (<code>OMP_NUM_THREADS</code>,
+<code>RAYON_NUM_THREADS</code>, <code>BLOOD_THREADS</code>, <code>GOMAXPROCS</code>, <code>DOTNET_PROCESSOR_COUNT</code>).
+CPUs 0–5 sind die 6 physischen Kerne, CPUs 0–11 schließen die SMT-Geschwister ein. Speedup = T(1)/T(n),
+Effizienz = Speedup/n. Median aus 2 Läufen je Stufe. Test über die Combobox wählbar.
+<span class="muted small">Messung: <code>measure_parallel_scaling.py</code> → <code>parallel_scaling.json</code>;
+Grafik: <code>plot_parallel_scaling.py</code>.</span></p>
+<div class="parallel-picker" style="display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:.5rem 0 .9rem">
+<label for="scaling-test-select"><strong>Benchmark-Test wählen:</strong></label>
+<select id="scaling-test-select" style="font:inherit;padding:.35rem .6rem;border:1px solid #cbd5e1;border-radius:7px;background:#fff;color:#1b2733">{s_options}</select>
+</div>
+{"".join(s_panels)}
+<script>
+(function() {{
+  var sel = document.getElementById("scaling-test-select");
+  if (!sel) return;
+  var panels = document.querySelectorAll(".scaling-test-panel");
+  function update() {{
+    for (var i = 0; i < panels.length; i++) {{
+      panels[i].hidden = panels[i].getAttribute("data-test") !== sel.value;
+    }}
+  }}
+  sel.addEventListener("change", update);
+  update();
+}})();
+</script>"""
+    else:
+        scaling_block = ""
 
     energy = ENERGY or {}
-    if energy.get("available") and energy.get("variants"):
-        en_rows = []
-        for v, r in energy["variants"].items():
-            en_rows.append((r.get("perf_per_watt_rel") or 0.0, v, r))
-        en_rows.sort(key=lambda x: -x[0])
-        en_html = "".join(
-            f"<tr><td>{i}</td><td>{badge(v)}</td><td>{r['wall_median_s']:.3f}</td>"
-            f"<td>{r['energy_median_j']:.2f}</td><td>{r['power_median_w']:.1f}</td>"
-            f"<td><strong>{r['perf_per_watt_rel']:.1f}</strong></td></tr>"
-            for i, (_, v, r) in enumerate(en_rows, 1))
-        energy_block = f"""<h3 id="energie">Energieverbrauch / Performance pro Watt</h3>
-<p>RAPL-Paketenergie um den Lauf von <code>{E(str(energy.get('benchmark', 'binarytrees')))}</code>
-({E(' '.join(map(str, energy.get('args', []))))}), Median aus 2 Läufen. Leistung = Energie / Wall-Zeit;
-Performance pro Watt = 1 / (Wall-Zeit × Energie), normiert auf den besten Wert = 100 (höher = besser).
-<span class="muted small">Messung: <code>measure_energy.py</code> → <code>energy_results.json</code>.</span></p>
+    etests = energy_tests(energy)
+    if etests:
+        e_options = "".join(f'<option value="{E(t)}">{E(t)}</option>' for t in etests)
+        e_panels = []
+        for idx, test in enumerate(etests):
+            en_rows = energy_rows(energy, test)
+            en_html = "".join(
+                f"<tr><td>{i}</td><td>{badge(v)}</td><td>{r['wall_median_s']:.3f}</td>"
+                f"<td>{r['energy_median_j']:.2f}</td><td>{r['power_median_w']:.1f}</td>"
+                f"<td><strong>{r['perf_per_watt_rel']:.1f}</strong></td></tr>"
+                for i, (_, v, r) in enumerate(en_rows, 1))
+            binfo = energy["benchmarks"][test] if "benchmarks" in energy else energy
+            args_txt = " ".join(map(str, binfo.get("args") or [])) or "–"
+            stdin_txt = binfo.get("stdin") or "–"
+            hidden = "" if idx == 0 else " hidden"
+            e_panels.append(f"""<div class="energy-test-panel" data-test="{E(test)}"{hidden}>
+<p class="muted small">Test: <code>{E(test)}</code> · Argument(e): <code>{E(args_txt)}</code> · stdin: <code>{E(stdin_txt)}</code> · RAPL-Paketenergie, Median aus 2 Läufen.</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Rang</th><th>Variante</th><th class="num">Wall-Zeit [s]</th>
 <th class="num">Energie [J]</th><th class="num">Leistung [W]</th>
 <th class="num">Performance pro Watt (relativ)</th></tr></thead>
-<tbody>{en_html}</tbody></table></div>"""
+<tbody>{en_html}</tbody></table></div></div>""")
+        energy_block = f"""<h3 id="energie">Energieverbrauch / Performance pro Watt</h3>
+<p>RAPL-Paketenergie (Domain <code>package-0</code>), Median aus 2 Läufen. Leistung = Energie / Wall-Zeit;
+Performance pro Watt = 1 / (Wall-Zeit × Energie), normiert auf den besten Wert = 100 (höher = besser).
+Test über die Combobox wählbar.
+<span class="muted small">Messung: <code>measure_energy.py</code> → <code>energy_results.json</code>.
+Weitere Tests nach Root-Lauf: <code>sudo python3 measure_energy.py --tests binarytrees,fannkuchredux,...</code>.</span></p>
+<div class="parallel-picker" style="display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:.5rem 0 .9rem">
+<label for="energie-test-select"><strong>Benchmark-Test wählen:</strong></label>
+<select id="energie-test-select" style="font:inherit;padding:.35rem .6rem;border:1px solid #cbd5e1;border-radius:7px;background:#fff;color:#1b2733">{e_options}</select>
+</div>
+{"".join(e_panels)}
+<script>
+(function() {{
+  var sel = document.getElementById("energie-test-select");
+  if (!sel) return;
+  var panels = document.querySelectorAll(".energy-test-panel");
+  function update() {{
+    for (var i = 0; i < panels.length; i++) {{
+      panels[i].hidden = panels[i].getAttribute("data-test") !== sel.value;
+    }}
+  }}
+  sel.addEventListener("change", update);
+  update();
+}})();
+</script>"""
     else:
         reason = E(str(energy.get("reason", "RAPL-Schnittstelle nicht verfügbar")))
         hint = E(str(energy.get("hint", "")))
         energy_block = f"""<h3 id="energie">Energieverbrauch / Performance pro Watt</h3>
 <div class="note"><strong>Derzeit nicht messbar:</strong> {reason}.<br>
-Die RAPL-Energiedateien (<code>energy_uj</code>) sind auf diesem System nur für <code>root</code> lesbar;
-<code>perf stat -e power/energy-pkg/</code> unterstützt keine Energieevents auf dieser CPU.
-Das Messskript ist vorbereitet und schreibt bei fehlender Berechtigung keine Schätzung, sondern
-<code>available=false</code>. Für eine echte Messung mit Root-Rechten:<br>
+Die RAPL-Energiedateien (<code>energy_uj</code>) sind auf diesem System nur für <code>root</code> lesbar.
+Das Messskript ist vorbereitet; für eine echte Messung:<br>
 <code>sudo python3 measure_energy.py && python3 bench_pipeline.py --site</code>
-<span class="muted small">({hint})</span></div>
-<p class="muted small">Sobald <code>energy_results.json</code> eine echte RAPL-Messung enthält, erscheint hier
-automatisch die Tabelle mit Energie [J], Leistung [W] und Performance pro Watt.</p>"""
+<span class="muted small">({hint})</span></div>"""
 
+    extended_html = '<section id="erweitert">' + extended_site.render_extended_html(d, st, cl_last) + '</section>'
     # series cards
     scards = []
     for s in series:
@@ -1426,6 +1573,7 @@ Laufzeit und Peak RSS je Benchmark, Summen, Boxplots und die Einzelmessungen. St
 {scaling_block}
 {energy_block}
 {stability_block}
+{extended_html}
 <h3>Unoptimierte Fassungen – Native/kompilierte Sprachen</h3>
 <figure class="chart"><div class="chart-host" data-chart="boxplot" data-set="unoptimized" data-group="native"></div>
 <figcaption>Nur unoptimierte native/kompilierte Fassungen (C, C++, Rust, Blood, Goose, Go, C#). Bezug: 1× = schnellste unoptimierte Variante der Gruppe je Benchmark.</figcaption></figure>
@@ -1680,11 +1828,16 @@ def main():
                  "optimization_matrix.json", "code_lines.json", "jit_verification.json",
                  "output_verification.json", "rss_tree_verification.json", "blood_orig_0030_results.json",
                  "compile_times.json", "output_tokens.json", "extra_metrics.json", "parallelism.json",
-                 "parallel_scaling.json", "energy_results.json"):
+                 "parallel_scaling.json", "energy_results.json", "extended_metrics.json",
+                 "binary_metrics.json", "compile_breakdown.json", "hw_counters.json",
+                 "thermal_results.json", "llm_results.json"):
         f = ROOT / name
         if f.exists():
             shutil.copy2(f, DATA / f.name)
-    for svg in ("compiler_comparison.svg", "scaling.svg", "goose_compiler_comparison.svg", "pareto.svg", "parallel_scaling.svg"):
+    svgs = ["compiler_comparison.svg", "scaling.svg", "goose_compiler_comparison.svg",
+            "pareto.svg", "parallel_scaling.svg", "optimization_gain.svg"]
+    svgs += [p.name for p in sorted(ROOT.glob("parallel_scaling_*.svg"))]
+    for svg in svgs:
         f = ROOT / svg
         if f.exists():
             shutil.copy2(f, OUT / "assets" / svg)

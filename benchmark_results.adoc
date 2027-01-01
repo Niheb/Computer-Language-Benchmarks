@@ -1887,6 +1887,7 @@ Blood (unoptimiert) stammt aus dem separaten Neubau mit Blood 0.0.30 (`blood_ori
 | 7 | Goose | 52.542 | 6.447 | 8.15× | 7.19× | 87.7 % | 1 | 2.63×
 | 8 | JavaScript | 26.252 | 10.564 | 2.48× | 3.12× | 59.8 % | 0 | 4.35×
 | 9 | Python | 481.438 | 331.268 | 1.45× | 2.87× | 31.2 % | 0 | 30.73×
+|===
 
 === Compilezeiten der kompilierten Sprachen
 
@@ -1908,6 +1909,7 @@ deshalb nicht enthalten. Rohdaten: `compile_times.json`, Messskript: `measure_co
 | 5 | Blood | Blood 0.0.30 | 7.28 | 6.17 | 13.45
 | 6 | Rust | rustc/cargo 1.101.0 | 7.16 | 13.02 | 20.18
 | 7 | C# | .NET 11.0.101 (Native AOT) | 34.99 | 32.59 | 67.58
+|===
 
 === Output-Token-Effizienz (LLM-Ausgabe-Tokens)
 
@@ -1932,6 +1934,7 @@ Rohdaten: `output_tokens.json`, Messskript: `measure_output_tokens.py`.
 | 7 | Goose | 8553 | 10877 | +27.2 % | 1027 | 10.59 | 6.447 | 2.63× | 58.5
 | 8 | JavaScript | 11457 | 17046 | +48.8 % | 1624 | 10.50 | 10.564 | 4.35× | 22.6
 | 9 | Python | 13759 | 15628 | +13.6 % | 1377 | 11.35 | 331.268 | 30.73× | 3.5
+|===
 
 === Pareto: Laufzeit × Output-Tokens × Compilezeit
 
@@ -1945,65 +1948,64 @@ image::pareto.svg[Pareto-Diagramm: Laufzeit, Output-Tokens und Compilezeit,width
 
 === Parallelitätseffizienz (CPU-Zeit / Wall-Zeit)
 
-Dedizierte Messung am Benchmark `binarytrees` (Argument 21),
-2 Läufe je Variante, Median. CPU-Zeit = User + System; ein Verhältnis über 1 zeigt parallele
-CPU-Nutzung, ca. 1 bedeutet Single-Thread. Gemessen mit `bench_runner` über `measure_parallelism.py`
-→ `parallelism.json`. Sortiert nach CPU/Wall absteigend.
+Dedizierte Messung mit auswählbarem Benchmark-Test: CPU-Zeit = User + System; ein Verhältnis über 1
+zeigt parallele CPU-Nutzung, ca. 1 bedeutet Single-Thread. Pro Test und Variante 2 Läufe mit
+`bench_runner`, Median; sortiert nach CPU/Wall absteigend. In der HTML-Ergebnisseite
+(`results/index.html` / `result.html`) sind die Tests per Combobox wählbar.
+Verfügbare Tests: `binarytrees`, `fasta`, `knucleotide`, `pidigits`, `regexredux`, `revcomp`.
+Messung: `measure_parallelism.py` → `parallelism.json`. Dargestellt ist der Test `binarytrees` (Argument(e): `21`, stdin: `–`).
 
 [options="header",cols="1,2,1,1,1"]
 |===
 | Rang | Variante | Wall-Zeit [s] | CPU-Zeit [s] | CPU / Wall
-| 1 | C optimiert | 0.183 | 1.870 | 10.19×
-| 2 | Go Original | 3.086 | 31.432 | 10.19×
-| 3 | C# optimiert | 0.231 | 2.333 | 10.12×
-| 4 | JavaScript optimiert | 0.999 | 10.011 | 10.02×
-| 5 | Go optimiert | 0.233 | 2.331 | 10.00×
-| 6 | Rust optimiert | 0.154 | 1.522 | 9.90×
-| 7 | C++ optimiert | 0.192 | 1.870 | 9.73×
-| 8 | Blood | 0.559 | 5.405 | 9.67×
-| 9 | Rust Original | 0.408 | 3.931 | 9.63×
-| 10 | C++ Original | 0.307 | 2.870 | 9.35×
-| 11 | Blood optimiert | 0.143 | 1.336 | 9.31×
-| 12 | Python 3.14 optimiert | 11.006 | 98.278 | 8.93×
-| 13 | Python 3.14 Original | 11.184 | 99.565 | 8.90×
-| 14 | C Original | 0.492 | 3.069 | 6.24×
-| 15 | Goose optimiert | 0.400 | 2.124 | 5.31×
-| 16 | JavaScript Original | 3.148 | 15.629 | 4.97×
-| 17 | C# Original | 3.661 | 15.974 | 4.36×
-| 18 | Goose | 1.987 | 1.980 | 1.00×
+| 1 | Go Original | 3.146 | 31.360 | 9.97×
+| 2 | JavaScript optimiert | 1.046 | 9.898 | 9.46×
+| 3 | Blood | 0.565 | 5.232 | 9.26×
+| 4 | C optimiert | 0.200 | 1.855 | 9.25×
+| 5 | C++ optimiert | 0.200 | 1.833 | 9.19×
+| 6 | Blood optimiert | 0.163 | 1.461 | 8.95×
+| 7 | Rust optimiert | 0.151 | 1.337 | 8.89×
+| 8 | Go optimiert | 0.252 | 2.219 | 8.83×
+| 9 | C# optimiert | 0.247 | 2.144 | 8.74×
+| 10 | Python 3.14 optimiert | 11.403 | 98.275 | 8.62×
+| 11 | C++ Original | 0.313 | 2.684 | 8.58×
+| 12 | Rust Original | 0.425 | 3.637 | 8.56×
+| 13 | Python 3.14 Original | 11.824 | 100.896 | 8.54×
+| 14 | C Original | 0.508 | 3.163 | 6.22×
+| 15 | Goose optimiert | 0.422 | 2.186 | 5.19×
+| 16 | JavaScript Original | 3.548 | 16.964 | 4.78×
+| 17 | C# Original | 4.190 | 19.176 | 4.58×
+| 18 | Goose | 2.015 | 2.002 | 0.99×
 |===
 
-=== Multicore-Skalierung: binarytrees 21
+=== Multicore-Skalierung
 
 Optimierte Fassungen der nativen/kompilierten Sprachen bei 1, 2, 4, 6 und 12 logischen CPUs.
-CPU-Bindung über `taskset`, zusätzlich Thread-Limits der Laufzeiten (`OMP_NUM_THREADS`,
-`RAYON_NUM_THREADS`, `BLOOD_THREADS`, `GOMAXPROCS`, `DOTNET_PROCESSOR_COUNT`). CPUs 0–5 sind die
-6 physischen Kerne, CPUs 0–11 schließen die SMT-Geschwister ein. Speedup = T(1)/T(n),
-Effizienz = Speedup/n. Median aus 2 Läufen je Stufe. Messung: `measure_parallel_scaling.py` →
-`parallel_scaling.json`; Grafik: `plot_parallel_scaling.py` → `parallel_scaling.svg`.
-Sortiert nach Speedup bei 6 CPUs.
+CPU-Bindung über `taskset`, zusätzlich Thread-Limits (`OMP_NUM_THREADS`, `RAYON_NUM_THREADS`, `BLOOD_THREADS`, `GOMAXPROCS`, `DOTNET_PROCESSOR_COUNT`).
+Speedup = T(1)/T(n), Effizienz = Speedup/n. Median aus 2 Läufen je Stufe. In der HTML-Ergebnisseite sind die Tests per Combobox wählbar.
+Verfügbare Tests: `binarytrees`, `mandelbrot`, `spectralnorm`, `knucleotide`, `revcomp`.
+Dargestellt ist `binarytrees` (Argument(e): `21`).
 
-image::parallel_scaling.svg[Multicore-Skalierung: Speedup und Effizienz,width=100%]
+image::parallel_scaling_binarytrees.svg[Multicore-Skalierung binarytrees,width=100%]
 
 [options="header",cols="1,2,1,1,1,1,1,1,1,1,1"]
 |===
 | Rang | Variante | 1 CPU [s] | 2 CPUs [s] | 4 CPUs [s] | 6 CPUs [s] | 12 CPUs [s] | Speedup 6 | Effizienz 6 | Speedup 12 | Effizienz 12
-| 1 | Goose optimiert | 1.988 | 1.035 | 0.559 | 0.402 | 0.399 | 4.95× | 82 % | 4.98× | 41 %
-| 2 | Blood optimiert | 0.643 | 0.357 | 0.197 | 0.142 | 0.145 | 4.54× | 76 % | 4.45× | 37 %
-| 3 | Go optimiert | 0.845 | 0.445 | 0.255 | 0.205 | 0.225 | 4.13× | 69 % | 3.76× | 31 %
-| 4 | C# optimiert | 0.679 | 0.354 | 0.208 | 0.175 | 0.227 | 3.87× | 65 % | 2.99× | 25 %
-| 5 | Rust optimiert | 0.612 | 0.330 | 0.189 | 0.159 | 0.153 | 3.85× | 64 % | 4.00× | 33 %
-| 6 | C optimiert | 0.461 | 0.254 | 0.162 | 0.144 | 0.179 | 3.19× | 53 % | 2.57× | 21 %
-| 7 | C++ optimiert | 0.437 | 0.250 | 0.165 | 0.152 | 0.194 | 2.88× | 48 % | 2.25× | 19 %
+| 1 | Goose optimiert | 1.965 | 1.043 | 0.567 | 0.402 | 0.402 | 4.88× | 81 % | 4.89× | 41 %
+| 2 | Blood optimiert | 0.686 | 0.381 | 0.207 | 0.152 | 0.151 | 4.53× | 75 % | 4.54× | 38 %
+| 3 | Rust optimiert | 0.630 | 0.333 | 0.195 | 0.142 | 0.172 | 4.42× | 74 % | 3.66× | 31 %
+| 4 | Go optimiert | 0.837 | 0.443 | 0.259 | 0.210 | 0.231 | 3.99× | 66 % | 3.63× | 30 %
+| 5 | C# optimiert | 0.668 | 0.352 | 0.218 | 0.187 | 0.228 | 3.56× | 59 % | 2.94× | 24 %
+| 6 | C optimiert | 0.514 | 0.264 | 0.167 | 0.145 | 0.177 | 3.54× | 59 % | 2.90× | 24 %
+| 7 | C++ optimiert | 0.440 | 0.249 | 0.165 | 0.153 | 0.197 | 2.88× | 48 % | 2.23× | 19 %
 |===
 
 === Energieverbrauch / Performance pro Watt
 
-RAPL-Paketenergie (Domain `package-0`) um den Lauf von `binarytrees` (21), 2 Läufe je Variante, Median.
-Leistung = Energie / Wall-Zeit; Performance pro Watt = 1 / (Wall-Zeit × Energie), normiert auf den
-besten Wert = 100 (höher = besser). Messung: `measure_energy.py` → `energy_results.json` (echte
-RAPL-Messung mit Root-Rechten). Python und JavaScript sind als Runtime/JIT-Sprachen der Vollständigkeit
-halber mit aufgeführt.
+RAPL-Paketenergie (Domain `package-0`), Median aus 2 Läufen. Leistung = Energie / Wall-Zeit;
+Performance pro Watt = 1 / (Wall-Zeit × Energie), normiert auf den besten Wert = 100.
+In der HTML-Ergebnisseite per Combobox wählbar; verfügbare Tests: `binarytrees`.
+Dargestellt ist `binarytrees` (Argument(e): `21`).
 
 [options="header",cols="1,2,1,1,1,1"]
 |===
@@ -2079,6 +2081,290 @@ wenn das 95-%-CI den Wert 1,00 nicht enthält. Sortiert nach geometrischem Mitte
 | C | 2.79× | 7 | 3 | 0 | nicht signifikant: nbody, pidigits, regexredux
 | C++ | 2.54× | 9 | 1 | 0 | nicht signifikant: nbody
 |===
+
+=== Signifikanz-Matrix der optimierten Varianten
+
+Zellwert = Anzahl der Benchmarks (0–10), in denen die Zeilen-Variante signifikant schneller als die Spalten-Variante ist (Bootstrap-95-%-CI des Speedups, 1500 Resamples).
+Berechnet mit `compute_extended_metrics.py` → `extended_metrics.json`.
+
+[options="header",cols="2,1,1,1,1,1,1,1,1,1"]
+|===
+| Variante | Rust opt | Blood opt | C# opt | C opt | C++ opt | Go opt | Goose opt | JS opt | Python opt
+| Rust opt | – | 6 (1.16×) | 8 (1.18×) | 8 (1.18×) | 7 (1.20×) | 9 (1.22×) | 9 (2.46×) | 10 (4.06×) | 10 (28.68×)
+| Blood opt | 2 (0.86×) | – | 7 (1.01×) | 5 (1.02×) | 4 (1.03×) | 9 (1.05×) | 9 (2.11×) | 10 (3.49×) | 10 (24.63×)
+| C# opt | 1 (0.85×) | 3 (0.99×) | – | 4 (1.00×) | 4 (1.02×) | 6 (1.03×) | 8 (2.08×) | 10 (3.45×) | 10 (24.32×)
+| C opt | 1 (0.85×) | 4 (0.98×) | 6 (1.00×) | – | 5 (1.02×) | 8 (1.03×) | 9 (2.08×) | 10 (3.44×) | 10 (24.26×)
+| C++ opt | 1 (0.83×) | 4 (0.97×) | 5 (0.98×) | 2 (0.99×) | – | 8 (1.02×) | 9 (2.05×) | 10 (3.39×) | 10 (23.90×)
+| Go opt | 0 (0.82×) | 1 (0.95×) | 3 (0.97×) | 2 (0.97×) | 2 (0.98×) | – | 7 (2.01×) | 10 (3.33×) | 10 (23.52×)
+| Goose opt | 1 (0.41×) | 1 (0.47×) | 2 (0.48×) | 1 (0.48×) | 1 (0.49×) | 2 (0.50×) | – | 9 (1.65×) | 10 (11.68×)
+| JS opt | 0 (0.25×) | 0 (0.29×) | 0 (0.29×) | 0 (0.29×) | 0 (0.30×) | 0 (0.30×) | 1 (0.60×) | – | 9 (7.06×)
+| Python opt | 0 (0.03×) | 0 (0.04×) | 0 (0.04×) | 0 (0.04×) | 0 (0.04×) | 0 (0.04×) | 0 (0.09×) | 0 (0.14×) | –
+|===
+
+=== Empirische Komplexität (Skalierungsexponent)
+
+Log-log-Steigung der Laufzeit über die drei Eingabegrößen aus `scaling_results.json` (1,00 = linear, 2,00 = quadratisch).
+
+[options="header",cols="2,1,1,1,1,1,1,1,1,1"]
+|===
+| Benchmark | Rust opt | Blood opt | C# opt | C opt | C++ opt | Go opt | Goose opt | JS opt | Python opt
+| binarytrees | 7.93 | 7.96 | 7.51 | 1.23 | 4.20 | 8.97 | 10.55 | 3.83 | 9.24
+| fannkuchredux | 17.91 | 17.60 | 14.90 | 18.67 | 16.58 | 17.68 | 19.44 | 6.95 | 20.77
+| fasta | 0.03 | 0.04 | 0.03 | 0.03 | 0.01 | 0.03 | -0.01 | 0.00 | 0.05
+| knucleotide | 0.92 | 0.93 | 0.90 | 0.93 | 0.95 | 0.96 | 1.00 | 0.66 | 0.82
+| mandelbrot | 1.35 | 1.37 | 1.17 | 0.75 | 0.97 | 1.31 | 1.52 | 0.38 | 1.84
+| nbody | 1.02 | 0.97 | 0.95 | 0.96 | 0.94 | 0.96 | 0.97 | 0.70 | 0.99
+| pidigits | 1.96 | 1.95 | 1.85 | 1.97 | 1.90 | 1.74 | 1.96 | 1.17 | 1.04
+| regexredux | 1.02 | 0.99 | 0.99 | 0.99 | 0.98 | 0.99 | 0.99 | 0.96 | 0.97
+| revcomp | 1.03 | 0.90 | 0.93 | 0.84 | 0.85 | 0.92 | 0.98 | 0.79 | 0.79
+| spectralnorm | 1.09 | 1.10 | 0.91 | -0.23 | 0.08 | 0.92 | 1.47 | 0.31 | 1.60
+|===
+
+=== Optimierungsgewinn je Benchmark
+
+Speedup optimiert / unoptimiert je Benchmark und Sprache (log-Farbskala; >1× = optimierte Fassung schneller).
+Erzeugt mit `plot_optimization_gain.py` → `optimization_gain.svg`.
+
+image::optimization_gain.svg[Optimierungsgewinn je Benchmark,width=100%]
+
+=== Performance pro Speicher
+
+Speichereffizienz = 1 / (geom. Mittel Zeitfaktor × Summe Peak-RSS), normiert auf den besten Wert = 100 (höher = besser).
+
+[options="header",cols="1,2,1,1,1,1"]
+|===
+| Rang | Variante | Summe Ø-Zeit [s] | Summe Peak-RSS [MiB] | Zeit × RSS [s·MiB] | Speichereffizienz
+| 1 | Rust optimiert | 3.372 | 695.9 | 2346.6 | 100.0
+| 2 | Blood optimiert | 3.690 | 659.3 | 2433.2 | 90.7
+| 3 | C optimiert | 3.561 | 725.4 | 2583.0 | 81.1
+| 4 | C# optimiert | 3.733 | 739.0 | 2759.0 | 79.8
+| 5 | C++ optimiert | 3.532 | 746.9 | 2637.6 | 77.6
+| 6 | Go optimiert | 4.370 | 994.4 | 4345.8 | 57.4
+| 7 | Goose optimiert | 6.447 | 529.9 | 3416.2 | 53.5
+| 8 | C Original | 7.154 | 554.8 | 3968.8 | 38.0
+| 9 | Rust Original | 6.161 | 747.3 | 4604.3 | 32.4
+| 10 | C++ Original | 6.207 | 850.1 | 5276.9 | 26.9
+| 11 | Blood | 8.974 | 1203.7 | 10801.9 | 12.7
+| 12 | Go Original | 16.878 | 1246.0 | 21029.6 | 7.8
+| 13 | Goose | 52.542 | 507.3 | 26652.8 | 7.8
+| 14 | JavaScript optimiert | 10.564 | 2237.4 | 23636.4 | 7.7
+| 15 | C# Original | 11.907 | 1918.4 | 22842.8 | 7.2
+| 16 | JavaScript Original | 26.252 | 3525.1 | 92539.0 | 1.6
+| 17 | Python 3.14 optimiert | 331.268 | 1767.4 | 585476.4 | 1.4
+| 18 | Python 3.14 Original | 481.438 | 2786.9 | 1341721.5 | 0.3
+|===
+
+=== Zuverlässigkeit und Verifikation
+
+Output-Verifikation (SHA-256) und Kategorien der Optimierungsmatrix je Variante.
+
+[options="header",cols="2,1,1,1,1,1,1"]
+|===
+| Variante | Verifiziert | Fehler | Fallbacks | Benchmark-spezifisch | Allgemein | Original
+| C Original | 10/10 | 0 | 0 | 0 | 0 | 10
+| C optimiert | 10/10 | 0 | 2 | 2 | 6 | 0
+| C++ Original | 10/10 | 0 | 0 | 0 | 0 | 10
+| C++ optimiert | 10/10 | 0 | 1 | 2 | 7 | 0
+| Rust Original | 10/10 | 0 | 0 | 0 | 0 | 10
+| Rust optimiert | 10/10 | 0 | 2 | 2 | 6 | 0
+| Blood | 10/10 | 0 | 0 | 0 | 0 | 10
+| Blood optimiert | 10/10 | 0 | 0 | 2 | 8 | 0
+| Goose | 10/10 | 0 | 0 | 0 | 0 | 10
+| Goose optimiert | 10/10 | 0 | 1 | 2 | 7 | 0
+| Go Original | 10/10 | 0 | 0 | 0 | 0 | 10
+| Go optimiert | 10/10 | 0 | 1 | 2 | 7 | 0
+| C# Original | 10/10 | 0 | 0 | 0 | 0 | 10
+| C# optimiert | 10/10 | 0 | 0 | 2 | 8 | 0
+| Python 3.14 Original | 10/10 | 0 | 0 | 0 | 0 | 10
+| Python 3.14 optimiert | 10/10 | 0 | 3 | 2 | 5 | 0
+| JavaScript Original | 10/10 | 0 | 0 | 0 | 0 | 10
+| JavaScript optimiert | 10/10 | 0 | 2 | 2 | 6 | 0
+|===
+
+=== Toolchain- und Abhängigkeitsmatrix
+
+[options="header",cols="1,1,1,3,2,2"]
+|===
+| Sprache | Compiler | Version | Externe Bibliotheken | Laufzeit | Build
+| C | gcc | 16.2.1 20261122 | OpenMP (libgomp), APR, GMP, PCRE2, libm, pthread | natives ELF-Binary | build_c.sh / build_c_opt.sh (gcc)
+| C++ | g++ | 16.2.1 20261122 | OpenMP, oneTBB, GMP/GMPXX, PCRE2, pthread, libstdc++ | natives ELF-Binary | build_cpp.sh / build_cpp_opt.sh (g++)
+| Rust | rustc / cargo | 1.101.0 | Crates: rayon, num_cpus, pcre2-sys, futures, hashbrown, libc, …; System: GMP/PCRE2 | natives ELF-Binary (Rust-Std statisch) | Cargo-Workspaces rust_build / rust_opt
+| Go | Go | 1.27.5 | cgo: GMP (pidigits), PCRE2 (regexredux); Modul github.com/GRbit/go-pcre@v1.0.0 | natives ELF-Binary + C-Bibliotheken | go build (build_go.sh / build_go_opt.sh)
+| C# | .NET SDK (Native AOT) | 11.0.101 | GMP und PCRE2 per P/Invoke; keine NuGet-Pakete (DictionarySlim-Quellen) | Native-AOT-ELF (self-contained) | dotnet publish -r linux-x64 -c Release (Native AOT)
+| Blood | Blood | 0.0.30 (#b47e811c) | GMP, PCRE2 (FFI); Blood-Standardbibliothek | natives ELF-Binary (Blood-Runtime) | blood build --release --opt 3
+| Goose | Goose | 2026.6 | Backend gcc 16.2.1 bzw. Clang 23.1.7; keine externen Laufzeitbibliotheken | natives ELF-Binary | goose build --cc gcc bzw. goose_opt/goose_cc.sh
+| Python | CPython (JIT) | 3.14.7 | Standardbibliothek (ctypes für GMP/PCRE2 in einzelnen Programmen) | CPython-Interpreter (PYTHON_JIT=1, -OO) | Wrapper-Skripte (kein Compile)
+| JavaScript | Node.js | v26.15.0 | npm: mpzjs 0.7.1 (pidigits), System-GMP; sonst Standardbibliothek | Node.js-Runtime | Wrapper-Skripte (kein Compile)
+|===
+
+=== Gewichteter Gesamtscore (Standardgewichtung)
+
+Standardgewichte: Geschwindigkeit 3, Speicher 1, Compilezeit 2, Output-Tokens 2, Energie 2 (0–5).
+Jedes Kriterium ist auf den besten Wert = 1 normiert; Score = gewichteter Mittelwert × 100 (höher = besser).
+In der HTML-Ergebnisseite sind die Gewichte per Regler interaktiv änderbar.
+
+[options="header",cols="1,2,1,1,1,1,1,1"]
+|===
+| Rang | Sprache | Score | Zeit [s] | RSS [MiB] | Compile [s] | Tokens | Energie (rel.)
+| 1 | C | 79.4 | 3.561 | 725.4 | 1.99 | 20002 | 82.3
+| 2 | C++ | 72.8 | 3.532 | 746.9 | 3.19 | 20019 | 80.1
+| 3 | Rust | 72.4 | 3.372 | 695.9 | 13.02 | 17706 | 100.0
+| 4 | Blood | 70.8 | 3.690 | 659.3 | 6.17 | 19471 | 94.4
+| 5 | Goose | 68.4 | 6.447 | 529.9 | 1.62 | 10877 | 13.5
+| 6 | Go | 60.5 | 4.370 | 994.4 | 5.08 | 12827 | 43.5
+| 7 | C# | 59.0 | 3.733 | 739.0 | 32.59 | 15605 | 48.7
+|===
+
+=== Binary-Größe und Kaltstart-Latenz
+
+Binary-Größe = Summe der 10 Programme (nur kompilierte Varianten); Shared Libraries = Union aus `ldd` ohne glibc-Kern; Kaltstart = Median aus 3 Läufen von `pidigits 1` in ms.
+
+[options="header",cols="2,1,3,1"]
+|===
+| Variante | Binary-Größe | Externe Shared Libraries | Kaltstart [ms]
+| C Original | 0.175 MiB | libapr-1.so.0, libgmp.so.10, libgomp.so.1, libpcre2-8.so.0, libuuid.so.1 | 0.56
+| C optimiert | 0.176 MiB | libgmp.so.10, libgomp.so.1, libpcre2-8.so.0 | 0.58
+| C++ Original | 0.588 MiB | libgmp.so.10, libgmpxx.so.4, libgomp.so.1, libpcre2-8.so.0, libstdc++.so.6, libtbb.so.12 | 1.39
+| C++ optimiert | 0.181 MiB | libgmp.so.10, libgomp.so.1, libpcre2-8.so.0, libstdc++.so.6 | 1.34
+| Rust Original | 5.886 MiB | libpcre2-8.so.0 | 0.64
+| Rust optimiert | 4.609 MiB | libpcre2-8.so.0 | 0.62
+| Blood | 4.021 MiB | – | 0.50
+| Blood optimiert | 3.183 MiB | libgmp.so.10, libpcre2-8.so.0 | 0.75
+| Goose | 0.862 MiB | – | 0.68
+| Goose optimiert | 0.972 MiB | libgmp.so.10 | 0.84
+| Go Original | 23.727 MiB | libgmp.so.10, libpcre.so.1 | 1.63
+| Go optimiert | 22.541 MiB | libgmp.so.10, libpcre2-8.so.0 | 1.69
+| C# Original | 18.684 MiB | – | 5.03
+| C# optimiert | 13.483 MiB | – | 1.91
+| Python 3.14 Original | Skript (Runtime) | Runtime-Wrapper | 33.98
+| Python 3.14 optimiert | Skript (Runtime) | Runtime-Wrapper | 33.98
+| JavaScript Original | Skript (Runtime) | Runtime-Wrapper | 26.25
+| JavaScript optimiert | Skript (Runtime) | Runtime-Wrapper | 26.12
+|===
+
+=== Compilezeit je Programm und inkrementeller Rebuild
+
+Compilezeit je Benchmark für die optimierten Fassungen (Sekunden; Rust aus Cargo-Timing, übrige aus Einzelaufrufen).
+
+[options="header",cols="2,1,1,1,1,1,1,1"]
+|===
+| Benchmark | C optimiert | C++ optimiert | Rust optimiert | Go optimiert | C# optimiert | Blood optimiert | Goose optimiert
+| binarytrees | 0.23 | 0.34 | 7.96 | 3.14 | 5.33 | 0.33 | 0.15
+| fannkuchredux | 0.11 | 0.16 | 7.08 | 0.13 | 5.55 | 0.33 | 0.16
+| fasta | 0.09 | 0.12 | 6.25 | 0.12 | 5.22 | 0.22 | 0.13
+| knucleotide | 0.15 | 0.18 | 6.61 | 0.19 | 5.73 | 0.35 | 0.19
+| mandelbrot | 0.31 | 0.48 | 6.71 | 0.13 | 5.58 | 0.33 | 0.15
+| nbody | 0.34 | 0.49 | 7.21 | 0.13 | 5.50 | 0.23 | 0.19
+| pidigits | 0.06 | 0.33 | 6.78 | 0.65 | 5.56 | 0.20 | 0.12
+| regexredux | 0.09 | 0.12 | 8.26 | 0.48 | 5.63 | 0.36 | 0.15
+| revcomp | 0.32 | 0.48 | 7.78 | 0.13 | 5.71 | 0.34 | 0.11
+| spectralnorm | 0.35 | 0.59 | 6.83 | 0.13 | 5.50 | 0.34 | 0.26
+|===
+
+Inkrementeller Rebuild für `binarytrees` (Quelle per mtime berührt):
+
+[options="header",cols="2,1,1,1"]
+|===
+| Variante | Clean binarytrees [s] | Inkrementell [s] | Faktor clean/inkrementell
+| C optimiert | 0.230 | 0.230 | 1.00×
+| C++ optimiert | 0.339 | 0.341 | 1.01×
+| Go optimiert | 3.136 | 0.051 | 0.02×
+| C# optimiert | 5.331 | 1.722 | 0.32×
+| Blood optimiert | 0.331 | 0.041 | 0.12×
+| Goose optimiert | 0.146 | 0.150 | 1.03×
+| Rust optimiert | 7.960 | 8.113 | 1.02×
+|===
+
+=== Time-to-Result (Compilezeit + Laufzeit)
+
+Summe aus optimierter Compilezeit (Median) und Summe der Ø-Laufzeit über die zehn Benchmarks; Python/JavaScript ohne Compilezeit.
+
+[options="header",cols="2,1,1,1,1"]
+|===
+| Sprache | Compilezeit opt. [s] | Summe Ø-Laufzeit opt. [s] | Time-to-Result [s] | Compile-Anteil
+| C | 1.99 | 3.561 | 5.548 | 35.8 %
+| C++ | 3.19 | 3.532 | 6.725 | 47.5 %
+| Goose | 1.62 | 6.447 | 8.071 | 20.1 %
+| Go | 5.08 | 4.370 | 9.450 | 53.8 %
+| Blood | 6.17 | 3.690 | 9.864 | 62.6 %
+| JavaScript | – (kein Compile) | 10.564 | 10.564 | 0.0 %
+| Rust | 13.02 | 3.372 | 16.394 | 79.4 %
+| C# | 32.59 | 3.733 | 36.323 | 89.7 %
+| Python | – (kein Compile) | 331.268 | 331.268 | 0.0 %
+|===
+
+=== Hardware-Zähler (perf stat, binarytrees 21)
+
+Ein Lauf je Variante mit `perf stat`; Instruktionen/Zyklen in Milliarden, IPC = Instruktionen/Zyklen, Branch-/Cache-Misses in Prozent.
+
+[options="header",cols="2,1,1,1,1,1"]
+|===
+| Variante | Instruktionen [Mrd] | Zyklen [Mrd] | IPC | Branch-Misses [%] | Cache-Misses [%]
+| C Original | 26.82 | 11.98 | 2.24 | 0.09 | 1.96
+| C optimiert | 6.34 | 7.37 | 0.86 | 0.09 | 1.31
+| C++ Original | 24.73 | 10.48 | 2.36 | 0.09 | 1.92
+| C++ optimiert | 6.36 | 6.92 | 0.92 | 0.07 | 1.12
+| Rust Original | 25.43 | 12.78 | 1.99 | 0.24 | 2.60
+| Rust optimiert | 10.90 | 6.64 | 1.64 | 0.10 | 1.12
+| Blood | 40.85 | 20.28 | 2.01 | 0.26 | 2.23
+| Blood optimiert | 13.06 | 5.26 | 2.48 | 0.06 | 1.33
+| Goose | 28.54 | 8.31 | 3.43 | 0.25 | 2.64
+| Goose optimiert | 32.99 | 8.60 | 3.84 | 0.13 | 2.34
+| Go Original | 266.40 | 119.49 | 2.23 | 0.12 | 14.75
+| Go optimiert | 14.44 | 8.66 | 1.67 | 0.09 | 1.09
+| C# Original | 89.25 | 70.42 | 1.27 | 0.32 | 9.94
+| C# optimiert | 10.22 | 7.87 | 1.30 | 0.07 | 1.19
+| Python 3.14 Original | 694.13 | 376.61 | 1.84 | 0.53 | 16.22
+| Python 3.14 optimiert | 690.86 | 370.89 | 1.86 | 0.52 | 15.80
+| JavaScript Original | 99.24 | 62.04 | 1.60 | 0.14 | 15.40
+| JavaScript optimiert | 91.91 | 38.42 | 2.39 | 0.11 | 10.02
+|===
+
+=== Temperatur- und Dauerlastverhalten
+
+3 aufeinanderfolgende Läufe von `fannkuchredux` je optimierter Variante; Temperatur (k10temp) und CPU-MHz alle 0,2 s gesampelt; Drift = (letzter Lauf / erster Lauf − 1) × 100.
+
+[options="header",cols="2,1,1,1,1,1,2"]
+|===
+| Variante | Ø-Laufzeit [s] | Drift | Start [°C] | Max [°C] | Anstieg [°C] | CPU-MHz Ø/Min/Max
+| Rust optimiert | 2.331 | -1.99 % | 70.50 | 74.12 | +3.62 | 3879 / 3444 / 3942
+| Blood optimiert | 0.832 | +1.30 % | 74.12 | 74.12 | -0.50 | 3815 / 3019 / 3933
+| C# optimiert | 0.613 | +0.10 % | 73.50 | 73.50 | -0.25 | 3741 / 2908 / 3942
+| C optimiert | 0.635 | -0.12 % | 73.00 | 73.00 | -0.25 | 3796 / 2865 / 3938
+| C++ optimiert | 0.640 | -0.13 % | 72.62 | 72.62 | -0.12 | 3792 / 2827 / 3918
+| Go optimiert | 0.842 | +0.42 % | 72.38 | 72.38 | -0.38 | 3837 / 3024 / 3959
+| Goose optimiert | 2.010 | -2.88 % | 72.00 | 74.88 | +2.88 | 3842 / 2910 / 3917
+|===
+
+=== Code-Qualität und Sicherheitsprofil
+
+Qualitatives Profil und rohe Markerzählungen in den optimierten Quellen (`unsafe` in Rust/C#; FFI-/Extern-Marker).
+
+[options="header",cols="1,2,2,1,1,2,1,1"]
+|===
+| Sprache | Speichermodell | Typsicherheit | Unsafe-Treffer | FFI-Treffer | Parallelität | Codezeilen | Output-Tokens
+| Rust | Ownership/Borrowing, kein GC | speichersicher (unsafe nur punktuell) | 32 | 0 | Rayon, std::thread | 1684 | 17706
+| Blood | Ownership/Borrowing, kein GC | speichersicher (FFI punktuell) | 0 | 2 | std.tasks.PoolTasks | 1466 | 19471
+| C# | .NET-GC (Native AOT), unsafe-Blöcke | überwiegend sicher, unsafe/FFI möglich | 11 | 16 | Threads, Tasks/Parallel | 1335 | 15605
+| C | manuell (malloc/free, keine GC) | manuell/unsafe | 0 | 0 | POSIX pthreads, OpenMP | 1572 | 20002
+| C++ | manuell (RAII, Smart Pointer, keine GC) | manuell/unsafe | 0 | 0 | OpenMP, oneTBB, pthreads | 1565 | 20019
+| Go | Garbage Collector | speichersicher | 0 | 7 | Goroutinen, sync | 1274 | 12827
+| Goose | Goose-Runtime (Go-basiert) | speichersicher | 0 | 4 | Thread-Spawn (Goose) | 1027 | 10877
+| JavaScript | Garbage Collector (V8) | speichersicher | 0 | 0 | Single-Event-Loop (Worker Threads selten) | 1624 | 17046
+| Python | Tracing-GC + Reference Counting | speichersicher | 0 | 9 | multiprocessing | 1377 | 15628
+|===
+
+=== LLM-Generierungsbenchmark
+
+**Status: pending.** Noch nicht ausgefuehrt. Lokales Ollama-Modell war bei einem Testlauf nicht innert 30 s verfuegbar (17-GB-Modell, Ladezeit/Inferenz zu langsam fuer einen vollstaendigen Lauf). Harness mit --run startbar.
+
+Der Harness `run_llm_benchmark.py` ist vorbereitet und misst Output-Tokens (`eval_count`), Generierungsdauer,
+Compile-/Laufzeit und SHA-256-Verifikation. Startbeispiel:
+
+[source,sh]
+----
+python3 run_llm_benchmark.py --run --model qwen3.8:27b --benchmarks fannkuchredux --languages c,python,javascript --trials 1
+----
 
 === Einordnung
 

@@ -1,0 +1,9 @@
+{
+  "status": "pending",
+  "model": "qwen3.8:27b",
+  "host": "http://127.0.0.1:11434",
+  "note": "LLM-Generierungsbenchmark: ein Modell erzeugt Programme je Sprache/Benchmark; gemessen werden eval_count (Output-Tokens), Generierungsdauer, Compile-/Laufzeit und SHA-256-Verifikation gegen die Referenz.",
+  "updated_at": "2027-01-01T15:25:09+01:00",
+  "runs": [],
+  "reason": "Noch nicht ausgefuehrt. Lokales Ollama-Modell war bei einem Testlauf nicht innert 30 s verfuegbar (17-GB-Modell, Ladezeit/Inferenz zu langsam fuer einen vollstaendigen Lauf). Harness mit --run startbar."
+}

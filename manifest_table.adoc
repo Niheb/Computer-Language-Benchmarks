@@ -1,9 +1,9 @@
 [options="header",cols="2,3"]
 |===
 | Feld | Wert
-| Git-Commit | `87417fe7e638f456faf8b6543d0980a0c2e2e23c` 
-| Erzeugt | 2027-01-01T10:08:01+01:00 
-| CPU | AMD Ryzen 5 5500 (12 Threads, Governor powersave, Boost 1, 50.375 °C) 
+| Git-Commit | `4494da08e02a578f4a6381c325ed38c2e1fc480c` 
+| Erzeugt | 2027-01-01T15:26:13+01:00 
+| CPU | AMD Ryzen 5 5500 (12 Threads, Governor powersave, Boost 1, 63.5 °C) 
 | Kernel | 7.4.0-6-cachyos 
 |===
 
@@ -75,8 +75,14 @@ Rohdaten-Snapshots (SHA-256):
 | `rss_tree_verification.json` | 6599 | `1365a5e4678975e1826bd98767f34c643af59e5d138f7362d7e6584ec0d4408e` 
 | `compile_times.json` | 4734 | `080eabd373543f95ac729817bb55144b716de0f0d3e22fc36b4912f0f9e1d4a1` 
 | `output_tokens.json` | 6629 | `1cb98894ebaf270e7290a1ca144e1511e8a6bbbd026b4b519297702a77e197c9` 
-| `extra_metrics.json` | 49469 | `506b866d28fe1d89de0f0c6c023bc64e6f88d96f9bca489c41e3412246b6d211` 
-| `parallelism.json` | 9962 | `7ffb326915410eadf12687cdc43f32ec46173c2c7ba3905c4bf8e0a455d66f5e` 
-| `parallel_scaling.json` | 20841 | `3e2ef3b8832832fccf88cf2fe6f8f54268e07cf8aca24497ea01bd89e790284e` 
-| `energy_results.json` | 10778 | `921cf49879769d910d75fabcff15de346ce3dde116121477dd73459139603926` 
+| `extra_metrics.json` | 111624 | `3905160ced097088dc84ca45e98d007dc1d7cd75becbe982aa9d67f06dead6f6` 
+| `parallelism.json` | 68245 | `0962c825f2d5b3b2317b116e1859081f20e1f6b2886a775c4acef6280de67a98` 
+| `parallel_scaling.json` | 119139 | `d96ec1fbd9b5d1f2a12ee417ea5f44670ef3843c229618018bcd46f2c5d9d855` 
+| `energy_results.json` | 12397 | `7df5f98e1b2335c252f3a069bdad53b0a2b082a4e6b8dcfacd4cc65a5066d427` 
+| `extended_metrics.json` | 30374 | `05cf42e7e308e0559104ec2f8d8304fcdf93a7e9f7d8c580b95588da62a3c995` 
+| `binary_metrics.json` | 6393 | `cc09760440a170e33d7adaa2c40347ef6cd47a64912a512aea6ffef26ac670e0` 
+| `compile_breakdown.json` | 4107 | `ad98cedf2b7551a66e516c79ac23cc8027073fd4cd5e6cbd7a1de840976609fd` 
+| `hw_counters.json` | 8557 | `37892b8efca1041608aece9d2abd9ddc7f37c63c03a2ac21eeb05795820b2b22` 
+| `thermal_results.json` | 3714 | `eb482abdec6ec9beacd22492bd98a7840ca5919579cac7353a2839e4f3b98631` 
+| `llm_results.json` | 582 | `6a9e5bcf7ef2eaf65772636f56db1fcaa7ffe863d32151741df614c7774e8c7d` 
 |===
