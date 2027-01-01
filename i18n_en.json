@@ -1434,7 +1434,8 @@
     "Beschleunigung": "Speedup",
     "Ø vorher [s]": "Ø before [s]",
     "Ø nachher [s]": "Ø after [s]",
-    "Inhalt": "Contents"
+    "Inhalt": "Contents",
+    "<p class=\"tableblock\">Parallelitäts- und Multicore-Skalierungsmessungen (<code>parallelism.json</code>, <code>parallel_scaling.json</code>, <code>parallel_scaling_binarytrees.svg</code>)</p>": "<p class=\"tableblock\">Parallelism and multicore scaling measurements (<code>parallelism.json</code>, <code>parallel_scaling.json</code>, <code>parallel_scaling_binarytrees.svg</code>)</p>"
   },
   "attrs": {
     "Rust optimiert signifikant schneller als Blood optimiert: 6/10 Benchmarks; geom. Speedup 1.16×; nicht signifikant 2, signifikant langsamer 2": "Rust (optimized) is significantly faster than Blood (optimized): 6/10 benchmarks; geom. speedup 1.16×; not significant 2, significantly slower 2",

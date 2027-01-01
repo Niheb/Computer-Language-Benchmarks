@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Erzeugt parallel_scaling_<test>.svg fuer alle Tests aus parallel_scaling.json."""
+"""Erzeugt parallel_scaling_binarytrees.svg (weitere Tests optional per Argument) aus parallel_scaling.json."""
 import json
+import sys
 from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
@@ -67,8 +68,7 @@ def plot_test(test):
     print("geschrieben:", out.name)
 
 
-for t in tests:
-    plot_test(t)
-if "binarytrees" in tests:
-    import shutil
-    shutil.copy2(ROOT / "parallel_scaling_binarytrees.svg", ROOT / "parallel_scaling.svg")
+selected = sys.argv[1:] or ["binarytrees"]
+for t in selected:
+    if t in tests:
+        plot_test(t)

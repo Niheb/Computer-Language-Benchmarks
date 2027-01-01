@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="generator" content="Asciidoctor 2.0.26">
-<title>Benutzerhandbuch: Benchmark-Vergleich</title>
+<title>User Manual: Language Benchmark Comparison</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700">
 <style>
 /*! Asciidoctor default stylesheet | MIT License | https://asciidoctor.org */
@@ -434,196 +434,123 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 @media amzn-kf8{#header,#content,#footnotes,#footer{padding:0}}
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-<style id="doc-pro-theme">
-html body { max-width:none; margin:0; padding:0; background:#f3f5f7; color:#15232f;
-  font-family:"Inter","Source Sans 3",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-  line-height:1.65; font-size:16px; -webkit-font-smoothing:antialiased; }
-body > #header, body > #content, body > #footer { max-width:1240px; margin-left:auto; margin-right:auto;
-  padding-left:1.75rem; padding-right:1.75rem; box-sizing:border-box; }
-#header { padding-top:2.2rem; padding-bottom:.4rem; }
-#header h1 { font-size:clamp(1.7rem,2.5vw,2.15rem); font-weight:700; letter-spacing:-.02em; line-height:1.2;
-  color:#0d2b3e; border-left:5px solid #0e6f78; padding-left:.85rem; margin:0 0 .55rem; }
-#header .details { color:#5e6f7e; font-size:.84rem; padding-left:.95rem; }
-#toc { background:#fff; border:1px solid #dde4ea; border-radius:10px; padding:1rem 1.3rem;
-  margin:1.35rem 0 0; box-shadow:0 1px 3px rgba(15,35,50,.06); }
-#toc #toctitle { color:#0d2b3e; font-weight:700; font-size:1.05rem; margin-bottom:.35rem; }
-#toc ul { list-style:none; margin:.15rem 0; padding-left:1.05rem; }
-#toc > ul { padding-left:0; }
-#toc li { margin:.12rem 0; }
-#toc a { color:#0e6f78; }
-#content { background:#fff; border:1px solid #dde4ea; border-radius:10px; box-shadow:0 1px 3px rgba(15,35,50,.06);
-  padding:1.6rem 1.9rem 2.6rem; margin-top:1.2rem; margin-bottom:2.5rem; }
-#content h2 { font-size:1.42rem; font-weight:700; letter-spacing:-.015em; color:#0d2b3e;
-  border-left:4px solid #0e6f78; border-bottom:1px solid #dde4ea; padding:.05rem 0 .4rem .7rem; margin:2rem 0 .9rem; }
-#content h3 { font-size:1.1rem; font-weight:650; color:#0d2b3e; margin:1.5rem 0 .5rem; }
-#content h4, #content h5 { color:#18394a; margin:1.2rem 0 .4rem; }
-#content p { margin:.55rem 0 .85rem; }
-#content a { color:#0e6f78; text-decoration:none; }
-#content a:hover { text-decoration:underline; }
-#content code { background:#eef2f6; color:#19394c; padding:.08em .34em; border-radius:4px; font-size:.88em;
-  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace; }
-#content pre { background:#f6f8fa; border:1px solid #dde4ea; border-radius:8px; padding:.8rem .95rem; overflow:auto; }
-#content pre code { background:transparent; padding:0; }
-#content table.tableblock { border-collapse:collapse; width:100%; font-size:.85rem; margin:.8rem 0 1.4rem;
-  font-variant-numeric:tabular-nums; }
-#content table.tableblock th { background:#eef3f6; color:#18394a; border:1px solid #dde4ea; padding:.45rem .6rem;
-  font-size:.74rem; text-transform:uppercase; letter-spacing:.04em; }
-#content table.tableblock td { border:1px solid #e4eaef; padding:.4rem .6rem; }
-#content table.tableblock tr:nth-child(even) td { background:#f8fafb; }
-#content .admonitionblock td.content { background:#eef6fb; border:1px solid #c9dfee; border-left:4px solid #3a8dbf;
-  border-radius:8px; padding:.7rem .9rem; }
-#content .imageblock img { max-width:100%; height:auto; }
-#footer { border-top:1px solid #dde4ea; color:#5e6f7e; font-size:.82rem; padding-top:1.1rem; padding-bottom:2rem; }
-.lang-switch{display:inline-flex;gap:.3rem;align-items:center;font:600 .76rem/1.2 system-ui,sans-serif}
-.lang-switch a{padding:.25rem .55rem;border:1px solid #cbd5e1;border-radius:6px;text-decoration:none;background:#fff;color:#17324f}
-.lang-switch a.active{background:#0e6f78;color:#fff;border-color:#0e6f78}
-#doc-lang-switch{position:fixed;top:12px;right:14px;z-index:9999;background:rgba(255,255,255,.95);
-  padding:4px 6px;border-radius:8px;box-shadow:0 2px 10px rgba(15,35,50,.16)}
-@media (max-width:760px) {
-  body > #header, body > #content, body > #footer { padding-left:1rem; padding-right:1rem; }
-  #content { padding:1.1rem 1rem 1.8rem; }
-}
-@media print {
-  html body { background:#fff; }
-  body > #header, body > #content, body > #footer { max-width:none; padding:0; }
-  #content { border:0; box-shadow:none; padding:0; margin:0; }
-  #toc, #doc-lang-switch { display:none !important; }
-}
-</style></head>
+</head>
 <body class="book">
-<div class="lang-switch doc-lang-wrap" id="doc-lang-switch"><a href="BENUTZERHANDBUCH.en.html" lang="en" hreflang="en">English</a><a href="#" class="active" aria-current="true">Deutsch</a></div><div id="header">
-<h1>Benutzerhandbuch: Benchmark-Vergleich</h1>
+<div id="header">
+<h1>User Manual: Language Benchmark Comparison</h1>
 <div id="toc" class="toc">
 <div id="toctitle">Table of Contents</div>
 <ul class="sectlevel1">
-<li><a href="#einleitung">1. Zweck und Überblick</a></li>
-<li><a href="#voraussetzungen">2. Voraussetzungen</a>
+<li><a href="#overview">1. Purpose and Overview</a></li>
+<li><a href="#prerequisites">2. Prerequisites</a>
 <ul class="sectlevel2">
-<li><a href="#werkzeuge">2.1. Werkzeuge und Laufzeitumgebungen</a></li>
-<li><a href="#verzeichnisse">2.2. Verzeichnisstruktur</a></li>
+<li><a href="#tools">2.1. Tools and runtime environments</a></li>
+<li><a href="#layout">2.2. Directory structure</a></li>
 </ul>
 </li>
-<li><a href="#schnellstart">3. Schnellstart</a></li>
-<li><a href="#bauen">4. Benchmark-Varianten bauen</a>
+<li><a href="#quickstart">3. Quick Start</a></li>
+<li><a href="#building">4. Building the Benchmark Variants</a>
 <ul class="sectlevel2">
-<li><a href="#bau-standard">4.1. Standard-Build über die Build-Skripte</a></li>
-<li><a href="#bau-blood">4.2. Blood: optimierte Fassung</a></li>
-<li><a href="#bau-blood-orig">4.3. Blood: unoptimierte Referenz (<code>blood_orig</code>)</a></li>
-<li><a href="#bau-goose">4.4. Goose</a></li>
-<li><a href="#bau-wrapper">4.5. Python- und JavaScript-Wrapper</a></li>
+<li><a href="#build-standard">4.1. Standard build via the build scripts</a></li>
+<li><a href="#build-blood">4.2. Blood</a></li>
+<li><a href="#build-goose">4.3. Goose</a></li>
+<li><a href="#build-python">4.4. Python and JavaScript wrappers</a></li>
 </ul>
 </li>
-<li><a href="#messen">5. Messungen ausführen</a>
+<li><a href="#measurements">5. Running Measurements</a>
 <ul class="sectlevel2">
-<li><a href="#mess-allgemein">5.1. Hauptmessung</a></li>
-<li><a href="#mess-cache">5.2. Inkrementeller Cache und Fingerabdrücke</a></li>
-<li><a href="#mess-ablauf">5.3. Ablauf eines Messlaufs</a></li>
-<li><a href="#mess-blood-orig">5.4. Unoptimierte Blood-Referenz separat messen</a></li>
-<li><a href="#ergebnisdatei">5.5. Aufbau der Ergebnisdatei</a></li>
+<li><a href="#main-measurement">5.1. Main measurement</a></li>
+<li><a href="#incremental">5.2. Incremental cache and fingerprints</a></li>
+<li><a href="#blood-orig">5.3. Separate unoptimized Blood reference</a></li>
+<li><a href="#result-file">5.4. Result file structure</a></li>
 </ul>
 </li>
-<li><a href="#auswertung">6. Auswertung und Diagramme</a>
+<li><a href="#extended-measurements">6. Extended Measurements</a></li>
+<li><a href="#evaluation">7. Evaluation, Charts and Report</a>
 <ul class="sectlevel2">
-<li><a href="#vergleich">6.1. Messreihen vergleichen</a></li>
-<li><a href="#diagramme">6.2. Diagramme erzeugen</a></li>
+<li><a href="#comparison">7.1. Comparing measurement series</a></li>
+<li><a href="#plots">7.2. Generating charts</a></li>
+<li><a href="#report">7.3. Building the report</a></li>
 </ul>
 </li>
-<li><a href="#website">7. Website erzeugen und aktualisieren</a>
+<li><a href="#website">8. Results Website</a>
 <ul class="sectlevel2">
-<li><a href="#sprachwahl">7.1. Sprachwahl Deutsch/Englisch</a></li>
+<li><a href="#manual">8.1. Building this manual</a></li>
 </ul>
 </li>
-<li><a href="#erweitert">8. Erweiterte Messungen und Auswertungen</a>
+<li><a href="#quality">9. Quality Assurance, Verification and Manifest</a>
 <ul class="sectlevel2">
-<li><a href="#energie">8.1. Energie und Multicore-Skalierung</a></li>
-<li><a href="#llm-benchmark">8.2. LLM-Generierungsbenchmark</a></li>
+<li><a href="#_verifying_outputs">9.1. Verifying outputs</a></li>
+<li><a href="#_unit_tests_and_consistency_checks">9.2. Unit tests and consistency checks</a></li>
+<li><a href="#_manifest_and_reproducibility">9.3. Manifest and reproducibility</a></li>
 </ul>
 </li>
-<li><a href="#qualitaet">9. Qualitätssicherung, Verifikation und Manifest</a>
-<ul class="sectlevel2">
-<li><a href="#verify-outputs">9.1. Ausgaben verifizieren</a></li>
-<li><a href="#tests">9.2. Unit-Tests und Konsistenzprüfung</a></li>
-<li><a href="#manifest">9.3. Manifest und Reproduzierbarkeit</a></li>
-</ul>
-</li>
-<li><a href="#erweitern">10. Neue Benchmarks oder Varianten hinzufügen</a>
-<ul class="sectlevel2">
-<li><a href="#neue-variante">10.1. Neue Sprachvariante</a></li>
-<li><a href="#neuer-benchmark">10.2. Neuer Benchmark</a></li>
-</ul>
-</li>
-<li><a href="#fehler">11. Fehlerbehebung</a></li>
-<li><a href="#lizenz">12. Herkunft, Lizenz und weitere Dokumente</a></li>
-<li><a href="#handbuch-bauen">13. Dieses Handbuch als HTML erzeugen</a></li>
+<li><a href="#troubleshooting">10. Troubleshooting</a></li>
+<li><a href="#sources">11. Provenance, License and Further Documents</a></li>
 </ul>
 </div>
 </div>
 <div id="content">
 <div class="sect1">
-<h2 id="einleitung"><a class="anchor" href="#einleitung"></a>1. Zweck und Überblick</h2>
+<h2 id="overview"><a class="anchor" href="#overview"></a>1. Purpose and Overview</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>Dieses Projekt vergleicht zehn Benchmarks aus dem <strong>Computer Language Benchmarks Game</strong> auf einer
-Linux-Maschine (AMD Ryzen 5 5500). Gemessen werden C, C++, Rust, Go, C#, Blood, Python (CPython mit
-experimentellem JIT), JavaScript (Node.js) und Goose — jeweils in einer unoptimierten und einer
-optimierten Fassung. Hinzu kommt die rekonstruierte unoptimierte Blood-Referenz (<code>blood_orig</code>).</p>
+<p>This project compares ten benchmarks from the <strong>Computer Language Benchmarks Game</strong> on a Linux machine
+(AMD Ryzen 5 5500). It measures C, C++, Rust, Go, C#, Blood, Goose, Python 3.14 (experimental JIT)
+and JavaScript (Node.js), each in an unoptimized and an optimized version. A reconstructed
+unoptimized Blood reference (<code>blood_orig</code>) is included separately.</p>
 </div>
 <div class="paragraph">
-<p>Die wichtigsten Merkmale:</p>
+<p>Key features:</p>
 </div>
 <div class="ulist">
 <ul>
 <li>
-<p>zehn Benchmarks: <code>binarytrees</code>, <code>fannkuchredux</code>, <code>fasta</code>, <code>knucleotide</code>, <code>mandelbrot</code>, <code>nbody</code>,
-<code>pidigits</code>, <code>regexredux</code>, <code>revcomp</code>, <code>spectralnorm</code>;</p>
+<p>ten benchmarks: <code>binarytrees</code>, <code>fannkuchredux</code>, <code>fasta</code>, <code>knucleotide</code>, <code>mandelbrot</code>, <code>nbody</code>,
+<code>pidigits</code>, <code>regexredux</code>, <code>revcomp</code>, <code>spectralnorm</code></p>
 </li>
 <li>
-<p>je Test fünf gewertete Läufe, ein Aufwärmlauf, automatische Nachmessung bei Ausreißern und bei sehr
-kurzen Tests bis zu 15 Läufe;</p>
+<p>runtime and peak memory (RSS; aggregated PSS for Python multiprocessing) per benchmark</p>
 </li>
 <li>
-<p>Laufzeit und Peak RSS (bei Python-Multiprocessing aggregierte PSS-Summe über den Prozesbaum);</p>
+<p>byte-for-byte output verification via SHA-256</p>
 </li>
 <li>
-<p>byteweise Ausgabeverifikation per SHA-256;</p>
+<p>incremental measurements using fingerprints of sources, toolchains and libraries</p>
 </li>
 <li>
-<p>inkrementelle Messung über Fingerabdrücke aus Quellcode, Toolchain- und Bibliotheksversionen;</p>
+<p>14 measurement series, from the initial baseline to the current overall standings</p>
 </li>
 <li>
-<p>getrennte Auswertung für native/kompilierte Sprachen und Runtime/JIT-Sprachen;</p>
+<p>extended evaluations: compile times, output tokens, scaling, compiler comparison, parallelism,
+multicore scaling, energy, hardware counters, thermal behavior, significance and equivalence tests,
+optimization matrix and code-quality profile</p>
 </li>
 <li>
-<p>erweiterte Auswertungen: Signifikanz-Matrix, empirische Komplexitätsexponenten, Optimierungsgewinn-Heatmap,
-Performance pro Speicher, Zuverlässigkeit/Verifikation, Toolchain-Matrix, interaktiver gewichteter Score,
-Multicore-Skalierung und Energie/Performance pro Watt (jeweils mit Test-Combobox), Binary-Größe und
-Kaltstart, Compilezeit je Programm inkl. inkrementellem Rebuild, Time-to-Result, Hardware-Zähler,
-Thermik/Dauerlast, Code-Qualität/Sicherheitsprofil und ein LLM-Generierungsbenchmark;</p>
+<p>a static, bilingual results website in <code>results/</code> (German and English)</p>
 </li>
 <li>
-<p>statische Website in <code>results/</code> (inkl. <code>results/result.html</code> als Kopie der Startseite), Ergebnisbericht in <code>benchmark_results.html</code>, Manifest mit
-Prüfsummen und dieses Benutzerhandbuch in <code>BENUTZERHANDBUCH.html</code>;</p>
-</li>
-<li>
-<p>keine PGO-Optimierungen. Optimierungen bleiben nur erhalten, wenn sie reproduzierbar schneller sind
-(mindestens 5 % Mittelwertverbesserung und Bootstrap-95-%-CI des Speedups oberhalb von 1), sonst
-gilt die Originalquelle oder ein dokumentierter Fallback.</p>
+<p>an AsciiDoc report in <code>benchmark_results.html</code> and this English user manual</p>
 </li>
 </ul>
 </div>
 <div class="paragraph">
-<p>Alle Befehle in diesem Handbuch werden vom Projektwurzelverzeichnis aus aufgerufen, sofern nicht
-ausdrücklich ein Unterverzeichnis genannt ist.</p>
+<p>Optimizations are only kept when they are reproducibly faster (at least 5 % mean improvement and the
+bootstrap 95 % confidence interval of the speedup excludes 1); otherwise the original source or a
+documented fallback is used. No PGO optimizations are used.</p>
+</div>
+<div class="paragraph">
+<p>All commands in this manual are run from the project root directory unless stated otherwise.</p>
 </div>
 </div>
 </div>
 <div class="sect1">
-<h2 id="voraussetzungen"><a class="anchor" href="#voraussetzungen"></a>2. Voraussetzungen</h2>
+<h2 id="prerequisites"><a class="anchor" href="#prerequisites"></a>2. Prerequisites</h2>
 <div class="sectionbody">
 <div class="sect2">
-<h3 id="werkzeuge"><a class="anchor" href="#werkzeuge"></a>2.1. Werkzeuge und Laufzeitumgebungen</h3>
+<h3 id="tools"><a class="anchor" href="#tools"></a>2.1. Tools and runtime environments</h3>
 <div class="paragraph">
-<p>Für einen vollständigen Bau und Messlauf werden benötigt:</p>
+<p>For a complete build and measurement run you need:</p>
 </div>
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
@@ -632,8 +559,8 @@ ausdrücklich ein Unterverzeichnis genannt ist.</p>
 </colgroup>
 <thead>
 <tr>
-<th class="tableblock halign-left valign-top">Bereich</th>
-<th class="tableblock halign-left valign-top">Benötigte Werkzeuge</th>
+<th class="tableblock halign-left valign-top">Area</th>
+<th class="tableblock halign-left valign-top">Required tools</th>
 </tr>
 </thead>
 <tbody>
@@ -647,39 +574,37 @@ ausdrücklich ein Unterverzeichnis genannt ist.</p>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Go</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>go</code> (Modulabhängigkeiten werden über <code>go.mod</code>/<code>go.sum</code> aufgelöst)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>go</code> (module dependencies resolved via <code>go.mod</code> / <code>go.sum</code>)</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">C#</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>.NET SDK</code> mit Native-AOT-Unterstützung</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>.NET SDK</code> with Native AOT support</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Blood</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>blood</code> im <code>PATH</code> (getestet mit Blood 0.0.30)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>blood</code> in <code>PATH</code> (tested with Blood 0.0.30)</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Goose</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>goose</code> im <code>PATH</code> (Goose 2026.6, Wrapper z. B. unter <code>~/.local/bin/goose</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>goose</code> in <code>PATH</code> (Goose 2026.6, wrapper e.g. under <code>~/.local/bin/goose</code>)</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Python</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">CPython 3.14 mit experimentellem JIT unter <code>/home/niheb/.local/bin/python3.14</code>
-  (kann über <code>PYTHON_JIT</code> in <code>bench_common.py</code> angepasst werden), <code>uv</code> nur für den ursprünglichen Build</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">CPython 3.14 with experimental JIT; configure the executable in <code>PYTHON_JIT</code> in <code>bench_common.py</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">JavaScript</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>node</code> (getestet mit v26.15.0) und <code>npm</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>node</code> (tested with v26.15.0) and <code>npm</code></p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Messung</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>bench_runner</code> (im Projekt enthalten), optional <code>perf</code>, <code>valgrind</code>, <code>gprof</code>, <code>hyperfine</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Measurements</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>bench_runner</code> (included), optional <code>perf</code>, <code>valgrind</code>, <code>gprof</code>, <code>hyperfine</code></p></td>
 </tr>
 </tbody>
 </table>
 <div class="paragraph">
-<p>Benötigte Systembibliotheken sind unter anderem glibc, GMP (<code>libgmp</code>), PCRE2 (<code>libpcre2-8</code>), APR,
-oneTBB und Boost. Die genauen Versionen der aktuellen Messumgebung stehen in
-<code>measurement_manifest.json</code>.</p>
+<p>Required system libraries include glibc, GMP (<code>libgmp</code>), PCRE2 (<code>libpcre2-8</code>), APR, oneTBB and Boost.
+Exact versions of the current measurement environment are stored in <code>measurement_manifest.json</code>.</p>
 </div>
 <div class="admonitionblock note">
 <table>
@@ -689,10 +614,10 @@ oneTBB und Boost. Die genauen Versionen der aktuellen Messumgebung stehen in
 </td>
 <td class="content">
 <div class="paragraph">
-<p>Der CPU-Governor kann während der Messung <code>powersave</code> sein; das erzeugt eine Warnung in
-<code>verify_all.py</code>, ist aber kein Fehler. Die cgroup-v2-Datei <code>memory.peak</code> ist in dieser Umgebung nicht
-freigegeben; deshalb wird der Speicher für Python-Multiprocessing über eine PSS-Prozessbaummessung
-(<code>python_support/measure_tree_rss.py</code>) bestimmt.</p>
+<p>The CPU governor may be <code>powersave</code> during a measurement run. This produces a warning in
+<code>verify_all.py</code> but is not an error. The cgroup-v2 file <code>memory.peak</code> is not available in this
+environment, so Python multiprocessing memory is measured as aggregate PSS over the process tree
+(<code>python_support/measure_tree_rss.py</code>).</p>
 </div>
 </td>
 </tr>
@@ -700,7 +625,7 @@ freigegeben; deshalb wird der Speicher für Python-Multiprocessing über eine PS
 </div>
 </div>
 <div class="sect2">
-<h3 id="verzeichnisse"><a class="anchor" href="#verzeichnisse"></a>2.2. Verzeichnisstruktur</h3>
+<h3 id="layout"><a class="anchor" href="#layout"></a>2.2. Directory structure</h3>
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
 <col style="width: 33.3333%;">
@@ -708,126 +633,102 @@ freigegeben; deshalb wird der Speicher für Python-Multiprocessing über eine PS
 </colgroup>
 <thead>
 <tr>
-<th class="tableblock halign-left valign-top">Pfad</th>
-<th class="tableblock halign-left valign-top">Inhalt</th>
+<th class="tableblock halign-left valign-top">Path</th>
+<th class="tableblock halign-left valign-top">Contents</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>c/</code>, <code>c_opt/</code>, <code>cpp/</code>, <code>cpp_opt/</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">C- und C++-Quellen (Original und optimiert)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">C and C++ sources (original and optimized)</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>rust/</code>, <code>rust_build/</code>, <code>rust_opt/</code>, <code>rust_repo/</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Rust-Quellen und Cargo-Workspaces</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Rust sources and Cargo workspaces</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>go/</code>, <code>go_opt/</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Go-Quellen (Original und optimiert)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Go sources (original and optimized)</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>csharp/</code>, <code>csharp_opt/</code>, <code>csharp_support/</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">C#-Quellen und Hilfsquellen</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">C# sources and helper sources</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>blood/</code>, <code>blood_orig/</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">optimierte Blood-Fassung sowie rekonstruierte unoptimierte Referenz</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">optimized Blood version and reconstructed unoptimized reference</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>goose/</code>, <code>goose_opt/</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Goose-Quellen (Original und optimiert)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Goose sources (original and optimized)</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>python/</code>, <code>python_opt/</code>, <code>python_support/</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Python-Quellen, Wrapper und Starthelfer</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Python sources, wrappers and startup helpers</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>javascript/</code>, <code>javascript_opt/</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">JavaScript-Quellen und npm-Konfiguration</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">JavaScript sources and npm configuration</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>build/&lt;variante&gt;/&lt;benchmark&gt;</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">gebaute bzw. ausführbare Benchmark-Binaries und Wrapper</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>build/&lt;variant&gt;/&lt;benchmark&gt;</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">built or executable benchmark binaries and wrappers</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>bench_inputs/</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">FASTA-Eingaben für <code>knucleotide</code>, <code>regexredux</code> und <code>revcomp</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">FASTA inputs for <code>knucleotide</code>, <code>regexredux</code> and <code>revcomp</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>build_*.sh</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Build-Skripte der einzelnen Varianten</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">build scripts for the individual variants</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>run_bench_all.py</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Hauptmessung aller 17 Varianten (Standarddatei <code>bench_results_python_js_opt.json</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">main measurement of all variants (default output <code>bench_results_python_js_opt.json</code>)</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>run_blood_orig.py</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">separate Messung der unoptimierten Blood-Referenz</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">separate measurement of the unoptimized Blood reference</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>bench_common.py</code>, <code>bench_cache.py</code>, <code>bench_runner</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Messmotor, Cache/Fingerprints, Zeit-/RSS-Wrapper</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">measurement engine, cache/fingerprints, timing/RSS wrapper</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>bench_pipeline.py</code>, <code>Makefile</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Ein-Kommando-Pipeline und Make-Ziele</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">one-command pipeline and make targets</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>verify_outputs.py</code>, <code>verify_all.py</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Ausgabe- und Konsistenzprüfung</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>compare_results.py</code>, <code>significance.py</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Vergleich zweier Messreihen, Bootstrap-Signifikanz</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>plot_boxplot.py</code>, <code>plot_code_lines.py</code>, <code>plot_scaling.py</code>, <code>plot_compiler.py</code>, <code>plot_goose.py</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Diagramme</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">output verification and consistency checks</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>build_results_site.py</code>, <code>extended_site.py</code>, <code>site_charts.js</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Generator, erweiterte Abschnitte (Ideen 1–16) und JavaScript-Renderer der Website</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">results website generator and JavaScript chart renderer</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>measure_parallelism.py</code>, <code>measure_parallel_scaling.py</code>, <code>plot_parallel_scaling.py</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Parallelitäts- und Multicore-Skalierungsmessungen (<code>parallelism.json</code>, <code>parallel_scaling.json</code>, <code>parallel_scaling_&lt;test&gt;.svg</code>)</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>measure_energy.py</code>, <code>energy_results.json</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">RAPL-Energie und Performance pro Watt (Mehrtest-Struktur; <code>energy_uj</code> benötigt Root)</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>measure_compile_times.py</code>, <code>measure_output_tokens.py</code>, <code>plot_pareto.py</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Compilezeiten, Output-Tokens und Pareto-Diagramm (<code>compile_times.json</code>, <code>output_tokens.json</code>, <code>pareto.svg</code>)</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>compute_extra_metrics.py</code>, <code>compute_extended_metrics.py</code>, <code>compute_insights.py</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Stabilität/Signifikanz, erweiterte Kennzahlen sowie Kernaussagen, Break-even, Gewinner-Matrix, Ranking-Sensitivität, Korrelationen und TOST-Äquivalenztests (<code>extra_metrics.json</code>, <code>extended_metrics.json</code>, <code>insights.json</code>)</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>plot_optimization_gain.py</code>, <code>measure_binary_metrics.py</code>, <code>measure_compile_breakdown.py</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Optimierungsgewinn-Heatmap, Binary-Größe/Kaltstart, Compile-Breakdown inkl. inkrementellem Rebuild (<code>optimization_gain.svg</code>, <code>binary_metrics.json</code>, <code>compile_breakdown.json</code>)</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>measure_hw_counters.py</code>, <code>measure_thermal.py</code>, <code>run_llm_benchmark.py</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Hardware-Zähler (<code>perf stat</code>), Dauerlast/Thermik und LLM-Harness (<code>hw_counters.json</code>, <code>thermal_results.json</code>, <code>llm_results.json</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>i18n_site.py</code>, <code>i18n_en.json</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">German/English language switcher and English translation catalog</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>results/</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">erzeugte statische Website (Startseite, <code>result.html</code>-Alias, Serienseiten, Assets, Rohdatenkopien)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">generated static results website (German and English, assets and raw data copies)</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>benchmark_results.adoc</code>, <code>benchmark_results.html</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Ergebnisbericht</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">detailed benchmark report (German; English version <code>*.en.html</code>)</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>BENUTZERHANDBUCH.adoc</code>, <code>BENUTZERHANDBUCH.html</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">dieses Handbuch</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">this English user manual</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>REPRODUCE.md</code>, <code>README.md</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">quick reproduction guide and project documentation</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>tests/</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Unit- und Konsistenztests</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">unit and consistency tests</p></td>
 </tr>
 </tbody>
 </table>
@@ -835,24 +736,25 @@ freigegeben; deshalb wird der Speicher für Python-Multiprocessing über eine PS
 </div>
 </div>
 <div class="sect1">
-<h2 id="schnellstart"><a class="anchor" href="#schnellstart"></a>3. Schnellstart</h2>
+<h2 id="quickstart"><a class="anchor" href="#quickstart"></a>3. Quick Start</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>Die üblichen Schritte vom Projektwurzelverzeichnis aus:</p>
+<p>Typical steps from the project root:</p>
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="highlight"><code class="language-bash" data-lang="bash">make build       # alle Varianten bauen
-make measure     # inkrementelle Messung in bench_results_python_js_opt.json
-make verify      # Ausgaben aller Varianten byteweise prüfen
+<pre class="highlight"><code class="language-bash" data-lang="bash">export RUSTFLAGS="-C target-cpu=native"
+make build       # build all variants
+make measure     # incremental measurement into bench_results_python_js_opt.json
+make verify      # verify outputs byte by byte
 make manifest    # measurement_manifest.json + manifest_table.adoc
-make report      # Diagramme + benchmark_results.html
-make site        # Website nach results/ schreiben
-make check       # Unit-Tests + Konsistenzprüfung</code></pre>
+make report      # plots + benchmark_results.html (+ English version)
+make site        # write website to results/
+make check       # unit tests + consistency check</code></pre>
 </div>
 </div>
 <div class="paragraph">
-<p>Alternativ steuert <code>bench_pipeline.py</code> die Schritte einzeln oder gesamt:</p>
+<p>Alternatively, <code>bench_pipeline.py</code> runs individual steps or the full core pipeline:</p>
 </div>
 <div class="listingblock">
 <div class="content">
@@ -862,505 +764,154 @@ python3 bench_pipeline.py --all</code></pre>
 </div>
 </div>
 <div class="paragraph">
-<p><code>make bench</code> entspricht im Wesentlichen dem vollständigen Ablauf. Ein vollständiger Neubau aller
-Sprachen kann je nach Toolchain einige Minuten dauern; inkrementelle Messungen sind deutlich schneller,
-wenn sich nichts geändert hat.</p>
+<p><code>make bench</code> corresponds to the full core workflow. A complete rebuild of all languages can take a few
+minutes depending on the toolchain; incremental measurements are much faster when nothing changed.</p>
+</div>
+<div class="paragraph">
+<p>For a detailed step-by-step description of all additional measurements, see <code>REPRODUCE.md</code>.</p>
 </div>
 </div>
 </div>
 <div class="sect1">
-<h2 id="bauen"><a class="anchor" href="#bauen"></a>4. Benchmark-Varianten bauen</h2>
+<h2 id="building"><a class="anchor" href="#building"></a>4. Building the Benchmark Variants</h2>
 <div class="sectionbody">
 <div class="sect2">
-<h3 id="bau-standard"><a class="anchor" href="#bau-standard"></a>4.1. Standard-Build über die Build-Skripte</h3>
+<h3 id="build-standard"><a class="anchor" href="#build-standard"></a>4.1. Standard build via the build scripts</h3>
 <div class="paragraph">
-<p><code>python3 bench_pipeline.py --build</code> bzw. <code>make build</code> ruft die Build-Skripte im Projektwurzelverzeichnis
-auf und baut danach Rust sowie Blood:</p>
-</div>
-<div class="ulist">
-<ul>
-<li>
-<p>C: <code>build_c.sh</code>, <code>build_c_opt.sh</code></p>
-</li>
-<li>
-<p>C++: <code>build_cpp.sh</code>, <code>build_cpp_opt.sh</code></p>
-</li>
-<li>
-<p>Go: <code>build_go.sh</code>, <code>build_go_opt.sh</code></p>
-</li>
-<li>
-<p>C#: <code>build_csharp.sh</code>, <code>build_csharp_opt.sh</code></p>
-</li>
-<li>
-<p>Goose: <code>build_goose.sh</code>, <code>build_goose_opt.sh</code></p>
-</li>
-<li>
-<p>Python/JavaScript: <code>build_python.sh</code>, <code>build_python_opt.sh</code>, <code>build_javascript.sh</code>,
-<code>build_javascript_opt.sh</code></p>
-</li>
-<li>
-<p>Rust: <code>cargo build --release --manifest-path rust_build/Cargo.toml</code> bzw. <code>rust_opt/Cargo.toml</code>,
-anschließend Kopie der Binaries nach <code>build/rust/</code> bzw. <code>build/rust_opt/</code></p>
-</li>
-<li>
-<p>Blood: <code>blood build blood_bench.&lt;bench&gt;.main -o build/blood/&lt;bench&gt; --release --opt 3</code> mit
-<code>BLOOD_CPU=native</code></p>
-</li>
-</ul>
-</div>
-<div class="paragraph">
-<p>Einzelne Varianten lassen sich auch direkt bauen, zum Beispiel C:</p>
+<p><code>python3 bench_pipeline.py --build</code> or <code>make build</code> calls the build scripts in the project root and
+then builds Rust and Blood. The Rust build should use <code>RUSTFLAGS="-C target-cpu=native"</code> for native
+CPU optimization.</p>
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="highlight"><code class="language-bash" data-lang="bash">sh build_c.sh
-sh build_c_opt.sh</code></pre>
+<pre class="highlight"><code class="language-bash" data-lang="bash">make build</code></pre>
 </div>
 </div>
 </div>
 <div class="sect2">
-<h3 id="bau-blood"><a class="anchor" href="#bau-blood"></a>4.2. Blood: optimierte Fassung</h3>
+<h3 id="build-blood"><a class="anchor" href="#build-blood"></a>4.2. Blood</h3>
 <div class="paragraph">
-<p>Die optimierte Blood-Fassung liegt in <code>blood/</code>. Blood erwartet als Build-Entry die vollständige
-Entry-ID <code>blood_bench.&lt;bench&gt;.main</code> (nicht nur den Benchmark-Namen). Beispiel für alle zehn Benchmarks:</p>
+<p>The optimized Blood sources are in <code>blood/</code>. Blood expects the full entry ID
+<code>blood_bench.&lt;bench&gt;.main</code> as the build entry (not just the benchmark name):</p>
 </div>
 <div class="listingblock">
 <div class="content">
 <pre class="highlight"><code class="language-bash" data-lang="bash">cd blood
-for b in binarytrees fannkuchredux fasta knucleotide mandelbrot \
-         nbody pidigits regexredux revcomp spectralnorm; do
-  BLOOD_CPU=native blood build "blood_bench.$b.main" \
-    -o "../build/blood/$b" --release --opt 3
-done
-cd ..</code></pre>
+BLOOD_CPU=native blood build blood_bench.binarytrees.main -o ../build/blood/binarytrees --release --opt 3</code></pre>
 </div>
 </div>
 <div class="paragraph">
-<p>Die Binaries landen in <code>build/blood/</code>.</p>
+<p>The unoptimized Blood reference is in <code>blood_orig/</code>. After switching the Blood toolchain, update the
+lockfile in <code>blood_orig/</code> with <code>blood pkg update</code> if necessary.</p>
 </div>
 </div>
 <div class="sect2">
-<h3 id="bau-blood-orig"><a class="anchor" href="#bau-blood-orig"></a>4.3. Blood: unoptimierte Referenz (<code>blood_orig</code>)</h3>
+<h3 id="build-goose"><a class="anchor" href="#build-goose"></a>4.3. Goose</h3>
 <div class="paragraph">
-<p>Die unoptimierte Blood-Fassung liegt in <code>blood_orig/</code>. Nach einem Wechsel der Blood-Toolchain muss
-zuerst das Lockfile auf die zur Toolchain passende <code>regex</code>-Version aktualisiert werden:</p>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="highlight"><code class="language-bash" data-lang="bash">cd blood_orig
-blood pkg update
-for b in binarytrees fannkuchredux fasta knucleotide mandelbrot \
-         nbody pidigits regexredux revcomp spectralnorm; do
-  BLOOD_CPU=native blood build "blood_bench.$b.main" \
-    -o "../build/blood_orig/$b" --release --opt 3
-done
-cd ..</code></pre>
-</div>
-</div>
-<div class="paragraph">
-<p>Mit Blood 0.0.30 zeigt <code>blood_orig/package.lock</code> auf <code>regex</code> v0.0.30. Die Quelle selbst bleibt die
-rekonstruierte Ausgangsfassung aus <code>blood_orig/HERKUNFT.txt</code>.</p>
+<p>Goose is built with <code>build_goose.sh</code> (GCC) into <code>build/goose/</code> and <code>build_goose_opt.sh</code> (via
+<code>goose_opt/goose_cc.sh</code>, Clang with <code>-O3 -march=native</code>) into <code>build/goose_opt/</code>.</p>
 </div>
 </div>
 <div class="sect2">
-<h3 id="bau-goose"><a class="anchor" href="#bau-goose"></a>4.4. Goose</h3>
+<h3 id="build-python"><a class="anchor" href="#build-python"></a>4.4. Python and JavaScript wrappers</h3>
 <div class="paragraph">
-<p>Die unoptimierte Goose-Fassung wird mit GCC gebaut:</p>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="highlight"><code class="language-bash" data-lang="bash">sh build_goose.sh</code></pre>
-</div>
-</div>
-<div class="paragraph">
-<p>Die optimierte Fassung nutzt den Clang-Wrapper <code>goose_opt/goose_cc.sh</code>:</p>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="highlight"><code class="language-bash" data-lang="bash">sh build_goose_opt.sh</code></pre>
-</div>
-</div>
-<div class="paragraph">
-<p>Zusätzlich existiert <code>build_goose_opt_gcc.sh</code> für den Vergleich derselben optimierten Quellen mit GCC
-(Compiler- vs. Quellcode-Effekt in <code>goose_compiler_comparison.json</code>).</p>
-</div>
-</div>
-<div class="sect2">
-<h3 id="bau-wrapper"><a class="anchor" href="#bau-wrapper"></a>4.5. Python- und JavaScript-Wrapper</h3>
-<div class="paragraph">
-<p>Die Python- und JavaScript-Programme werden als ausführbare Wrapper in <code>build/python_jit/</code>,
-<code>build/python_opt/</code>, <code>build/javascript/</code> und <code>build/javascript_opt/</code> angelegt. Für Python wird
-CPython 3.14 mit <code>PYTHON_JIT=1</code> und <code>-OO</code> verwendet; <code>python_support/run_fork.py</code> erzwingt die
-<code>fork</code>-Methode für <code>multiprocessing</code>. JavaScript-<code>pidigits</code> benötigt das npm-Modul <code>mpzjs</code>.</p>
+<p>The Python and JavaScript programs are wrapped as executable scripts in <code>build/python_jit/</code>,
+<code>build/python_opt/</code>, <code>build/javascript/</code> and <code>build/javascript_opt/</code> by the corresponding
+<code>build_python*.sh</code> and <code>build_javascript*.sh</code> scripts. Python needs CPython 3.14 with experimental JIT
+and <code>PYTHON_JIT=1</code>; the path is configured in <code>bench_common.py</code> (<code>PYTHON_JIT</code>). The Python
+multiprocessing programs use <code>python_support/run_fork.py</code> to force <code>fork</code> semantics.</p>
 </div>
 </div>
 </div>
 </div>
 <div class="sect1">
-<h2 id="messen"><a class="anchor" href="#messen"></a>5. Messungen ausführen</h2>
+<h2 id="measurements"><a class="anchor" href="#measurements"></a>5. Running Measurements</h2>
 <div class="sectionbody">
 <div class="sect2">
-<h3 id="mess-allgemein"><a class="anchor" href="#mess-allgemein"></a>5.1. Hauptmessung</h3>
+<h3 id="main-measurement"><a class="anchor" href="#main-measurement"></a>5.1. Main measurement</h3>
 <div class="listingblock">
 <div class="content">
-<pre class="highlight"><code class="language-bash" data-lang="bash">python3 run_bench_all.py [ERGEBNIS.json] [--force] [--variants NAME[,NAME...]]</code></pre>
+<pre class="highlight"><code class="language-bash" data-lang="bash">make measure
+# or:
+python3 run_bench_all.py bench_results_python_js_opt.json</code></pre>
 </div>
 </div>
 <div class="paragraph">
-<p>Ohne Dateiangabe schreibt <code>run_bench_all.py</code> nach <code>bench_results_python_js_opt.json</code>. Standardmäßig
-werden alle 17 Varianten aus <code>run_bench_all.VERSIONS</code> betrachtet.</p>
-</div>
-<div class="paragraph">
-<p>Wichtige Optionen:</p>
-</div>
-<table class="tableblock frame-all grid-all stretch">
-<colgroup>
-<col style="width: 33.3333%;">
-<col style="width: 66.6667%;">
-</colgroup>
-<thead>
-<tr>
-<th class="tableblock halign-left valign-top">Option</th>
-<th class="tableblock halign-left valign-top">Bedeutung</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>--force</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Cache ignorieren und die ausgewählten Varianten vollständig neu messen</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>--variants A,B</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">nur die genannten Varianten messen; die übrigen Werte in der Ergebnisdatei bleiben erhalten</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>--no-warmup</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">keinen Aufwärmlauf ausführen</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>--no-verify-outputs</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">keine Ausgabe-Hashes im Aufwärmlauf erfassen</p></td>
-</tr>
-</tbody>
-</table>
-<div class="paragraph">
-<p>Beispiele:</p>
+<p>Useful options:</p>
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="highlight"><code class="language-bash" data-lang="bash"># Nur die optimierte Blood-Variante neu messen (übrige Varianten bleiben unverändert)
-python3 run_bench_all.py bench_results_python_js_opt.json --variants blood --force
-
-# Einzelne Varianten in eine eigene Datei messen
-python3 run_bench_all.py meine_messung.json --variants c,rust
-
-# Kompletter Lauf aller Varianten ohne Cache
-python3 run_bench_all.py bench_results_python_js_opt.json --force</code></pre>
+<pre class="highlight"><code class="language-bash" data-lang="bash">python3 run_bench_all.py bench_results_python_js_opt.json --force
+python3 run_bench_all.py bench_results_python_js_opt.json --variants blood
+python3 run_bench_all.py bench_results_python_js_opt.json --force --variants blood,blood_orig</code></pre>
 </div>
 </div>
-<div class="admonitionblock important">
-<table>
-<tr>
-<td class="icon">
-<i class="fa icon-important" title="Important"></i>
-</td>
-<td class="content">
 <div class="paragraph">
-<p><code>--force</code> baut <strong>nicht</strong> neu. Es verwendet die vorhandenen Binaries aus <code>build/&lt;variante&gt;/</code>. Nach
-Quellcode- oder Toolchain-Änderungen müssen die betroffenen Binaries zuerst gebaut werden (siehe
-<a href="#bauen">Benchmark-Varianten bauen</a>).</p>
+<p><code>run_bench_all.py</code> performs one warm-up run per new test, captures the output SHA-256 during the
+warm-up run and compares it with the reference hashes in <code>output_verification.json</code>, and then performs
+five scored runs in rotating variant order. Tests with <code>max/min &gt; 1.25</code> are automatically extended up
+to 15 runs. Results include mean, median, standard deviation and 95 % confidence intervals under
+<code>stats</code>; environment details (CPU model, temperature, MHz, boost, governor, load, kernel, timestamp,
+startup overhead) are stored under <code>environment</code>.</p>
 </div>
-</td>
-</tr>
-</table>
+<div class="paragraph">
+<p>Do not run benchmark measurements concurrently; keep the machine otherwise idle.</p>
 </div>
 </div>
 <div class="sect2">
-<h3 id="mess-cache"><a class="anchor" href="#mess-cache"></a>5.2. Inkrementeller Cache und Fingerabdrücke</h3>
+<h3 id="incremental"><a class="anchor" href="#incremental"></a>5.2. Incremental cache and fingerprints</h3>
 <div class="paragraph">
-<p><code>bench_cache.py</code> berechnet für jeden Test (Variante × Benchmark) einen SHA-256-Fingerabdruck aus:</p>
+<p>For each variant and benchmark, <code>bench_cache.py</code> computes a fingerprint from:</p>
 </div>
 <div class="ulist">
 <ul>
 <li>
-<p>Inhalt der Quell- und Konfigurationsdateien der Variante für diesen Benchmark (inklusive
-Build-Skript, <code>Cargo.toml</code>/<code>Cargo.lock</code>, <code>go.mod</code>, <code>package.json</code>, Hilfsdateien);</p>
+<p>the contents of the variant’s source and configuration files for that benchmark
+(including build scripts, <code>Cargo.toml</code>/<code>Cargo.lock</code>, <code>go.mod</code>, package manifests and helper files)</p>
 </li>
 <li>
-<p>Version des Compilers bzw. Interpreters (GCC/G++, Clang, Go, .NET, Rust, Blood, Python, Node.js);</p>
+<p>compiler and interpreter versions</p>
 </li>
 <li>
-<p>Versionen der verwendeten Systembibliotheken (glibc, GMP, PCRE2, APR, oneTBB, Boost, mpzjs).</p>
+<p>versions of system libraries used by the variant (glibc, GMP, PCRE2, APR, oneTBB, Boost, <code>mpzjs</code>)</p>
 </li>
 </ul>
 </div>
 <div class="paragraph">
-<p>Nur Tests, deren Fingerabdruck keinen Cache-Eintrag haben, werden neu gemessen. Unveränderte Tests
-werden mit ihren bisherigen Werten übernommen; die Ergebnisdatei dokumentiert den Status je Test als
-<code>cached</code> oder <code>measured</code>. Nach einem Toolchain-Wechsel (z. B. Blood 0.0.26 → 0.0.30) ändern sich die
-Fingerabdrücke automatisch, sodass die betroffenen Tests neu gemessen werden.</p>
+<p>Only tests without a cached entry are measured; unchanged tests keep their previous values exactly.
+Fingerprints and per-test status (<code>cached</code> / <code>measured</code>) are stored in the result JSON. <code>--force</code>
+ignores the cache and measures everything again.</p>
 </div>
 </div>
 <div class="sect2">
-<h3 id="mess-ablauf"><a class="anchor" href="#mess-ablauf"></a>5.3. Ablauf eines Messlaufs</h3>
-<div class="paragraph">
-<p>Für jeden neu zu messenden Test:</p>
-</div>
-<div class="olist arabic">
-<ol class="arabic">
-<li>
-<p><strong>Aufwärmlauf</strong> (nicht gewertet): Die Stdout-Ausgabe wird in eine temporäre Datei geschrieben,
-gehasht und mit den Referenz-Hashes in <code>output_verification.json</code> verglichen. Der Hash wird in der
-Ergebnisdatei unter <code>output_sha256</code> / <code>output_verified</code> gespeichert.</p>
-</li>
-<li>
-<p><strong>Fünf gewertete Läufe</strong> in rotierender Variantenreihenfolge. <code>bench_runner</code> liefert Wall-Clock-Zeit,
-Peak RSS (<code>ru_maxrss</code>), Exit-Code sowie User-/System-CPU-Zeit.</p>
-</li>
-<li>
-<p><strong>Ausreißerbehandlung:</strong> Tests mit <code>max/min &gt; 1,25</code> werden bis zu 15-mal nachgemessen.</p>
-</li>
-<li>
-<p><strong>Kurze Tests:</strong> Tests mit einer mittleren Laufzeit unter 50 ms werden automatisch bis auf 15 Läufe
-verlängert (z. B. <code>fasta</code> und <code>revcomp</code>).</p>
-</li>
-<li>
-<p>Nach jedem Einzelwert wird die Ergebnisdatei fortgeschrieben; ein Abbruch verliert keine bereits
-gemessenen Werte.</p>
-</li>
-</ol>
-</div>
-<div class="paragraph">
-<p>Die gespeicherten Kennzahlen unter <code>stats</code> sind <code>n</code>, <code>mean</code>, <code>median</code>, <code>min</code>, <code>max</code>, <code>stdev</code>,
-<code>relative_spread</code>, <code>ci95_low</code>/<code>ci95_high</code> (Mittelwert ± 1,96·s/√n) sowie
-<code>bootstrap_ci95_low</code>/<code>bootstrap_ci95_high</code> (Bootstrap mit 1000 Resamples).</p>
-</div>
-</div>
-<div class="sect2">
-<h3 id="mess-blood-orig"><a class="anchor" href="#mess-blood-orig"></a>5.4. Unoptimierte Blood-Referenz separat messen</h3>
-<div class="paragraph">
-<p>Die unoptimierte Blood-Fassung ist nicht Teil der Standard-Variantenliste, damit die historische
-Messreihe 01 und die aktuelle Messreihe getrennt bleiben. Für einen eigenen Lauf:</p>
-</div>
+<h3 id="blood-orig"><a class="anchor" href="#blood-orig"></a>5.3. Separate unoptimized Blood reference</h3>
 <div class="listingblock">
 <div class="content">
-<pre class="highlight"><code class="language-bash" data-lang="bash"># Binaries zuerst wie in "Blood: unoptimierte Referenz" bauen
-python3 run_blood_orig.py --force</code></pre>
+<pre class="highlight"><code class="language-bash" data-lang="bash">python3 run_blood_orig.py</code></pre>
 </div>
 </div>
 <div class="paragraph">
-<p>Standardziel ist <code>blood_orig_0030_results.json</code>. Die Website verwendet diesen Lauf auf der aktuellen
-Übersichtsseite als Referenz für „Blood (unoptimiert)“; die historische Ausgangsmessung in
-<code>bench_results_baseline.json</code> (Messreihe 01) bleibt unverändert erhalten.</p>
+<p>The default output is <code>blood_orig_0030_results.json</code>. The website uses this separate rebuild as the
+reference for “Blood (unoptimized)” on the overview page; the historical baseline measurement remains
+visible on series page 01.</p>
 </div>
 </div>
 <div class="sect2">
-<h3 id="ergebnisdatei"><a class="anchor" href="#ergebnisdatei"></a>5.5. Aufbau der Ergebnisdatei</h3>
+<h3 id="result-file"><a class="anchor" href="#result-file"></a>5.4. Result file structure</h3>
 <div class="paragraph">
-<p>Die Ergebnis-JSONs enthalten unter anderem:</p>
-</div>
-<table class="tableblock frame-all grid-all stretch">
-<colgroup>
-<col style="width: 33.3333%;">
-<col style="width: 66.6667%;">
-</colgroup>
-<thead>
-<tr>
-<th class="tableblock halign-left valign-top">Schlüssel</th>
-<th class="tableblock halign-left valign-top">Inhalt</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>versions</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">gemessene Varianten</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>runs</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Anzahl der Standardläufe (5)</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>timings</code>, <code>rss_kb</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Rohwerte je Variante und Benchmark (Sekunden bzw. KiB)</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>cpu_user_s</code>, <code>cpu_sys_s</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">CPU-Zeiten aus <code>bench_runner</code></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>run_temp_c</code>, <code>run_loadavg1</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Umgebungswerte je Einzellauf</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>means</code>, <code>stats</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Mittelwerte und Statistik je Variante und Benchmark</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>fingerprints</code>, <code>status</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Cache-Fingerabdrücke und Status (<code>cached</code>/<code>measured</code>)</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>output_sha256</code>, <code>output_verified</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Ausgabe-Hashes und Prüfergebnis</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>code_lines</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">nicht-leere Quellcodezeilen je Variante und Benchmark</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>environment</code>, <code>environment_end</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">CPU, Temperatur, MHz, Boost, Governor, Last, Kernel, Startzeit</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>meta</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Benchmark-Argumente, Stdin-Datei und Beschreibung</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-</div>
-<div class="sect1">
-<h2 id="auswertung"><a class="anchor" href="#auswertung"></a>6. Auswertung und Diagramme</h2>
-<div class="sectionbody">
-<div class="sect2">
-<h3 id="vergleich"><a class="anchor" href="#vergleich"></a>6.1. Messreihen vergleichen</h3>
-<div class="paragraph">
-<p><code>compare_results.py</code> vergleicht zwei Ergebnisdateien je Variante und Benchmark und markiert
-Verbesserungen oder Regressionen außerhalb des Bootstrap-95-%-CI:</p>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="highlight"><code class="language-bash" data-lang="bash">python3 compare_results.py alt.json neu.json --metric timings --threshold 5
-python3 compare_results.py alt.json neu.json --metric timings --threshold 5 --fail-on-regression</code></pre>
-</div>
-</div>
-<div class="paragraph">
-<p><code>--metric</code> akzeptiert <code>timings</code>, <code>rss_mib</code> oder <code>both</code>. Die Ausgabe eignet sich für die Prüfung, ob
-eine Änderung reproduzierbar ist.</p>
-</div>
-</div>
-<div class="sect2">
-<h3 id="diagramme"><a class="anchor" href="#diagramme"></a>6.2. Diagramme erzeugen</h3>
-<div class="listingblock">
-<div class="content">
-<pre class="highlight"><code class="language-bash" data-lang="bash">python3 plot_boxplot.py        # Boxplots (gesamt sowie native/Runtime getrennt)
-python3 plot_code_lines.py     # code_lines.svg
-python3 plot_scaling.py        # scaling*.svg + scaling_table.adoc
-python3 plot_compiler.py       # compiler_comparison.svg + compiler_table.adoc
-python3 plot_goose.py          # goose_compiler_comparison.svg
-python3 significance.py        # Goose-Signifikanz (goose_significance.json)
-python3 plot_optimization_gain.py  # optimization_gain.svg
-python3 plot_parallel_scaling.py   # parallel_scaling_&lt;test&gt;.svg
-python3 plot_pareto.py             # pareto.svg</code></pre>
-</div>
-</div>
-<div class="paragraph">
-<p>Die Diagramme lesen <code>bench_results_python_js_opt.json</code>, für die unoptimierte Blood-Referenz
-<code>bench_results_baseline.json</code> bzw. <code>blood_orig_0030_results.json</code>. <code>make report</code> führt die
-Diagrammerzeugung und den AsciiDoc-Build des Ergebnisberichts aus:</p>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="highlight"><code class="language-bash" data-lang="bash">make report
-# entspricht:
-asciidoctor -v benchmark_results.adoc -o benchmark_results.html</code></pre>
-</div>
+<p>Each result JSON contains raw per-run values (<code>timings</code>, <code>rss_kb</code>, CPU user/sys times), means, statistics,
+fingerprints, status, code line counts, output verification data and measurement environment metadata.
+The main series file is <code>bench_results_python_js_opt.json</code>; historical series are the other
+<code>bench_results_*.json</code> files.</p>
 </div>
 </div>
 </div>
 </div>
 <div class="sect1">
-<h2 id="website"><a class="anchor" href="#website"></a>7. Website erzeugen und aktualisieren</h2>
+<h2 id="extended-measurements"><a class="anchor" href="#extended-measurements"></a>6. Extended Measurements</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>Die statische Website wird vollständig aus den JSON-Dateien im Projektwurzelverzeichnis erzeugt:</p>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="highlight"><code class="language-bash" data-lang="bash">make site
-# bzw.
-python3 build_results_site.py</code></pre>
-</div>
-</div>
-<div class="paragraph">
-<p>Ausgaben:</p>
-</div>
-<div class="ulist">
-<ul>
-<li>
-<p><code>results/index.html</code> – Übersicht aller Messreihen, Gesamtstand, Entwicklung, Skalierung,
-Compilervergleich, Goose-Vergleich, Optimierungsmatrix, Manifest, Methodik und Quellen sowie
-den Abschnitt <strong>Erweitert</strong> mit den 16 erweiterten Auswertungen (Signifikanz-Matrix, Komplexität,
-Optimierungsgewinn-Heatmap, Performance pro Speicher, Zuverlässigkeit, Toolchain-Matrix,
-interaktiver gewichteter Score mit Reglern, Energie und Multicore-Skalierung mit Comboboxen,
-Binary-Größe/Kaltstart, Compile-Breakdown, Time-to-Result, Hardware-Zähler, Thermik,
-Code-Qualität und LLM-Status sowie Kernaussagen, Break-even/Amortisation, Gewinner-Matrix,
-Ranking-Sensitivität, Korrelationen und TOST-Äquivalenztests); alle Diagramme (Boxplots, Skalierung,
-Pareto, Optimierungsgewinn-Heatmap, Compiler- und Goose-Vergleich, Multicore-Skalierung, Break-even,
-Gewinner-Matrix, Ranking-Sensitivität, Korrelationen, Codezeilen, Entwicklung) werden per JavaScript
-als SVG im Browser gezeichnet und sind interaktiv (Tooltips, teils klickbare Legenden);</p>
-</li>
-<li>
-<p><code>results/result.html</code> – identische Kopie von <code>results/index.html</code> für Aufrufe über <code>result.html</code>;</p>
-</li>
-<li>
-<p><code>results/serie-NN-&lt;slug&gt;.html</code> – Detailseiten der Messreihen 01–14 mit Tabellen, Diagrammen,
-Einzelmessungen und Codezeilen;</p>
-</li>
-<li>
-<p><code>results/assets/site-data.js</code> – Messdaten für die interaktiven Diagramme;</p>
-</li>
-<li>
-<p><code>results/assets/data/*.json</code> – Kopien der Rohdaten;</p>
-</li>
-<li>
-<p><code>results/assets/style.css</code>, <code>results/assets/charts.js</code> (aus <code>site_charts.js</code>) und <code>results/assets/site-data.js</code>;
-alle Diagramme werden im Browser per JavaScript als SVG gerendert. Die Website enthält keine statischen
-Diagramm-Bilder (<code>&lt;img&gt;</code>) mehr; die für den Ergebnisbericht erzeugten SVG-Dateien liegen im Projektwurzelverzeichnis.</p>
-</li>
-</ul>
-</div>
-<div class="paragraph">
-<p>Nach Änderungen an Ergebnisdateien, Manifest, Skalierung oder Bericht immer neu erzeugen:</p>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="highlight"><code class="language-bash" data-lang="bash">make manifest
-make report
-make site
-make check</code></pre>
-</div>
-</div>
-<div class="paragraph">
-<p>Die Startseite verwendet für „Blood (unoptimiert)“ den separaten Blood-0.0.30-Neubau
-(<code>blood_orig_0030_results.json</code>), sofern vorhanden; die historische Ausgangsmessung mit Blood 0.0.25
-bleibt auf der Serienseite 01 sichtbar. Die Website verlinkt auf dieses Benutzerhandbuch
-(<code>../BENUTZERHANDBUCH.html</code>).</p>
-</div>
-<div class="sect2">
-<h3 id="sprachwahl"><a class="anchor" href="#sprachwahl"></a>7.1. Sprachwahl Deutsch/Englisch</h3>
-<div class="paragraph">
-<p>Die Ergebniswebsite, der Ergebnisbericht und dieses Handbuch besitzen eine Sprachwahl oben rechts
-(<code>Deutsch</code> / <code>English</code>). Die englischen Fassungen liegen als statische Dateien mit der Endung
-<code>.en.html</code> neben den deutschen Seiten (<code>results/index.en.html</code>, <code>results/result.en.html</code>,
-<code>results/serie-*.en.html</code>, <code>benchmark_results.en.html</code> und <code>BENUTZERHANDBUCH.en.html</code>); alle internen
-Links der englischen Seiten verweisen auf die englischen Entsprechungen. Die Diagramme auf der
-Website werden auch auf den englischen Seiten per JavaScript gerendert und anhand von
-<code>document.documentElement.lang</code> übersetzt. Die Übersetzungen stammen aus dem Katalog <code>i18n_en.json</code>,
-der mit <code>i18n_site.py</code> auf die deutschen Quellseiten angewendet wird.</p>
-</div>
-</div>
-</div>
-</div>
-<div class="sect1">
-<h2 id="erweitert"><a class="anchor" href="#erweitert"></a>8. Erweiterte Messungen und Auswertungen</h2>
-<div class="sectionbody">
-<div class="paragraph">
-<p>Zusätzlich zu den Hauptmessreihen und Diagrammen erzeugt das Projekt eine Reihe weiterer Kennzahlen.
-Die Ergebnisse stehen im Abschnitt <strong>Erweitert</strong> der Website (<code>results/index.html#erweitert</code>) und im
-Ergebnisbericht; die Daten liegen als JSON im Projektwurzelverzeichnis und werden von
-<code>build_results_site.py</code> nach <code>results/assets/data/</code> kopiert.</p>
+<p>The following scripts supplement the core measurements:</p>
 </div>
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
@@ -1370,148 +921,236 @@ Ergebnisbericht; die Daten liegen als JSON im Projektwurzelverzeichnis und werde
 </colgroup>
 <thead>
 <tr>
-<th class="tableblock halign-left valign-top">Skript</th>
-<th class="tableblock halign-left valign-top">Ergebnisdatei</th>
-<th class="tableblock halign-left valign-top">Inhalt</th>
+<th class="tableblock halign-left valign-top">Script</th>
+<th class="tableblock halign-left valign-top">Output</th>
+<th class="tableblock halign-left valign-top">Content</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>compute_extra_metrics.py</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>extra_metrics.json</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Stabilität/Signifikanz und eingebettete Parallelitätsdaten</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>measure_compile_times.py</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>compile_times.json</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">clean compile time median per variant</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>measure_parallelism.py</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>parallelism.json</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Parallel-Speedup für sechs wählbare Tests (<code>binarytrees</code>, <code>fasta</code>, <code>knucleotide</code>, <code>pidigits</code>, <code>regexredux</code>, <code>revcomp</code>)</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>measure_parallel_scaling.py</code>, <code>plot_parallel_scaling.py</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>parallel_scaling.json</code>, <code>parallel_scaling_&lt;test&gt;.svg</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Multicore-Skalierung (1/2/4/6/12 CPUs) der sieben optimierten kompilierten Varianten für fünf Tests</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>measure_energy.py</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>energy_results.json</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">RAPL-Paketenergie, Leistung und Performance pro Watt (Mehrtest-Struktur)</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>measure_compile_times.py</code>, <code>measure_output_tokens.py</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>compile_times.json</code>, <code>output_tokens.json</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Compilezeit-Median bzw. Output-Tokens je Variante</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>compute_extended_metrics.py</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>extended_metrics.json</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Signifikanz-Matrix, Komplexitätsexponenten, Speichereffizienz, Zuverlässigkeit, Toolchain-Matrix, Time-to-Result, Code-Qualität</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>plot_optimization_gain.py</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>optimization_gain.svg</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Heatmap des Optimierungsgewinns (optimiert/unoptimiert) je Benchmark und Sprache</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>measure_output_tokens.py</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>output_tokens.json</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">output token counts per variant</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>measure_binary_metrics.py</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>binary_metrics.json</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Binary-Größe, externe Shared Libraries und Kaltstart-Latenz (<code>pidigits 1</code>, Median aus 3 Läufen)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">binary sizes, shared libraries and cold-start latency</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>measure_compile_breakdown.py</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>compile_breakdown.json</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Compilezeit je Benchmark (optimierte Varianten) und inkrementelle Rebuild-Zeit für <code>binarytrees</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">compile time per benchmark and incremental rebuild time</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>measure_parallelism.py</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>parallelism.json</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">CPU-time / wall-time ratio for six selectable tests</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>measure_parallel_scaling.py</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>parallel_scaling.json</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">multicore scaling for 1/2/4/6/12 CPUs and five tests</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>measure_hw_counters.py</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>hw_counters.json</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>perf stat</code>-Zähler (Instruktionen, Zyklen, IPC, Branch-/Cache-Misses) für alle zehn Benchmarks (optimierte Varianten, 2 Läufe, Median; <code>binarytrees</code> zusätzlich mit unoptimierten Varianten)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>perf stat</code> counters for all ten benchmarks and optimized compiled variants</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>measure_thermal.py</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>thermal_results.json</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Dauerlastverhalten über drei aufeinanderfolgende Läufe (Temperatur, MHz, Drift)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">sustained-load behavior, temperature and CPU frequency</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>measure_energy.py</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>energy_results.json</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">RAPL package energy and performance per watt (requires root)</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>run_llm_benchmark.py</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>llm_results.json</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">LLM-Generierungsbenchmark über die Ollama-API (Output-Tokens, Generierungsdauer, Compile-/Laufzeit, SHA-256-Verifikation)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">LLM code generation benchmark via Ollama (optional)</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>plot_pareto.py</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>pareto.svg</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Performance/Speicher-Pareto-Diagramm</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>compute_extra_metrics.py</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>extra_metrics.json</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">stability and significance metrics</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>compute_extended_metrics.py</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>extended_metrics.json</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">significance matrix, complexity, memory efficiency, reliability, toolchain, time-to-result, code quality</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>compute_insights.py</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>insights.json</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">key findings, break-even analysis, winner matrix, ranking sensitivity, correlations, TOST tests</p></td>
 </tr>
 </tbody>
 </table>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
 <div class="paragraph">
-<p>Typischer Ablauf zur Aktualisierung der erweiterten Daten:</p>
+<p>The RAPL files used by <code>measure_energy.py</code> are readable only by <code>root</code>. Run energy measurements with
+<code>sudo python3 measure_energy.py --tests binarytrees,mandelbrot,…​</code>. Without root privileges, existing
+real measurements in <code>energy_results.json</code> are not overwritten.</p>
 </div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="evaluation"><a class="anchor" href="#evaluation"></a>7. Evaluation, Charts and Report</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="comparison"><a class="anchor" href="#comparison"></a>7.1. Comparing measurement series</h3>
 <div class="listingblock">
 <div class="content">
-<pre class="highlight"><code class="language-bash" data-lang="bash">python3 compute_extra_metrics.py
-python3 compute_extended_metrics.py
+<pre class="highlight"><code class="language-bash" data-lang="bash">python3 compare_results.py old.json new.json --metric timings --threshold 5</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Compares two result files per variant and benchmark using bootstrap 95 % confidence intervals and
+flags regressions or improvements outside the confidence interval.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="plots"><a class="anchor" href="#plots"></a>7.2. Generating charts</h3>
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code class="language-bash" data-lang="bash">python3 plot_boxplot.py
+python3 plot_code_lines.py
+python3 plot_scaling.py
+python3 plot_compiler.py
+python3 plot_goose.py
 python3 plot_optimization_gain.py
-python3 measure_parallel_scaling.py --tests binarytrees,mandelbrot,spectralnorm,knucleotide,revcomp
 python3 plot_parallel_scaling.py
 python3 plot_pareto.py</code></pre>
 </div>
 </div>
-<div class="sect2">
-<h3 id="energie"><a class="anchor" href="#energie"></a>8.1. Energie und Multicore-Skalierung</h3>
-<div class="ulist">
-<ul>
-<li>
-<p><strong>Multicore-Skalierung:</strong> <code>measure_parallel_scaling.py</code> misst je Test bei 1, 2, 4, 6 und 12 logischen CPUs
-(CPU-Bindung über <code>taskset</code>, zusätzlich <code>OMP_NUM_THREADS</code>, <code>RAYON_NUM_THREADS</code>, <code>BLOOD_THREADS</code>,
-<code>GOMAXPROCS</code>, <code>DOTNET_PROCESSOR_COUNT</code>), 2 Läufe je Stufe, Median. Die Website zeigt die fünf Tests
-über eine Combobox; CPUs 0–5 entsprechen den sechs physischen Kernen, CPUs 0–11 schließen SMT ein.</p>
-</li>
-<li>
-<p><strong>Energie:</strong> <code>measure_energy.py</code> liest die RAPL-Paketenergie aus <code>/sys/class/powercap</code> (Domain
-<code>package-0</code>). Die Dateien <code>energy_uj</code> sind nur für <code>root</code> lesbar; ohne Root-Rechte schreibt das Skript
-<code>available: false</code> und die Website zeigt einen Hinweis statt geschätzter Werte; eine vorhandene echte
-Messung wird dabei nicht überschrieben. Bereits gemessene Tests bleiben erhalten, neue Tests werden
-ergänzt. Aktuell sind echte Daten für <code>binarytrees</code> hinterlegt; weitere Tests mit Root-Rechten:</p>
-</li>
-</ul>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="highlight"><code class="language-bash" data-lang="bash">sudo python3 measure_energy.py --tests binarytrees,mandelbrot,spectralnorm
-python3 bench_pipeline.py --site</code></pre>
-</div>
+<div class="paragraph">
+<p>The charts read <code>bench_results_python_js_opt.json</code>, <code>bench_results_baseline.json</code> and the corresponding
+extended JSON files. The static SVGs are used by the report; the website renders interactive charts in
+the browser using <code>site_charts.js</code>.</p>
 </div>
 </div>
 <div class="sect2">
-<h3 id="llm-benchmark"><a class="anchor" href="#llm-benchmark"></a>8.2. LLM-Generierungsbenchmark</h3>
-<div class="paragraph">
-<p><code>run_llm_benchmark.py</code> fragt ein lokales Ollama-Modell nach vollständigen Lösungen je Sprache und Benchmark,
-misst <code>eval_count</code> (Output-Tokens), Generierungsdauer, Compile- und Laufzeit und verifiziert die Ausgabe per
-SHA-256 gegen die Referenz. Ohne <code>--run</code> wird nur der Status (<code>pending</code>) geschrieben; der aktuelle Stand ist
-<code>pending</code>, weil das lokale 27B-Modell im Test nicht innerhalb von 30 s antwortete. Ein echter Lauf startet z. B. mit:</p>
-</div>
+<h3 id="report"><a class="anchor" href="#report"></a>7.3. Building the report</h3>
 <div class="listingblock">
 <div class="content">
-<pre class="highlight"><code class="language-bash" data-lang="bash">python3 run_llm_benchmark.py --run --model qwen3.8:27b \
-  --benchmarks fannkuchredux --languages c,python,javascript --trials 1</code></pre>
+<pre class="highlight"><code class="language-bash" data-lang="bash">asciidoctor -v benchmark_results.adoc -o benchmark_results.html
+python3 i18n_site.py --docs</code></pre>
 </div>
 </div>
 <div class="paragraph">
-<p>Sobald <code>llm_results.json</code> Ergebnisse enthält, zeigt die Website automatisch die Ergebnistabelle statt des
-Status-Hinweises.</p>
+<p>This creates <code>benchmark_results.html</code> (German) and <code>benchmark_results.en.html</code> (English). The report
+contains the measurement environment, all measurement series, optimization analyses, scaling results,
+compiler comparison, optimization matrix, extended evaluations and key findings.</p>
 </div>
 </div>
 </div>
 </div>
 <div class="sect1">
-<h2 id="qualitaet"><a class="anchor" href="#qualitaet"></a>9. Qualitätssicherung, Verifikation und Manifest</h2>
+<h2 id="website"><a class="anchor" href="#website"></a>8. Results Website</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The static website is generated entirely from the JSON files in the project root:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code class="language-bash" data-lang="bash">make site
+# or:
+python3 bench_pipeline.py --site</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Outputs:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>results/index.html</code> and <code>results/result.html</code> – German overview of all measurement series,
+overall standings, development, scaling, compiler comparison, Goose comparison, optimization matrix,
+manifest, methodology, sources and the extended analyses section</p>
+</li>
+<li>
+<p><code>results/serie-NN-&lt;slug&gt;.html</code> – detail pages for measurement series 01–14</p>
+</li>
+<li>
+<p><code>results/index.en.html</code> and <code>results/result.en.html</code> – English overview</p>
+</li>
+<li>
+<p><code>results/serie-NN-&lt;slug&gt;.en.html</code> – English detail pages</p>
+</li>
+<li>
+<p><code>results/assets/site-data.js</code> – measurement data for interactive charts</p>
+</li>
+<li>
+<p><code>results/assets/charts.js</code> – browser-side SVG chart renderer (no external libraries)</p>
+</li>
+<li>
+<p><code>results/assets/style.css</code> – stylesheet</p>
+</li>
+<li>
+<p><code>results/assets/data/*.json</code> – copies of all raw data</p>
+</li>
+<li>
+<p><code>results/README.md</code>, <code>results/readme.txt</code> – quick-start notes for the published results folder</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Every page has a language switcher (<code>Deutsch</code> / <code>English</code>) in the upper-right corner. Charts are
+rendered client-side as SVG from <code>assets/site-data.js</code>; tables support sorting, benchmark filtering,
+confidence-interval toggles, fallback highlighting and CSV export on series pages.</p>
+</div>
+<div class="paragraph">
+<p>After changing measurement data, regenerate the site:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code class="language-bash" data-lang="bash">make manifest
+make report
+make site
+make check</code></pre>
+</div>
+</div>
+<div class="sect2">
+<h3 id="manual"><a class="anchor" href="#manual"></a>8.1. Building this manual</h3>
+<div class="paragraph">
+<p>The manual source is <code>BENUTZERHANDBUCH.adoc</code> (English):</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code class="language-bash" data-lang="bash">asciidoctor -v BENUTZERHANDBUCH.adoc -o BENUTZERHANDBUCH.html
+cp BENUTZERHANDBUCH.html BENUTZERHANDBUCH.en.html</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><code>BENUTZERHANDBUCH.html</code> is generated directly; <code>BENUTZERHANDBUCH.en.html</code> is kept as an alias for links
+from the English results pages.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="quality"><a class="anchor" href="#quality"></a>9. Quality Assurance, Verification and Manifest</h2>
 <div class="sectionbody">
 <div class="sect2">
-<h3 id="verify-outputs"><a class="anchor" href="#verify-outputs"></a>9.1. Ausgaben verifizieren</h3>
-<div class="paragraph">
-<p><code>verify_outputs.py</code> startet jede Variante mit den Standardargumenten, schreibt stdout in eine
-temporäre Datei, bildet den SHA-256 und vergleicht die Hashes mit den übrigen Varianten:</p>
-</div>
+<h3 id="_verifying_outputs"><a class="anchor" href="#_verifying_outputs"></a>9.1. Verifying outputs</h3>
 <div class="listingblock">
 <div class="content">
 <pre class="highlight"><code class="language-bash" data-lang="bash">python3 verify_outputs.py --force
@@ -1520,12 +1159,12 @@ python3 verify_outputs.py --benchmarks fasta knucleotide --force</code></pre>
 </div>
 </div>
 <div class="paragraph">
-<p>Bekannte Ausnahme: C++ <code>mandelbrot</code> rundet die Höhe auf ein Vielfaches der Thread-Anzahl; diese Zelle
-wird als <code>known_exception</code> geführt. Alle anderen Abweichungen werden als Fehler gemeldet.</p>
+<p>Known exception: C++ <code>mandelbrot</code> rounds the height to a multiple of the thread count; this cell is
+tracked as <code>known_exception</code>. All other deviations are reported as errors.</p>
 </div>
 </div>
 <div class="sect2">
-<h3 id="tests"><a class="anchor" href="#tests"></a>9.2. Unit-Tests und Konsistenzprüfung</h3>
+<h3 id="_unit_tests_and_consistency_checks"><a class="anchor" href="#_unit_tests_and_consistency_checks"></a>9.2. Unit tests and consistency checks</h3>
 <div class="listingblock">
 <div class="content">
 <pre class="highlight"><code class="language-bash" data-lang="bash">python3 -m unittest discover -s tests -v
@@ -1534,117 +1173,47 @@ make check</code></pre>
 </div>
 </div>
 <div class="paragraph">
-<p><code>verify_all.py</code> prüft unter anderem:</p>
+<p><code>verify_all.py</code> checks among other things:</p>
 </div>
 <div class="ulist">
 <ul>
 <li>
-<p>alle Status-Einträge in <code>output_verification.json</code> sind <code>ok</code>;</p>
+<p>all status entries in <code>output_verification.json</code> are <code>ok</code></p>
 </li>
 <li>
-<p>keine <code>output_verified: false</code>-Einträge im Haupt-Ergebnis;</p>
+<p>no <code>output_verified: false</code> entries in the main result</p>
 </li>
 <li>
-<p>Codezeilen- und Optimierungsmatrix-Abdeckung aller Varianten;</p>
+<p>code-line and optimization-matrix coverage for all variants</p>
 </li>
 <li>
-<p>Existenz der erforderlichen SVG-Diagramme, des Berichts und der Website;</p>
+<p>existence of required SVG charts, report, manual and website outputs</p>
 </li>
 <li>
-<p>SHA-256-Hashes aller im Manifest gelisteten Rohdaten.</p>
+<p>SHA-256 hashes of all raw data files listed in the manifest</p>
 </li>
 </ul>
 </div>
-<div class="paragraph">
-<p><code>make check</code> führt zuerst die Unit-Tests und danach <code>verify_all.py</code> aus.</p>
-</div>
 </div>
 <div class="sect2">
-<h3 id="manifest"><a class="anchor" href="#manifest"></a>9.3. Manifest und Reproduzierbarkeit</h3>
+<h3 id="_manifest_and_reproducibility"><a class="anchor" href="#_manifest_and_reproducibility"></a>9.3. Manifest and reproducibility</h3>
 <div class="listingblock">
 <div class="content">
 <pre class="highlight"><code class="language-bash" data-lang="bash">make manifest
-# bzw.
+# or:
 python3 write_manifest.py</code></pre>
 </div>
 </div>
 <div class="paragraph">
-<p><code>measurement_manifest.json</code> und <code>manifest_table.adoc</code> dokumentieren Git-Commit, Erzeugungszeitpunkt,
-CPU-/Systemumgebung, Toolchain- und Bibliotheksversionen sowie Größe und SHA-256 der Rohdaten-Snapshots.
-Für eine gültige Konsistenzprüfung muss das Manifest nach Änderungen an Ergebnisdateien neu geschrieben
-werden, bevor <code>verify_all.py</code> läuft.</p>
+<p><code>write_manifest.py</code> writes <code>measurement_manifest.json</code> and <code>manifest_table.adoc</code> with the git commit,
+environment, tool and library versions, SHA-256 hashes of raw data snapshots and a note that exact
+toolchain versions of historical series 01–13 were not archived separately.</p>
 </div>
 </div>
 </div>
 </div>
 <div class="sect1">
-<h2 id="erweitern"><a class="anchor" href="#erweitern"></a>10. Neue Benchmarks oder Varianten hinzufügen</h2>
-<div class="sectionbody">
-<div class="sect2">
-<h3 id="neue-variante"><a class="anchor" href="#neue-variante"></a>10.1. Neue Sprachvariante</h3>
-<div class="olist arabic">
-<ol class="arabic">
-<li>
-<p>Quellen unter einem neuen Verzeichnis <code>&lt;variante&gt;/</code> ablegen (bzw. Quellen einer bestehenden
-Variante erweitern).</p>
-</li>
-<li>
-<p>Build-Skript <code>build_&lt;variante&gt;.sh</code> schreiben, das ausführbare Dateien nach
-<code>build/&lt;variante&gt;/&lt;benchmark&gt;</code> legt.</p>
-</li>
-<li>
-<p>In <code>run_bench_all.py</code> die Variante in <code>VERSIONS</code> und in <code>benchmark_results.adoc</code>/Website-Labels
-aufnehmen.</p>
-</li>
-<li>
-<p>In <code>bench_cache.py</code> <code>_files_for()</code> (Quelldateien/Build-Skript) und <code>_tool_version_cached()</code>
-(Compiler-/Interpreterversion) ergänzen sowie gegebenenfalls <code>libraries_for()</code> erweitern.</p>
-</li>
-<li>
-<p>In <code>code_lines.py</code> die Quelle in <code>source_file()</code> zuordnen.</p>
-</li>
-<li>
-<p>In <code>verify_outputs.py</code> die Variante in <code>VARIANTS</code> aufnehmen (für manuelle Vollprüfungen).</p>
-</li>
-<li>
-<p>In <code>build_results_site.py</code> <code>VARIANTS</code>, <code>SITE_ORDER</code>, <code>LABEL</code>, <code>SHORT</code>, <code>COLORS</code>, <code>COMPILERS</code>
-und bei Bedarf die Boxplot-Gruppen ergänzen.</p>
-</li>
-<li>
-<p>Build, Messung, Verifikation, Website, Bericht und Manifest neu erzeugen und <code>make check</code> laufen
-lassen.</p>
-</li>
-</ol>
-</div>
-</div>
-<div class="sect2">
-<h3 id="neuer-benchmark"><a class="anchor" href="#neuer-benchmark"></a>10.2. Neuer Benchmark</h3>
-<div class="olist arabic">
-<ol class="arabic">
-<li>
-<p>Quelldatei in jeder Variantenquelle ergänzen und Build-Skripte anpassen.</p>
-</li>
-<li>
-<p><code>BENCHMARKS</code> in <code>run_bench_all.py</code> (sowie in den Spezialskripten) um Argumente, Stdin-Datei und
-Beschreibung erweitern; benötigte Eingaben unter <code>bench_inputs/</code> ablegen.</p>
-</li>
-<li>
-<p><code>BENCH</code> in <code>code_lines.py</code>, <code>plot_boxplot.py</code>, <code>build_results_site.py</code>, <code>verify_outputs.py</code>
-erweitern.</p>
-</li>
-<li>
-<p>Referenz-Ausgabe-Hash in <code>output_verification.json</code> erzeugen (<code>verify_outputs.py --force</code>).</p>
-</li>
-<li>
-<p>Alle Varianten bauen, messen, verifizieren und die Auswertung neu erzeugen.</p>
-</li>
-</ol>
-</div>
-</div>
-</div>
-</div>
-<div class="sect1">
-<h2 id="fehler"><a class="anchor" href="#fehler"></a>11. Fehlerbehebung</h2>
+<h2 id="troubleshooting"><a class="anchor" href="#troubleshooting"></a>10. Troubleshooting</h2>
 <div class="sectionbody">
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
@@ -1654,118 +1223,101 @@ erweitern.</p>
 <thead>
 <tr>
 <th class="tableblock halign-left valign-top">Symptom</th>
-<th class="tableblock halign-left valign-top">Ursache und Lösung</th>
+<th class="tableblock halign-left valign-top">Cause and solution</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>expected exactly one build entry</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Blood benötigt die vollständige Entry-ID
-  <code>blood_bench.&lt;bench&gt;.main</code>, nicht nur den Benchmark-Namen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Blood requires the full entry ID <code>blood_bench.&lt;bench&gt;.main</code>, not only the benchmark name.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>package.lock: regex exceeds its package.blood edge</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Lockfile passt nicht zur Blood-Toolchain.
-  Im Quellverzeichnis <code>blood pkg update</code> ausführen (aktualisiert <code>package.lock</code>) und neu bauen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Lockfile does not match the Blood toolchain. Run <code>blood pkg update</code> in the source directory and rebuild.</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Messung überspringt unveränderte Tests</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Gewollt: <code>bench_cache.py</code> hat denselben Fingerabdruck
-  gefunden. Für einen erzwungenen Neulauf <code>--force</code> (bzw. <code>--variants …​ --force</code>) verwenden.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Measurements skip unchanged tests</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Intended: <code>bench_cache.py</code> found the same fingerprint. Use <code>--force</code> (or <code>--variants …​ --force</code>) for a forced rerun.</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FAIL …​ rc=…​</code> oder fehlende Binaries</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Binary fehlt/ist veraltet: betroffenes Build-Skript
-  ausführen; Build-Ausgaben prüfen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FAIL …​ rc=…​</code> or missing binaries</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Binary is missing or outdated: run the affected build script and check build output.</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Ausgabe-Hash abweichend</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>verify_outputs.py --variants &lt;v&gt; --benchmarks &lt;b&gt; --force</code> ausführen,
-  stderr der Variante prüfen; bekannte Ausnahme C++ <code>mandelbrot</code> beachten.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Output hash differs</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Run <code>verify_outputs.py --variants &lt;v&gt; --benchmarks &lt;b&gt; --force</code>, inspect stderr; note the known C++ <code>mandelbrot</code> exception.</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Python-JIT-Programme starten nicht</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Prüfen, ob <code>/home/niheb/.local/bin/python3.14</code> existiert und
-  <code>PYTHON_JIT=1</code> gesetzt ist; <code>PYTHON_JIT</code> in <code>bench_common.py</code> anpassen, falls der Pfad abweicht.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Python JIT programs do not start</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Check <code>PYTHON_JIT</code> in <code>bench_common.py</code> and ensure CPython 3.14 with JIT is available and <code>PYTHON_JIT=1</code> is set.</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Website veraltet</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>make manifest &amp;&amp; make report &amp;&amp; make site</code> ausführen; <code>results/</code> wird komplett neu
-  aufgebaut.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Website or report is outdated</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Run <code>make manifest &amp;&amp; make report &amp;&amp; make site</code> (or the individual Python scripts from <code>REPRODUCE.md</code>).</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>verify_all.py</code> meldet Manifest-Hash veraltet</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Nach Datenänderung <code>make manifest</code> ausführen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>verify_all.py</code> reports stale manifest hash</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Run <code>make manifest</code> after changing data.</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Energie-Messung nicht verfügbar (<code>RAPL</code>)</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>energy_uj</code> ist nur für <code>root</code> lesbar: <code>sudo python3 measure_energy.py --tests …​ &amp;&amp; python3 bench_pipeline.py --site</code> ausführen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Energy measurement unavailable</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>energy_uj</code> is readable only by <code>root</code>: use <code>sudo python3 measure_energy.py --tests …​</code> and then regenerate the site.</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">LLM-Benchmark bleibt <code>pending</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Lokales Ollama-Modell antwortet zu langsam oder läuft nicht; <code>ollama ps</code> prüfen, Modell vorladen oder <code>run_llm_benchmark.py --run --timeout …​</code> mit realistischem Zeitlimit starten.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">LLM benchmark remains <code>pending</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Local Ollama model is too slow or not running; check <code>ollama ps</code>, preload the model, or run <code>run_llm_benchmark.py --run --timeout …​</code>.</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Konflikte bei parallelen Messungen</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Messläufe nicht gleichzeitig starten; die Messumgebung sollte
-  unbelastet sein.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Conflicts with parallel measurements</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Do not run measurements concurrently; keep the measurement machine idle.</p></td>
 </tr>
 </tbody>
 </table>
 </div>
 </div>
 <div class="sect1">
-<h2 id="lizenz"><a class="anchor" href="#lizenz"></a>12. Herkunft, Lizenz und weitere Dokumente</h2>
+<h2 id="sources"><a class="anchor" href="#sources"></a>11. Provenance, License and Further Documents</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>Die Benchmarks basieren auf den Programmen des
+<p>The benchmarks are based on the programs of the
 <a href="https://benchmarksgame-team.pages.debian.net/benchmarksgame/">Computer Language Benchmarks Game</a>
-(3-Clause-BSD-Lizenz). Die Quellen der einzelnen Sprachen und die Herkunft der rekonstruierten
-unoptimierten Blood-Fassung sind in <code>README.md</code>, den jeweiligen Varianten-READMEs und
-<code>blood_orig/HERKUNFT.txt</code> dokumentiert.</p>
+(3-Clause BSD License). Sources and provenance of the reconstructed unoptimized Blood version are
+documented in <code>README.md</code>, the language-specific READMEs and <code>blood_orig/HERKUNFT.txt</code>.</p>
 </div>
 <div class="paragraph">
-<p>Weiterführende Dokumente:</p>
+<p>Further documents:</p>
 </div>
 <div class="ulist">
 <ul>
 <li>
-<p><code>README.md</code> – Projektdokumentation, Varianten, Build-/Messeinstellungen und Methodik;</p>
+<p><code>README.md</code> – project documentation, variants, build/measurement settings and methodology</p>
 </li>
 <li>
-<p><code>benchmark_results.adoc</code> / <code>benchmark_results.html</code> – detaillierter Ergebnisbericht;</p>
+<p><code>REPRODUCE.md</code> – step-by-step guide to running all measurements yourself</p>
 </li>
 <li>
-<p><code>results/index.html</code> / <code>results/result.html</code> – interaktive Website mit allen Messreihen und erweiterten Auswertungen;</p>
+<p><code>benchmark_results.adoc</code> / <code>benchmark_results.html</code> / <code>benchmark_results.en.html</code> – detailed benchmark report</p>
 </li>
 <li>
-<p><code>measurement_manifest.json</code> – Toolchain-, Umgebungs- und Prüfsummendaten;</p>
+<p><code>results/index.html</code> / <code>results/index.en.html</code> – interactive results website (German/English)</p>
 </li>
 <li>
-<p><code>goose_opt/README.md</code>, <code>python_opt/README.md</code>, <code>javascript_opt/README.md</code> – Optimierungsdetails.</p>
+<p><code>results/README.md</code> / <code>results/readme.txt</code> – notes for the published results folder</p>
+</li>
+<li>
+<p><code>measurement_manifest.json</code> – toolchain, environment and checksum data</p>
+</li>
+<li>
+<p><code>goose_opt/README.md</code>, <code>python_opt/README.md</code>, <code>javascript_opt/README.md</code> – optimization details</p>
 </li>
 </ul>
-</div>
-</div>
-</div>
-<div class="sect1">
-<h2 id="handbuch-bauen"><a class="anchor" href="#handbuch-bauen"></a>13. Dieses Handbuch als HTML erzeugen</h2>
-<div class="sectionbody">
-<div class="listingblock">
-<div class="content">
-<pre class="highlight"><code class="language-bash" data-lang="bash">asciidoctor BENUTZERHANDBUCH.adoc -o BENUTZERHANDBUCH.html</code></pre>
-</div>
-</div>
-<div class="paragraph">
-<p>Die erzeugte Datei <code>BENUTZERHANDBUCH.html</code> liegt im Projektwurzelverzeichnis und wird von der Website
-verlinkt.</p>
 </div>
 </div>
 </div>
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2027-01-01 16:25:01 +0100
+Last updated 2027-01-01 17:34:49 +0100
 </div>
 </div>
 </body>

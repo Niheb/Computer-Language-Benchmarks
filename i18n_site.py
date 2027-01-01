@@ -339,12 +339,10 @@ def process_result_site(outdir, catalog):
 
 
 def process_docs(catalog):
-    pairs = [("benchmark_results.html", "benchmark_results.en.html"),
-             ("BENUTZERHANDBUCH.html", "BENUTZERHANDBUCH.en.html")]
-    for de_name, en_name in pairs:
-        de_path = ROOT / de_name
-        if not de_path.exists():
-            continue
+    # German benchmark report -> English translation with language switcher
+    de_name, en_name = "benchmark_results.html", "benchmark_results.en.html"
+    de_path = ROOT / de_name
+    if de_path.exists():
         text = de_path.read_text(encoding="utf-8")
         doc_de = LH.fromstring(text)
         doc_de.set("lang", "de")
@@ -357,6 +355,15 @@ def process_docs(catalog):
         rewrite_links_de(doc_de)
         inject_switch(doc_de, en_name, "de", doc_mode=True)
         de_path.write_text(serialize_doc(doc_de, text), encoding="utf-8")
+    # The user manual is English-only; keep BENUTZERHANDBUCH.en.html as an alias
+    hb = ROOT / "BENUTZERHANDBUCH.html"
+    if hb.exists():
+        text = hb.read_text(encoding="utf-8")
+        doc = LH.fromstring(text)
+        doc.set("lang", "en")
+        out = serialize_doc(doc, text)
+        hb.write_text(out, encoding="utf-8")
+        (ROOT / "BENUTZERHANDBUCH.en.html").write_text(out, encoding="utf-8")
 
 
 def main():
@@ -369,7 +376,7 @@ def main():
     args = ap.parse_args()
     if args.extract:
         result_files = sorted(p for p in (ROOT / "results").glob("*.html") if not p.name.endswith(".en.html"))
-        docs = [ROOT / "benchmark_results.html", ROOT / "BENUTZERHANDBUCH.html"]
+        docs = [ROOT / "benchmark_results.html"]
         files = result_files + [p for p in docs if p.exists()]
         blocks, attrs = extract_sources(files)
         (ROOT / "i18n_sources.json").write_text(json.dumps({"blocks": blocks, "attrs": attrs}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

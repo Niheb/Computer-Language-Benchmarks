@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Erzeugt scaling.svg und scaling_table.adoc aus scaling_results.json."""
+"""Erzeugt scaling_native.svg, scaling_runtime.svg und scaling_table.adoc aus scaling_results.json."""
 import json
 import statistics
 from pathlib import Path
@@ -86,8 +86,7 @@ def table_adoc():
 
 
 if __name__ == "__main__":
-    plot_time(SHOW, "", "scaling.svg")
     plot_time([v for v in SHOW if v not in RUNTIME], " – Native/kompilierte Sprachen", "scaling_native.svg")
     plot_time([v for v in SHOW if v in RUNTIME], " – Runtime/JIT-Sprachen (Python, JavaScript)", "scaling_runtime.svg")
     table_adoc()
-    print("scaling.svg, scaling_native.svg, scaling_runtime.svg und scaling_table.adoc geschrieben")
+    print("scaling_native.svg, scaling_runtime.svg und scaling_table.adoc geschrieben")
