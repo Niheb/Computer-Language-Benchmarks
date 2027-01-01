@@ -1,0 +1,92 @@
+namespace blood_bench.spectralnorm
+
+fn a_val(i: u64, j: u64) -> f64 {
+    let s = i + j
+    (s * (s + 1u64) / 2u64 + i + 1u64).to_f64()
+}
+
+fn compute_chunk(vs: [f64], mut chunk: [f64], base_out: u64, transpose: bool) {
+    let n = vs.len()
+    let pairs = chunk.len() / 2u64
+    let p: u64 = 0u64
+    while p < pairs {
+        let i = base_out + p * 2u64
+        let i1 = i + 1u64
+        let sum0 = std.simd.f64x2.splat(0.0)
+        let sum1 = std.simd.f64x2.splat(0.0)
+        let jp: u64 = 0u64
+        let jpairs = n / 2u64
+        while jp < jpairs {
+            let j0 = jp * 2u64
+            let j1 = j0 + 1u64
+            let x = std.simd.f64x2.load_slice(vs, j0)
+            let a00 = if transpose { a_val(j0, i) } else { a_val(i, j0) }
+            let a01 = if transpose { a_val(j1, i) } else { a_val(i, j1) }
+            let a10 = if transpose { a_val(j0, i1) } else { a_val(i1, j0) }
+            let a11 = if transpose { a_val(j1, i1) } else { a_val(i1, j1) }
+            let d0 = std.simd.f64x2.div(x, std.simd.f64x2.from_array([a00, a01]))
+            let d1 = std.simd.f64x2.div(x, std.simd.f64x2.from_array([a10, a11]))
+            sum0 = std.simd.f64x2.add(sum0, d0)
+            sum1 = std.simd.f64x2.add(sum1, d1)
+            jp += 1u64
+        }
+        chunk[p * 2u64] = sum0.lane(0u64) + sum0.lane(1u64)
+        chunk[p * 2u64 + 1u64] = sum1.lane(0u64) + sum1.lane(1u64)
+        p += 1u64
+    }
+    if chunk.len() % 2u64 == 1u64 {
+        let off = pairs * 2u64
+        let i = base_out + off
+        let sum: f64 = 0.0
+        for j in 0..n {
+            let a = if transpose { a_val(j, i) } else { a_val(i, j) }
+            sum += vs[j] / a
+        }
+        chunk[off] = sum
+    }
+}
+
+fn mult(v: Vec<f64>, mut out: Vec<f64>, transpose: bool) needs { std.tasks.Tasks } {
+    let chunk_len: u64 = 64u64
+    let vs = v.view_of()
+    std.tasks.par_for_chunks_mut(mut out, chunk_len, { chunk_idx, chunk =>
+        compute_chunk(vs, mut chunk, chunk_idx * chunk_len, transpose)
+    })
+}
+
+fn mult_at_av(v: Vec<f64>, mut out: Vec<f64>, mut tmp: Vec<f64>) needs { std.tasks.Tasks } {
+    mult(v, mut tmp, false)
+    mult(tmp, mut out, true)
+}
+
+fn dot(v: Vec<f64>, u: Vec<f64>) -> f64 {
+    let r = std.simd.f64x2.splat(0.0)
+    let i: u64 = 0u64
+    while i + 1u64 < v.len() {
+        let x = std.simd.f64x2.load_slice(v, i)
+        let y = std.simd.f64x2.load_slice(u, i)
+        r = std.simd.f64x2.add(r, std.simd.f64x2.mul(x, y))
+        i += 2u64
+    }
+    let s: f64 = r.lane(0u64) + r.lane(1u64)
+    if i < v.len() { s + v[i] * u[i] } else { s }
+}
+
+pub fn main() needs { std.sys.Stdio, std.sys.Env } fails { std.sys.IoError } {
+    let args = std.os.args()
+    let n: u64 = if args.len() > 0u64 { std.num.parse_u64(args[0].trim()) ?? 100u64 } else { 100u64 }
+    let u = Vec.filled<f64>(n, 1.0)
+    let v = Vec.filled<f64>(n, 0.0)
+    let tmp = Vec.filled<f64>(n, 0.0)
+    provide { std.tasks.PoolTasks } {
+        for _ in 0..10u64 {
+            mult_at_av(u, mut v, mut tmp)
+            mult_at_av(v, mut u, mut tmp)
+        }
+    }
+    let answer = (dot(u, v) / dot(v, v)).sqrt()
+    let out = ""
+    std.text.push_f64(mut out, answer, 9u8)
+    out.push("\n")
+    std.sys.Stdio.write_out(out)?
+}

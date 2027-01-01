@@ -1,0 +1,88 @@
+namespace blood_bench.mandelbrot
+
+fn mand8(cr0: simd<f64, 4>, cr1: simd<f64, 4>, ci: f64, last_char: u8) -> u8 {
+    let civ = std.simd.f64x4.splat(ci)
+    let four = std.simd.f64x4.splat(4.0)
+    let zr0 = cr0
+    let zr1 = cr1
+    let zi0 = civ
+    let zi1 = civ
+    let tr0 = std.simd.f64x4.mul(zr0, zr0)
+    let ti0 = std.simd.f64x4.mul(zi0, zi0)
+    let tr1 = std.simd.f64x4.mul(zr1, zr1)
+    let ti1 = std.simd.f64x4.mul(zi1, zi1)
+    let round: u64 = 0u64
+    while round < 12u64 {
+        let k: u64 = 0u64
+        while k < 4u64 {
+            zi0 = std.simd.f64x4.add(std.simd.f64x4.mul(std.simd.f64x4.add(zr0, zr0), zi0), civ)
+            zr0 = std.simd.f64x4.add(std.simd.f64x4.sub(tr0, ti0), cr0)
+            tr0 = std.simd.f64x4.mul(zr0, zr0)
+            ti0 = std.simd.f64x4.mul(zi0, zi0)
+            zi1 = std.simd.f64x4.add(std.simd.f64x4.mul(std.simd.f64x4.add(zr1, zr1), zi1), civ)
+            zr1 = std.simd.f64x4.add(std.simd.f64x4.sub(tr1, ti1), cr1)
+            tr1 = std.simd.f64x4.mul(zr1, zr1)
+            ti1 = std.simd.f64x4.mul(zi1, zi1)
+            k += 1u64
+        }
+        if last_char == 0u8 {
+            let absz0 = std.simd.f64x4.add(tr0, ti0)
+            let absz1 = std.simd.f64x4.add(tr1, ti1)
+            if (absz0 > four).all() && (absz1 > four).all() {
+                return 0u8
+            }
+        }
+        round += 1u64
+    }
+    zi0 = std.simd.f64x4.add(std.simd.f64x4.mul(std.simd.f64x4.add(zr0, zr0), zi0), civ)
+    zr0 = std.simd.f64x4.add(std.simd.f64x4.sub(tr0, ti0), cr0)
+    tr0 = std.simd.f64x4.mul(zr0, zr0)
+    ti0 = std.simd.f64x4.mul(zi0, zi0)
+    zi1 = std.simd.f64x4.add(std.simd.f64x4.mul(std.simd.f64x4.add(zr1, zr1), zi1), civ)
+    zr1 = std.simd.f64x4.add(std.simd.f64x4.sub(tr1, ti1), cr1)
+    tr1 = std.simd.f64x4.mul(zr1, zr1)
+    ti1 = std.simd.f64x4.mul(zi1, zi1)
+    let absz0 = std.simd.f64x4.add(tr0, ti0)
+    let absz1 = std.simd.f64x4.add(tr1, ti1)
+    let m0: u32 = (absz0 <= four).bitmask()
+    let m1: u32 = (absz1 <= four).bitmask()
+    (m0 | (m1 << 4u32)).to_u8()
+}
+
+fn compute_row(mut row: [u8], y: u64, inv: f64) {
+    let ci = y.to_f64() * inv - 1.0
+    let inv_v = std.simd.f64x4.splat(inv)
+    let off_v = std.simd.f64x4.splat(1.5)
+    let last: u8 = 0u8
+    let row_bytes = row.len()
+    let bx: u64 = 0u64
+    while bx < row_bytes {
+        let base = bx * 8u64
+        let cr0raw = std.simd.f64x4.from_array([(base + 7u64).to_f64(), (base + 6u64).to_f64(), (base + 5u64).to_f64(), (base + 4u64).to_f64()])
+        let cr1raw = std.simd.f64x4.from_array([(base + 3u64).to_f64(), (base + 2u64).to_f64(), (base + 1u64).to_f64(), base.to_f64()])
+        let cr0 = std.simd.f64x4.sub(std.simd.f64x4.mul(cr0raw, inv_v), off_v)
+        let cr1 = std.simd.f64x4.sub(std.simd.f64x4.mul(cr1raw, inv_v), off_v)
+        last = mand8(cr0, cr1, ci, last)
+        row[bx] = last
+        bx += 1u64
+    }
+}
+
+pub fn main() needs { std.sys.Stdio, std.sys.Env } fails { std.sys.IoError } {
+    let args = std.os.args()
+    let size_in: u64 = if args.len() > 0u64 { std.num.parse_u64(args[0].trim()) ?? 200u64 } else { 200u64 }
+    let size = (size_in / 8u64) * 8u64
+    let inv: f64 = 2.0 / size.to_f64()
+    let row_bytes = size / 8u64
+    let rows = Vec.filled<u8>(size * row_bytes, 0u8)
+    if row_bytes > 0u64 {
+        provide { std.tasks.PoolTasks } {
+            std.tasks.par_for_chunks_mut(mut rows, row_bytes, { y, chunk =>
+                compute_row(mut chunk, y, inv)
+            })
+        }
+    }
+    let header = "P4\n${size} ${size}\n"
+    std.sys.Stdio.write_out(header)?
+    std.sys.Stdio.write_out(rows.view_of())?
+}

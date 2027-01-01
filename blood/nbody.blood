@@ -1,0 +1,123 @@
+namespace blood_bench.nbody
+
+const N: u64 = 5u64
+const SOLAR_MASS: f64 = 4.0 * std.f64.PI * std.f64.PI
+const DAYS_PER_YEAR: f64 = 365.24
+const PAIRS: u64 = 10u64
+const PADDED: u64 = 12u64
+
+@inline(always)
+@overflow(wrap)
+fn dot4(v: simd<f64, 4>) -> f64 {
+    let sq = std.simd.f64x4.mul(v, v)
+    (sq.lane(0u64) + sq.lane(1u64)) + (sq.lane(2u64) + sq.lane(3u64))
+}
+
+@inline(always)
+@overflow(wrap)
+fn kernel(p: [simd<f64, 4>; 5], mut r: [simd<f64, 4>; 12], mut w: [f64; 12]) {
+    let k: u64 = 0u64
+    for i in 1..N {
+        for j in 0..i {
+            r[k] = std.simd.f64x4.sub(p[i], p[j])
+            k += 1u64
+        }
+    }
+    let one = std.simd.f64x4.splat(1.0)
+    let kk: u64 = 0u64
+    while kk < PADDED {
+        let d2 = std.simd.f64x4.from_array([dot4(r[kk]), dot4(r[kk + 1u64]), dot4(r[kk + 2u64]), dot4(r[kk + 3u64])])
+        std.simd.f64x4.store_slice(std.simd.f64x4.div(one, std.simd.f64x4.sqrt(d2)), mut w, kk)
+        kk += 4u64
+    }
+}
+
+@overflow(wrap)
+fn energy(m: [f64; 5], p: [simd<f64, 4>; 5], v: [simd<f64, 4>; 5]) -> f64 {
+    let e: f64 = 0.0
+    for k in 0..N {
+        e += 0.5 * m[k] * dot4(v[k])
+    }
+    let r: [simd<f64, 4>; 12] = [std.simd.f64x4.splat(1.0); 12]
+    let w: [f64; 12] = [0.0; 12]
+    kernel(p, mut r, mut w)
+    let k: u64 = 0u64
+    for i in 1..N {
+        for j in 0..i {
+            e -= m[i] * m[j] * w[k]
+            k += 1u64
+        }
+    }
+    e
+}
+
+@overflow(wrap)
+fn advance(n: u64, dt: f64, m: [f64; 5], mut p: [simd<f64, 4>; 5], mut v: [simd<f64, 4>; 5]) {
+    let r: [simd<f64, 4>; 12] = [std.simd.f64x4.splat(1.0); 12]
+    let w: [f64; 12] = [0.0; 12]
+    let rt = std.simd.f64x4.splat(dt)
+    for _ in 0..n {
+        kernel(p, mut r, mut w)
+        let kk: u64 = 0u64
+        while kk < PADDED {
+            let x = std.simd.f64x4.load_slice(w, kk)
+            let y = std.simd.f64x4.mul(x, x)
+            let z = std.simd.f64x4.mul(x, rt)
+            std.simd.f64x4.store_slice(std.simd.f64x4.mul(y, z), mut w, kk)
+            kk += 4u64
+        }
+        let k: u64 = 0u64
+        for i in 1..N {
+            for j in 0..i {
+                let t = std.simd.f64x4.mul(r[k], std.simd.f64x4.splat(w[k]))
+                let x = std.simd.f64x4.mul(t, std.simd.f64x4.splat(m[j]))
+                let y = std.simd.f64x4.mul(t, std.simd.f64x4.splat(m[i]))
+                v[i] = std.simd.f64x4.sub(v[i], x)
+                v[j] = std.simd.f64x4.add(v[j], y)
+                k += 1u64
+            }
+        }
+        for i in 0..N {
+            p[i] = std.simd.f64x4.add(p[i], std.simd.f64x4.mul(v[i], rt))
+        }
+    }
+}
+
+pub fn main() needs { std.sys.Stdio, std.sys.Env } fails { std.sys.IoError } {
+    let args = std.os.args()
+    let n: u64 = if args.len() > 0u64 { std.num.parse_u64(args[0].trim()) ?? 1000u64 } else { 1000u64 }
+    let m: [f64; 5] = [
+        SOLAR_MASS,
+        9.54791938424326609e-04 * SOLAR_MASS,
+        2.85885980666130812e-04 * SOLAR_MASS,
+        4.36624404335156298e-05 * SOLAR_MASS,
+        5.15138902046611451e-05 * SOLAR_MASS,
+    ]
+    let z = std.simd.f64x4.splat(0.0)
+    let p: [simd<f64, 4>; 5] = [
+        z,
+        std.simd.f64x4.from_array([0.0, 4.84143144246472090e+00, -1.16032004402742839e+00, -1.03622044471123109e-01]),
+        std.simd.f64x4.from_array([0.0, 8.34336671824457987e+00, 4.12479856412430479e+00, -4.03523417114321381e-01]),
+        std.simd.f64x4.from_array([0.0, 1.28943695621391310e+01, -1.51111514016986312e+01, -2.23307578892655734e-01]),
+        std.simd.f64x4.from_array([0.0, 1.53796971148509165e+01, -2.59193146099879641e+01, 1.79258772950371181e-01]),
+    ]
+    let v: [simd<f64, 4>; 5] = [
+        z,
+        std.simd.f64x4.from_array([0.0, 1.66007664274403694e-03 * DAYS_PER_YEAR, 7.69901118419740425e-03 * DAYS_PER_YEAR, -6.90460016972063023e-05 * DAYS_PER_YEAR]),
+        std.simd.f64x4.from_array([0.0, -2.76742510726862411e-03 * DAYS_PER_YEAR, 4.99852801234917238e-03 * DAYS_PER_YEAR, 2.30417297573763929e-05 * DAYS_PER_YEAR]),
+        std.simd.f64x4.from_array([0.0, 2.96460137564761618e-03 * DAYS_PER_YEAR, 2.37847173959480950e-03 * DAYS_PER_YEAR, -2.96589568540237556e-05 * DAYS_PER_YEAR]),
+        std.simd.f64x4.from_array([0.0, 2.68067772490389322e-03 * DAYS_PER_YEAR, 1.62824170038242295e-03 * DAYS_PER_YEAR, -9.51592254519715870e-05 * DAYS_PER_YEAR]),
+    ]
+    let o = z
+    for i in 0..N {
+        o = std.simd.f64x4.add(o, std.simd.f64x4.mul(v[i], std.simd.f64x4.splat(m[i])))
+    }
+    v[0] = std.simd.f64x4.mul(o, std.simd.f64x4.splat(-1.0 / SOLAR_MASS))
+    let out = ""
+    std.text.push_f64_ties_even(mut out, energy(m, p, v), 9u8)
+    out.push("\n")
+    advance(n, 0.01, m, mut p, mut v)
+    std.text.push_f64_ties_even(mut out, energy(m, p, v), 9u8)
+    out.push("\n")
+    std.sys.Stdio.write_out(out)?
+}
