@@ -22,5 +22,5 @@ are loaded from there.
 All result pages have a language switcher in the upper-right corner
 ("Deutsch" / "English"). The English overview links to the English versions of
 all measurement series (serie-*.en.html), the English report
-(../benchmark_results.en.html) and the English user manual
-(../BENUTZERHANDBUCH.en.html).
+(../docs/benchmark_results.en.html) and the English user manual
+(../docs/BENUTZERHANDBUCH.en.html).

@@ -61,7 +61,7 @@ This publication contains only the generated results website:
 - `assets/` with styles, chart JavaScript, `site-data.js` and raw JSON data under `assets/data/`
 - `readme.txt` with quick-start instructions
 
-Links to files outside this folder (for example `../benchmark_results.html`, `../BENUTZERHANDBUCH.html` or source repositories) refer to the full project and may not resolve in this results-only repository.
+Links to files outside this folder (for example `../docs/benchmark_results.html`, `../docs/BENUTZERHANDBUCH.html` or source repositories) refer to the full project and may not resolve in this results-only repository.
 
 ## Credits and license
 
