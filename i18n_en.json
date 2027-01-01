@@ -1422,8 +1422,8 @@
     "<a class=\"anchor\" href=\"#bau-blood\"></a>4.2. Blood: optimierte Fassung": "<a class=\"anchor\" href=\"#bau-blood\"></a>4.2. Blood: optimized version",
     "Ergebnisdatei": "Result file",
     "<a class=\"anchor\" href=\"#fehler\"></a>11. Fehlerbehebung": "<a class=\"anchor\" href=\"#fehler\"></a>11. Troubleshooting",
-    "<a href=\"#website\">7. Website erzeugen und aktualisieren</a>\n<ul class=\"sectlevel2\">\n<li><a href=\"#sprachwahl\">7.1. Sprachwahl Deutsch/Englisch</a></li>\n</ul>": "<a href=\"#website\">7. Generate and update website</a>\n<ul class=\"sectlevel2\">\n<li><a href=\"#sprachwahl\">7.1. Language selection German/English</a></li>\n</ul>",
-    "<a class=\"anchor\" href=\"#sprachwahl\"></a>7.1. Sprachwahl Deutsch/Englisch": "<a class=\"anchor\" href=\"#sprachwahl\"></a>7.1. Language selection German/English",
+    "<a href=\"#website\">7. Website erzeugen und aktualisieren</a>\n<ul class=\"sectlevel2\">\n<li><a href=\"#sprachwahl\">7.1. Sprachwahl Deutsch/Englisch</a></li>\n</ul>": "<a href=\"#website\">7. Generate and update website</a>\n<ul class=\"sectlevel2\">\n<li><a href=\"#sprachwahl\">7.1. Language selection: German/English</a></li>\n</ul>",
+    "<a class=\"anchor\" href=\"#sprachwahl\"></a>7.1. Sprachwahl Deutsch/Englisch": "<a class=\"anchor\" href=\"#sprachwahl\"></a>7.1. Language selection: German/English",
     "Die Ergebniswebsite, der Ergebnisbericht und dieses Handbuch besitzen eine Sprachwahl oben rechts\n(<code>Deutsch</code> / <code>English</code>). Die englischen Fassungen liegen als statische Dateien mit der Endung\n<code>.en.html</code> neben den deutschen Seiten (<code>results/index.en.html</code>, <code>results/result.en.html</code>,\n<code>results/serie-*.en.html</code>, <code>benchmark_results.en.html</code> und <code>BENUTZERHANDBUCH.en.html</code>); alle internen\nLinks der englischen Seiten verweisen auf die englischen Entsprechungen. Die Diagramme auf der\nWebsite werden auch auf den englischen Seiten per JavaScript gerendert und anhand von\n<code>document.documentElement.lang</code> übersetzt. Die Übersetzungen stammen aus dem Katalog <code>i18n_en.json</code>,\nder mit <code>i18n_site.py</code> auf die deutschen Quellseiten angewendet wird.": "The results website, the results report, and this manual have a language selector in the upper right\n(<code>Deutsch</code> / <code>English</code>). The English versions are static files with the suffix\n<code>.en.html</code> next to the German pages (<code>results/index.en.html</code>, <code>results/result.en.html</code>,\n<code>results/serie-*.en.html</code>, <code>benchmark_results.en.html</code>, and <code>BENUTZERHANDBUCH.en.html</code>); all internal\nlinks of the English pages point to the English counterparts. The charts on the\nwebsite are also rendered by JavaScript on the English pages and translated based on\n<code>document.documentElement.lang</code>. The translations come from the catalog <code>i18n_en.json</code>,\nwhich is applied to the German source pages with <code>i18n_site.py</code>.",
     "30.73× · vorher 481.44 s": "30.73× · previously 481.44 s",
     "4.35× · vorher 26.25 s": "4.35× · previously 26.25 s",
@@ -1433,7 +1433,8 @@
     "<span class=\"num\">11</span><a href=\"serie-11-erweiterung-csharp.html\">Erweiterung: C# (unoptimiert)</a>": "<span class=\"num\">11</span><a href=\"serie-11-erweiterung-csharp.html\">Extension: C# (unoptimized)</a>",
     "Beschleunigung": "Speedup",
     "Ø vorher [s]": "Ø before [s]",
-    "Ø nachher [s]": "Ø after [s]"
+    "Ø nachher [s]": "Ø after [s]",
+    "Inhalt": "Contents"
   },
   "attrs": {
     "Rust optimiert signifikant schneller als Blood optimiert: 6/10 Benchmarks; geom. Speedup 1.16×; nicht signifikant 2, signifikant langsamer 2": "Rust (optimized) is significantly faster than Blood (optimized): 6/10 benchmarks; geom. speedup 1.16×; not significant 2, significantly slower 2",

@@ -180,14 +180,77 @@ def rewrite_links_de(doc):
 def style_snippet():
     return ("<style>\n.lang-switch{display:inline-flex;gap:.35rem;align-items:center;font:600 .78rem/1.2 system-ui,sans-serif}\n"
             ".lang-switch a{padding:.28rem .55rem;border:1px solid rgba(255,255,255,.45);border-radius:6px;color:inherit;text-decoration:none}\n"
-            ".lang-switch a.active{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.8)}\n"
             "header.site .wrap{position:relative}\nheader.site .lang-switch{position:absolute;right:1rem;top:.9rem;z-index:5}\n"
+            ".lang-switch a.active{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.8)}\n"
             ".doc-lang-wrap .lang-switch a{color:#1b2733;border-color:#cbd5e1;background:#fff}\n"
-            ".doc-lang-wrap .lang-switch a.active{background:#1f4e79;color:#fff;border-color:#1f4e79}\n"
-            "#doc-lang-switch{position:fixed;top:10px;right:12px;z-index:9999;background:rgba(255,255,255,.94);"
-            "padding:4px 6px;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.18)}\n"
-            "#doc-lang-switch a{color:#1b2733;border-color:#cbd5e1;background:#fff}\n"
-            "#doc-lang-switch a.active{background:#1f4e79;color:#fff;border-color:#1f4e79}\n</style>")
+            ".doc-lang-wrap .lang-switch a.active{background:#0e6f78;color:#fff;border-color:#0e6f78}\n"
+            "#doc-lang-switch{position:fixed;top:12px;right:14px;z-index:9999;background:rgba(255,255,255,.95);"
+            "padding:4px 6px;border-radius:8px;box-shadow:0 2px 10px rgba(15,35,50,.16)}\n"
+            "#doc-lang-switch a{color:#17324f;border-color:#cbd5e1;background:#fff}\n"
+            "#doc-lang-switch a.active{background:#0e6f78;color:#fff;border-color:#0e6f78}\n</style>")
+
+
+def doc_style_snippet():
+    return """<style id="doc-pro-theme">
+html body { max-width:none; margin:0; padding:0; background:#f3f5f7; color:#15232f;
+  font-family:"Inter","Source Sans 3",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  line-height:1.65; font-size:16px; -webkit-font-smoothing:antialiased; }
+body > #header, body > #content, body > #footer { max-width:1240px; margin-left:auto; margin-right:auto;
+  padding-left:1.75rem; padding-right:1.75rem; box-sizing:border-box; }
+#header { padding-top:2.2rem; padding-bottom:.4rem; }
+#header h1 { font-size:clamp(1.7rem,2.5vw,2.15rem); font-weight:700; letter-spacing:-.02em; line-height:1.2;
+  color:#0d2b3e; border-left:5px solid #0e6f78; padding-left:.85rem; margin:0 0 .55rem; }
+#header .details { color:#5e6f7e; font-size:.84rem; padding-left:.95rem; }
+#toc { background:#fff; border:1px solid #dde4ea; border-radius:10px; padding:1rem 1.3rem;
+  margin:1.35rem 0 0; box-shadow:0 1px 3px rgba(15,35,50,.06); }
+#toc #toctitle { color:#0d2b3e; font-weight:700; font-size:1.05rem; margin-bottom:.35rem; }
+#toc ul { list-style:none; margin:.15rem 0; padding-left:1.05rem; }
+#toc > ul { padding-left:0; }
+#toc li { margin:.12rem 0; }
+#toc a { color:#0e6f78; }
+#content { background:#fff; border:1px solid #dde4ea; border-radius:10px; box-shadow:0 1px 3px rgba(15,35,50,.06);
+  padding:1.6rem 1.9rem 2.6rem; margin-top:1.2rem; margin-bottom:2.5rem; }
+#content h2 { font-size:1.42rem; font-weight:700; letter-spacing:-.015em; color:#0d2b3e;
+  border-left:4px solid #0e6f78; border-bottom:1px solid #dde4ea; padding:.05rem 0 .4rem .7rem; margin:2rem 0 .9rem; }
+#content h3 { font-size:1.1rem; font-weight:650; color:#0d2b3e; margin:1.5rem 0 .5rem; }
+#content h4, #content h5 { color:#18394a; margin:1.2rem 0 .4rem; }
+#content p { margin:.55rem 0 .85rem; }
+#content a { color:#0e6f78; text-decoration:none; }
+#content a:hover { text-decoration:underline; }
+#content code { background:#eef2f6; color:#19394c; padding:.08em .34em; border-radius:4px; font-size:.88em;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace; }
+#content pre { background:#f6f8fa; border:1px solid #dde4ea; border-radius:8px; padding:.8rem .95rem; overflow:auto; }
+#content pre code { background:transparent; padding:0; }
+#content table.tableblock { border-collapse:collapse; width:100%; font-size:.85rem; margin:.8rem 0 1.4rem;
+  font-variant-numeric:tabular-nums; }
+#content table.tableblock th { background:#eef3f6; color:#18394a; border:1px solid #dde4ea; padding:.45rem .6rem;
+  font-size:.74rem; text-transform:uppercase; letter-spacing:.04em; }
+#content table.tableblock td { border:1px solid #e4eaef; padding:.4rem .6rem; }
+#content table.tableblock tr:nth-child(even) td { background:#f8fafb; }
+#content .admonitionblock td.content { background:#eef6fb; border:1px solid #c9dfee; border-left:4px solid #3a8dbf;
+  border-radius:8px; padding:.7rem .9rem; }
+#content .imageblock img { max-width:100%; height:auto; }
+#footer { border-top:1px solid #dde4ea; color:#5e6f7e; font-size:.82rem; padding-top:1.1rem; padding-bottom:2rem; }
+.lang-switch{display:inline-flex;gap:.3rem;align-items:center;font:600 .76rem/1.2 system-ui,sans-serif}
+.lang-switch a{padding:.25rem .55rem;border:1px solid #cbd5e1;border-radius:6px;text-decoration:none;background:#fff;color:#17324f}
+.lang-switch a.active{background:#0e6f78;color:#fff;border-color:#0e6f78}
+#doc-lang-switch{position:fixed;top:12px;right:14px;z-index:9999;background:rgba(255,255,255,.95);
+  padding:4px 6px;border-radius:8px;box-shadow:0 2px 10px rgba(15,35,50,.16)}
+@media (max-width:760px) {
+  body > #header, body > #content, body > #footer { padding-left:1rem; padding-right:1rem; }
+  #content { padding:1.1rem 1rem 1.8rem; }
+}
+@media print {
+  html body { background:#fff; }
+  body > #header, body > #content, body > #footer { max-width:none; padding:0; }
+  #content { border:0; box-shadow:none; padding:0; margin:0; }
+  #toc, #doc-lang-switch { display:none !important; }
+}
+</style>"""
+
+
+def has_doc_theme(doc):
+    return bool(doc.xpath("//style[@id='doc-pro-theme']"))
 
 
 def make_switch(en_page, active_lang, doc_mode=False):
@@ -215,14 +278,12 @@ def inject_switch(doc, en_href, active_lang, doc_mode=False):
     node = LH.fragment_fromstring(make_switch(en_href, active_lang, doc_mode))
     if doc_mode:
         node.set("id", "doc-lang-switch")
-        if not doc.xpath("//style[contains(., '.lang-switch')]"):
-            head = doc.find("head")
-            if head is not None:
-                head.append(LH.fragment_fromstring(style_snippet()))
+        head = doc.find("head")
+        if head is not None and not has_doc_theme(doc):
+            head.append(LH.fragment_fromstring(doc_style_snippet()))
         body = doc.find("body")
         if body is not None:
             body.insert(0, node)
-            body.insert(0, LH.fromstring("<div></div>"))
     else:
         # im Header oben rechts einfuegen; davor CSS ergaenzen
         head = doc.find("head")
