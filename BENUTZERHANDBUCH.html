@@ -1236,7 +1236,9 @@ den Abschnitt <strong>Erweitert</strong> mit den 16 erweiterten Auswertungen (Si
 Optimierungsgewinn-Heatmap, Performance pro Speicher, Zuverlässigkeit, Toolchain-Matrix,
 interaktiver gewichteter Score mit Reglern, Energie und Multicore-Skalierung mit Comboboxen,
 Binary-Größe/Kaltstart, Compile-Breakdown, Time-to-Result, Hardware-Zähler, Thermik,
-Code-Qualität und LLM-Status);</p>
+Code-Qualität und LLM-Status); alle Diagramme (Boxplots, Skalierung, Pareto, Optimierungsgewinn-Heatmap,
+Compiler- und Goose-Vergleich, Multicore-Skalierung, Codezeilen, Entwicklung) werden per JavaScript
+als SVG im Browser gezeichnet und sind interaktiv (Tooltips, teils klickbare Legenden);</p>
 </li>
 <li>
 <p><code>results/result.html</code> – identische Kopie von <code>results/index.html</code> für Aufrufe über <code>result.html</code>;</p>
@@ -1252,8 +1254,9 @@ Einzelmessungen und Codezeilen;</p>
 <p><code>results/assets/data/*.json</code> – Kopien der Rohdaten;</p>
 </li>
 <li>
-<p><code>results/assets/style.css</code>, <code>results/assets/charts.js</code> und SVG-Kopien (inkl. <code>optimization_gain.svg</code>
-und <code>parallel_scaling_&lt;test&gt;.svg</code>).</p>
+<p><code>results/assets/style.css</code>, <code>results/assets/charts.js</code> (aus <code>site_charts.js</code>) und <code>results/assets/site-data.js</code>;
+alle Diagramme werden im Browser per JavaScript als SVG gerendert. Die Website enthält keine statischen
+Diagramm-Bilder (<code>&lt;img&gt;</code>) mehr; die für den Ergebnisbericht erzeugten SVG-Dateien liegen im Projektwurzelverzeichnis.</p>
 </li>
 </ul>
 </div>
@@ -1687,7 +1690,7 @@ verlinkt.</p>
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2027-01-01 15:29:04 +0100
+Last updated 2027-01-01 15:38:14 +0100
 </div>
 </div>
 </body>

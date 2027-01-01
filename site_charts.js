@@ -706,6 +706,444 @@
     });
   }
 
+  /* ---------- Erweiterte Diagramme (JS statt statischer SVG-Bilder) ---------- */
+  function latestSeries() {
+    return S.series && S.series.length ? S.series[S.series.length - 1] : null;
+  }
+  function hexToRgb(h) {
+    h = String(h).replace("#", "");
+    if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+    return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+  }
+  function mixHex(a, b, t) {
+    const A = hexToRgb(a), B = hexToRgb(b);
+    const c = A.map((x, i) => Math.round(x + (B[i] - x) * Math.max(0, Math.min(1, t))));
+    return "rgb(" + c[0] + "," + c[1] + "," + c[2] + ")";
+  }
+  const YLGN_STOPS = [[0, "#ffffe5"], [0.125, "#f7fcb9"], [0.25, "#d9f0a3"], [0.375, "#addd8e"],
+                      [0.5, "#78c679"], [0.625, "#41ab5d"], [0.75, "#238443"], [0.875, "#006837"],
+                      [1, "#004529"]];
+  function ylgnColor(t) {
+    t = Math.max(0, Math.min(1, t));
+    for (let i = 1; i < YLGN_STOPS.length; i++) {
+      if (t <= YLGN_STOPS[i][0]) {
+        const a = YLGN_STOPS[i - 1], b = YLGN_STOPS[i];
+        return mixHex(a[1], b[1], (t - a[0]) / ((b[0] - a[0]) || 1));
+      }
+    }
+    return YLGN_STOPS[YLGN_STOPS.length - 1][1];
+  }
+  function logTicksFor(lo, hi) {
+    const pool = [0.1, 0.2, 0.3, 0.5, 0.7, 1, 1.5, 2, 3, 5, 7, 10, 20, 30, 50, 70, 100, 200, 300, 500, 700, 1000];
+    let ticks = pool.filter(t => t >= lo && t <= hi);
+    if (ticks.length < 2) ticks = [lo, hi];
+    if (ticks.every(t => t !== 1) && lo <= 1 && hi >= 1) ticks.push(1);
+    ticks.sort((a, b) => a - b);
+    return ticks;
+  }
+
+  /* ---------- Pareto: Laufzeit × Output-Tokens × Compilezeit ---------- */
+  function paretoChart(host) {
+    const ot = S.outputTokens && S.outputTokens.variants;
+    const ct = S.compileTimes && S.compileTimes.variants;
+    const ser = latestSeries();
+    if (!ot || !ct || !ser) { host.textContent = "Keine Pareto-Daten vorhanden"; return; }
+    const pairs = [
+      ["Rust", "rust_opt", "#f58518"], ["Blood", "blood", "#e45756"], ["C#", "csharp_opt", "#bcbd22"],
+      ["C", "c_opt", "#7f9bb8"], ["C++", "cpp_opt", "#b279a2"], ["Go", "go_opt", "#54a24b"],
+      ["Goose", "goose_opt", "#6a3d9a"], ["JavaScript", "javascript_opt", "#e0a83a"],
+      ["Python", "python_opt", "#1f7a73"]
+    ];
+    const labelPos = {
+      "Goose": [10150, 8.8, "left", "center"], "Go": [12600, 6.2, "center", "bottom"],
+      "C#": [14750, 6.9, "center", "bottom"], "Rust": [16950, 5.3, "center", "bottom"],
+      "Blood": [18600, 9.2, "right", "center"], "C": [19950, 2.15, "center", "center"],
+      "C++": [21250, 5.6, "left", "center"], "JavaScript": [17100, 14.5, "left", "center"],
+      "Python": [15700, 331.0, "left", "center"]
+    };
+    const rows = [];
+    pairs.forEach(p => {
+      const name = p[0], opt = p[1], color = p[2];
+      if (!ot[opt] || !ser.time[opt] || !ct[opt]) return;
+      const toks = ot[opt].total;
+      const time = S.benchmarks.reduce((a, b) => a + (ser.time[opt][b] || 0), 0);
+      const compile = ct[opt].median;
+      rows.push({ name: name, opt: opt, tokens: toks, time: time, compile: compile, color: color });
+    });
+    if (!rows.length) { host.textContent = "Keine Pareto-Daten vorhanden"; return; }
+    const frontier = [];
+    let bestTime = Infinity;
+    rows.slice().sort((a, b) => a.tokens - b.tokens).forEach(r => {
+      if (r.time < bestTime) { frontier.push(r); bestTime = r.time; }
+    });
+    const W = 1080, H = 660;
+    const plotL = 88, plotR = W - 36, plotT = 76, plotB = H - 74;
+    const x = linScale(9400, 22500, plotL, plotR);
+    const y = logScale(1.75, 720, plotB, plotT);
+    const svg = svgRoot(host, W, H, "Pareto: Laufzeit × Output-Tokens × Compilezeit");
+    text(svg, W / 2, 25, "Pareto: Laufzeit × Output-Tokens × Compilezeit (optimierte Fassungen)",
+         { "text-anchor": "middle", "font-size": 17.5, "font-weight": 700, fill: "#0f172a" });
+    text(svg, W / 2, 44, "Blasengröße = Compilezeit optimiert in s · Zahlen: Tokens · Summe Ø-Laufzeit",
+         { "text-anchor": "middle", "font-size": 10.5, fill: "#5d6d7e" });
+    el("rect", { x: plotL, y: plotT, width: plotR - plotL, height: plotB - plotT,
+                 fill: "#f8fafc", stroke: "#e2e8f0" }, svg);
+    [2, 3, 10, 30, 100, 300].forEach(t => {
+      const ty = y(t);
+      el("line", { x1: plotL, x2: plotR, y1: ty, y2: ty, stroke: "#dbe2ea", "stroke-width": 1 }, svg);
+      text(svg, plotL - 10, ty, tickStr(t) + " s", { "text-anchor": "end", "dominant-baseline": "middle", "font-size": 10.5, fill: "#5d6d7e" });
+    });
+    [10000, 12500, 15000, 17500, 20000, 22500].forEach(t => {
+      const tx = x(t);
+      el("line", { x1: tx, x2: tx, y1: plotT, y2: plotB, stroke: "#e1e5ea", "stroke-width": 1 }, svg);
+      text(svg, tx, plotB + 16, (t / 1000) + "k", { "text-anchor": "middle", "font-size": 10.5, fill: "#5d6d7e" });
+    });
+    el("line", { x1: plotL, x2: plotR, y1: plotB, y2: plotB, stroke: "#8a97a6", "stroke-width": 1 }, svg);
+    el("line", { x1: plotL, x2: plotL, y1: plotT, y2: plotB, stroke: "#8a97a6", "stroke-width": 1 }, svg);
+    text(svg, (plotL + plotR) / 2, plotB + 44, "Output-Tokens (tiktoken o200k_base, Summe über 10 Programme)",
+         { "text-anchor": "middle", "font-size": 11, fill: "#1f2937" });
+    const yl = text(svg, 0, 0, "Summe Ø-Laufzeit [s], logarithmisch",
+                    { "text-anchor": "middle", "font-size": 11, fill: "#1f2937" });
+    yl.setAttribute("transform", "translate(24," + ((plotT + plotB) / 2) + ") rotate(-90)");
+    // Pareto-Front
+    el("path", { d: frontier.map((r, i) => (i ? "L" : "M") + x(r.tokens).toFixed(1) + "," + y(r.time).toFixed(1)).join(" "),
+                 fill: "none", stroke: "#334155", "stroke-width": 1.5, "stroke-dasharray": "6 4", opacity: 0.85 }, svg);
+    // Klickbare Punkte + Labels
+    rows.slice().sort((a, b) => (b.compile || 0) - (a.compile || 0)).forEach(r => {
+      const px = x(r.tokens), py = y(r.time);
+      const rad = Math.sqrt((52 + 12 * Math.sqrt(r.compile == null ? 0.25 : r.compile)) / Math.PI) * 1.35;
+      const c = el("circle", { cx: px, cy: py, r: rad, fill: r.color, opacity: 0.82,
+                               stroke: "#1f2937", "stroke-width": 0.8 }, svg);
+      tip(c, r.name + "\nOutput-Tokens: " + r.tokens + "\nSumme Ø-Laufzeit: " + r.time.toFixed(3) + " s\nCompilezeit: " +
+          (r.compile == null ? "nicht kompiliert" : r.compile.toFixed(2) + " s"));
+    });
+    rows.forEach(r => {
+      const pos = labelPos[r.name] || [r.tokens + 250, r.time * 1.15, "left", "center"];
+      const lx = x(pos[0]), ly = y(pos[1]);
+      const px = x(r.tokens), py = y(r.time);
+      const g = el("g", { "pointer-events": "none" }, svg);
+      el("line", { x1: px, y1: py, x2: lx, y2: ly, stroke: "#64748b", "stroke-width": 0.9 }, g);
+      const l1 = r.name;
+      const l2 = (r.tokens / 1000).toFixed(1) + "k Tok · " + r.time.toFixed(2) + "s" +
+                 (r.compile == null ? " · n. komp." : "");
+      const w = Math.max(l1.length, l2.length) * 5.9 + 12;
+      const h = 33;
+      let bx = lx;
+      if (pos[2] === "right") bx = lx - w; else if (pos[2] === "center") bx = lx - w / 2;
+      let by = ly;
+      if (pos[3] === "bottom") by = ly - h; else if (pos[3] === "center") by = ly - h / 2;
+      el("rect", { x: bx, y: by, width: w, height: h, rx: 4,
+                   fill: "#ffffff", opacity: 0.92, stroke: "#e2e8f0", "stroke-width": 0.7 }, g);
+      text(g, bx + 6, by + 14, l1, { "font-size": 11, "font-weight": 600, fill: "#0f172a" });
+      text(g, bx + 6, by + 27, l2, { "font-size": 10, fill: "#334155" });
+    });
+    // Legende Pareto-Front
+    const lg = el("g", { "pointer-events": "none" }, svg);
+    el("rect", { x: plotR - 282, y: plotT + 12, width: 270, height: 28, rx: 5,
+                 fill: "#ffffff", opacity: 0.92, stroke: "#cbd5e1", "stroke-width": 0.7 }, lg);
+    el("line", { x1: plotR - 272, x2: plotR - 250, y1: plotT + 26, y2: plotT + 26,
+                 stroke: "#334155", "stroke-width": 1.5, "stroke-dasharray": "6 4" }, lg);
+    text(lg, plotR - 244, plotT + 30, "Pareto-Front (min. Tokens, min. Laufzeit)",
+         { "font-size": 10, fill: "#0f172a" });
+  }
+
+  /* ---------- Heatmap: Optimierungsgewinn je Benchmark und Sprache ---------- */
+  function optimizationGainChart(host) {
+    const ser = latestSeries();
+    if (!ser) { host.textContent = "Keine Messdaten vorhanden"; return; }
+    const pairs = [
+      ["Rust", "rust", "rust_opt"], ["Blood", "blood_orig", "blood"], ["C#", "csharp", "csharp_opt"],
+      ["C", "c", "c_opt"], ["C++", "cpp", "cpp_opt"], ["Go", "go", "go_opt"],
+      ["Goose", "goose", "goose_opt"], ["JavaScript", "javascript", "javascript_opt"],
+      ["Python", "python_jit", "python_opt"]
+    ];
+    const benches = S.benchmarks;
+    const mat = benches.map(b => pairs.map(p => {
+      const u = (ser.time[p[1]] || {})[b], o = (ser.time[p[2]] || {})[b];
+      return (u && o) ? u / o : 0;
+    }));
+    const vals = [];
+    mat.forEach(row => row.forEach(v => { if (v > 0) vals.push(v); }));
+    if (!vals.length) { host.textContent = "Keine Daten für die Heatmap"; return; }
+    const vmin = Math.max(0.8, Math.min.apply(null, vals));
+    const vmax = Math.max.apply(null, vals);
+    const lmin = Math.log(vmin), lmax = Math.log(vmax);
+    const tOf = v => (lmax > lmin) ? (Math.log(Math.max(vmin, Math.min(vmax, v))) - lmin) / (lmax - lmin) : 0.5;
+    const W = 1120, H = 700;
+    const left = 112, right = 104, top = 78, bottom = 56;
+    const gridW = W - left - right, gridH = H - top - bottom;
+    const cellW = gridW / pairs.length, cellH = gridH / benches.length;
+    const svg = svgRoot(host, W, H, "Optimierungsgewinn je Benchmark (Speedup optimiert / unoptimiert)");
+    text(svg, W / 2, 24, "Optimierungsgewinn je Benchmark (Speedup optimiert / unoptimiert)",
+         { "text-anchor": "middle", "font-size": 17.5, "font-weight": 700, fill: "#0f172a" });
+    benches.forEach((b, i) => {
+      pairs.forEach((p, j) => {
+        const v = mat[i][j];
+        const x0 = left + j * cellW, y0 = top + i * cellH;
+        const rect = el("rect", { x: x0, y: y0, width: cellW, height: cellH,
+                                  fill: v > 0 ? ylgnColor(tOf(v)) : "#e2e8f0",
+                                  stroke: "#ffffff", "stroke-width": 1 }, svg);
+        if (v > 0) {
+          const txt = v < 10 ? v.toFixed(2) + "×" : v.toFixed(0) + "×";
+          const color = v > 20 ? "#ffffff" : "#0f172a";
+          text(svg, x0 + cellW / 2, y0 + cellH / 2, txt,
+               { "text-anchor": "middle", "dominant-baseline": "middle", "font-size": 10.5, fill: color });
+          const u = (ser.time[p[1]] || {})[b], o = (ser.time[p[2]] || {})[b];
+          tip(rect, p[0] + " – " + b + "\nSpeedup optimiert/unoptimiert: " + v.toFixed(2) + "×\nunoptimiert: " +
+              (u ? u.toFixed(4) : "–") + " s · optimiert: " + (o ? o.toFixed(4) : "–") + " s");
+        }
+      });
+      text(svg, left - 10, top + (i + 0.5) * cellH, b,
+           { "text-anchor": "end", "dominant-baseline": "middle", "font-size": 11, fill: "#0f172a" });
+    });
+    pairs.forEach((p, j) => {
+      text(svg, left + (j + 0.5) * cellW, top + gridH + 20, p[0],
+           { "text-anchor": "middle", "font-size": 11, fill: "#0f172a" });
+    });
+    // Farblegende (log-Skala)
+    const cbX = W - 86, cbW = 15, cbTop = top, cbH = gridH;
+    const steps = 96;
+    for (let k = 0; k < steps; k++) {
+      const t = 1 - (k + 0.5) / steps;
+      el("rect", { x: cbX, y: cbTop + (1 - t) * cbH, width: cbW, height: cbH / steps + 0.6,
+                   fill: ylgnColor(t) }, svg);
+    }
+    el("rect", { x: cbX, y: cbTop, width: cbW, height: cbH, fill: "none", stroke: "#94a3b8", "stroke-width": 0.8 }, svg);
+    const cbTicks = logTicksFor(vmin, vmax).filter(t => [1, 2, 3, 5, 10, 20, 30, 50, 100, 200, 300, 500].indexOf(t) >= 0);
+    cbTicks.forEach(t => {
+      const ty = cbTop + (1 - (Math.log(t) - lmin) / ((lmax - lmin) || 1)) * cbH;
+      el("line", { x1: cbX + cbW, x2: cbX + cbW + 5, y1: ty, y2: ty, stroke: "#475569", "stroke-width": 0.8 }, svg);
+      text(svg, cbX + cbW + 8, ty, t >= 1000 ? (t / 1000) + "k×" : t + "×",
+           { "dominant-baseline": "middle", "font-size": 9.5, fill: "#334155" });
+    });
+    const cbl = text(svg, 0, 0, "Speedup (log-Skala)",
+                     { "text-anchor": "middle", "font-size": 10.5, fill: "#1f2937" });
+    cbl.setAttribute("transform", "translate(" + (W - 22) + "," + (cbTop + cbH / 2) + ") rotate(90)");
+    // Fussnote
+    text(svg, W / 2, H - 14,
+         "Werte > 1× = optimierte Fassung schneller; berechnet aus den Ø-Laufzeiten der Messreihe 14 (Blood unoptimiert aus blood_orig_0030_results.json).",
+         { "text-anchor": "middle", "font-size": 9.2, fill: "#5d6d7e" });
+  }
+
+  /* ---------- Gruppierte Balken (log-Skala): Compiler- und Goose-Vergleich ---------- */
+  function logGroupedBars(host, cfg) {
+    const benches = S.benchmarks;
+    const all = [];
+    cfg.series.forEach(s => s.values.forEach(v => { if (v > 0) all.push(v); }));
+    if (!all.length) { host.textContent = "Keine Daten vorhanden"; return; }
+    const minV = Math.min.apply(null, all), maxV = Math.max.apply(null, all);
+    const lo = Math.min(1, minV) * 0.72, hi = Math.max(1, maxV) * 1.25;
+    const W = 1180, H = 570;
+    const plotL = 84, plotR = W - 36, plotT = 94, plotB = H - 96;
+    const svg = svgRoot(host, W, H, cfg.title);
+    text(svg, W / 2, 24, cfg.title,
+         { "text-anchor": "middle", "font-size": 17.5, "font-weight": 700, fill: "#0f172a" });
+    // Legende
+    let lx = plotL;
+    const legendY = 48;
+    cfg.series.forEach(s => {
+      el("rect", { x: lx, y: legendY, width: 15, height: 11, fill: s.color, stroke: "#475569", "stroke-width": 0.5 }, svg);
+      text(svg, lx + 20, legendY + 10, s.label, { "font-size": 11, fill: "#0f172a" });
+      lx += 28 + s.label.length * 6.25;
+    });
+    el("rect", { x: plotL, y: plotT, width: plotR - plotL, height: plotB - plotT,
+                 fill: "#f8fafc", stroke: "#e2e8f0" }, svg);
+    const y = logScale(lo, hi, plotB, plotT);
+    logTicksFor(lo, hi).forEach(t => {
+      const ty = y(t);
+      el("line", { x1: plotL, x2: plotR, y1: ty, y2: ty, stroke: t === 1 ? "#cbd5e1" : "#e1e5ea",
+                   "stroke-width": 1 }, svg);
+      text(svg, plotL - 10, ty, tickStr(t), { "text-anchor": "end", "dominant-baseline": "middle", "font-size": 10.5, fill: "#5d6d7e" });
+    });
+    el("line", { x1: plotL, x2: plotR, y1: y(1), y2: y(1), stroke: "#222222", "stroke-width": 1.2 }, svg);
+    const catW = (plotR - plotL) / benches.length;
+    const groupW = Math.min(catW * 0.72, 66);
+    const barW = groupW / cfg.series.length;
+    benches.forEach((b, i) => {
+      const cx = plotL + (i + 0.5) * catW;
+      cfg.series.forEach((s, j) => {
+        const val = s.values[i];
+        if (!(val > 0)) return;
+        const x0 = cx - groupW / 2 + j * barW;
+        const y1 = y(1), yv = y(val);
+        const rect = el("rect", { x: x0, y: Math.min(y1, yv), width: Math.max(barW - 1.5, 1),
+                                  height: Math.max(Math.abs(y1 - yv), 0.8),
+                                  fill: s.color, stroke: "#475569", "stroke-width": 0.4 }, svg);
+        tip(rect, cfg.tip(j, i, val));
+      });
+      const lab = text(svg, 0, 0, b,
+                       { "text-anchor": "end", "font-size": 10.5, fill: "#1f2937" });
+      lab.setAttribute("transform", "translate(" + cx + "," + (plotB + 14) + ") rotate(-25)");
+    });
+    el("line", { x1: plotL, x2: plotR, y1: plotB, y2: plotB, stroke: "#8a97a6", "stroke-width": 1 }, svg);
+    el("line", { x1: plotL, x2: plotL, y1: plotT, y2: plotB, stroke: "#8a97a6", "stroke-width": 1 }, svg);
+    const yl = text(svg, 0, 0, cfg.ylabel,
+                    { "text-anchor": "middle", "font-size": 11, fill: "#1f2937" });
+    yl.setAttribute("transform", "translate(24," + ((plotT + plotB) / 2) + ") rotate(-90)");
+  }
+
+  function compilerComparisonChart(host) {
+    if (!S.compiler || !S.compiler.means || !S.compiler.means.timings) {
+      host.textContent = "Keine Compiler-Vergleichsdaten vorhanden"; return;
+    }
+    const m = S.compiler.means.timings;
+    const benches = S.benchmarks;
+    const orig = benches.map(b => m.c_clang[b] / m.c[b]);
+    const opt = benches.map(b => m.c_clang_opt[b] / m.c_opt[b]);
+    logGroupedBars(host, {
+      title: "Compilervergleich GCC 16.2.1 vs. Clang 23.1.7 (<1 = Clang schneller)",
+      ylabel: "Laufzeit Clang / GCC (log)",
+      series: [
+        { label: "C Original: Clang/GCC", color: "#8fb3d9", values: orig },
+        { label: "C optimiert: Clang/GCC", color: "#f4b6b4", values: opt }
+      ],
+      tip: function (j, i, val) {
+        const b = benches[i];
+        if (j === 0) return "C Original – " + b + "\nGCC: " + m.c[b].toFixed(4) + " s\nClang: " +
+                            m.c_clang[b].toFixed(4) + " s\nClang/GCC: " + val.toFixed(2) + "×";
+        return "C optimiert – " + b + "\nGCC: " + m.c_opt[b].toFixed(4) + " s\nClang: " +
+               m.c_clang_opt[b].toFixed(4) + " s\nClang/GCC: " + val.toFixed(2) + "×";
+      }
+    });
+  }
+
+  function gooseCompilerChart(host) {
+    if (!S.gooseCompiler || !S.gooseCompiler.means || !S.gooseCompiler.means.timings) {
+      host.textContent = "Keine Goose-Compilerdaten vorhanden"; return;
+    }
+    const m = S.gooseCompiler.means.timings;
+    const benches = S.benchmarks;
+    const src = benches.map(b => m.goose[b] / m.goose_opt_gcc[b]);
+    const comp = benches.map(b => m.goose_opt_gcc[b] / m.goose_opt[b]);
+    logGroupedBars(host, {
+      title: "Goose: Quellcode- vs. Compileroptimierung",
+      ylabel: "Speedup-Faktor (>1 = schneller)",
+      series: [
+        { label: "Quellcode-Optimierung (goose / goose_opt GCC)", color: "#a05195", values: src },
+        { label: "Compiler-Effekt (goose_opt GCC / goose_opt Clang)", color: "#6a3d9a", values: comp }
+      ],
+      tip: function (j, i, val) {
+        const b = benches[i];
+        if (j === 0) return "Goose – " + b + "\nQuellcode-Optimierung: " + val.toFixed(2) + "×\nGoose (GCC): " +
+                            m.goose[b].toFixed(4) + " s\nGoose opt (GCC): " + m.goose_opt_gcc[b].toFixed(4) + " s";
+        return "Goose – " + b + "\nCompiler-Effekt: " + val.toFixed(2) + "×\nGoose opt (GCC): " +
+               m.goose_opt_gcc[b].toFixed(4) + " s\nGoose opt (Clang): " + m.goose_opt[b].toFixed(4) + " s";
+      }
+    });
+  }
+
+  /* ---------- Multicore-Skalierung (Linienchart je Test) ---------- */
+  function parallelScalingChart(host) {
+    const ps = S.parallelScaling;
+    if (!ps || !ps.benchmarks) { host.textContent = "Keine Skalierungsdaten vorhanden"; return; }
+    const test = host.getAttribute("data-test") || (ps.tests && ps.tests[0]) || Object.keys(ps.benchmarks)[0];
+    const entry = ps.benchmarks[test];
+    if (!entry || !entry.variants) { host.textContent = "Keine Daten für " + test; return; }
+    const levels = ps.threads || [1, 2, 4, 6, 12];
+    const defs = [
+      ["rust_opt", "Rust optimiert", "#f58518"], ["blood", "Blood optimiert", "#e45756"],
+      ["csharp_opt", "C# optimiert", "#bcbd22"], ["c_opt", "C optimiert", "#7f9bb8"],
+      ["cpp_opt", "C++ optimiert", "#b279a2"], ["go_opt", "Go optimiert", "#54a24b"],
+      ["goose_opt", "Goose optimiert", "#6a3d9a"]
+    ].filter(d => entry.variants[d[0]]);
+    if (!host._psActive) host._psActive = new Set(defs.map(d => d[0]));
+    const active = host._psActive;
+    const W = 1240, H = 600;
+    const marginL = 72, marginR = 34, gap = 74;
+    const panelW = (W - marginL - marginR - gap) / 2;
+    const plotT = 82, plotB = 424;
+    const leftA = marginL, leftB = marginL + panelW + gap;
+    const svg = svgRoot(host, W, H, "Multicore-Skalierung " + test);
+    const argsTxt = (entry.args && entry.args.length) ? " " + entry.args.join(" ") : "";
+    text(svg, W / 2, 24, "Multicore-Skalierung: " + test + argsTxt + " (optimierte Fassungen)",
+         { "text-anchor": "middle", "font-size": 17.5, "font-weight": 700, fill: "#0f172a" });
+    text(svg, W / 2, 44,
+         "Speedup = T(1)/T(n), Effizienz = Speedup/n · Median aus 2 Läufen · 6 physische Kerne (CPUs 0–5), 12 logische Threads (CPUs 0–11)",
+         { "text-anchor": "middle", "font-size": 10.5, fill: "#5d6d7e" });
+    const x = linScale(0, 12, 0, panelW - 6);
+    function drawPanel(offset, title, ylabel, ymax, tickStep) {
+      const py = plotB - plotT;
+      el("rect", { x: offset, y: plotT, width: panelW, height: py,
+                   fill: "#f8fafc", stroke: "#e2e8f0" }, svg);
+      text(svg, offset + panelW / 2, plotT - 8, title,
+           { "text-anchor": "middle", "font-size": 12, "font-weight": 700, fill: "#0f172a" });
+      for (let v = 0; v <= ymax + 1e-9; v += tickStep) {
+        const ty = plotB - (v / ymax) * py;
+        el("line", { x1: offset, x2: offset + panelW, y1: ty, y2: ty, stroke: "#dbe2ea", "stroke-width": 0.8 }, svg);
+        text(svg, offset - 9, ty, stepLabel(v), { "text-anchor": "end", "dominant-baseline": "middle", "font-size": 9.5, fill: "#5d6d7e" });
+      }
+      levels.forEach(n => {
+        const tx = offset + x(n);
+        el("line", { x1: tx, x2: tx, y1: plotT, y2: plotB, stroke: "#e1e5ea", "stroke-width": 0.8 }, svg);
+        text(svg, tx, plotB + 15, String(n), { "text-anchor": "middle", "font-size": 9.5, fill: "#5d6d7e" });
+      });
+      el("line", { x1: offset, x2: offset + panelW, y1: plotB, y2: plotB, stroke: "#8a97a6", "stroke-width": 1 }, svg);
+      el("line", { x1: offset, x2: offset, y1: plotT, y2: plotB, stroke: "#8a97a6", "stroke-width": 1 }, svg);
+      text(svg, offset + panelW / 2, plotB + 32, "logische CPUs / Threads (taskset + Thread-Limit)",
+           { "text-anchor": "middle", "font-size": 10, fill: "#1f2937" });
+      const yl = text(svg, 0, 0, ylabel, { "text-anchor": "middle", "font-size": 10, fill: "#1f2937" });
+      yl.setAttribute("transform", "translate(" + (offset - 50) + "," + ((plotT + plotB) / 2) + ") rotate(-90)");
+    }
+    const maxSpeed = Math.max(7, Math.max.apply(null, levels) * 1.05);
+    drawPanel(leftA, "Speedup", "Speedup gegenüber 1 CPU", maxSpeed, maxSpeed > 10 ? 2 : 1);
+    drawPanel(leftB, "Effizienz", "Parallele Effizienz = Speedup / Threads [%]", 105, 20);
+    const ySpeed = v => plotB - (v / maxSpeed) * (plotB - plotT);
+    const yEff = v => plotB - (v / 105) * (plotB - plotT);
+    // Ideale Linie
+    el("line", { x1: leftA + x(levels[0]), y1: ySpeed(levels[0]),
+                 x2: leftA + x(levels[levels.length - 1]), y2: ySpeed(levels[levels.length - 1]),
+                 stroke: "#64748b", "stroke-width": 1.3, "stroke-dasharray": "6 4" }, svg);
+    defs.forEach(d => {
+      const v = d[0], color = d[2];
+      if (!active.has(v)) return;
+      const ptsSp = [], ptsEff = [];
+      levels.forEach(n => {
+        const lv = entry.variants[v][String(n)];
+        if (!lv) return;
+        if (lv.speedup != null) ptsSp.push({ n: n, val: lv.speedup, lv: lv });
+        if (lv.efficiency_pct != null) ptsEff.push({ n: n, val: lv.efficiency_pct, lv: lv });
+      });
+      if (ptsSp.length) {
+        el("path", { d: ptsSp.map((p, i) => (i ? "L" : "M") + (leftA + x(p.n)).toFixed(1) + "," + ySpeed(p.val).toFixed(1)).join(" "),
+                     fill: "none", stroke: color, "stroke-width": 1.9 }, svg);
+        ptsSp.forEach(p => {
+          const c = el("circle", { cx: leftA + x(p.n), cy: ySpeed(p.val), r: 3.4, fill: color,
+                                   stroke: "#333", "stroke-width": 0.5 }, svg);
+          tip(c, test + " – " + d[1] + "\n" + p.n + " CPUs · " + p.lv.wall_median_s.toFixed(3) +
+              " s\nSpeedup: " + p.val.toFixed(2) + "×\nEffizienz: " +
+              (p.lv.efficiency_pct == null ? "–" : p.lv.efficiency_pct.toFixed(1) + " %"));
+        });
+      }
+      if (ptsEff.length) {
+        el("path", { d: ptsEff.map((p, i) => (i ? "L" : "M") + (leftB + x(p.n)).toFixed(1) + "," + yEff(p.val).toFixed(1)).join(" "),
+                     fill: "none", stroke: color, "stroke-width": 1.9 }, svg);
+        ptsEff.forEach(p => {
+          const c = el("circle", { cx: leftB + x(p.n), cy: yEff(p.val), r: 3.4, fill: color,
+                                   stroke: "#333", "stroke-width": 0.5 }, svg);
+          tip(c, test + " – " + d[1] + "\n" + p.n + " CPUs · " + p.lv.wall_median_s.toFixed(3) +
+              " s\nSpeedup: " + (p.lv.speedup == null ? "–" : p.lv.speedup.toFixed(2) + "×") +
+              "\nEffizienz: " + p.val.toFixed(1) + " %");
+        });
+      }
+    });
+    // Legende (klickbar)
+    const legendItems = [{ label: "ideal linear", color: "#64748b", ideal: true }].concat(
+      defs.map(d => ({ label: d[1], color: d[2], v: d[0] })));
+    const cols = 4, colW = 280, legX0 = (W - cols * colW) / 2, legY0 = 502;
+    legendItems.forEach((it, i) => {
+      const lx = legX0 + (i % cols) * colW, ly = legY0 + Math.floor(i / cols) * 24;
+      const visible = it.ideal || active.has(it.v);
+      const lg = el("g", { cursor: it.ideal ? "default" : "pointer", opacity: visible ? 1 : 0.35 }, svg);
+      el("line", { x1: lx, x2: lx + 26, y1: ly, y2: ly, stroke: it.color, "stroke-width": 2.4,
+                   "stroke-dasharray": it.ideal ? "6 4" : "" }, lg);
+      text(lg, lx + 33, ly, it.label, { "dominant-baseline": "middle", "font-size": 10.5, fill: "#1f2937" });
+      if (!it.ideal) {
+        lg.addEventListener("click", () => {
+          if (active.has(it.v)) active.delete(it.v); else active.add(it.v);
+          parallelScalingChart(host);
+        });
+      }
+    });
+  }
   /* ---------- Tabellen-Werkzeuge: Sortierung, Filter, CI, CSV ---------- */
   function parseSortValue(text) {
     const s = String(text).replace(/\u00d7/g, "").replace(/±.*$/, "").replace(/\s+/g, "").replace(",", ".");
@@ -829,6 +1267,11 @@
         else if (kind === "code-lines") codeLines(host, data);
         else if (kind === "run-scatter") runScatter(host, data, host.getAttribute("data-benchmark") || "binarytrees", host.getAttribute("data-metric") || "time");
         else if (kind === "scaling") scalingChart(host, metric);
+        else if (kind === "pareto") paretoChart(host);
+        else if (kind === "optimization-gain") optimizationGainChart(host);
+        else if (kind === "compiler-comparison") compilerComparisonChart(host);
+        else if (kind === "goose-compiler-comparison") gooseCompilerChart(host);
+        else if (kind === "parallel-scaling") parallelScalingChart(host);
       } catch (err) {
         host.textContent = "Diagramm konnte nicht gezeichnet werden: " + err;
         if (window.console) console.error(err);

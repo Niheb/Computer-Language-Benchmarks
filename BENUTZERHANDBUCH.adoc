@@ -420,14 +420,17 @@ Ausgaben:
   Optimierungsgewinn-Heatmap, Performance pro Speicher, Zuverlässigkeit, Toolchain-Matrix,
   interaktiver gewichteter Score mit Reglern, Energie und Multicore-Skalierung mit Comboboxen,
   Binary-Größe/Kaltstart, Compile-Breakdown, Time-to-Result, Hardware-Zähler, Thermik,
-  Code-Qualität und LLM-Status);
+  Code-Qualität und LLM-Status); alle Diagramme (Boxplots, Skalierung, Pareto, Optimierungsgewinn-Heatmap,
+  Compiler- und Goose-Vergleich, Multicore-Skalierung, Codezeilen, Entwicklung) werden per JavaScript
+  als SVG im Browser gezeichnet und sind interaktiv (Tooltips, teils klickbare Legenden);
 * `results/result.html` – identische Kopie von `results/index.html` für Aufrufe über `result.html`;
 * `results/serie-NN-<slug>.html` – Detailseiten der Messreihen 01–14 mit Tabellen, Diagrammen,
   Einzelmessungen und Codezeilen;
 * `results/assets/site-data.js` – Messdaten für die interaktiven Diagramme;
 * `results/assets/data/*.json` – Kopien der Rohdaten;
-* `results/assets/style.css`, `results/assets/charts.js` und SVG-Kopien (inkl. `optimization_gain.svg`
-  und `parallel_scaling_<test>.svg`).
+* `results/assets/style.css`, `results/assets/charts.js` (aus `site_charts.js`) und `results/assets/site-data.js`;
+  alle Diagramme werden im Browser per JavaScript als SVG gerendert. Die Website enthält keine statischen
+  Diagramm-Bilder (`<img>`) mehr; die für den Ergebnisbericht erzeugten SVG-Dateien liegen im Projektwurzelverzeichnis.
 
 Nach Änderungen an Ergebnisdateien, Manifest, Skalierung oder Bericht immer neu erzeugen:
 

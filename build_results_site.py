@@ -898,9 +898,8 @@ def compiler_html():
             f'<td>{bench_label(b)}</td><td class="num">{g:.4f}</td><td class="num">{cl:.4f}</td>'
             f'<td class="num">{cl / g:.2f}×</td><td class="num">{go:.4f}</td>'
             f'<td class="num">{clo:.4f}</td><td class="num">{clo / go:.2f}×</td></tr>')
-    comp_v = _asset_version("compiler_comparison.svg")
-    img = (f'<figure class="chart"><img src="assets/compiler_comparison.svg?v={comp_v}" alt="Compilervergleich GCC vs. Clang" '
-           'style="width:100%;height:auto"></figure>' if (OUT / "assets" / "compiler_comparison.svg").exists() else "")
+    img = ('<figure class="chart"><div class="chart-host" data-chart="compiler-comparison"></div></figure>'
+           if COMPILER else "")
     return f'''<section id="compiler">
 <h2>Compilervergleich: GCC vs. Clang</h2>
 <p>Ergänzende Messung derselben C-Quellen (Original in <code>c/</code>, optimiert in <code>c_opt/</code>)
@@ -1006,9 +1005,7 @@ def goose_compare_html():
             gc = GOOSE_COMPILER["means"]["timings"]["goose_opt"][b]
             rows.append(f'<tr><td>{E(b)}</td><td class="num">{g:.4f}</td><td class="num">{gg:.4f}</td>'
                         f'<td class="num">{gc:.4f}</td><td class="num">{g/gg:.2f}×</td><td class="num">{gg/gc:.2f}×</td></tr>')
-        goose_v = _asset_version("goose_compiler_comparison.svg")
-        img = (f'<figure class="chart"><img src="assets/goose_compiler_comparison.svg?v={goose_v}" alt="Goose Quellcode- vs. Compilervergleich" '
-               'style="width:100%;height:auto"></figure>' if (OUT / "assets" / "goose_compiler_comparison.svg").exists() else "")
+        img = '<figure class="chart"><div class="chart-host" data-chart="goose-compiler-comparison"></div></figure>'
         parts.append('<h3>Quellcode- vs. Compileroptimierung</h3>' + img +
                      '<div class="table-wrap"><table class="sortable"><thead><tr><th>Benchmark</th>'
                      '<th class="num">Goose (GCC) [s]</th><th class="num">Goose opt (GCC) [s]</th>'
@@ -1312,11 +1309,12 @@ Andere LLM-Tokenizer können leicht abweichende Tokenzahlen liefern.</span></p>
 <p class="muted small">Messung: <code>measure_output_tokens.py</code> → <code>output_tokens.json</code> ({tokenizer}).</p>"""
 
     pareto_block = f"""<h3 id="pareto">Pareto: Laufzeit × Output-Tokens × Compilezeit</h3>
-<figure class="chart"><img src="assets/pareto.svg" alt="Pareto-Diagramm: Laufzeit, Output-Tokens und Compilezeit der optimierten Fassungen">
+<figure class="chart"><div class="chart-host" data-chart="pareto"></div>
 <figcaption>Optimierte Fassungen: X = Output-Tokens (<code>tiktoken o200k_base</code>), Y = Summe Ø-Laufzeit (logarithmisch),
 Blasengröße = Compilezeit optimiert; gestrichelt die Pareto-Front (Goose → Go → C# → Rust).
-Python und JavaScript sind nicht kompiliert und haben eine kleine Blase. Erzeugt mit <code>plot_pareto.py</code> aus
-<code>bench_results_python_js_opt.json</code>, <code>output_tokens.json</code> und <code>compile_times.json</code>.</figcaption></figure>"""
+Python und JavaScript sind nicht kompiliert und haben eine kleine Blase. Interaktive JavaScript-/SVG-Darstellung
+im Browser aus <code>bench_results_python_js_opt.json</code>, <code>output_tokens.json</code> und <code>compile_times.json</code>
+(für den Bericht erzeugt <code>plot_pareto.py</code> zusätzlich <code>pareto.svg</code>).</figcaption></figure>"""
 
     ptests = parallel_tests(PARALLELISM)
     if ptests:
@@ -1430,9 +1428,10 @@ wenn das 95-%-CI den Wert 1,00 nicht enthält. Sortiert nach geometrischem Mitte
             hidden = "" if idx == 0 else " hidden"
             s_panels.append(f"""<div class="scaling-test-panel" data-test="{E(test)}"{hidden}>
 <p class="muted small">Test: <code>{E(test)}</code> · Argument(e): <code>{E(args_txt)}</code> · stdin: <code>{E(stdin_txt)}</code> · 7 optimierte Varianten, Median aus 2 Läufen je Stufe.</p>
-<figure class="chart"><img src="assets/parallel_scaling_{E(test)}.svg" alt="Multicore-Skalierung {E(test)}: Speedup und Effizienz">
-<figcaption>Speedup und parallele Effizienz der optimierten Fassungen am Benchmark <code>{E(test)}</code>.
-6 CPUs entsprechen den physischen Kernen; 12 logische CPUs bringen durch SMT/Overhead meist keinen zusätzlichen Gewinn.</figcaption></figure>
+<figure class="chart"><div class="chart-host" data-chart="parallel-scaling" data-test="{E(test)}"></div>
+<figcaption>Interaktive JavaScript-/SVG-Darstellung: Speedup und parallele Effizienz der optimierten Fassungen am Benchmark
+<code>{E(test)}</code> (Legende anklickbar). 6 CPUs entsprechen den physischen Kernen; 12 logische CPUs bringen durch
+SMT/Overhead meist keinen zusätzlichen Gewinn. Statische SVG für den Bericht: <code>plot_parallel_scaling.py</code>.</figcaption></figure>
 <div class="table-wrap"><table>
 <thead><tr><th>Rang</th><th>Variante</th><th class="num">1 CPU [s]</th><th class="num">2 CPUs [s]</th>
 <th class="num">4 CPUs [s]</th><th class="num">6 CPUs [s]</th><th class="num">12 CPUs [s]</th>
@@ -1445,7 +1444,7 @@ CPU-Bindung über <code>taskset</code>, zusätzlich Thread-Limits der Laufzeiten
 CPUs 0–5 sind die 6 physischen Kerne, CPUs 0–11 schließen die SMT-Geschwister ein. Speedup = T(1)/T(n),
 Effizienz = Speedup/n. Median aus 2 Läufen je Stufe. Test über die Combobox wählbar.
 <span class="muted small">Messung: <code>measure_parallel_scaling.py</code> → <code>parallel_scaling.json</code>;
-Grafik: <code>plot_parallel_scaling.py</code>.</span></p>
+Grafik im Browser aus <code>parallel_scaling.json</code>; statische SVG für den Bericht: <code>plot_parallel_scaling.py</code>.</span></p>
 <div class="parallel-picker" style="display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:.5rem 0 .9rem">
 <label for="scaling-test-select"><strong>Benchmark-Test wählen:</strong></label>
 <select id="scaling-test-select" style="font:inherit;padding:.35rem .6rem;border:1px solid #cbd5e1;border-radius:7px;background:#fff;color:#1b2733">{s_options}</select>
@@ -1808,6 +1807,8 @@ def dump_site_data(series):
     out["parallelism"] = PARALLELISM
     out["parallelScaling"] = PARALLEL_SCALING
     out["energy"] = ENERGY
+    out["compiler"] = COMPILER
+    out["gooseCompiler"] = GOOSE_COMPILER
     (OUT / "assets" / "site-data.js").write_text(
         "window.BENCH_SITE = " + json.dumps(out, ensure_ascii=False) + ";\n", encoding="utf-8")
 
@@ -1834,14 +1835,6 @@ def main():
         f = ROOT / name
         if f.exists():
             shutil.copy2(f, DATA / f.name)
-    svgs = ["compiler_comparison.svg", "scaling.svg", "goose_compiler_comparison.svg",
-            "pareto.svg", "parallel_scaling.svg", "optimization_gain.svg"]
-    svgs += [p.name for p in sorted(ROOT.glob("parallel_scaling_*.svg"))]
-    for svg in svgs:
-        f = ROOT / svg
-        if f.exists():
-            shutil.copy2(f, OUT / "assets" / svg)
-
     dump_site_data(series)
 
     for s in series:

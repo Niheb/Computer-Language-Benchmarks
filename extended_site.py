@@ -77,9 +77,10 @@ Gegenrichtung. <span class="muted small">Berechnet mit <code>compute_extended_me
 
     # 3) Optimierungsgewinn-Heatmap
     out.append("""<h3 id="optimierungsgewinn">Optimierungsgewinn je Benchmark</h3>
-<figure class="chart"><img src="assets/optimization_gain.svg" alt="Heatmap: Speedup optimiert gegen unoptimiert je Benchmark und Sprache">
-<figcaption>Speedup optimiert / unoptimiert je Benchmark und Sprache (log-Farbskala; &gt;1× = optimierte Fassung schneller).
-Erzeugt mit <code>plot_optimization_gain.py</code> → <code>optimization_gain.svg</code>.</figcaption></figure>""")
+<figure class="chart"><div class="chart-host" data-chart="optimization-gain"></div>
+<figcaption>Interaktive JavaScript-/SVG-Heatmap: Speedup optimiert / unoptimiert je Benchmark und Sprache
+(log-Farbskala; &gt;1× = optimierte Fassung schneller). Im Browser aus den Messdaten gerendert; für den Bericht
+erzeugt <code>plot_optimization_gain.py</code> zusätzlich <code>optimization_gain.svg</code>.</figcaption></figure>""")
 
     # 4) Performance pro Speicher
     mem = ext.get("memory_efficiency", [])
