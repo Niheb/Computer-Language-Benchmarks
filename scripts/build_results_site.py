@@ -27,10 +27,10 @@ OUT = ROOT / "results"
 DATA = OUT / "assets" / "data"
 
 VARIANTS = ["c", "c_opt", "cpp", "cpp_opt", "rust", "rust_opt",
-            "blood", "goose", "goose_opt", "go", "go_opt", "csharp", "csharp_opt",
+            "blood", "blood_opt", "goose", "goose_opt", "go", "go_opt", "csharp", "csharp_opt",
             "python_jit", "python_opt", "javascript", "javascript_opt"]
 SITE_ORDER = ["c", "c_opt", "cpp", "cpp_opt", "rust", "rust_opt",
-              "blood_orig", "blood", "goose", "goose_opt", "go", "go_opt", "csharp", "csharp_opt",
+              "blood", "blood_opt", "goose", "goose_opt", "go", "go_opt", "csharp", "csharp_opt",
               "python_jit", "python_opt", "javascript", "javascript_opt"]
 ORIGINALS = {"c", "cpp", "rust", "go", "csharp", "python_jit", "javascript", "goose"}
 LABEL = {
@@ -38,7 +38,7 @@ LABEL = {
     "cpp": "C++ Original", "cpp_opt": "C++ optimiert",
     "rust": "Rust Original", "rust_opt": "Rust optimiert",
     "go": "Go Original", "go_opt": "Go optimiert",
-    "blood": "Blood optimiert", "csharp": "C# Original", "csharp_opt": "C# optimiert",
+    "blood_opt": "Blood optimiert", "csharp": "C# Original", "csharp_opt": "C# optimiert",
     "python_jit": "Python 3.14 (JIT)", "python_opt": "Python 3.14 (JIT, optimiert)",
     "javascript": "JavaScript (Node.js)", "javascript_opt": "JavaScript (Node.js, optimiert)",
     "goose": "Goose 2026.6", "goose_opt": "Goose 2026.6 (optimiert)",
@@ -46,7 +46,7 @@ LABEL = {
 SHORT = {
     "c": "C orig", "c_opt": "C opt", "cpp": "C++ orig", "cpp_opt": "C++ opt",
     "rust": "Rust orig", "rust_opt": "Rust opt", "go": "Go orig", "go_opt": "Go opt",
-    "blood": "Blood opt", "blood_orig": "Blood", "goose": "Goose", "goose_opt": "Goose opt",
+    "blood_opt": "Blood opt", "blood": "Blood", "goose": "Goose", "goose_opt": "Goose opt",
     "csharp": "C# orig", "csharp_opt": "C# opt",
     "python_jit": "Python JIT", "python_opt": "Python opt",
     "javascript": "JavaScript", "javascript_opt": "JS opt",
@@ -56,7 +56,7 @@ LABEL_EN = {
     "cpp": "C++ original", "cpp_opt": "C++ optimized",
     "rust": "Rust original", "rust_opt": "Rust optimized",
     "go": "Go original", "go_opt": "Go optimized",
-    "blood": "Blood optimized", "csharp": "C# original", "csharp_opt": "C# optimized",
+    "blood_opt": "Blood optimized", "csharp": "C# original", "csharp_opt": "C# optimized",
     "python_jit": "Python 3.14 (JIT)", "python_opt": "Python 3.14 (JIT, optimized)",
     "javascript": "JavaScript (Node.js)", "javascript_opt": "JavaScript (Node.js, optimized)",
     "goose": "Goose 2026.6", "goose_opt": "Goose 2026.6 (optimized)",
@@ -65,21 +65,21 @@ SHORT_EN = dict(SHORT)
 COLORS = {
     "c": "#c9d4e3", "c_opt": "#4c78a8", "cpp": "#e3cfe0", "cpp_opt": "#b279a2",
     "rust": "#f6d3b3", "rust_opt": "#f58518", "go": "#c5e3c0", "go_opt": "#54a24b",
-    "blood": "#e45756", "csharp": "#e8e8a0", "csharp_opt": "#bcbd22",
+    "blood_opt": "#e45756", "csharp": "#e8e8a0", "csharp_opt": "#bcbd22",
     "python_jit": "#4f9d9a", "python_opt": "#1f7a73",
     "javascript": "#e0a83a", "javascript_opt": "#b8791a",
     "goose": "#a05195", "goose_opt": "#6a3d9a",
 }
 BOX_LABEL = {"c": "C\nOriginal", "c_opt": "C\noptimiert", "cpp": "C++\nOriginal",
              "cpp_opt": "C++\noptimiert", "rust": "Rust\nOriginal", "rust_opt": "Rust\noptimiert",
-             "go": "Go\nOriginal", "go_opt": "Go\noptimiert", "blood": "Blood\noptimiert",
+             "go": "Go\nOriginal", "go_opt": "Go\noptimiert", "blood_opt": "Blood\noptimiert",
              "csharp": "C#\nOriginal", "csharp_opt": "C#\noptimiert",
              "goose": "Goose\nOriginal", "goose_opt": "Goose\noptimiert"}
 
 SERIES = [
     dict(num=1, slug="ausgangsmessung", file="bench_results_baseline.json",
          short="Ausgang", title="Ausgangsmessung (vor Optimierung)",
-         desc="Erste gemeinsame Messreihe: Rust-Original und Blood vor jeder Optimierung. Sie dient als Bezug für die Blood-Runden. Die Quellen dieser unoptimierten Blood-Fassung liegen rekonstruiert in <code>sources/blood_orig/</code> (Herkunft und Prüfung: <code>sources/blood_orig/HERKUNFT.txt</code>)."),
+         desc="Erste gemeinsame Messreihe: Rust-Original und Blood vor jeder Optimierung. Sie dient als Bezug für die Blood-Runden. Die Quellen dieser unoptimierten Blood-Fassung liegen rekonstruiert in <code>sources/blood/</code> (Herkunft und Prüfung: <code>sources/blood/HERKUNFT.txt</code>)."),
     dict(num=2, slug="blood-runde-1", file="bench_results_opt1.json",
          short="Blood R1", title="Blood Runde 1",
          desc="Blood nach der ersten Optimierungsrunde (u. a. <code>@overflow(wrap)</code>, kompakte u32-Knoten, SIMD in <code>revcomp</code>), verglichen mit dem Rust-Original."),
@@ -179,18 +179,18 @@ ENERGY = _load_json("energy_results.json", {})
 INSIGHTS = _load_json("insights.json", {})
 
 BASELINE = json.loads((ROOT / "data" / "bench_results_baseline.json").read_text())
-BLOOD_ORIG_CURRENT_FILE = "blood_orig_0030_results.json"
+BLOOD_ORIG_CURRENT_FILE = "blood_0030_results.json"
 BLOOD_ORIG_CURRENT = _load_json(BLOOD_ORIG_CURRENT_FILE)
-if not (BLOOD_ORIG_CURRENT and "blood_orig" in BLOOD_ORIG_CURRENT.get("means", {}).get("timings", {})):
+if not (BLOOD_ORIG_CURRENT and "blood" in BLOOD_ORIG_CURRENT.get("means", {}).get("timings", {})):
     BLOOD_ORIG_CURRENT = None
 if BLOOD_ORIG_CURRENT:
     BLOOD_ORIG = {
         "file": BLOOD_ORIG_CURRENT_FILE,
-        "timings": BLOOD_ORIG_CURRENT["means"]["timings"]["blood_orig"],
-        "rss_mib": BLOOD_ORIG_CURRENT["means"]["rss_mib"]["blood_orig"],
-        "timings_runs": BLOOD_ORIG_CURRENT["timings"]["blood_orig"],
-        "rss_runs_mib": {b: [kb / 1024.0 for kb in BLOOD_ORIG_CURRENT["rss_kb"]["blood_orig"][b]] for b in BENCH},
-        "code_lines": BLOOD_ORIG_CURRENT["code_lines"]["blood_orig"],
+        "timings": BLOOD_ORIG_CURRENT["means"]["timings"]["blood"],
+        "rss_mib": BLOOD_ORIG_CURRENT["means"]["rss_mib"]["blood"],
+        "timings_runs": BLOOD_ORIG_CURRENT["timings"]["blood"],
+        "rss_runs_mib": {b: [kb / 1024.0 for kb in BLOOD_ORIG_CURRENT["rss_kb"]["blood"][b]] for b in BENCH},
+        "code_lines": BLOOD_ORIG_CURRENT["code_lines"]["blood"],
     }
 else:
     BLOOD_ORIG = {
@@ -201,8 +201,8 @@ else:
         "rss_runs_mib": {b: [kb / 1024.0 for kb in BASELINE["rss_kb"]["blood"][b]] for b in BENCH},
         "code_lines": BASELINE["code_lines"]["blood"],
     }
-LABEL["blood_orig"] = "Blood"
-COLORS["blood_orig"] = "#f4b6b4"
+LABEL["blood"] = "Blood"
+COLORS["blood"] = "#f4b6b4"
 
 CODE_LINES = code_lines.compute()["variants"]
 
@@ -438,30 +438,30 @@ def load_series():
         if s["file"] == "bench_results_baseline.json":
             for box in (data["timings"], data["rss_kb"], data["means"]["timings"],
                         data["means"]["rss_mib"], data.get("code_lines", {})):
-                if "blood" in box:
-                    box["blood_orig"] = box.pop("blood")
-            data["versions"] = ["rust", "blood_orig"]
+                if "blood_opt" in box:
+                    box["blood"] = box.pop("blood_opt")
+            data["versions"] = ["rust", "blood"]
         if s["file"] == "bench_results_python_js_opt.json":
             if BLOOD_ORIG_CURRENT:
                 bo = BLOOD_ORIG_CURRENT
-                data["timings"]["blood_orig"] = bo["timings"]["blood_orig"]
-                data["rss_kb"]["blood_orig"] = bo["rss_kb"]["blood_orig"]
-                data["means"]["timings"]["blood_orig"] = bo["means"]["timings"]["blood_orig"]
-                data["means"]["rss_mib"]["blood_orig"] = bo["means"]["rss_mib"]["blood_orig"]
-                data["code_lines"]["blood_orig"] = bo["code_lines"]["blood_orig"]
-                data.setdefault("stats", {}).setdefault("timings", {})["blood_orig"] = bo["stats"]["timings"]["blood_orig"]
-                data["stats"].setdefault("rss_mib", {})["blood_orig"] = bo["stats"]["rss_mib"]["blood_orig"]
+                data["timings"]["blood"] = bo["timings"]["blood"]
+                data["rss_kb"]["blood"] = bo["rss_kb"]["blood"]
+                data["means"]["timings"]["blood"] = bo["means"]["timings"]["blood"]
+                data["means"]["rss_mib"]["blood"] = bo["means"]["rss_mib"]["blood"]
+                data["code_lines"]["blood"] = bo["code_lines"]["blood"]
+                data.setdefault("stats", {}).setdefault("timings", {})["blood"] = bo["stats"]["timings"]["blood"]
+                data["stats"].setdefault("rss_mib", {})["blood"] = bo["stats"]["rss_mib"]["blood"]
                 data["output_sha256"] = dict(data.get("output_sha256", {}))
-                data["output_sha256"]["blood_orig"] = bo.get("output_sha256", {}).get("blood_orig", {})
+                data["output_sha256"]["blood"] = bo.get("output_sha256", {}).get("blood", {})
                 data["output_verified"] = dict(data.get("output_verified", {}))
-                data["output_verified"]["blood_orig"] = bo.get("output_verified", {}).get("blood_orig", {})
+                data["output_verified"]["blood"] = bo.get("output_verified", {}).get("blood", {})
             else:
-                data["timings"]["blood_orig"] = baseline["timings"]["blood"]
-                data["rss_kb"]["blood_orig"] = baseline["rss_kb"]["blood"]
-                data["means"]["timings"]["blood_orig"] = baseline["means"]["timings"]["blood"]
-                data["means"]["rss_mib"]["blood_orig"] = baseline["means"]["rss_mib"]["blood"]
-                data["code_lines"]["blood_orig"] = baseline["code_lines"]["blood"]
-            data["versions"] = [v for v in SITE_ORDER if v in data["versions"] or v == "blood_orig"]
+                data["timings"]["blood"] = baseline["timings"]["blood"]
+                data["rss_kb"]["blood"] = baseline["rss_kb"]["blood"]
+                data["means"]["timings"]["blood"] = baseline["means"]["timings"]["blood"]
+                data["means"]["rss_mib"]["blood"] = baseline["means"]["rss_mib"]["blood"]
+                data["code_lines"]["blood"] = baseline["code_lines"]["blood"]
+            data["versions"] = [v for v in SITE_ORDER if v in data["versions"] or v == "blood"]
             data["ref_variants"] = []
         else:
             data["versions"] = [v for v in SITE_ORDER if v in data["versions"]]
@@ -526,12 +526,12 @@ def code_lines_table(vs, cl):
     return (f'<div class="table-wrap"><table><thead><tr><th>Benchmark</th>{head}</tr></thead>'
             f'<tbody>{"".join(body)}</tbody></table></div>')
 
-def best_boxplot_data(d, blood_orig):
+def best_boxplot_data(d, blood):
     groups = [
         ("c", "c", "c_opt", "C"),
         ("cpp", "cpp", "cpp_opt", "C++"),
         ("rust", "rust", "rust_opt", "Rust"),
-        ("blood", "blood_orig", "blood", "Blood"),
+        ("blood_opt", "blood", "blood_opt", "Blood"),
         ("goose", "goose", "goose_opt", "Goose"),
         ("go", "go", "go_opt", "Go"),
         ("csharp", "csharp", "csharp_opt", "C#"),
@@ -539,12 +539,12 @@ def best_boxplot_data(d, blood_orig):
         ("javascript", "javascript", "javascript_opt", "JavaScript"),
     ]
     def time_of(v, b):
-        if v == "blood_orig":
-            return blood_orig["timings"][b]
+        if v == "blood":
+            return blood["timings"][b]
         return T(d, v, b)
     versions = [g[0] for g in groups]
     names = [g[3] for g in groups]
-    labels = [(g[3] + "\nOriginal") if g[1] == g[2] else (g[3] + "\nbeste Fassung") if g[0] == "blood" else (g[3] + "\nOriginal/opt.") for g in groups]
+    labels = [(g[3] + "\nOriginal") if g[1] == g[2] else (g[3] + "\nbeste Fassung") if g[0] == "blood_opt" else (g[3] + "\nOriginal/opt.") for g in groups]
     colors = [COLORS[g[2]] for g in groups]
     factors = {v: {} for v in versions}
     times = {v: {} for v in versions}
@@ -565,7 +565,7 @@ def best_boxplot_data(d, blood_orig):
             vlabel = LABEL[variant]
             factors[key][b] = tval / unopt_best
             times[key][b] = tval
-            kind_label = "unoptimiert" if variant == "blood_orig" else kind
+            kind_label = "unoptimiert" if variant == "blood" else kind
             choice[key][b] = vlabel + " (" + kind_label + ")"
     return {
         "versions": versions, "names": names, "labels": labels, "colors": colors,
@@ -607,7 +607,7 @@ def short_hash(h):
 
 
 
-def blood_orig_stats(d):
+def blood_stats(d):
     vs = d["versions"]
     ts = [BLOOD_ORIG["timings"][b] for b in BENCH]
     rs = [BLOOD_ORIG["rss_mib"][b] for b in BENCH]
@@ -758,7 +758,7 @@ def build_series_page(series, all_series, outdir):
     best_time_v = min(vs_core, key=lambda v: st[v]["tsum"])
     best_mem_v = min(vs_core, key=lambda v: st[v]["rsum"])
     cards = f"""<div class="cards">
-<div class="card"><div class="label">Varianten</div><div class="value">{len([v for v in vs_core if v != "blood_orig"])}</div><div class="note">je 5 Läufe, 10 Benchmarks{" + Blood (unoptimiert, Referenz)" if is_latest else (f" + {len(refs)} Referenzvarianten" if refs else "")}</div></div>
+<div class="card"><div class="label">Varianten</div><div class="value">{len([v for v in vs_core if v != "blood"])}</div><div class="note">je 5 Läufe, 10 Benchmarks{" + Blood (unoptimiert, Referenz)" if is_latest else (f" + {len(refs)} Referenzvarianten" if refs else "")}</div></div>
 <div class="card"><div class="label">Schnellste Variante (geom. Mittel)</div><div class="value">{E(LABEL[best_v])}</div><div class="note">Faktor {st[best_v]["geo"]:.2f}× zur schnellsten je Benchmark</div></div>
 <div class="card"><div class="label">Kleinste Summe Ø-Laufzeit</div><div class="value">{st[best_time_v]["tsum"]:.3f} s</div><div class="note">{E(LABEL[best_time_v])}</div></div>
 <div class="card"><div class="label">Kleinste Summe Peak RSS</div><div class="value">{st[best_mem_v]["rsum"]:.1f} MiB</div><div class="note">{E(LABEL[best_mem_v])}</div></div>
@@ -958,7 +958,7 @@ Die untere Zeile zeigt die Summe je Variante (inkl. Blood).</figcaption></figure
 
 
 SCALING_SHOW = [("c_opt", "C opt"), ("cpp_opt", "C++ opt"), ("rust_opt", "Rust opt"),
-                ("blood", "Blood opt"), ("goose", "Goose"), ("goose_opt", "Goose opt"),
+                ("blood_opt", "Blood opt"), ("goose", "Goose"), ("goose_opt", "Goose opt"),
                 ("csharp_opt", "C# opt"), ("python_jit", "Python JIT"),
                 ("python_opt", "Python opt"), ("javascript_opt", "JS opt")]
 
@@ -1046,7 +1046,7 @@ Werte sind Ø-Laufzeiten aus 5 Läufen; <code>Clang/GCC &lt; 1</code> bedeutet C
 def matrix_html():
     if not MATRIX:
         return ""
-    cols = ["c", "c_opt", "cpp", "cpp_opt", "rust", "rust_opt", "blood_orig", "blood",
+    cols = ["c", "c_opt", "cpp", "cpp_opt", "rust", "rust_opt", "blood", "blood_opt",
             "go", "go_opt", "csharp", "csharp_opt", "python_jit", "python_opt",
             "javascript", "javascript_opt"]
     letters = {"original": ("O", "cat-o"), "general": ("A", "cat-a"),
@@ -1149,7 +1149,7 @@ LANG_PAIRS = [
     ("Rust", "rust", "rust_opt"),
     ("C++", "cpp", "cpp_opt"),
     ("C", "c", "c_opt"),
-    ("Blood", "blood_orig", "blood"),
+    ("Blood", "blood", "blood_opt"),
     ("C#", "csharp", "csharp_opt"),
     ("Go", "go", "go_opt"),
     ("Goose", "goose", "goose_opt"),
@@ -1820,10 +1820,10 @@ Streuung der Messungen.</p>
 <li><a href="../sources/support/rust_repo/README.md"><code>sources/support/rust_repo/</code></a> – eigenständiges Git-Repository mit den Rust-Programmen:
   <code>original/</code> und <code>optimized/</code> als getrennte Cargo-Workspaces, dazu <code>build.sh</code>, README und
   Lizenz. Die unveränderten Quellen liegen außerdem in <code>sources/rust/</code>, die optimierten in <code>sources/rust_opt/</code>.</li>
-<li><code>sources/blood/</code> – optimierte Blood-Fassung (Runde 3);
-  <a href="../sources/blood_orig/HERKUNFT.txt"><code>sources/blood_orig/</code></a> – rekonstruierte unoptimierte Blood-Quellen der
+<li><code>sources/blood_opt/</code> – optimierte Blood-Fassung (Runde 3);
+  <a href="../sources/blood/HERKUNFT.txt"><code>sources/blood/</code></a> – rekonstruierte unoptimierte Blood-Quellen der
   Ausgangsmessung (zehn Benchmarks, <code>common.blood</code>, <code>package.blood</code>, <code>package.lock</code>);
-  Herkunft und Prüfung stehen in <code>sources/blood_orig/HERKUNFT.txt</code>.</li>
+  Herkunft und Prüfung stehen in <code>sources/blood/HERKUNFT.txt</code>.</li>
 <li>Originale und optimierte Fassungen der übrigen Sprachen: <code>sources/c/</code> und <code>sources/c_opt/</code>,
   <code>sources/cpp/</code> und <code>sources/cpp_opt/</code>, <code>sources/go/</code> und <code>sources/go_opt/</code>,
   <code>sources/rust/</code> und <code>sources/rust_opt/</code>, <code>sources/csharp/</code> und <code>sources/csharp_opt/</code>;
@@ -1838,7 +1838,7 @@ Streuung der Messungen.</p>
   (AsciiDoc-Quelle <code>docs/benchmark_results.adoc</code>) und
   <a href="../docs/BENUTZERHANDBUCH.html"><code>BENUTZERHANDBUCH.html</code></a>
   (AsciiDoc-Quelle <code>docs/BENUTZERHANDBUCH.adoc</code>).</li>
-<li>Blood-Neubau mit 0.0.30: <a href="assets/data/blood_orig_0030_results.json"><code>blood_orig_0030_results.json</code></a>
+<li>Blood-Neubau mit 0.0.30: <a href="assets/data/blood_0030_results.json"><code>blood_0030_results.json</code></a>
   (unoptimierte Fassung, separat gemessen; die historische Ausgangsmessung bleibt in Messreihe 01).</li>
 </ul>
 </section>
@@ -1855,9 +1855,9 @@ Streuung der Messungen.</p>
 def dump_site_data(series):
     """Schreibt window.BENCH_SITE fuer den JS-Renderer."""
     labels = dict(LABEL)
-    labels["blood_orig"] = "Blood"
+    labels["blood"] = "Blood"
     colors = dict(COLORS)
-    colors["blood_orig"] = "#f4b6b4"
+    colors["blood"] = "#f4b6b4"
     latest = series[-1]["data"]
     unopt_versions = ["c", "cpp", "rust", "goose", "go", "csharp", "python_jit", "javascript"]
     unopt_best = {}
@@ -1865,7 +1865,7 @@ def dump_site_data(series):
         cands = [T(latest, v, b) for v in unopt_versions]
         cands.append(BLOOD_ORIG["timings"][b])
         unopt_best[b] = min(cands)
-    opt_versions = ["c_opt", "cpp_opt", "rust_opt", "blood", "goose_opt", "go_opt",
+    opt_versions = ["c_opt", "cpp_opt", "rust_opt", "blood_opt", "goose_opt", "go_opt",
                     "csharp_opt", "python_opt", "javascript_opt"]
     opt_factors = {v: {b: T(latest, v, b) / unopt_best[b] for b in BENCH} for v in opt_versions}
     out = {
@@ -1876,7 +1876,7 @@ def dump_site_data(series):
         "short": SHORT,
         "shortEn": SHORT_EN,
         "colors": colors,
-        "originals": sorted(ORIGINALS | {"blood_orig"}),
+        "originals": sorted(ORIGINALS | {"blood"}),
         "bloodOriginal": {
             "file": BLOOD_ORIG["file"],
             "time": {b: BLOOD_ORIG["timings"][b] for b in BENCH},
@@ -1884,7 +1884,7 @@ def dump_site_data(series):
         "series": [],
         "boxplots": {
             "unoptimized": {
-                "versions": ["c", "cpp", "rust", "blood_orig", "goose", "go", "csharp", "python_jit", "javascript"],
+                "versions": ["c", "cpp", "rust", "blood", "goose", "go", "csharp", "python_jit", "javascript"],
                 "labels": ["C\nOriginal", "C++\nOriginal", "Rust\nOriginal", "Blood", "Goose\nOriginal", "Go\nOriginal", "C#\nOriginal", "Python\nJIT", "JavaScript\nNode.js"],
                 "title": "Laufzeitunterschiede: unoptimierte Fassungen",
                 "ylabel": "Laufzeit im Verhältnis zur schnellsten unoptimierten Variante (logarithmisch)",
@@ -1892,7 +1892,7 @@ def dump_site_data(series):
                 "ticks": [1, 1.5, 3, 6, 12, 24, 48, 96, 192, 384, 768],
             },
             "optimized": {
-                "versions": ["c_opt", "cpp_opt", "rust_opt", "blood", "goose_opt", "go_opt", "csharp_opt", "python_opt", "javascript_opt"],
+                "versions": ["c_opt", "cpp_opt", "rust_opt", "blood_opt", "goose_opt", "go_opt", "csharp_opt", "python_opt", "javascript_opt"],
                 "labels": ["C\noptimiert", "C++\noptimiert", "Rust\noptimiert", "Blood\noptimiert", "Goose\noptimiert", "Go\noptimiert", "C#\noptimiert", "Python\noptimiert", "JavaScript\noptimiert"],
                 "title": "Laufzeitunterschiede: optimierte Fassungen (relativ zur schnellsten unoptimierten)",
                 "ylabel": "Laufzeit im Verhältnis zur schnellsten unoptimierten Fassung je Benchmark (logarithmisch)",
@@ -1970,7 +1970,7 @@ def main():
     for name in ("scaling_results.json", "compiler_comparison.json", "goose_compiler_comparison.json",
                  "goose_significance.json", "measurement_manifest.json",
                  "optimization_matrix.json", "code_lines.json", "jit_verification.json",
-                 "output_verification.json", "rss_tree_verification.json", "blood_orig_0030_results.json",
+                 "output_verification.json", "rss_tree_verification.json", "blood_0030_results.json",
                  "compile_times.json", "output_tokens.json", "extra_metrics.json", "parallelism.json",
                  "parallel_scaling.json", "energy_results.json", "extended_metrics.json",
                  "binary_metrics.json", "compile_breakdown.json", "hw_counters.json",
@@ -1985,7 +1985,7 @@ def main():
     build_index(series)
     # Alias result.html (identischer Inhalt wie index.html, gleiche relativen Assets)
     shutil.copy2(OUT / "index.html", OUT / "result.html")
-    (OUT / "README.md").write_text('# Language Benchmark Results – C, C++, Rust, Go, C#, Blood, Goose, Python, JavaScript\n\n**Repository / website:** <https://github.com/Niheb/Computer-Language-Benchmarks/>\n\nStatic, bilingual benchmark results website comparing ten standard **Computer Language Benchmarks Game** tasks across nine language ecosystems:\n\n- **C** (GCC)\n- **C++** (g++)\n- **Rust**\n- **Go**\n- **C#** (.NET Native AOT)\n- **Blood**\n- **Goose** (2026.6)\n- **Python 3.14** (experimental JIT)\n- **JavaScript** (Node.js)\n\nEach language is included in an unoptimized and an optimized version; the reconstructed unoptimized Blood reference (`blood_orig`) is included separately.\n\n## Start the website\n\nOpen the HTML files directly in a modern browser – no web server or build step is required.\n\n- **English version:** [`index.en.html`](index.en.html) (identical alias: [`result.en.html`](result.en.html))\n- **German version:** [`index.html`](index.html) (identical alias: [`result.html`](result.html))\n\nAll pages have a **Deutsch / English** language switcher in the upper-right corner. Keep the `assets/` directory next to the HTML files; styles, the JavaScript chart renderer and raw measurement data are loaded from there.\n\nFor **GitHub Pages**, publish this directory as the site root. The German overview (`index.html`) is served by default; the English version is available at `index.en.html`, and the language switcher connects both versions.\n\n## Benchmarks\n\nAll variants are measured on the same ten tasks:\n\n`binarytrees`, `fannkuchredux`, `fasta`, `knucleotide`, `mandelbrot`, `nbody`, `pidigits`, `regexredux`, `revcomp`, `spectralnorm`.\n\n## What the site shows\n\n- **14 measurement series** from the baseline measurement through all optimization rounds to the current overall standings\n- runtime and peak memory (RSS/PSS) per benchmark, including confidence intervals and individual runs\n- output verification via SHA-256\n- optimization matrix (original, general, benchmark-specific, fallback)\n- compile times, incremental rebuild times, output-token counts, time-to-result and Pareto view\n- scaling across input sizes and multicore scaling (1, 2, 4, 6 and 12 logical CPUs)\n- compiler comparison (GCC vs. Clang) and Goose source-code vs. compiler comparison\n- parallelism efficiency, energy / performance per watt, hardware counters (`perf stat`), thermal behavior, binary size and cold-start latency\n- interactive weighted score, significance matrix, equivalence tests (TOST), winner/specialist matrix, ranking sensitivity, correlations, complexity exponents and code-quality/safety profile\n- LLM generation benchmark status/harness\n\nThe charts are rendered client-side as SVG by `assets/charts.js`; no external chart libraries are used.\n\n## Measurement environment\n\nMeasurements were collected on an **AMD Ryzen 5 5500** (6 cores / 12 threads) running Linux. Timings use five runs per benchmark and rotating variant order, with warm-up runs, automatic re-measurement of outliers, and 95 % confidence intervals. The scripts, build tools and benchmark sources are not part of this results-only publication.\n\n## Repository scope\n\nThis publication contains only the generated results website:\n\n- `index.html`, `result.html` and the 14 `serie-*.html` pages (German)\n- matching `*.en.html` pages (English)\n- `assets/` with styles, chart JavaScript, `site-data.js` and raw JSON data under `assets/data/`\n- `readme.txt` with quick-start instructions\n\nLinks to files outside this folder (for example `../docs/benchmark_results.html`, `../docs/BENUTZERHANDBUCH.html` or source repositories) refer to the full project and may not resolve in this results-only repository.\n\n## Credits and license\n\nThe benchmark programs and tasks are based on the [Computer Language Benchmarks Game](https://benchmarksgame-team.pages.debian.net/benchmarksgame/index.html) (3-Clause BSD License). Sources and individual build notes are documented in the full project.\n', encoding="utf-8")
+    (OUT / "README.md").write_text('# Language Benchmark Results – C, C++, Rust, Go, C#, Blood, Goose, Python, JavaScript\n\n**Repository / website:** <https://github.com/Niheb/Computer-Language-Benchmarks/>\n\nStatic, bilingual benchmark results website comparing ten standard **Computer Language Benchmarks Game** tasks across nine language ecosystems:\n\n- **C** (GCC)\n- **C++** (g++)\n- **Rust**\n- **Go**\n- **C#** (.NET Native AOT)\n- **Blood**\n- **Goose** (2026.6)\n- **Python 3.14** (experimental JIT)\n- **JavaScript** (Node.js)\n\nEach language is included in an unoptimized and an optimized version; the reconstructed unoptimized Blood reference (`blood`) is included separately.\n\n## Start the website\n\nOpen the HTML files directly in a modern browser – no web server or build step is required.\n\n- **English version:** [`index.en.html`](index.en.html) (identical alias: [`result.en.html`](result.en.html))\n- **German version:** [`index.html`](index.html) (identical alias: [`result.html`](result.html))\n\nAll pages have a **Deutsch / English** language switcher in the upper-right corner. Keep the `assets/` directory next to the HTML files; styles, the JavaScript chart renderer and raw measurement data are loaded from there.\n\nFor **GitHub Pages**, publish this directory as the site root. The German overview (`index.html`) is served by default; the English version is available at `index.en.html`, and the language switcher connects both versions.\n\n## Benchmarks\n\nAll variants are measured on the same ten tasks:\n\n`binarytrees`, `fannkuchredux`, `fasta`, `knucleotide`, `mandelbrot`, `nbody`, `pidigits`, `regexredux`, `revcomp`, `spectralnorm`.\n\n## What the site shows\n\n- **14 measurement series** from the baseline measurement through all optimization rounds to the current overall standings\n- runtime and peak memory (RSS/PSS) per benchmark, including confidence intervals and individual runs\n- output verification via SHA-256\n- optimization matrix (original, general, benchmark-specific, fallback)\n- compile times, incremental rebuild times, output-token counts, time-to-result and Pareto view\n- scaling across input sizes and multicore scaling (1, 2, 4, 6 and 12 logical CPUs)\n- compiler comparison (GCC vs. Clang) and Goose source-code vs. compiler comparison\n- parallelism efficiency, energy / performance per watt, hardware counters (`perf stat`), thermal behavior, binary size and cold-start latency\n- interactive weighted score, significance matrix, equivalence tests (TOST), winner/specialist matrix, ranking sensitivity, correlations, complexity exponents and code-quality/safety profile\n- LLM generation benchmark status/harness\n\nThe charts are rendered client-side as SVG by `assets/charts.js`; no external chart libraries are used.\n\n## Measurement environment\n\nMeasurements were collected on an **AMD Ryzen 5 5500** (6 cores / 12 threads) running Linux. Timings use five runs per benchmark and rotating variant order, with warm-up runs, automatic re-measurement of outliers, and 95 % confidence intervals. The scripts, build tools and benchmark sources are not part of this results-only publication.\n\n## Repository scope\n\nThis publication contains only the generated results website:\n\n- `index.html`, `result.html` and the 14 `serie-*.html` pages (German)\n- matching `*.en.html` pages (English)\n- `assets/` with styles, chart JavaScript, `site-data.js` and raw JSON data under `assets/data/`\n- `readme.txt` with quick-start instructions\n\nLinks to files outside this folder (for example `../docs/benchmark_results.html`, `../docs/BENUTZERHANDBUCH.html` or source repositories) refer to the full project and may not resolve in this results-only repository.\n\n## Credits and license\n\nThe benchmark programs and tasks are based on the [Computer Language Benchmarks Game](https://benchmarksgame-team.pages.debian.net/benchmarksgame/index.html) (3-Clause BSD License). Sources and individual build notes are documented in the full project.\n', encoding="utf-8")
     (OUT / "readme.txt").write_text(
         "Language Benchmark Results - English Version\n"
         "============================================\n\n"

@@ -48,7 +48,7 @@ naming scheme (`<benchmark>.<compiler>-<n>.<ext>`).
 - `docs/` – benchmark report, English user manual, reproduction guide and generated tables
 - `results/` – generated static results website (German and English)
 - `tests/` – unit and consistency tests
-- language source directories (`sources/c/`, `sources/c_opt/`, `sources/cpp/`, `sources/cpp_opt/`, `sources/rust/`, `sources/rust_opt/`, `sources/go/`, `sources/go_opt/`, `sources/csharp/`, `sources/csharp_opt/`, `sources/blood/`, `sources/blood_orig/`, `sources/goose/`, `sources/goose_opt/`, `sources/python/`, `sources/python_opt/`, `sources/javascript/`, `sources/javascript_opt/`)
+- language source directories (`sources/c/`, `sources/c_opt/`, `sources/cpp/`, `sources/cpp_opt/`, `sources/rust/`, `sources/rust_opt/`, `sources/go/`, `sources/go_opt/`, `sources/csharp/`, `sources/csharp_opt/`, `sources/blood_opt/`, `sources/blood/`, `sources/goose/`, `sources/goose_opt/`, `sources/python/`, `sources/python_opt/`, `sources/javascript/`, `sources/javascript_opt/`)
 - `build/`, `bench_inputs/`, `sources/rust/target/`, `sources/rust_opt/target/`, `sources/support/rust_repo/`, `sources/javascript/node_modules/` – generated/ignored build artifacts and inputs
 
 ## Results website
@@ -84,14 +84,14 @@ The comparison includes nine language ecosystems, each with an unoptimized and a
 - Python 3.14 (with experimental JIT enabled)
 - JavaScript (Node.js)
 
-The reconstructed unoptimized Blood reference (`blood_orig`) is measured in the same suite directly after the optimized Blood variant (`blood`, then `blood_orig`) and is also written separately to `data/blood_orig_0030_results.json`. All 18 variants are tested on the same ten benchmarks: binarytrees, fannkuchredux, fasta, knucleotide, mandelbrot, nbody, pidigits, regexredux, revcomp, and spectralnorm.
+The reconstructed unoptimized Blood reference (`blood`) is measured in the same suite directly after the optimized Blood variant (`blood_opt`, then `blood`) and is also written separately to `data/blood_0030_results.json`. All 18 variants are tested on the same ten benchmarks: binarytrees, fannkuchredux, fasta, knucleotide, mandelbrot, nbody, pidigits, regexredux, revcomp, and spectralnorm.
 
 The site is intended both as a quick overview for decision-makers and as a detailed technical reference. All raw data, charts, scripts and the full benchmark report are linked from the pages.
 
 ## Source directories and variant details
 
-- `sources/blood/` – optimized Blood ports (round 3, plus round 4: raw single-pass `knucleotide`, FMA `mandelbrot`, PCRE2 JIT stack in `regexredux`)
-- `sources/blood_orig/` – original unoptimized Blood sources before round 1 (reconstructed from the session log and verified against the baseline measurements; see `sources/blood_orig/HERKUNFT.txt`)
+- `sources/blood_opt/` – optimized Blood ports (round 3, plus round 4: raw single-pass `knucleotide`, FMA `mandelbrot`, PCRE2 JIT stack in `regexredux`)
+- `sources/blood/` – original unoptimized Blood sources before round 1 (reconstructed from the session log and verified against the baseline measurements; see `sources/blood/HERKUNFT.txt`)
 - `sources/support/rust_repo/` – standalone git repository with the Rust programs: `original/` and `optimized/` Cargo workspaces, `build.sh`, README and license
 - `sources/c/` – C gcc programs
 - `sources/rust/`, `sources/rust_opt/` – Rust program sources and the Cargo workspaces used for building them inside this project
@@ -225,7 +225,7 @@ exactly. Fingerprints and per-test status (`cached` / `measured`) are stored in 
 python3 scripts/run_bench_all.py [out.json] [--force] [--variants NAME[,NAME...]]
 ~~~
 
-With `--variants blood`, only the ten tests of the `blood` variant are measured; all other variants keep their existing values in the result file. `--force --variants blood` forces a complete new Blood measurement run (warm-up plus 5 or up to 15 runs) using the existing binaries from `build/blood/`. After source changes, rebuild the Blood binaries with `BLOOD_CPU=native blood build blood_bench.<bench>.main -o build/blood/<bench> --release --opt 3` (in the `sources/blood/` directory, or via `make build`).
+With `--variants blood_opt`, only the ten tests of the `blood_opt` variant are measured; all other variants keep their existing values in the result file. `--force --variants blood_opt` forces a complete new Blood measurement run (warm-up plus 5 or up to 15 runs) using the existing binaries from `build/blood_opt/`. After source changes, rebuild the Blood binaries with `BLOOD_CPU=native blood build blood_bench.<bench>.main -o build/blood_opt/<bench> --release --opt 3` (in the `sources/blood_opt/` directory, or via `make build`).
 
 ### Test run across all languages
 
@@ -235,7 +235,7 @@ To verify all nine language ecosystems end to end without overwriting the main r
 python3 scripts/run_bench_all.py data/test_run.json --force
 ~~~
 
-This runs the complete timing and output-verification suite (warm-up plus five scored runs per test, extended to up to 15 runs for noisy or very short tests) for C, C++, Rust, Go, C#, Blood, Goose, Python 3.14 (JIT) and JavaScript, including both unoptimized and optimized versions. Without `--force`, unchanged tests are reused from the cache. `run_bench_all.py` measures all 18 variants including `blood_orig` directly after `blood` and writes the separate reference result file `data/blood_orig_0030_results.json` as well; `python3 scripts/run_blood_orig.py [--force]` remains available to re-measure only `blood_orig`.
+This runs the complete timing and output-verification suite (warm-up plus five scored runs per test, extended to up to 15 runs for noisy or very short tests) for C, C++, Rust, Go, C#, Blood, Goose, Python 3.14 (JIT) and JavaScript, including both unoptimized and optimized versions. Without `--force`, unchanged tests are reused from the cache. `run_bench_all.py` measures all 18 variants including `blood` directly after `blood_opt` and writes the separate reference result file `data/blood_0030_results.json` as well; `python3 scripts/run_blood.py [--force]` remains available to re-measure only `blood`.
 
 `scripts/run_bench_all.py` performs one unweighted warmup run per new test, extends tests with `max/min > 1.25` up to 15 runs, stores mean/median/stdev/95%-CI under `stats`, and captures stdout SHA-256 during the warmup run, comparing it with the reference hashes in `data/output_verification.json` (`output_sha256` / `output_verified`); environment data (CPU model/temperature/MHz, boost, governor, load, kernel, timestamp, startup overhead) is stored under `environment` (`--no-warmup` / `--no-verify-outputs` disable these). `scripts/run_bench.py` and `scripts/run_bench_rustopt.py` use the same shared `bench_common.run_suite` engine; unit tests for the helpers live in `tests/test_bench_common.py` (run with `python3 -m unittest discover -s tests`). `sources/support/python/measure_tree_rss.py --runs 5` measures aggregate PSS over the process tree for Python multiprocessing tests (`--runs` defaults to 5).
 
@@ -298,4 +298,4 @@ The following scripts produce the extended metrics shown on the website (section
 ## Repositories and recovered sources
 
 - `sources/support/rust_repo/` – own git repository (`main` branch) with `original/` and `optimized/` Rust workspaces; build with `sources/support/rust_repo/build.sh`
-- `sources/blood_orig/` – unoptimized Blood sources as measured in `data/bench_results_baseline.json` (reconstructed from the session transcript after the optimization rounds had overwritten `sources/blood/`; validated by rebuilding and comparing outputs and timings with the baseline)
+- `sources/blood/` – unoptimized Blood sources as measured in `data/bench_results_baseline.json` (reconstructed from the session transcript after the optimization rounds had overwritten `sources/blood_opt/`; validated by rebuilding and comparing outputs and timings with the baseline)

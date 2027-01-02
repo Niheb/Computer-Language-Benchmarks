@@ -43,7 +43,7 @@ def build():
         raise RuntimeError(
             "Blood compiler 'blood' not found in PATH "
             "(looked in ~/.local/bin, ~/.blood/bin and PATH)")
-    for source_name, target_name in (("blood", "blood"), ("blood_orig", "blood_orig")):
+    for source_name, target_name in (("blood", "blood"), ("blood_opt", "blood_opt")):
         pkg = ROOT / "sources" / source_name
         if not (pkg / "package.blood").exists():
             print(f"SKIP: {source_name}/package.blood not found", flush=True)
@@ -88,7 +88,7 @@ def main():
     if a.build:
         build()
     if a.measure:
-        print("== Benchmarks (18 Varianten inkl. blood und blood_orig) werden gemessen", flush=True)
+        print("== Benchmarks (18 Varianten inkl. blood und blood_opt) werden gemessen", flush=True)
         measure_cmd = [py, "scripts/run_bench_all.py"]
         if a.force:
             measure_cmd.append("--force")

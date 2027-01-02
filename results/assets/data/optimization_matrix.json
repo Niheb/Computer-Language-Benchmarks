@@ -8,7 +8,7 @@
     "python_jit": "original",
     "javascript": "original",
     "goose": "original",
-    "blood_orig": "original",
+    "blood": "original",
     "c_opt": "general",
     "cpp_opt": "general",
     "rust_opt": "general",
@@ -16,7 +16,7 @@
     "csharp_opt": "general",
     "python_opt": "general",
     "javascript_opt": "general",
-    "blood": "general",
+    "blood_opt": "general",
     "goose_opt": "general"
   },
   "fannkuchredux": {
@@ -28,7 +28,7 @@
     "python_jit": "original",
     "javascript": "original",
     "goose": "original",
-    "blood_orig": "original",
+    "blood": "original",
     "c_opt": "general",
     "cpp_opt": "general",
     "rust_opt": "general",
@@ -36,7 +36,7 @@
     "csharp_opt": "general",
     "python_opt": "general",
     "javascript_opt": "fallback",
-    "blood": "general",
+    "blood_opt": "general",
     "goose_opt": "general"
   },
   "fasta": {
@@ -48,7 +48,7 @@
     "python_jit": "original",
     "javascript": "original",
     "goose": "original",
-    "blood_orig": "original",
+    "blood": "original",
     "c_opt": "benchmark_specific",
     "cpp_opt": "benchmark_specific",
     "rust_opt": "benchmark_specific",
@@ -56,7 +56,7 @@
     "csharp_opt": "benchmark_specific",
     "python_opt": "benchmark_specific",
     "javascript_opt": "benchmark_specific",
-    "blood": "benchmark_specific",
+    "blood_opt": "benchmark_specific",
     "goose_opt": "benchmark_specific"
   },
   "knucleotide": {
@@ -68,7 +68,7 @@
     "python_jit": "original",
     "javascript": "original",
     "goose": "original",
-    "blood_orig": "original",
+    "blood": "original",
     "c_opt": "benchmark_specific",
     "cpp_opt": "benchmark_specific",
     "rust_opt": "benchmark_specific",
@@ -76,7 +76,7 @@
     "csharp_opt": "benchmark_specific",
     "python_opt": "benchmark_specific",
     "javascript_opt": "benchmark_specific",
-    "blood": "benchmark_specific",
+    "blood_opt": "benchmark_specific",
     "goose_opt": "benchmark_specific"
   },
   "mandelbrot": {
@@ -88,7 +88,7 @@
     "python_jit": "original",
     "javascript": "original",
     "goose": "original",
-    "blood_orig": "original",
+    "blood": "original",
     "c_opt": "general",
     "cpp_opt": "general",
     "rust_opt": "fallback",
@@ -96,7 +96,7 @@
     "csharp_opt": "general",
     "python_opt": "general",
     "javascript_opt": "general",
-    "blood": "general",
+    "blood_opt": "general",
     "goose_opt": "general"
   },
   "nbody": {
@@ -108,7 +108,7 @@
     "python_jit": "original",
     "javascript": "original",
     "goose": "original",
-    "blood_orig": "original",
+    "blood": "original",
     "c_opt": "fallback",
     "cpp_opt": "fallback",
     "rust_opt": "fallback",
@@ -116,7 +116,7 @@
     "csharp_opt": "general",
     "python_opt": "general",
     "javascript_opt": "general",
-    "blood": "general",
+    "blood_opt": "general",
     "goose_opt": "fallback"
   },
   "pidigits": {
@@ -128,7 +128,7 @@
     "python_jit": "original",
     "javascript": "original",
     "goose": "original",
-    "blood_orig": "original",
+    "blood": "original",
     "c_opt": "fallback",
     "cpp_opt": "general",
     "rust_opt": "general",
@@ -136,7 +136,7 @@
     "csharp_opt": "general",
     "python_opt": "fallback",
     "javascript_opt": "fallback",
-    "blood": "general",
+    "blood_opt": "general",
     "goose_opt": "general"
   },
   "regexredux": {
@@ -148,7 +148,7 @@
     "python_jit": "original",
     "javascript": "original",
     "goose": "original",
-    "blood_orig": "original",
+    "blood": "original",
     "c_opt": "general",
     "cpp_opt": "general",
     "rust_opt": "general",
@@ -156,7 +156,7 @@
     "csharp_opt": "general",
     "python_opt": "fallback",
     "javascript_opt": "general",
-    "blood": "general",
+    "blood_opt": "general",
     "goose_opt": "general"
   },
   "revcomp": {
@@ -168,7 +168,7 @@
     "python_jit": "original",
     "javascript": "original",
     "goose": "original",
-    "blood_orig": "original",
+    "blood": "original",
     "c_opt": "general",
     "cpp_opt": "general",
     "rust_opt": "general",
@@ -176,7 +176,7 @@
     "csharp_opt": "general",
     "python_opt": "fallback",
     "javascript_opt": "general",
-    "blood": "general",
+    "blood_opt": "general",
     "goose_opt": "general"
   },
   "spectralnorm": {
@@ -188,7 +188,7 @@
     "python_jit": "original",
     "javascript": "original",
     "goose": "original",
-    "blood_orig": "original",
+    "blood": "original",
     "c_opt": "general",
     "cpp_opt": "general",
     "rust_opt": "general",
@@ -196,7 +196,7 @@
     "csharp_opt": "general",
     "python_opt": "general",
     "javascript_opt": "general",
-    "blood": "general",
+    "blood_opt": "general",
     "goose_opt": "general"
   }
 }

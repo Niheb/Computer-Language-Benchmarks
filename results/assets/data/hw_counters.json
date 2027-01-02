@@ -241,7 +241,7 @@
           ],
           "n_runs": 2
         },
-        "blood_orig": {
+        "blood": {
           "elapsed_s": 0.5592121590016177,
           "counts": {
             "instructions:u": 40851001665,
@@ -256,7 +256,7 @@
           "cache_miss_pct": 2.2327129872652667,
           "cpi": 0.4963942814987031
         },
-        "blood": {
+        "blood_opt": {
           "elapsed_s": 0.17251593199762283,
           "counts": {
             "instructions:u": 13059899275,
@@ -719,7 +719,7 @@
           ],
           "n_runs": 2
         },
-        "blood": {
+        "blood_opt": {
           "elapsed_s": 0.8425866364996182,
           "counts": {
             "instructions:u": 50184524125,
@@ -1077,7 +1077,7 @@
           ],
           "n_runs": 2
         },
-        "blood": {
+        "blood_opt": {
           "elapsed_s": 0.014082069499636418,
           "counts": {
             "instructions:u": 23667976,
@@ -1433,7 +1433,7 @@
           ],
           "n_runs": 2
         },
-        "blood": {
+        "blood_opt": {
           "elapsed_s": 0.14501004999874567,
           "counts": {
             "instructions:u": 5486660224,
@@ -1791,7 +1791,7 @@
           ],
           "n_runs": 2
         },
-        "blood": {
+        "blood_opt": {
           "elapsed_s": 0.19641645799856633,
           "counts": {
             "instructions:u": 9599953677,
@@ -2149,7 +2149,7 @@
           ],
           "n_runs": 2
         },
-        "blood": {
+        "blood_opt": {
           "elapsed_s": 1.3585973829995055,
           "counts": {
             "instructions:u": 8000674005,
@@ -2507,7 +2507,7 @@
           ],
           "n_runs": 2
         },
-        "blood": {
+        "blood_opt": {
           "elapsed_s": 0.4092535939998925,
           "counts": {
             "instructions:u": 4000504015,
@@ -2863,7 +2863,7 @@
           ],
           "n_runs": 2
         },
-        "blood": {
+        "blood_opt": {
           "elapsed_s": 0.5263669955002115,
           "counts": {
             "instructions:u": 16330922386,
@@ -3219,7 +3219,7 @@
           ],
           "n_runs": 2
         },
-        "blood": {
+        "blood_opt": {
           "elapsed_s": 0.03794552500039572,
           "counts": {
             "instructions:u": 400575803,
@@ -3577,7 +3577,7 @@
           ],
           "n_runs": 2
         },
-        "blood": {
+        "blood_opt": {
           "elapsed_s": 0.07240278199969907,
           "counts": {
             "instructions:u": 1641195606,

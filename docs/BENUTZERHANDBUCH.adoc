@@ -13,7 +13,7 @@
 This project compares ten benchmarks from the *Computer Language Benchmarks Game* on a Linux machine
 (AMD Ryzen 5 5500). It measures C, C++, Rust, Go, C#, Blood, Goose, Python 3.14 (experimental JIT)
 and JavaScript (Node.js), each in an unoptimized and an optimized version. A reconstructed
-unoptimized Blood reference (`blood_orig`) is included separately.
+unoptimized Blood reference (`blood`) is included separately.
 
 Key features:
 
@@ -35,7 +35,7 @@ documented fallback is used. No PGO optimizations are used.
 
 All commands in this manual are run from the project root directory unless stated otherwise.
 
-Repository layout: source code lives in the language directories (`sources/c/`, `sources/cpp/`, `sources/rust/`, `sources/go/`, `sources/csharp/`, `sources/blood/`, `sources/goose/`, `sources/python/`, `sources/javascript/`), tooling and scripts in `scripts/` (build scripts in `scripts/build/`), measurement data in `data/`, static report figures in `figures/`, documentation in `docs/`, and the generated website in `results/`.
+Repository layout: source code lives in the language directories (`sources/c/`, `sources/cpp/`, `sources/rust/`, `sources/go/`, `sources/csharp/`, `sources/blood_opt/`, `sources/goose/`, `sources/python/`, `sources/javascript/`), tooling and scripts in `scripts/` (build scripts in `scripts/build/`), measurement data in `data/`, static report figures in `figures/`, documentation in `docs/`, and the generated website in `results/`.
 
 [[prerequisites]]
 == Prerequisites
@@ -80,7 +80,7 @@ environment, so Python multiprocessing memory is measured as aggregate PSS over 
 | `sources/rust/`, `sources/rust_opt/`, `sources/support/rust_repo/` | Rust sources and Cargo workspaces
 | `sources/go/`, `sources/go_opt/` | Go sources (original and optimized)
 | `sources/csharp/`, `sources/csharp_opt/`, `sources/support/csharp/` | C# sources and helper sources
-| `sources/blood/`, `sources/blood_orig/` | optimized Blood version and reconstructed unoptimized reference
+| `sources/blood_opt/`, `sources/blood/` | optimized Blood version and reconstructed unoptimized reference
 | `sources/goose/`, `sources/goose_opt/` | Goose sources (original and optimized)
 | `sources/python/`, `sources/python_opt/`, `sources/support/python/` | Python sources, wrappers and startup helpers
 | `sources/javascript/`, `sources/javascript_opt/` | JavaScript sources and npm configuration
@@ -88,7 +88,7 @@ environment, so Python multiprocessing memory is measured as aggregate PSS over 
 | `bench_inputs/` | FASTA inputs for `knucleotide`, `regexredux` and `revcomp`
 | `scripts/build/build_*.sh` | build scripts for the individual variants
 | `scripts/run_bench_all.py` | main measurement of all variants (default output `data/bench_results_python_js_opt.json`)
-| `scripts/run_blood_orig.py` | separate measurement of the unoptimized Blood reference
+| `scripts/run_blood.py` | separate measurement of the unoptimized Blood reference
 | `scripts/bench_common.py`, `scripts/bench_cache.py`, `bench_runner` | measurement engine, cache/fingerprints, timing/RSS wrapper
 | `scripts/bench_pipeline.py`, `Makefile` | one-command pipeline and make targets
 | `scripts/verify_outputs.py`, `scripts/verify_all.py` | output verification and consistency checks
@@ -150,17 +150,17 @@ make build
 [[build-blood]]
 === Blood
 
-The optimized Blood sources are in `sources/blood/`. Blood expects the full entry ID
+The optimized Blood sources are in `sources/blood_opt/`. Blood expects the full entry ID
 `blood_bench.<bench>.main` as the build entry (not just the benchmark name):
 
 [source,bash]
 ----
-cd sources/blood
-BLOOD_CPU=native blood build blood_bench.binarytrees.main -o ../../build/blood/binarytrees --release --opt 3
+cd sources/blood_opt
+BLOOD_CPU=native blood build blood_bench.binarytrees.main -o ../../build/blood_opt/binarytrees --release --opt 3
 ----
 
-The unoptimized Blood reference is in `sources/blood_orig/`. After switching the Blood toolchain, update the
-lockfile in `sources/blood_orig/` with `blood pkg update` if necessary.
+The unoptimized Blood reference is in `sources/blood/`. After switching the Blood toolchain, update the
+lockfile in `sources/blood/` with `blood pkg update` if necessary.
 
 [[build-goose]]
 === Goose
@@ -195,8 +195,8 @@ Useful options:
 [source,bash]
 ----
 python3 scripts/run_bench_all.py data/bench_results_python_js_opt.json --force
-python3 scripts/run_bench_all.py data/bench_results_python_js_opt.json --variants blood
-python3 scripts/run_bench_all.py data/bench_results_python_js_opt.json --force --variants blood,blood_orig
+python3 scripts/run_bench_all.py data/bench_results_python_js_opt.json --variants blood_opt
+python3 scripts/run_bench_all.py data/bench_results_python_js_opt.json --force --variants blood_opt,blood
 ----
 
 `scripts/run_bench_all.py` performs one warm-up run per new test, captures the output SHA-256 during the
@@ -222,15 +222,15 @@ Only tests without a cached entry are measured; unchanged tests keep their previ
 Fingerprints and per-test status (`cached` / `measured`) are stored in the result JSON. `--force`
 ignores the cache and measures everything again.
 
-[[blood-orig]]
+[[blood-reference]]
 === Separate unoptimized Blood reference
 
 [source,bash]
 ----
-python3 scripts/run_blood_orig.py
+python3 scripts/run_blood.py
 ----
 
-The default output is `data/blood_orig_0030_results.json`. The website uses this separate rebuild as the
+The default output is `data/blood_0030_results.json`. The website uses this separate rebuild as the
 reference for “Blood (unoptimized)” on the overview page; the historical baseline measurement remains
 visible on series page 01.
 
@@ -380,7 +380,7 @@ from the English results pages.
 [source,bash]
 ----
 python3 scripts/verify_outputs.py --force
-python3 scripts/verify_outputs.py --variants blood blood_orig --force
+python3 scripts/verify_outputs.py --variants blood_opt blood --force
 python3 scripts/verify_outputs.py --benchmarks fasta knucleotide --force
 ----
 
@@ -442,7 +442,7 @@ toolchain versions of historical series 01–13 were not archived separately.
 The benchmarks are based on the programs of the
 https://benchmarksgame-team.pages.debian.net/benchmarksgame/[Computer Language Benchmarks Game]
 (3-Clause BSD License). Sources and provenance of the reconstructed unoptimized Blood version are
-documented in `../README.md`, the language-specific READMEs and `sources/blood_orig/HERKUNFT.txt`.
+documented in `../README.md`, the language-specific READMEs and `sources/blood/HERKUNFT.txt`.
 
 Further documents:
 

@@ -13,7 +13,7 @@ import build_results_site as site
 
 BENCH = ["binarytrees", "fannkuchredux", "fasta", "knucleotide", "mandelbrot",
          "nbody", "pidigits", "regexredux", "revcomp", "spectralnorm"]
-PAIRS = [("Rust", "rust", "rust_opt"), ("Blood", "blood_orig", "blood"), ("C#", "csharp", "csharp_opt"),
+PAIRS = [("Rust", "rust", "rust_opt"), ("Blood", "blood", "blood_opt"), ("C#", "csharp", "csharp_opt"),
          ("C", "c", "c_opt"), ("C++", "cpp", "cpp_opt"), ("Go", "go", "go_opt"),
          ("Goose", "goose", "goose_opt"), ("JavaScript", "javascript", "javascript_opt"),
          ("Python", "python_jit", "python_opt")]
@@ -46,7 +46,7 @@ for i in range(len(BENCH)):
 cbar = fig.colorbar(im, ax=ax, fraction=0.035, pad=0.02)
 cbar.set_label("Speedup (log-Skala)", fontsize=8.5)
 cbar.ax.tick_params(labelsize=7.5)
-fig.text(0.5, 0.01, "Werte > 1× = optimierte Fassung schneller; berechnet aus den Ø-Laufzeiten der Messreihe 14 (Blood unoptimiert aus blood_orig_0030_results.json).",
+fig.text(0.5, 0.01, "Werte > 1× = optimierte Fassung schneller; berechnet aus den Ø-Laufzeiten der Messreihe 14 (Blood unoptimiert aus blood_0030_results.json).",
          ha="center", fontsize=7.8, color="#5d6d7e")
 fig.tight_layout(rect=(0, 0.04, 1, 1))
 fig.savefig(ROOT / "figures" / "optimization_gain.svg", format="svg", bbox_inches="tight")

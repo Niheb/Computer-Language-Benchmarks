@@ -12,13 +12,13 @@ ROOT = Path(__file__).resolve().parents[1]
 data = json.loads((ROOT / "data" / "scaling_results.json").read_text())
 BENCH = ["binarytrees", "fannkuchredux", "fasta", "knucleotide", "mandelbrot",
          "nbody", "pidigits", "regexredux", "revcomp", "spectralnorm"]
-SHOW = ["c_opt", "cpp_opt", "rust_opt", "blood", "goose", "goose_opt", "csharp_opt", "python_jit", "python_opt", "javascript_opt"]
-COLORS = {"c_opt": "#4c78a8", "cpp_opt": "#b279a2", "rust_opt": "#f58518", "blood": "#e45756",
+SHOW = ["c_opt", "cpp_opt", "rust_opt", "blood_opt", "goose", "goose_opt", "csharp_opt", "python_jit", "python_opt", "javascript_opt"]
+COLORS = {"c_opt": "#4c78a8", "cpp_opt": "#b279a2", "rust_opt": "#f58518", "blood_opt": "#e45756",
           "goose": "#a05195", "goose_opt": "#6a3d9a",
           "csharp_opt": "#bcbd22", "python_jit": "#4f9d9a", "python_opt": "#1f7a73",
           "javascript_opt": "#b8791a"}
 LABELS = {"c_opt": "C optimiert", "cpp_opt": "C++ optimiert", "rust_opt": "Rust optimiert",
-          "blood": "Blood optimiert", "goose": "Goose", "goose_opt": "Goose optimiert",
+          "blood_opt": "Blood optimiert", "goose": "Goose", "goose_opt": "Goose optimiert",
           "csharp_opt": "C# optimiert", "python_jit": "Python JIT",
           "python_opt": "Python optimiert", "javascript_opt": "JavaScript optimiert"}
 

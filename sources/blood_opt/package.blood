@@ -1,0 +1,9 @@
+Package {
+    name: "blood_bench"
+    version: "0.1.0"
+    entry: "blood_bench.fasta.main"
+    ffi: Ffi {
+        symbols: ["__gmpz_*", "pcre2_*", "memcpy"]
+        linux: Link { libs: ["gmp", "pcre2-8"] }
+    }
+}

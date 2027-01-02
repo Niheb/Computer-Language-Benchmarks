@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data" / "hw_counters.json"
 BENCH_ALL = ["binarytrees", "fannkuchredux", "fasta", "knucleotide", "mandelbrot",
              "nbody", "pidigits", "regexredux", "revcomp", "spectralnorm"]
-DEFAULT_VERSIONS = ["c_opt", "cpp_opt", "rust_opt", "blood", "csharp_opt", "go_opt", "goose_opt"]
+DEFAULT_VERSIONS = ["c_opt", "cpp_opt", "rust_opt", "blood_opt", "csharp_opt", "go_opt", "goose_opt"]
 EVENTS = ["instructions:u", "cycles:u", "branches:u", "branch-misses:u", "cache-references:u", "cache-misses:u"]
 
 

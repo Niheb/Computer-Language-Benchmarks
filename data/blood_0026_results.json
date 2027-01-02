@@ -1,10 +1,10 @@
 {
   "runs": 5,
   "versions": [
-    "blood_orig"
+    "blood"
   ],
   "timings": {
-    "blood_orig": {
+    "blood": {
       "binarytrees": [
         0.53455331,
         0.539955224,
@@ -78,7 +78,7 @@
     }
   },
   "rss_kb": {
-    "blood_orig": {
+    "blood": {
       "binarytrees": [
         261660,
         281744,
@@ -152,7 +152,7 @@
     }
   },
   "cpu_user_s": {
-    "blood_orig": {
+    "blood": {
       "binarytrees": [
         5.033814,
         5.027721,
@@ -226,7 +226,7 @@
     }
   },
   "cpu_sys_s": {
-    "blood_orig": {
+    "blood": {
       "binarytrees": [
         0.03418,
         0.053384,
@@ -300,7 +300,7 @@
     }
   },
   "run_temp_c": {
-    "blood_orig": {
+    "blood": {
       "binarytrees": [
         66.625,
         68.5,
@@ -374,7 +374,7 @@
     }
   },
   "run_loadavg1": {
-    "blood_orig": {
+    "blood": {
       "binarytrees": [
         2.23486328125,
         2.78173828125,
@@ -448,7 +448,7 @@
     }
   },
   "fingerprints": {
-    "blood_orig": {
+    "blood": {
       "binarytrees": "3b083f7e33677a1b83b04bf20c6b45b68892894294212153c21c4dcb141a568d",
       "fannkuchredux": "38c98e4df5a9f0325822185fdf625bfa1ba3df1c680bff8e41959cc04617b08c",
       "fasta": "f512e8a4b6ae7fcdc71049bbfc304862837fc812bd0f92f70e5ce48687a183e9",
@@ -462,7 +462,7 @@
     }
   },
   "status": {
-    "blood_orig": {
+    "blood": {
       "binarytrees": "measured",
       "fannkuchredux": "measured",
       "fasta": "measured",
@@ -542,7 +542,7 @@
     }
   },
   "code_lines": {
-    "blood_orig": {
+    "blood": {
       "binarytrees": 104,
       "fannkuchredux": 161,
       "fasta": 184,
@@ -557,7 +557,7 @@
   },
   "code_lines_source": "measured",
   "output_sha256": {
-    "blood_orig": {
+    "blood": {
       "binarytrees": "341de11a51feab3d8122b4b5d6a68b038a2d14434aa9bc2372f39300bf5f48e1",
       "fannkuchredux": "4265a65135c506a68d90d6474003fb9030b7ee244a06c046bd89b3932a28ce20",
       "fasta": "3fcf4f78104c8a65ef210fe1d469f4e473456c791225f2f1f9114f4986aa09fa",
@@ -571,7 +571,7 @@
     }
   },
   "output_verified": {
-    "blood_orig": {
+    "blood": {
       "binarytrees": true,
       "fannkuchredux": true,
       "fasta": true,
@@ -623,7 +623,7 @@
   },
   "means": {
     "timings": {
-      "blood_orig": {
+      "blood": {
         "binarytrees": 0.5415891644,
         "fannkuchredux": 1.4751566086,
         "fasta": 0.6822867552,
@@ -637,7 +637,7 @@
       }
     },
     "rss_mib": {
-      "blood_orig": {
+      "blood": {
         "binarytrees": 281.121875,
         "fannkuchredux": 2.52109375,
         "fasta": 3.11171875,
@@ -653,7 +653,7 @@
   },
   "stats": {
     "timings": {
-      "blood_orig": {
+      "blood": {
         "binarytrees": {
           "n": 5,
           "mean": 0.5415891644,
@@ -787,7 +787,7 @@
       }
     },
     "rss_mib": {
-      "blood_orig": {
+      "blood": {
         "binarytrees": {
           "n": 5,
           "mean": 281.121875,

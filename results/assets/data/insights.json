@@ -2,7 +2,7 @@
   "headlines": [
     "Spitzengruppe eng: Rust 3.37 s, C++ 3.53 s, C 3.56 s, Blood 3.69 s, C# 3.73 s – die Top 5 liegen innerhalb von ~11 % (Summe Ø-Laufzeit über 10 Benchmarks).",
     "Rust ist nicht pauschal dominant: gegen Blood 6 signifikante Siege, 2 Niederlagen, 2 nicht signifikant (geom. Faktor 1.16×).",
-    "Optimierungsgewinne sind benchmarkabhängig: fasta ~100×, knucleotide ~15.4×, aber nbody nur ~1.2× (geom. Mittel über die Sprachen).",
+    "Optimierungsgewinne sind benchmarkabhängig: fasta ~99×, knucleotide ~15.4×, aber nbody nur ~1.2× (geom. Mittel über die Sprachen).",
     "Time-to-Result: C ist mit 5.55 s am schnellsten; C# braucht 36.32 s (89.7 % Compile-Anteil).",
     "Blood ist unter den schnellen Sprachen am speichereffizientesten: 659 MiB Summen-RSS gegenüber Rust 696 MiB (-5.3 %) bei +9.4 % Laufzeit.",
     "Energie auf binarytrees: Rust führt Performance/Watt (100), Blood 94, C 82, C++ 80; absolut am wenigsten Energie verbraucht C++ (5.19 J).",
@@ -67,7 +67,7 @@
         }
       },
       {
-        "variant": "blood",
+        "variant": "blood_opt",
         "language": "Blood",
         "run_sum_s": 3.6903224714666667,
         "compile_s": 6.1736,
@@ -293,7 +293,7 @@
   "winner_matrix": {
     "variants": [
       "rust_opt",
-      "blood",
+      "blood_opt",
       "c_opt",
       "cpp_opt",
       "csharp_opt",
@@ -304,7 +304,7 @@
     ],
     "names": {
       "rust_opt": "Rust",
-      "blood": "Blood",
+      "blood_opt": "Blood",
       "c_opt": "C",
       "cpp_opt": "C++",
       "csharp_opt": "C#",
@@ -316,7 +316,7 @@
     "benchmarks": [
       {
         "benchmark": "binarytrees",
-        "winner": "blood",
+        "winner": "blood_opt",
         "winner_name": "Blood",
         "winner_time_s": 0.1610062994,
         "second": "rust_opt",
@@ -329,7 +329,7 @@
         "margin_third_pct": 16.84346357941322,
         "ranking": [
           {
-            "variant": "blood",
+            "variant": "blood_opt",
             "language": "Blood",
             "time_s": 0.1610062994,
             "ratio_to_winner": 1.0
@@ -423,7 +423,7 @@
             "ratio_to_winner": 1.2130973794264115
           },
           {
-            "variant": "blood",
+            "variant": "blood_opt",
             "language": "Blood",
             "time_s": 0.8269884402000001,
             "ratio_to_winner": 1.3565029381006242
@@ -456,7 +456,7 @@
       },
       {
         "benchmark": "fasta",
-        "winner": "blood",
+        "winner": "blood_opt",
         "winner_name": "Blood",
         "winner_time_s": 0.005809619333333333,
         "second": "c_opt",
@@ -469,7 +469,7 @@
         "margin_third_pct": 9.360280518666242,
         "ranking": [
           {
-            "variant": "blood",
+            "variant": "blood_opt",
             "language": "Blood",
             "time_s": 0.005809619333333333,
             "ratio_to_winner": 1.0
@@ -569,7 +569,7 @@
             "ratio_to_winner": 2.7843636171530863
           },
           {
-            "variant": "blood",
+            "variant": "blood_opt",
             "language": "Blood",
             "time_s": 0.14116175339999998,
             "ratio_to_winner": 3.0732036908865905
@@ -596,7 +596,7 @@
       },
       {
         "benchmark": "mandelbrot",
-        "winner": "blood",
+        "winner": "blood_opt",
         "winner_name": "Blood",
         "winner_time_s": 0.1839651714,
         "second": "rust_opt",
@@ -609,7 +609,7 @@
         "margin_third_pct": 7.04382351365016,
         "ranking": [
           {
-            "variant": "blood",
+            "variant": "blood_opt",
             "language": "Blood",
             "time_s": 0.1839651714,
             "ratio_to_winner": 1.0
@@ -697,7 +697,7 @@
             "ratio_to_winner": 1.0711251807727395
           },
           {
-            "variant": "blood",
+            "variant": "blood_opt",
             "language": "Blood",
             "time_s": 1.361405039,
             "ratio_to_winner": 1.0830100887005798
@@ -739,7 +739,7 @@
         "winner": "rust_opt",
         "winner_name": "Rust",
         "winner_time_s": 0.4030070626000001,
-        "second": "blood",
+        "second": "blood_opt",
         "second_name": "Blood",
         "second_time_s": 0.40439538639999995,
         "third": "cpp_opt",
@@ -755,7 +755,7 @@
             "ratio_to_winner": 1.0
           },
           {
-            "variant": "blood",
+            "variant": "blood_opt",
             "language": "Blood",
             "time_s": 0.40439538639999995,
             "ratio_to_winner": 1.0034449118361428
@@ -837,7 +837,7 @@
             "ratio_to_winner": 1.490894378217571
           },
           {
-            "variant": "blood",
+            "variant": "blood_opt",
             "language": "Blood",
             "time_s": 0.5163210308,
             "ratio_to_winner": 1.5237704166021615
@@ -913,7 +913,7 @@
             "ratio_to_winner": 1.124012919243961
           },
           {
-            "variant": "blood",
+            "variant": "blood_opt",
             "language": "Blood",
             "time_s": 0.028091652333333335,
             "ratio_to_winner": 1.263459724646447
@@ -949,7 +949,7 @@
         "winner": "rust_opt",
         "winner_name": "Rust",
         "winner_time_s": 0.05851073180000001,
-        "second": "blood",
+        "second": "blood_opt",
         "second_name": "Blood",
         "second_time_s": 0.0611780792,
         "third": "csharp_opt",
@@ -965,7 +965,7 @@
             "ratio_to_winner": 1.0
           },
           {
-            "variant": "blood",
+            "variant": "blood_opt",
             "language": "Blood",
             "time_s": 0.0611780792,
             "ratio_to_winner": 1.045587319077079
@@ -1062,7 +1062,7 @@
         "energy": 82.29142099332229
       },
       {
-        "variant": "blood",
+        "variant": "blood_opt",
         "name": "Blood",
         "time": 3.6903224714666667,
         "rss": 659.3455729166667,
@@ -1128,7 +1128,7 @@
             "rank": 3
           },
           {
-            "variant": "blood",
+            "variant": "blood_opt",
             "name": "Blood",
             "score": 70.76408915616457,
             "rank": 4
@@ -1188,7 +1188,7 @@
             "rank": 4
           },
           {
-            "variant": "blood",
+            "variant": "blood_opt",
             "name": "Blood",
             "score": 69.66328530986948,
             "rank": 5
@@ -1236,7 +1236,7 @@
             "rank": 3
           },
           {
-            "variant": "blood",
+            "variant": "blood_opt",
             "name": "Blood",
             "score": 91.37611966088744,
             "rank": 4
@@ -1308,7 +1308,7 @@
             "rank": 6
           },
           {
-            "variant": "blood",
+            "variant": "blood_opt",
             "name": "Blood",
             "score": 73.61934225045297,
             "rank": 7
@@ -1350,7 +1350,7 @@
             "rank": 4
           },
           {
-            "variant": "blood",
+            "variant": "blood_opt",
             "name": "Blood",
             "score": 64.85489592157779,
             "rank": 5
@@ -1404,7 +1404,7 @@
             "rank": 4
           },
           {
-            "variant": "blood",
+            "variant": "blood_opt",
             "name": "Blood",
             "score": 51.770818115262976,
             "rank": 5
@@ -1484,7 +1484,7 @@
           "best_rank": 1,
           "worst_rank": 6
         },
-        "blood": {
+        "blood_opt": {
           "name": "Blood",
           "rank_probs": [
             0.0027,
@@ -1579,7 +1579,7 @@
       },
       {
         "language": "Blood",
-        "variant": "blood",
+        "variant": "blood_opt",
         "time_s": 3.6903224714666667,
         "rss_mib": 659.3455729166667,
         "compile_s": 6.1736,
@@ -1800,7 +1800,7 @@
     "margin_pct": 5.0,
     "group": [
       "rust_opt",
-      "blood",
+      "blood_opt",
       "c_opt",
       "cpp_opt",
       "csharp_opt"
@@ -1816,7 +1816,7 @@
     "pairs": [
       {
         "a": "rust_opt",
-        "b": "blood",
+        "b": "blood_opt",
         "a_name": "Rust",
         "b_name": "Blood",
         "geo_speedup": 1.1641350051391164,
@@ -1855,7 +1855,7 @@
         "status": "different_faster"
       },
       {
-        "a": "blood",
+        "a": "blood_opt",
         "b": "c_opt",
         "a_name": "Blood",
         "b_name": "C",
@@ -1865,7 +1865,7 @@
         "status": "inconclusive"
       },
       {
-        "a": "blood",
+        "a": "blood_opt",
         "b": "cpp_opt",
         "a_name": "Blood",
         "b_name": "C++",
@@ -1875,7 +1875,7 @@
         "status": "inconclusive"
       },
       {
-        "a": "blood",
+        "a": "blood_opt",
         "b": "csharp_opt",
         "a_name": "Blood",
         "b_name": "C#",

@@ -22,7 +22,7 @@
 
 Vergleich der 10 Benchmarks aus dem Computer Language Benchmarks Game
 (C in `sources/c/` und `sources/c_opt/`, C++ in `sources/cpp/` und `sources/cpp_opt/`, Rust in `sources/rust/` und `sources/rust_opt/`,
-Go in `sources/go/` und `sources/go_opt/`, Blood-Ports in `sources/blood/`, C# in `sources/csharp/` und `sources/csharp_opt/`, Python in `sources/python/` und `sources/python_opt/`, JavaScript in `sources/javascript/` und `sources/javascript_opt/`) inklusive Laufzeit
+Go in `sources/go/` und `sources/go_opt/`, Blood-Ports (optimiert) in `sources/blood_opt/`, unoptimierte Referenz in `sources/blood/`, C# in `sources/csharp/` und `sources/csharp_opt/`, Python in `sources/python/` und `sources/python_opt/`, JavaScript in `sources/javascript/` und `sources/javascript_opt/`) inklusive Laufzeit
 (Min / Mittelwert / Max) und Speicherverbrauch (Peak RSS).
 Die Ergebnisse sind in eine Ausgangsmessung und zwei Optimierungsrunden der
 Blood-Programme unterteilt. Danach folgt eine Optimierung der Rust-Programme.
@@ -1787,7 +1787,7 @@ include::goose_compiler_table.adoc[]
 
 Neue gemeinsame Messreihe aller 17 Varianten (je 5 Läufe, Reihenfolge rotierend); die 16 bisherigen Varianten wurden aus Messreihe 14 übernommen, die optimierten Goose-Programme neu gemessen. Blood ist die optimierte Fassung aus Runde 3; Python läuft mit aktiviertem JIT, JavaScript
 mit Node.js. Nach Profiling wurden Hotspots überarbeitet und die betroffenen Tests neu gemessen:
-`sources/csharp_opt/mandelbrot` (FMA-Innenschleife), `fasta` in `c_opt`, `cpp_opt`, `rust_opt`, `go_opt`, `csharp_opt`, `blood`, `javascript_opt` und `python_opt`
+`sources/csharp_opt/mandelbrot` (FMA-Innenschleife), `fasta` in `c_opt`, `cpp_opt`, `rust_opt`, `go_opt`, `csharp_opt`, `blood_opt`, `javascript_opt` und `python_opt`
 (LCG-Periode einmal erzeugt und wiederholt ausgegeben; in Python Lookup-Tabelle statt bisect je Zustand) sowie
 `knucleotide` in denselben Fassungen (paralleler Single-Pass bzw. weniger bytes.count-Muster in Python). Wegen
 der neuen `libc`-Abhängigkeit in `sources/rust_opt/knucleotide` (Cargo.lock) wurden alle Rust-optimiert-Tests neu
@@ -1857,7 +1857,7 @@ Bei den Python-Multiprocessing-Tests ist der Wert die aggregierte PSS-Summe übe
 
 
 
-Blood: unoptimierte Blood-Fassung aus dem separaten Neubau mit Blood 0.0.30 (`blood_orig_0030_results.json`), Referenz; nicht Teil der Messreihe 14.
+Blood: unoptimierte Blood-Fassung aus dem separaten Neubau mit Blood 0.0.30 (`blood_0030_results.json`), Referenz; nicht Teil der Messreihe 14.
 
 Blood (unoptimiert) und Blood optimiert wurden mit dem neuen Blood-Compiler 0.0.30 (`blood 0.0.30 (#b47e811c, store vintage #0a10e4f8)`) neu gebaut und vollständig neu gemessen; C# (Original und optimiert) wurde mit .NET SDK 11.0.101 (Native AOT, `net11.0`) neu gebaut und vollständig neu gemessen. Blood optimiert erreicht 3.690 s Summenlaufzeit; Schnellste-Werte-Verteilung: Rust optimiert 5, Blood optimiert 3, Goose optimiert 1, C# optimiert 1. Die historische Ausgangsmessung mit Blood 0.0.25 bleibt als Referenz in `bench_results_baseline.json` erhalten.
 
@@ -1874,7 +1874,7 @@ geom. Mittel Zeitfaktor der optimierten Fassung (kleiner = schneller, wie in der
 Speedup Summe = Summe Ø-Zeit unoptimiert / Summe Ø-Zeit optimiert;
 Optimierungspotenzial (geom. Mittel) = geom. Mittel der Speedups je Benchmark;
 Zeitersparnis = (1 − Summe optimiert / Summe unoptimiert) × 100.
-Blood (unoptimiert) stammt aus dem separaten Neubau mit Blood 0.0.30 (`blood_orig_0030_results.json`).
+Blood (unoptimiert) stammt aus dem separaten Neubau mit Blood 0.0.30 (`blood_0030_results.json`).
 
 [options="header",cols="1,2,2,2,2,2,2,2,2"]
 |===
@@ -2440,7 +2440,7 @@ sondern je Benchmark den Faktor zur schnellsten unoptimierten Variante (1× = sc
 1.5× = 50 % langsamer). Es enthält ausschließlich die unoptimierten Fassungen: C, C++, Rust, Blood, Go, C#,
 Python (mit JIT) und JavaScript (Node.js) aus dem Gesamtstand (`bench_results_python_js_opt.json`) sowie die
 unoptimierte Blood-Fassung aus der Ausgangsmessung (`bench_results_baseline.json`). Die Quellen der
-unoptimierten Blood-Fassung liegen rekonstruiert in `sources/blood_orig/`.
+unoptimierten Blood-Fassung liegen rekonstruiert in `sources/blood/`.
 
 Die Diagramme sind zusätzlich nach nativen/kompilierten Sprachen und Runtime/JIT-Sprachen (Python, JavaScript)
 getrennt; der Bezug 1× ist jeweils die schnellste unoptimierte Fassung derselben Gruppe.
@@ -2595,9 +2595,9 @@ Benchmark-Skripte: `run_bench.py`, `run_bench_rustopt.py`, `run_bench_all.py`; R
 * `sources/support/rust_repo/` ist ein eigenständiges Git-Repository mit den Rust-Programmen: `original/` und `optimized/` als
   getrennte Cargo-Workspaces, dazu `build.sh`, `README.md` und `LICENSE`. Die unveränderten Originalquellen liegen
   zusätzlich in `sources/rust/`, die optimierten Fassungen in `sources/rust_opt/` (jeweils Cargo-Workspace mit `<bench>/<bench>.rs`).
-* Die unoptimierte Blood-Fassung der Ausgangsmessung liegt rekonstruiert in `sources/blood_orig/` (zehn Benchmarks,
+* Die unoptimierte Blood-Fassung der Ausgangsmessung liegt rekonstruiert in `sources/blood/` (zehn Benchmarks,
   `common.blood`, `package.blood`, `package.lock`, ursprüngliches `README.md`); Herkunft und Prüfung stehen in
-  `sources/blood_orig/HERKUNFT.txt`. Die optimierte Fassung aus Runde 3 bleibt in `sources/blood/`.
+  `sources/blood/HERKUNFT.txt`. Die optimierte Fassung aus Runde 3 bleibt in `sources/blood_opt/`.
 * Die Python- und JavaScript-Programme liegen unverändert in `sources/python/` und `sources/javascript/`; Start-Wrapper erzeugen
   `build_python.sh` (CPython 3.14 mit JIT, `sources/support/python/run_fork.py` für `fork`) und `build_javascript.sh`
   (Node.js; `sources/javascript/package.json` nutzt `mpzjs` 0.7.1). Die optimierten Fassungen liegen in

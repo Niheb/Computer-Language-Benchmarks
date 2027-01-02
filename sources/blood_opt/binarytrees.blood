@@ -1,0 +1,201 @@
+namespace blood_bench.binarytrees
+
+@derive(Copy)
+struct Node {
+    left: u32
+    right: u32
+}
+
+// Die untersten drei Ebenen werden ohne Funktionsaufrufe aufgebaut und geprüft.
+@inline(always)
+@overflow(wrap)
+fn build0(mut nodes: Vec<Node>, _depth: i64) -> u32 {
+    let idx = (nodes.len() + 1u64).to_u32()
+    nodes.push(Node { left: 0u32, right: 0u32 })
+    idx
+}
+
+@inline(always)
+fn check0(_nodes: [Node], _idx: u32) -> i64 {
+    1i64
+}
+
+@inline(always)
+@overflow(wrap)
+fn build1(mut nodes: Vec<Node>, depth: i64) -> u32 {
+    let idx = (nodes.len() + 1u64).to_u32()
+    nodes.push(Node { left: 0u32, right: 0u32 })
+    if depth > 0i64 {
+        let r = build0(mut nodes, depth - 1i64)
+        let l = build0(mut nodes, depth - 1i64)
+        nodes[idx.to_u64() - 1u64].right = r
+        nodes[idx.to_u64() - 1u64].left = l
+    }
+    idx
+}
+
+@inline(always)
+@overflow(wrap)
+fn check1(nodes: [Node], idx: u32) -> i64 {
+    let node = nodes[idx.to_u64() - 1u64]
+    if node.left != 0u32 {
+        1i64 + check0(nodes, node.right) + check0(nodes, node.left)
+    } else {
+        1i64
+    }
+}
+
+@inline(always)
+@overflow(wrap)
+fn build2(mut nodes: Vec<Node>, depth: i64) -> u32 {
+    let idx = (nodes.len() + 1u64).to_u32()
+    nodes.push(Node { left: 0u32, right: 0u32 })
+    if depth > 0i64 {
+        let r = build1(mut nodes, depth - 1i64)
+        let l = build1(mut nodes, depth - 1i64)
+        nodes[idx.to_u64() - 1u64].right = r
+        nodes[idx.to_u64() - 1u64].left = l
+    }
+    idx
+}
+
+@inline(always)
+@overflow(wrap)
+fn check2(nodes: [Node], idx: u32) -> i64 {
+    let node = nodes[idx.to_u64() - 1u64]
+    if node.left != 0u32 {
+        1i64 + check1(nodes, node.right) + check1(nodes, node.left)
+    } else {
+        1i64
+    }
+}
+
+@inline(always)
+@overflow(wrap)
+fn build3(mut nodes: Vec<Node>, depth: i64) -> u32 {
+    let idx = (nodes.len() + 1u64).to_u32()
+    nodes.push(Node { left: 0u32, right: 0u32 })
+    if depth > 0i64 {
+        let r = build2(mut nodes, depth - 1i64)
+        let l = build2(mut nodes, depth - 1i64)
+        nodes[idx.to_u64() - 1u64].right = r
+        nodes[idx.to_u64() - 1u64].left = l
+    }
+    idx
+}
+
+@inline(always)
+@overflow(wrap)
+fn check3(nodes: [Node], idx: u32) -> i64 {
+    let node = nodes[idx.to_u64() - 1u64]
+    if node.left != 0u32 {
+        1i64 + check2(nodes, node.right) + check2(nodes, node.left)
+    } else {
+        1i64
+    }
+}
+
+@overflow(wrap)
+fn bottom_up_tree(mut nodes: Vec<Node>, depth: i64) -> u32 {
+    if depth <= 3i64 {
+        return build3(mut nodes, depth)
+    }
+    let idx = (nodes.len() + 1u64).to_u32()
+    nodes.push(Node { left: 0u32, right: 0u32 })
+    let r = bottom_up_tree(mut nodes, depth - 1i64)
+    let l = bottom_up_tree(mut nodes, depth - 1i64)
+    nodes[idx.to_u64() - 1u64].right = r
+    nodes[idx.to_u64() - 1u64].left = l
+    idx
+}
+
+@overflow(wrap)
+fn item_check(nodes: [Node], idx: u32, depth: i64) -> i64 {
+    if depth <= 3i64 {
+        return check3(nodes, idx)
+    }
+    let node = nodes[idx.to_u64() - 1u64]
+    1i64 + item_check(nodes, node.right, depth - 1i64) + item_check(nodes, node.left, depth - 1i64)
+}
+
+@overflow(wrap)
+fn sum_checks(depth: i64, iterations: u64) -> i64 needs { std.tasks.Tasks } {
+    if iterations == 0u64 {
+        return 0i64
+    }
+    let max_chunks: u64 = 64u64
+    let nchunks = if iterations < max_chunks { iterations } else { max_chunks }
+    let chunks = Vec.with_capacity<(u64, u64)>(nchunks)
+    let base = iterations / nchunks
+    let rem = iterations % nchunks
+    let start: u64 = 0u64
+    let i: u64 = 0u64
+    while i < nchunks {
+        let count = base + (if i < rem { 1u64 } else { 0u64 })
+        chunks.push((start, count))
+        start += count
+        i += 1u64
+    }
+    let node_count = (1u64 << (depth.to_u64() + 1u64)) - 1u64
+    let parts = std.tasks.par_map(chunks, { range =>
+        let count = range.1
+        let nodes = Vec.with_capacity<Node>(node_count)
+        let sum: i64 = 0i64
+        let t: u64 = 0u64
+        while t < count {
+            nodes.clear()
+            let a = bottom_up_tree(mut nodes, depth)
+            sum += item_check(nodes.view_of(), a, depth)
+            t += 1u64
+        }
+        sum
+    })
+    let total: i64 = 0i64
+    for p in parts {
+        total += p
+    }
+    total
+}
+
+pub fn main() needs { std.sys.Stdio, std.sys.Env } fails { std.sys.IoError } {
+    let args = std.os.args()
+    let n_in: u64 = if args.len() > 0u64 { std.num.parse_u64(args[0].trim()) ?? 10u64 } else { 10u64 }
+    let n = n_in.to_i64()
+    let min_depth: i64 = 4i64
+    let max_depth: i64 = if min_depth + 2i64 > n { min_depth + 2i64 } else { n }
+    let out = ""
+    {
+        let nodes = Vec.new<Node>()
+        let depth = max_depth + 1i64
+        let tree = bottom_up_tree(mut nodes, depth)
+        let check = item_check(nodes.view_of(), tree, depth)
+        out.push("stretch tree of depth ${depth}\t check: ${check}\n")
+    }
+    let long_nodes = Vec.new<Node>()
+    let long_tree = bottom_up_tree(mut long_nodes, max_depth)
+    let min_even_d = (min_depth / 2i64) * 2i64
+    let max_even_d = (max_depth / 2i64) * 2i64
+    let depths = Vec.with_capacity<u64>(16u64)
+    let depth = min_even_d
+    while depth <= max_even_d {
+        depths.push(depth.to_u64())
+        depth += 2i64
+    }
+    let totals = provide { std.tasks.PoolTasks } {
+        std.tasks.par_map(depths, { du =>
+            let d = du.to_i64()
+            let iterations: u64 = 1u64 << (max_depth - d + min_depth).to_u64()
+            sum_checks(d, iterations)
+        })
+    }
+    let idx: u64 = 0u64
+    while idx < depths.len() {
+        let d = depths[idx].to_i64()
+        let iterations: u64 = 1u64 << (max_depth - d + min_depth).to_u64()
+        out.push("${iterations}\t trees of depth ${d}\t check: ${totals[idx]}\n")
+        idx += 1u64
+    }
+    let long_check = item_check(long_nodes.view_of(), long_tree, max_depth)
+    out.push("long lived tree of depth ${max_depth}\t check: ${long_check}\n")
+    std.sys.Stdio.write_out(out)?
+}

@@ -1,5 +1,15 @@
 namespace blood_bench.mandelbrot
 
+@inline(always)
+@overflow(wrap)
+fn mand_step(mut zr: simd<f64, 4>, mut zi: simd<f64, 4>, cr: simd<f64, 4>, civ: simd<f64, 4>) {
+    let oldzr = zr
+    let oldzi = zi
+    zr = std.simd.f64x4.fma(oldzr, oldzr, std.simd.f64x4.sub(cr, std.simd.f64x4.mul(oldzi, oldzi)))
+    zi = std.simd.f64x4.fma(std.simd.f64x4.add(oldzr, oldzr), oldzi, civ)
+}
+
+@overflow(wrap)
 fn mand8(cr0: simd<f64, 4>, cr1: simd<f64, 4>, ci: f64, last_char: u8) -> u8 {
     let civ = std.simd.f64x4.splat(ci)
     let four = std.simd.f64x4.splat(4.0)
@@ -7,48 +17,33 @@ fn mand8(cr0: simd<f64, 4>, cr1: simd<f64, 4>, ci: f64, last_char: u8) -> u8 {
     let zr1 = cr1
     let zi0 = civ
     let zi1 = civ
-    let tr0 = std.simd.f64x4.mul(zr0, zr0)
-    let ti0 = std.simd.f64x4.mul(zi0, zi0)
-    let tr1 = std.simd.f64x4.mul(zr1, zr1)
-    let ti1 = std.simd.f64x4.mul(zi1, zi1)
     let round: u64 = 0u64
     while round < 12u64 {
         let k: u64 = 0u64
         while k < 4u64 {
-            zi0 = std.simd.f64x4.add(std.simd.f64x4.mul(std.simd.f64x4.add(zr0, zr0), zi0), civ)
-            zr0 = std.simd.f64x4.add(std.simd.f64x4.sub(tr0, ti0), cr0)
-            tr0 = std.simd.f64x4.mul(zr0, zr0)
-            ti0 = std.simd.f64x4.mul(zi0, zi0)
-            zi1 = std.simd.f64x4.add(std.simd.f64x4.mul(std.simd.f64x4.add(zr1, zr1), zi1), civ)
-            zr1 = std.simd.f64x4.add(std.simd.f64x4.sub(tr1, ti1), cr1)
-            tr1 = std.simd.f64x4.mul(zr1, zr1)
-            ti1 = std.simd.f64x4.mul(zi1, zi1)
+            mand_step(mut zr0, mut zi0, cr0, civ)
+            mand_step(mut zr1, mut zi1, cr1, civ)
             k += 1u64
         }
         if last_char == 0u8 {
-            let absz0 = std.simd.f64x4.add(tr0, ti0)
-            let absz1 = std.simd.f64x4.add(tr1, ti1)
+            let absz0 = std.simd.f64x4.fma(zr0, zr0, std.simd.f64x4.mul(zi0, zi0))
+            let absz1 = std.simd.f64x4.fma(zr1, zr1, std.simd.f64x4.mul(zi1, zi1))
             if (absz0 > four).all() && (absz1 > four).all() {
                 return 0u8
             }
         }
         round += 1u64
     }
-    zi0 = std.simd.f64x4.add(std.simd.f64x4.mul(std.simd.f64x4.add(zr0, zr0), zi0), civ)
-    zr0 = std.simd.f64x4.add(std.simd.f64x4.sub(tr0, ti0), cr0)
-    tr0 = std.simd.f64x4.mul(zr0, zr0)
-    ti0 = std.simd.f64x4.mul(zi0, zi0)
-    zi1 = std.simd.f64x4.add(std.simd.f64x4.mul(std.simd.f64x4.add(zr1, zr1), zi1), civ)
-    zr1 = std.simd.f64x4.add(std.simd.f64x4.sub(tr1, ti1), cr1)
-    tr1 = std.simd.f64x4.mul(zr1, zr1)
-    ti1 = std.simd.f64x4.mul(zi1, zi1)
-    let absz0 = std.simd.f64x4.add(tr0, ti0)
-    let absz1 = std.simd.f64x4.add(tr1, ti1)
+    mand_step(mut zr0, mut zi0, cr0, civ)
+    mand_step(mut zr1, mut zi1, cr1, civ)
+    let absz0 = std.simd.f64x4.fma(zr0, zr0, std.simd.f64x4.mul(zi0, zi0))
+    let absz1 = std.simd.f64x4.fma(zr1, zr1, std.simd.f64x4.mul(zi1, zi1))
     let m0: u32 = (absz0 <= four).bitmask()
     let m1: u32 = (absz1 <= four).bitmask()
     (m0 | (m1 << 4u32)).to_u8()
 }
 
+@overflow(wrap)
 fn compute_row(mut row: [u8], y: u64, inv: f64) {
     let ci = y.to_f64() * inv - 1.0
     let inv_v = std.simd.f64x4.splat(inv)

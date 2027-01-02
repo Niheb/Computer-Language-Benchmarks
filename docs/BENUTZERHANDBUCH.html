@@ -461,7 +461,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <ul class="sectlevel2">
 <li><a href="#main-measurement">5.1. Main measurement</a></li>
 <li><a href="#incremental">5.2. Incremental cache and fingerprints</a></li>
-<li><a href="#blood-orig">5.3. Separate unoptimized Blood reference</a></li>
+<li><a href="#blood-reference">5.3. Separate unoptimized Blood reference</a></li>
 <li><a href="#result-file">5.4. Result file structure</a></li>
 </ul>
 </li>
@@ -498,7 +498,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <p>This project compares ten benchmarks from the <strong>Computer Language Benchmarks Game</strong> on a Linux machine
 (AMD Ryzen 5 5500). It measures C, C++, Rust, Go, C#, Blood, Goose, Python 3.14 (experimental JIT)
 and JavaScript (Node.js), each in an unoptimized and an optimized version. A reconstructed
-unoptimized Blood reference (<code>blood_orig</code>) is included separately.</p>
+unoptimized Blood reference (<code>blood</code>) is included separately.</p>
 </div>
 <div class="paragraph">
 <p>Key features:</p>
@@ -543,7 +543,7 @@ documented fallback is used. No PGO optimizations are used.</p>
 <p>All commands in this manual are run from the project root directory unless stated otherwise.</p>
 </div>
 <div class="paragraph">
-<p>Repository layout: source code lives in the language directories (<code>sources/c/</code>, <code>sources/cpp/</code>, <code>sources/rust/</code>, <code>sources/go/</code>, <code>sources/csharp/</code>, <code>sources/blood/</code>, <code>sources/goose/</code>, <code>sources/python/</code>, <code>sources/javascript/</code>), tooling and scripts in <code>scripts/</code> (build scripts in <code>scripts/build/</code>), measurement data in <code>data/</code>, static report figures in <code>figures/</code>, documentation in <code>docs/</code>, and the generated website in <code>results/</code>.</p>
+<p>Repository layout: source code lives in the language directories (<code>sources/c/</code>, <code>sources/cpp/</code>, <code>sources/rust/</code>, <code>sources/go/</code>, <code>sources/csharp/</code>, <code>sources/blood_opt/</code>, <code>sources/goose/</code>, <code>sources/python/</code>, <code>sources/javascript/</code>), tooling and scripts in <code>scripts/</code> (build scripts in <code>scripts/build/</code>), measurement data in <code>data/</code>, static report figures in <code>figures/</code>, documentation in <code>docs/</code>, and the generated website in <code>results/</code>.</p>
 </div>
 </div>
 </div>
@@ -658,7 +658,7 @@ environment, so Python multiprocessing memory is measured as aggregate PSS over 
 <td class="tableblock halign-left valign-top"><p class="tableblock">C# sources and helper sources</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>sources/blood/</code>, <code>sources/blood_orig/</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>sources/blood_opt/</code>, <code>sources/blood/</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">optimized Blood version and reconstructed unoptimized reference</p></td>
 </tr>
 <tr>
@@ -690,7 +690,7 @@ environment, so Python multiprocessing memory is measured as aggregate PSS over 
 <td class="tableblock halign-left valign-top"><p class="tableblock">main measurement of all variants (default output <code>data/bench_results_python_js_opt.json</code>)</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>scripts/run_blood_orig.py</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>scripts/run_blood.py</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">separate measurement of the unoptimized Blood reference</p></td>
 </tr>
 <tr>
@@ -794,18 +794,18 @@ CPU optimization.</p>
 <div class="sect2">
 <h3 id="build-blood"><a class="anchor" href="#build-blood"></a>4.2. Blood</h3>
 <div class="paragraph">
-<p>The optimized Blood sources are in <code>sources/blood/</code>. Blood expects the full entry ID
+<p>The optimized Blood sources are in <code>sources/blood_opt/</code>. Blood expects the full entry ID
 <code>blood_bench.&lt;bench&gt;.main</code> as the build entry (not just the benchmark name):</p>
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="highlight"><code class="language-bash" data-lang="bash">cd sources/blood
-BLOOD_CPU=native blood build blood_bench.binarytrees.main -o ../../build/blood/binarytrees --release --opt 3</code></pre>
+<pre class="highlight"><code class="language-bash" data-lang="bash">cd sources/blood_opt
+BLOOD_CPU=native blood build blood_bench.binarytrees.main -o ../../build/blood_opt/binarytrees --release --opt 3</code></pre>
 </div>
 </div>
 <div class="paragraph">
-<p>The unoptimized Blood reference is in <code>sources/blood_orig/</code>. After switching the Blood toolchain, update the
-lockfile in <code>sources/blood_orig/</code> with <code>blood pkg update</code> if necessary.</p>
+<p>The unoptimized Blood reference is in <code>sources/blood/</code>. After switching the Blood toolchain, update the
+lockfile in <code>sources/blood/</code> with <code>blood pkg update</code> if necessary.</p>
 </div>
 </div>
 <div class="sect2">
@@ -845,8 +845,8 @@ python3 scripts/run_bench_all.py data/bench_results_python_js_opt.json</code></p
 <div class="listingblock">
 <div class="content">
 <pre class="highlight"><code class="language-bash" data-lang="bash">python3 scripts/run_bench_all.py data/bench_results_python_js_opt.json --force
-python3 scripts/run_bench_all.py data/bench_results_python_js_opt.json --variants blood
-python3 scripts/run_bench_all.py data/bench_results_python_js_opt.json --force --variants blood,blood_orig</code></pre>
+python3 scripts/run_bench_all.py data/bench_results_python_js_opt.json --variants blood_opt
+python3 scripts/run_bench_all.py data/bench_results_python_js_opt.json --force --variants blood_opt,blood</code></pre>
 </div>
 </div>
 <div class="paragraph">
@@ -887,14 +887,14 @@ ignores the cache and measures everything again.</p>
 </div>
 </div>
 <div class="sect2">
-<h3 id="blood-orig"><a class="anchor" href="#blood-orig"></a>5.3. Separate unoptimized Blood reference</h3>
+<h3 id="blood-reference"><a class="anchor" href="#blood-reference"></a>5.3. Separate unoptimized Blood reference</h3>
 <div class="listingblock">
 <div class="content">
-<pre class="highlight"><code class="language-bash" data-lang="bash">python3 scripts/run_blood_orig.py</code></pre>
+<pre class="highlight"><code class="language-bash" data-lang="bash">python3 scripts/run_blood.py</code></pre>
 </div>
 </div>
 <div class="paragraph">
-<p>The default output is <code>data/blood_orig_0030_results.json</code>. The website uses this separate rebuild as the
+<p>The default output is <code>data/blood_0030_results.json</code>. The website uses this separate rebuild as the
 reference for “Blood (unoptimized)” on the overview page; the historical baseline measurement remains
 visible on series page 01.</p>
 </div>
@@ -1157,7 +1157,7 @@ from the English results pages.</p>
 <div class="listingblock">
 <div class="content">
 <pre class="highlight"><code class="language-bash" data-lang="bash">python3 scripts/verify_outputs.py --force
-python3 scripts/verify_outputs.py --variants blood blood_orig --force
+python3 scripts/verify_outputs.py --variants blood_opt blood --force
 python3 scripts/verify_outputs.py --benchmarks fasta knucleotide --force</code></pre>
 </div>
 </div>
@@ -1285,7 +1285,7 @@ toolchain versions of historical series 01–13 were not archived separately.</p
 <p>The benchmarks are based on the programs of the
 <a href="https://benchmarksgame-team.pages.debian.net/benchmarksgame/">Computer Language Benchmarks Game</a>
 (3-Clause BSD License). Sources and provenance of the reconstructed unoptimized Blood version are
-documented in <code>../README.md</code>, the language-specific READMEs and <code>sources/blood_orig/HERKUNFT.txt</code>.</p>
+documented in <code>../README.md</code>, the language-specific READMEs and <code>sources/blood/HERKUNFT.txt</code>.</p>
 </div>
 <div class="paragraph">
 <p>Further documents:</p>
@@ -1320,7 +1320,7 @@ documented in <code>../README.md</code>, the language-specific READMEs and <code
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2027-01-02 09:27:25 +0100
+Last updated 2027-01-02 09:37:51 +0100
 </div>
 </div>
 </body>

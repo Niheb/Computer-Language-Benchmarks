@@ -10,7 +10,7 @@ from pathlib import Path
 import bench_common
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSIONS = ["c", "c_opt", "rust", "rust_opt", "blood", "goose", "goose_opt", "go", "go_opt",
+VERSIONS = ["c", "c_opt", "rust", "rust_opt", "blood_opt", "goose", "goose_opt", "go", "go_opt",
             "cpp", "cpp_opt", "csharp", "csharp_opt", "python_jit", "python_opt",
             "javascript", "javascript_opt"]
 SCALING = {

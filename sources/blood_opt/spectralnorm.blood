@@ -1,0 +1,73 @@
+namespace blood_bench.spectralnorm
+
+// Vier Ergebniszeilen je AVX-Register; die Nenner werden fortlaufend addiert.
+@overflow(wrap)
+fn compute_chunk(vs: [f64], mut chunk: [f64], base_out: u64, transpose: bool) {
+    let c: u64 = 0u64
+    while c < chunk.len() {
+        let a0: [f64; 4] = [0.0; 4]
+        let s0: [f64; 4] = [0.0; 4]
+        for k in 0..4u64 {
+            let i = base_out + c + k
+            a0[k] = (i * (i + 1u64) / 2u64 + (if transpose { 0u64 } else { i }) + 1u64).to_f64()
+            s0[k] = (i + (if transpose { 2u64 } else { 1u64 })).to_f64()
+        }
+        let a = std.simd.f64x4.from_array(a0)
+        let step = std.simd.f64x4.from_array(s0)
+        let one = std.simd.f64x4.splat(1.0)
+        let sum = std.simd.f64x4.splat(0.0)
+        let j: u64 = 0u64
+        while j < vs.len() {
+            sum = std.simd.f64x4.add(sum, std.simd.f64x4.div(std.simd.f64x4.splat(vs[j]), a))
+            a = std.simd.f64x4.add(a, step)
+            step = std.simd.f64x4.add(step, one)
+            j += 1u64
+        }
+        let k: u64 = 0u64
+        while k < 4u64 && c + k < chunk.len() {
+            chunk[c + k] = sum.lane(k)
+            k += 1u64
+        }
+        c += 4u64
+    }
+}
+
+fn mult(v: Vec<f64>, mut out: Vec<f64>, transpose: bool) needs { std.tasks.Tasks } {
+    let chunk_len: u64 = 64u64
+    let vs = v.view_of()
+    std.tasks.par_for_chunks_mut(mut out, chunk_len, { chunk_idx, chunk =>
+        compute_chunk(vs, mut chunk, chunk_idx * chunk_len, transpose)
+    })
+}
+
+fn mult_at_av(v: Vec<f64>, mut out: Vec<f64>, mut tmp: Vec<f64>) needs { std.tasks.Tasks } {
+    mult(v, mut tmp, false)
+    mult(tmp, mut out, true)
+}
+
+fn dot(v: Vec<f64>, u: Vec<f64>) -> f64 {
+    let s: f64 = 0.0
+    for i in 0..v.len() {
+        s += v[i] * u[i]
+    }
+    s
+}
+
+pub fn main() needs { std.sys.Stdio, std.sys.Env } fails { std.sys.IoError } {
+    let args = std.os.args()
+    let n: u64 = if args.len() > 0u64 { std.num.parse_u64(args[0].trim()) ?? 100u64 } else { 100u64 }
+    let u = Vec.filled<f64>(n, 1.0)
+    let v = Vec.filled<f64>(n, 0.0)
+    let tmp = Vec.filled<f64>(n, 0.0)
+    provide { std.tasks.PoolTasks } {
+        for _ in 0..10u64 {
+            mult_at_av(u, mut v, mut tmp)
+            mult_at_av(v, mut u, mut tmp)
+        }
+    }
+    let answer = (dot(u, v) / dot(v, v)).sqrt()
+    let out = ""
+    std.text.push_f64(mut out, answer, 9u8)
+    out.push("\n")
+    std.sys.Stdio.write_out(out)?
+}

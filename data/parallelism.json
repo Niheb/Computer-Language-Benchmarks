@@ -141,7 +141,7 @@
           "median_wall_s": 0.1565110215,
           "median_cpu_s": 1.536512
         },
-        "blood_orig": {
+        "blood": {
           "runs": [
             {
               "wall_s": 0.566054351,
@@ -162,7 +162,7 @@
           "median_wall_s": 0.553082385,
           "median_cpu_s": 5.229863
         },
-        "blood": {
+        "blood_opt": {
           "runs": [
             {
               "wall_s": 0.175017364,
@@ -527,7 +527,7 @@
           "median_wall_s": 0.006080764000000001,
           "median_cpu_s": 0.005922500000000001
         },
-        "blood_orig": {
+        "blood": {
           "runs": [
             {
               "wall_s": 0.665973206,
@@ -548,7 +548,7 @@
           "median_wall_s": 0.6704493985,
           "median_cpu_s": 1.0251795000000001
         },
-        "blood": {
+        "blood_opt": {
           "runs": [
             {
               "wall_s": 0.005991945,
@@ -911,7 +911,7 @@
           "median_wall_s": 0.047760213999999995,
           "median_cpu_s": 0.39694850000000004
         },
-        "blood_orig": {
+        "blood": {
           "runs": [
             {
               "wall_s": 2.887799023,
@@ -932,7 +932,7 @@
           "median_wall_s": 2.8697544209999997,
           "median_cpu_s": 11.187491999999999
         },
-        "blood": {
+        "blood_opt": {
           "runs": [
             {
               "wall_s": 0.135784094,
@@ -1297,7 +1297,7 @@
           "median_wall_s": 0.399709636,
           "median_cpu_s": 0.39865
         },
-        "blood_orig": {
+        "blood": {
           "runs": [
             {
               "wall_s": 0.814049601,
@@ -1318,7 +1318,7 @@
           "median_wall_s": 0.81205536,
           "median_cpu_s": 0.809198
         },
-        "blood": {
+        "blood_opt": {
           "runs": [
             {
               "wall_s": 0.402726849,
@@ -1681,7 +1681,7 @@
           "median_wall_s": 0.4930790815,
           "median_cpu_s": 2.1459285
         },
-        "blood_orig": {
+        "blood": {
           "runs": [
             {
               "wall_s": 0.621859462,
@@ -1702,7 +1702,7 @@
           "median_wall_s": 0.623885899,
           "median_cpu_s": 0.9839899999999999
         },
-        "blood": {
+        "blood_opt": {
           "runs": [
             {
               "wall_s": 0.517109474,
@@ -2065,7 +2065,7 @@
           "median_wall_s": 0.0233127985,
           "median_cpu_s": 0.0683095
         },
-        "blood_orig": {
+        "blood": {
           "runs": [
             {
               "wall_s": 0.157603358,
@@ -2086,7 +2086,7 @@
           "median_wall_s": 0.159102419,
           "median_cpu_s": 0.662519
         },
-        "blood": {
+        "blood_opt": {
           "runs": [
             {
               "wall_s": 0.027954817,

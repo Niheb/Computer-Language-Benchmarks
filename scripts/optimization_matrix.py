@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 BENCH = ["binarytrees", "fannkuchredux", "fasta", "knucleotide", "mandelbrot",
          "nbody", "pidigits", "regexredux", "revcomp", "spectralnorm"]
 ORIGINALS = ["c", "cpp", "rust", "go", "csharp", "python_jit", "javascript", "goose"]
-OPT = ["c_opt", "cpp_opt", "rust_opt", "go_opt", "csharp_opt", "python_opt", "javascript_opt", "blood", "goose_opt"]
+OPT = ["c_opt", "cpp_opt", "rust_opt", "go_opt", "csharp_opt", "python_opt", "javascript_opt", "blood_opt", "goose_opt"]
 FALLBACK = {
     ("c_opt", "nbody"), ("c_opt", "pidigits"),
     ("rust_opt", "mandelbrot"), ("rust_opt", "nbody"),
@@ -30,7 +30,7 @@ def build_matrix():
         matrix[b] = {}
         for v in ORIGINALS:
             matrix[b][v] = "original"
-        matrix[b]["blood_orig"] = "original"
+        matrix[b]["blood"] = "original"
         for v in OPT:
             if (v, b) in FALLBACK:
                 matrix[b][v] = "fallback"
@@ -42,11 +42,11 @@ def build_matrix():
 
 
 def adoc_table(matrix):
-    cols = ["c", "c_opt", "cpp", "cpp_opt", "rust", "rust_opt", "blood_orig", "blood",
+    cols = ["c", "c_opt", "cpp", "cpp_opt", "rust", "rust_opt", "blood", "blood_opt",
             "goose", "goose_opt", "go", "go_opt", "csharp", "csharp_opt", "python_jit", "python_opt",
             "javascript", "javascript_opt"]
     names = {"c": "C O", "c_opt": "C opt", "cpp": "C++ O", "cpp_opt": "C++ opt",
-             "rust": "Rust O", "rust_opt": "Rust opt", "blood_orig": "Blood", "blood": "Blood opt",
+             "rust": "Rust O", "rust_opt": "Rust opt", "blood": "Blood", "blood_opt": "Blood opt",
              "goose": "Goose", "goose_opt": "Goose opt", "go": "Go O", "go_opt": "Go opt", "csharp": "C# O", "csharp_opt": "C# opt",
              "python_jit": "Py JIT", "python_opt": "Py opt", "javascript": "JS O", "javascript_opt": "JS opt"}
     lines = ["[options=\"header\",cols=\"2," + ",".join(["1"] * len(cols)) + "\"]", "|===",

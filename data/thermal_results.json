@@ -4,7 +4,7 @@
     "12"
   ],
   "runs_per_variant": 3,
-  "method": "3 direkt aufeinanderfolgende L\u00e4ufe je optimierter Variante; Temperatur (k10temp) und CPU-MHz alle 0,2 s gesampelt; Drift = (letzter Lauf / erster Lauf - 1) x 100.",
+  "method": "3 direkt aufeinanderfolgende Läufe je optimierter Variante; Temperatur (k10temp) und CPU-MHz alle 0,2 s gesampelt; Drift = (letzter Lauf / erster Lauf - 1) x 100.",
   "variants": {
     "rust_opt": {
       "runs_s": [
@@ -27,7 +27,7 @@
       "mhz_max": 3959.1089166666666,
       "drift_pct": 3.018070463200684
     },
-    "blood": {
+    "blood_opt": {
       "runs_s": [
         0.825783115,
         0.82783966,

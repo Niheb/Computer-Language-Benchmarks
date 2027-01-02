@@ -1,82 +1,61 @@
 namespace blood_bench.pidigits
 
-@repr(C)
-struct Mpz {
-    alloc: i32
-    size: i32
-    limbs: u64
-}
-
-extern service Gmp {
-    fn init_set_ui(mut x: Mpz, v: u64) = "__gmpz_init_set_ui";
-    fn mul_2exp(mut r: Mpz, a: Mpz, bits: u64) = "__gmpz_mul_2exp";
-    fn mul_ui(mut r: Mpz, a: Mpz, b: u64) = "__gmpz_mul_ui";
-    fn add(mut r: Mpz, a: Mpz, b: Mpz) = "__gmpz_add";
-    fn submul_ui(mut r: Mpz, a: Mpz, b: u64) = "__gmpz_submul_ui";
-    fn tdiv_q(mut q: Mpz, n: Mpz, d: Mpz) = "__gmpz_tdiv_q";
-    fn cmp(a: Mpz, b: Mpz) -> i32 = "__gmpz_cmp";
-    fn get_ui(a: Mpz) -> u64 = "__gmpz_get_ui";
-}
-
 struct Context {
-    q: Mpz
-    r: Mpz
-    t: Mpz
-    tmp1: Mpz
-    tmp2: Mpz
+    q: std.bigint.BigInt
+    r: std.bigint.BigInt
+    t: std.bigint.BigInt
     k: u32
 }
 
-fn mpz(v: u64) -> Mpz needs { Gmp } {
-    let x = Mpz { alloc: 0i32, size: 0i32, limbs: 0u64 }
-    Gmp.init_set_ui(mut x, v)
-    x
-}
-
-fn Context.new() -> Context needs { Gmp } {
-    Context { q: mpz(1u64), r: mpz(0u64), t: mpz(1u64), tmp1: mpz(0u64), tmp2: mpz(0u64), k: 0u32 }
-}
-
-@overflow(wrap)
-fn Context.next_term(mut c: Context) needs { Gmp } {
-    c.k += 1u32
-    let k2 = (c.k * 2u32 + 1u32).to_u64()
-    Gmp.mul_2exp(mut c.tmp1, c.q, 1u64)
-    Gmp.add(mut c.tmp2, c.r, c.tmp1)
-    Gmp.mul_ui(mut c.r, c.tmp2, k2)
-    Gmp.mul_ui(mut c.tmp1, c.t, k2)
-    std.mem.swap(mut c.t, mut c.tmp1)
-    Gmp.mul_ui(mut c.tmp1, c.q, c.k.to_u64())
-    std.mem.swap(mut c.q, mut c.tmp1)
-}
-
-fn Context.extract(mut c: Context, nth: u32) -> u8 needs { Gmp } {
-    if nth == 4u32 {
-        Gmp.mul_2exp(mut c.tmp1, c.q, 2u64)
-    } else {
-        Gmp.mul_ui(mut c.tmp1, c.q, nth.to_u64())
+fn Context.new() -> Context {
+    Context {
+        q: std.bigint.BigInt.from_u64(1u64)
+        r: std.bigint.BigInt.zero()
+        t: std.bigint.BigInt.from_u64(1u64)
+        k: 0u32
     }
-    Gmp.add(mut c.tmp2, c.tmp1, c.r)
-    Gmp.tdiv_q(mut c.tmp1, c.tmp2, c.t)
-    Gmp.get_ui(c.tmp1).to_u8()
 }
 
-fn Context.produce(mut c: Context, n: u8) needs { Gmp } {
-    Gmp.mul_ui(mut c.tmp1, c.q, 10u64)
-    std.mem.swap(mut c.q, mut c.tmp1)
-    Gmp.submul_ui(mut c.r, c.t, n.to_u64())
-    Gmp.mul_ui(mut c.tmp1, c.r, 10u64)
-    std.mem.swap(mut c.r, mut c.tmp1)
+fn Context.next_term(mut c: Context) {
+    c.k += 1u32
+    let k2 = c.k * 2u32 + 1u32
+    let tmp1 = std.bigint.BigInt.shl(c.q, 1u64)
+    c.r = std.bigint.BigInt.add(c.r, tmp1)
+    let k2b = std.bigint.BigInt.from_u64(k2.to_u64())
+    c.r = std.bigint.BigInt.mul(c.r, k2b)
+    c.t = std.bigint.BigInt.mul(c.t, k2b)
+    let kb = std.bigint.BigInt.from_u64(c.k.to_u64())
+    c.q = std.bigint.BigInt.mul(c.q, kb)
 }
 
-fn Context.next(mut c: Context) -> u8 needs { Gmp } {
+fn Context.extract(c: Context, nth: u32) -> u8 fails { std.DivByZero } {
+    let tmp1 = if nth == 4u32 {
+        std.bigint.BigInt.shl(c.q, 2u64)
+    } else {
+        std.bigint.BigInt.mul(c.q, std.bigint.BigInt.from_u64(nth.to_u64()))
+    }
+    let tmp2 = std.bigint.BigInt.add(tmp1, c.r)
+    let quot = std.bigint.BigInt.div(tmp2, c.t)?
+    let v = std.bigint.BigInt.to_u64_checked(quot) ?? 0u64
+    v.to_u8()
+}
+
+fn Context.produce(mut c: Context, n: u8) {
+    c.q = std.bigint.BigInt.mul(c.q, std.bigint.BigInt.from_u64(10u64))
+    let nb = std.bigint.BigInt.from_u64(n.to_u64())
+    let tn = std.bigint.BigInt.mul(c.t, nb)
+    c.r = std.bigint.BigInt.sub(c.r, tn)
+    c.r = std.bigint.BigInt.mul(c.r, std.bigint.BigInt.from_u64(10u64))
+}
+
+fn Context.next(mut c: Context) -> u8 fails { std.DivByZero } {
     while true {
         c.next_term()
-        if Gmp.cmp(c.q, c.r) > 0i32 {
+        if c.q > c.r {
             continue
         }
-        let d = c.extract(3u32)
-        if d != c.extract(4u32) {
+        let d = c.extract(3u32)?
+        if d != c.extract(4u32)? {
             continue
         }
         c.produce(d)
@@ -85,16 +64,19 @@ fn Context.next(mut c: Context) -> u8 needs { Gmp } {
     0u8
 }
 
-fn digits(n: u64) needs { std.sys.Stdio, Gmp } fails { std.sys.IoError } {
+pub fn main() needs { std.sys.Stdio, std.sys.Env } fails { std.sys.IoError, std.DivByZero } {
+    let args = std.os.args()
+    let n: u64 = if args.len() > 0u64 { std.num.parse_u64(args[0].trim()) ?? 27u64 } else { 27u64 }
     let c = Context.new()
-    let out = std.bytes.Bytes.with_capacity(n * 2u64)
+    let out = std.bytes.Bytes.with_capacity(1024u64)
     let d: u64 = 0u64
     while d < n {
         let rem = n - d
         let count = if rem >= 10u64 { 10u64 } else { rem }
         let i: u64 = 0u64
         while i < count {
-            out.push_byte(48u8 + c.next())
+            let digit = c.next()?
+            out.push_byte(48u8 + digit)
             i += 1u64
         }
         while i < 10u64 {
@@ -106,14 +88,9 @@ fn digits(n: u64) needs { std.sys.Stdio, Gmp } fails { std.sys.IoError } {
         out.push_u64(d + count)
         out.push_byte(10u8)
         d += count
+        if out.len() > 65536u64 {
+            blood_bench.common.flush_bytes(mut out)?
+        }
     }
     blood_bench.common.flush_bytes(mut out)?
-}
-
-pub fn main() needs { std.sys.Stdio, std.sys.Env } fails { std.sys.IoError } {
-    let args = std.os.args()
-    let n: u64 = if args.len() > 0u64 { std.num.parse_u64(args[0].trim()) ?? 27u64 } else { 27u64 }
-    provide { Gmp } {
-        digits(n)?
-    }
 }

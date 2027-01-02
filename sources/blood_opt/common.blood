@@ -13,13 +13,23 @@ pub fn flush_bytes(mut out: std.bytes.Bytes) needs { std.sys.Stdio } fails { std
     }
 }
 
+@overflow(wrap)
 pub fn find_byte(data: [u8], from: u64, b: u8) -> u64 {
     let i = from
-    while i < data.len() {
+    let len = data.len()
+    let target = std.simd.u8x32.splat(b)
+    while i + 32u64 <= len {
+        let mask = (std.simd.u8x32.load_slice(data, i) == target).bitmask()
+        if mask != 0u32 {
+            return i + std.u32.trailing_zeros(mask).to_u64()
+        }
+        i += 32u64
+    }
+    while i < len {
         if data[i] == b {
             return i
         }
         i += 1u64
     }
-    data.len()
+    len
 }

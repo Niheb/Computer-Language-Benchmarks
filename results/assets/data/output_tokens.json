@@ -134,7 +134,7 @@
         "spectralnorm": 633
       }
     },
-    "blood": {
+    "blood_opt": {
       "total": 19471,
       "benchmarks": {
         "binarytrees": 1969,
@@ -269,7 +269,7 @@
         "spectralnorm": 1233
       }
     },
-    "blood_orig": {
+    "blood": {
       "total": 15133,
       "benchmarks": {
         "binarytrees": 1070,

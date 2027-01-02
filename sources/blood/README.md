@@ -5,16 +5,16 @@ vectorized like the Rust versions where Blood supports it.
 
 | Benchmark | Entry | Default argument | Input | Implementation |
 |---|---|---|---|---|
-| binarytrees | `blood_bench.binarytrees.main` | 10 | – | parallel depths + parallel work chunks (`par_map`), lowest three tree levels inlined |
-| fannkuchredux | `blood_bench.fannkuchredux.main` | 7 | – | parallel work blocks + SIMD `u8x16` kernel (as in the C program) |
-| fasta | `blood_bench.fasta.main` | 1000 | – | LCG period (139968) generated once per distribution, SIMD `u32x8` pick, cycle blocks written repeatedly |
-| knucleotide | `blood_bench.knucleotide.main` | – | FASTA on stdin | parallel single pass over raw input (64 chunks via `par_map`, newlines skipped, no intermediate copy) for 1-/2-mers and all queries |
-| mandelbrot | `blood_bench.mandelbrot.main` | 200 | – | parallel rows + 8-wide SIMD (two `f64x4`), FMA steps like the optimized C#/Rust kernels |
+| binarytrees | `blood_bench.binarytrees.main` | 10 | – | parallel depths + parallel work chunks (`par_map`) |
+| fannkuchredux | `blood_bench.fannkuchredux.main` | 7 | – | parallel work blocks + SIMD `u8x16` swizzle |
+| fasta | `blood_bench.fasta.main` | 1000 | – | 2 pool threads with shared RNG/output handshake + SIMD `u32x4` pick |
+| knucleotide | `blood_bench.knucleotide.main` | – | FASTA on stdin | 7 frequency maps in parallel (`par_map`) |
+| mandelbrot | `blood_bench.mandelbrot.main` | 200 | – | parallel rows + 8-wide SIMD (two `f64x4`) |
 | nbody | `blood_bench.nbody.main` | 1000 | – | single-threaded, `f64x4` SIMD |
-| pidigits | `blood_bench.pidigits.main` | 27 | – | single-threaded, GMP via FFI (like Rust's `rug`) |
-| regexredux | `blood_bench.regexredux.main` | – | FASTA on stdin | concurrent replacement + parallel pattern counts, PCRE2 JIT via FFI with match context and dedicated JIT stack |
-| revcomp | `blood_bench.revcomp.main` | – | FASTA on stdin | parallel chunks per sequence + SIMD `u8x32` reverse/complement |
-| spectralnorm | `blood_bench.spectralnorm.main` | 100 | – | parallel output chunks + `f64x4` SIMD |
+| pidigits | `blood_bench.pidigits.main` | 27 | – | single-threaded, `std.bigint.BigInt` |
+| regexredux | `blood_bench.regexredux.main` | – | FASTA on stdin | concurrent replacement + parallel pattern counts, `pkg/regex` |
+| revcomp | `blood_bench.revcomp.main` | – | FASTA on stdin | parallel chunks per sequence + SIMD `u8x16` reverse/complement |
+| spectralnorm | `blood_bench.spectralnorm.main` | 100 | – | parallel output chunks + `f64x2` SIMD |
 
 ## Run
 
@@ -29,8 +29,7 @@ blood run --release blood_bench.mandelbrot.main -- 200
 BLOOD_THREADS=4 blood run --release blood_bench.fannkuchredux.main -- 12
 ```
 
-The package links the system libraries `libgmp` and `libpcre2-8` (see `ffi` in
-`package.blood`), so every binary of the package needs them at run time.
+The package depends on Blood's `regex` package (`package.blood` / `package.lock`).
 `common.blood` holds shared stdin/buffer helpers.
 
 ## Notes
@@ -39,8 +38,8 @@ The package links the system libraries `libgmp` and `libpcre2-8` (see `ffi` in
   scoped `fork` + `std.sync.Shared/Mutex`). SIMD uses `std.simd` (`u8x16`,
   `u32x4`, `f64x2`, `f64x4`).
 - `pidigits` and `nbody` are single-threaded in Rust too; `pidigits` keeps the
-  same Gibbons spigot algorithm on GMP. `regexredux` calls the same PCRE2 JIT
-  functions as the Rust version.
+  same Gibbons spigot algorithm on Blood's `BigInt`. `regexredux` uses Blood's
+  `regex` package (`Matcher.find_bytes_at`) instead of PCRE2 JIT.
 - Outputs were compared against the C/Python/Rust-equivalent references:
   binarytrees (n=10/14), fannkuchredux (n=7/10/12 vs C), fasta (n=1000/100000,
   byte-exact vs C, incl. `BLOOD_THREADS=1`), knucleotide (exact), mandelbrot

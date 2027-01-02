@@ -17,7 +17,7 @@ BENCH = ["binarytrees", "fannkuchredux", "fasta", "knucleotide", "mandelbrot",
          "nbody", "pidigits", "regexredux", "revcomp", "spectralnorm"]
 
 VARIANTS = ["c", "c_opt", "cpp", "cpp_opt", "rust", "rust_opt",
-            "go", "go_opt", "blood", "goose", "goose_opt", "csharp", "csharp_opt",
+            "go", "go_opt", "blood", "blood_opt", "goose", "goose_opt", "csharp", "csharp_opt",
             "python_jit", "python_opt", "javascript", "javascript_opt"]
 
 ORIG_DIR = {"c": "c", "cpp": "cpp", "rust": "rust", "go": "go",
@@ -55,14 +55,14 @@ def source_file(variant, bench):
             return p
         # pidigits uebernimmt das Go-Original (siehe build_go_opt.sh)
         return ROOT / "sources" / "go" / f"{bench}.go"
-    if variant == "blood":
-        return ROOT / "sources" / "blood" / f"{bench}.blood"
+    if variant == "blood_opt":
+        return ROOT / "sources" / "blood_opt" / f"{bench}.blood"
     if variant == "goose":
         return ROOT / "sources" / "goose" / f"{bench}.goose"
     if variant == "goose_opt":
         return ROOT / "sources" / "goose_opt" / f"{bench}.goose"
-    if variant == "blood_orig":
-        return ROOT / "sources" / "blood_orig" / f"{bench}.blood"
+    if variant == "blood":
+        return ROOT / "sources" / "blood" / f"{bench}.blood"
     raise KeyError(variant)
 
 

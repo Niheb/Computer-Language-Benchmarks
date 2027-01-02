@@ -41,7 +41,7 @@ def git_commit():
 
 
 def main():
-    variants = ["c", "c_opt", "rust", "rust_opt", "blood", "goose", "goose_opt", "go", "go_opt", "cpp", "cpp_opt",
+    variants = ["c", "c_opt", "rust", "rust_opt", "blood", "blood_opt", "goose", "goose_opt", "go", "go_opt", "cpp", "cpp_opt",
                 "csharp", "csharp_opt", "python_jit", "python_opt", "javascript", "javascript_opt"]
     tools = {v: bench_cache.tool_version(v) for v in variants}
     tools["clang"] = cmd_out(["clang", "--version"])

@@ -5,7 +5,7 @@
     "c_opt",
     "rust",
     "rust_opt",
-    "blood",
+    "blood_opt",
     "goose",
     "goose_opt",
     "go",
@@ -318,7 +318,7 @@
         0.058966316
       ]
     },
-    "blood": {
+    "blood_opt": {
       "binarytrees": [
         0.151455092,
         0.152381636,
@@ -1614,7 +1614,7 @@
         2740
       ]
     },
-    "blood": {
+    "blood_opt": {
       "binarytrees": [
         133520,
         154976,
@@ -2660,7 +2660,7 @@
       "revcomp": [],
       "spectralnorm": []
     },
-    "blood": {
+    "blood_opt": {
       "binarytrees": [
         1.376522,
         1.322623,
@@ -3134,7 +3134,7 @@
       "revcomp": [],
       "spectralnorm": []
     },
-    "blood": {
+    "blood_opt": {
       "binarytrees": [
         0.030063,
         0.024975,
@@ -3608,7 +3608,7 @@
       "revcomp": [],
       "spectralnorm": []
     },
-    "blood": {
+    "blood_opt": {
       "binarytrees": [
         68.5,
         68.75,
@@ -3994,7 +3994,7 @@
       "revcomp": [],
       "spectralnorm": []
     },
-    "blood": {
+    "blood_opt": {
       "binarytrees": [
         2.8857421875,
         3.01708984375,
@@ -4380,7 +4380,7 @@
       "revcomp": "3570c0639332bf989bd889a4411174a7cc6faea57e4edd256ed7e6d363fc2947",
       "spectralnorm": "b99e41b5c1db1de93871cdbe5829fafe9afef198dcb284f90b7b006bd94196b8"
     },
-    "blood": {
+    "blood_opt": {
       "binarytrees": "486a8279cb5ad7c49fc6e8be262847047495d06dc8653845e8e73d74b96c6a12",
       "fannkuchredux": "5c72828f70d780f1f40960acb7c94f6903884da1aa43d505a7409fe249a3f82d",
       "fasta": "ec6112924b9b0cbab22bfecbaafd8499f5011f2d06b7b5ec9be34aff157ba9de",
@@ -4586,7 +4586,7 @@
       "revcomp": "cached",
       "spectralnorm": "cached"
     },
-    "blood": {
+    "blood_opt": {
       "binarytrees": "measured",
       "fannkuchredux": "measured",
       "fasta": "measured",
@@ -4858,7 +4858,7 @@
       "revcomp": 305,
       "spectralnorm": 63
     },
-    "blood": {
+    "blood_opt": {
       "binarytrees": 188,
       "fannkuchredux": 132,
       "fasta": 100,
@@ -5113,7 +5113,7 @@
       "revcomp": "927140f479a933bdd77038894bf987ab2ec4bc707b9bda2d737bae09a714a5b6",
       "spectralnorm": "f9d5b5e3eb7657cf1bbba4cc856651864df9cd9fd9a6be9b9bc5fcbb67150deb"
     },
-    "blood": {
+    "blood_opt": {
       "binarytrees": "341de11a51feab3d8122b4b5d6a68b038a2d14434aa9bc2372f39300bf5f48e1",
       "fannkuchredux": "4265a65135c506a68d90d6474003fb9030b7ee244a06c046bd89b3932a28ce20",
       "fasta": "3fcf4f78104c8a65ef210fe1d469f4e473456c791225f2f1f9114f4986aa09fa",
@@ -5319,7 +5319,7 @@
       "revcomp": true,
       "spectralnorm": true
     },
-    "blood": {
+    "blood_opt": {
       "binarytrees": true,
       "fannkuchredux": true,
       "fasta": true,
@@ -5627,7 +5627,7 @@
         "revcomp": 0.022233912,
         "spectralnorm": 0.05851073180000001
       },
-      "blood": {
+      "blood_opt": {
         "binarytrees": 0.1610062994,
         "fannkuchredux": 0.8269884402000001,
         "fasta": 0.005809619333333333,
@@ -5833,7 +5833,7 @@
         "revcomp": 51.440625,
         "spectralnorm": 2.64765625
       },
-      "blood": {
+      "blood_opt": {
         "binarytrees": 154.975,
         "fannkuchredux": 2.81953125,
         "fasta": 3.4270833333333335,
@@ -6521,7 +6521,7 @@
           "relative_spread": 1.0155518831664505
         }
       },
-      "blood": {
+      "blood_opt": {
         "binarytrees": {
           "n": 5,
           "mean": 0.1610062994,
@@ -8767,7 +8767,7 @@
           "relative_spread": 1.0239162929745889
         }
       },
-      "blood": {
+      "blood_opt": {
         "binarytrees": {
           "n": 5,
           "mean": 154.975,

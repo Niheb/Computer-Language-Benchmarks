@@ -38,12 +38,12 @@ def _files_for(variant, bench):
     if variant == "rust_opt":
         return [f"sources/rust_opt/{bench}/{bench}.rs", f"sources/rust_opt/{bench}/Cargo.toml",
                 "sources/rust_opt/Cargo.toml", "sources/rust_opt/Cargo.lock"]
+    if variant == "blood_opt":
+        return [f"sources/blood_opt/{bench}.blood", "sources/blood_opt/common.blood",
+                "sources/blood_opt/package.blood", "sources/blood_opt/package.lock"]
     if variant == "blood":
         return [f"sources/blood/{bench}.blood", "sources/blood/common.blood",
                 "sources/blood/package.blood", "sources/blood/package.lock"]
-    if variant == "blood_orig":
-        return [f"sources/blood_orig/{bench}.blood", "sources/blood_orig/common.blood",
-                "sources/blood_orig/package.blood", "sources/blood_orig/package.lock"]
     if variant == "goose":
         return [f"sources/goose/{bench}.goose", "scripts/build/build_goose.sh"]
     if variant == "goose_opt":
@@ -112,7 +112,7 @@ def _tool_version_cached(variant):
         return _run(["g++", "--version"]).splitlines()[0]
     if variant in ("rust", "rust_opt"):
         return _run(["rustc", "--version"]) + " | " + _run(["cargo", "--version"])
-    if variant in ("blood", "blood_orig"):
+    if variant in ("blood_opt", "blood"):
         return _run(["blood", "--version"]).splitlines()[0]
     if variant in ("go", "go_opt"):
         return _run(["go", "version"])

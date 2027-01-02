@@ -230,6 +230,33 @@
       }
     },
     "blood": {
+      "total": 1203,
+      "benchmarks": {
+        "binarytrees": 104,
+        "fannkuchredux": 161,
+        "fasta": 184,
+        "knucleotide": 126,
+        "mandelbrot": 85,
+        "nbody": 111,
+        "pidigits": 89,
+        "regexredux": 110,
+        "revcomp": 147,
+        "spectralnorm": 86
+      },
+      "files": {
+        "binarytrees": "sources/blood/binarytrees.blood",
+        "fannkuchredux": "sources/blood/fannkuchredux.blood",
+        "fasta": "sources/blood/fasta.blood",
+        "knucleotide": "sources/blood/knucleotide.blood",
+        "mandelbrot": "sources/blood/mandelbrot.blood",
+        "nbody": "sources/blood/nbody.blood",
+        "pidigits": "sources/blood/pidigits.blood",
+        "regexredux": "sources/blood/regexredux.blood",
+        "revcomp": "sources/blood/revcomp.blood",
+        "spectralnorm": "sources/blood/spectralnorm.blood"
+      }
+    },
+    "blood_opt": {
       "total": 1466,
       "benchmarks": {
         "binarytrees": 188,
@@ -244,16 +271,16 @@
         "spectralnorm": 68
       },
       "files": {
-        "binarytrees": "sources/blood/binarytrees.blood",
-        "fannkuchredux": "sources/blood/fannkuchredux.blood",
-        "fasta": "sources/blood/fasta.blood",
-        "knucleotide": "sources/blood/knucleotide.blood",
-        "mandelbrot": "sources/blood/mandelbrot.blood",
-        "nbody": "sources/blood/nbody.blood",
-        "pidigits": "sources/blood/pidigits.blood",
-        "regexredux": "sources/blood/regexredux.blood",
-        "revcomp": "sources/blood/revcomp.blood",
-        "spectralnorm": "sources/blood/spectralnorm.blood"
+        "binarytrees": "sources/blood_opt/binarytrees.blood",
+        "fannkuchredux": "sources/blood_opt/fannkuchredux.blood",
+        "fasta": "sources/blood_opt/fasta.blood",
+        "knucleotide": "sources/blood_opt/knucleotide.blood",
+        "mandelbrot": "sources/blood_opt/mandelbrot.blood",
+        "nbody": "sources/blood_opt/nbody.blood",
+        "pidigits": "sources/blood_opt/pidigits.blood",
+        "regexredux": "sources/blood_opt/regexredux.blood",
+        "revcomp": "sources/blood_opt/revcomp.blood",
+        "spectralnorm": "sources/blood_opt/spectralnorm.blood"
       }
     },
     "goose": {

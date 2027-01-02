@@ -15,20 +15,20 @@ ROOT = Path(__file__).resolve().parents[1]
 data = json.loads((ROOT / "data" / "bench_results_python_js_opt.json").read_text())
 # Unoptimierte Blood-Fassung aus der Ausgangsmessung fuer den unoptimierten Boxplot.
 baseline = json.loads((ROOT / "data" / "bench_results_baseline.json").read_text())
-data["timings"]["blood_orig"] = baseline["timings"]["blood"]
+data["timings"]["blood"] = baseline["timings"]["blood"]
 
 LABELS = {"c": "C\nOriginal", "c_opt": "C\noptimiert", "rust": "Rust\nOriginal",
-          "rust_opt": "Rust\noptimiert", "blood": "Blood\noptimiert",
+          "rust_opt": "Rust\noptimiert", "blood_opt": "Blood\noptimiert",
           "go": "Go\nOriginal", "cpp": "C++\nOriginal",
           "go_opt": "Go\noptimiert", "cpp_opt": "C++\noptimiert",
-          "csharp": "C#\nOriginal", "csharp_opt": "C#\noptimiert", "blood_orig": "Blood",
+          "csharp": "C#\nOriginal", "csharp_opt": "C#\noptimiert", "blood": "Blood",
           "goose": "Goose\nOriginal", "goose_opt": "Goose\noptimiert",
           "python_jit": "Python\nJIT", "javascript": "JavaScript\nNode.js",
           "python_opt": "Python\noptimiert", "javascript_opt": "JavaScript\noptimiert"}
 COLORS = {"c": "#c9d4e3", "c_opt": "#4c78a8", "rust": "#f6d3b3",
-          "rust_opt": "#f58518", "blood": "#e45756", "go": "#c5e3c0",
+          "rust_opt": "#f58518", "blood_opt": "#e45756", "go": "#c5e3c0",
           "cpp": "#e3cfe0", "go_opt": "#54a24b", "cpp_opt": "#b279a2",
-          "csharp": "#e8e8a0", "csharp_opt": "#bcbd22", "blood_orig": "#f4b6b4",
+          "csharp": "#e8e8a0", "csharp_opt": "#bcbd22", "blood": "#f4b6b4",
           "goose": "#a05195", "goose_opt": "#6a3d9a",
           "python_jit": "#4f9d9a", "javascript": "#e0a83a",
           "python_opt": "#1f7a73", "javascript_opt": "#b8791a"}
@@ -97,8 +97,8 @@ def make(versions, title, ylabel, filename, label_from, ticks, baseline_versions
         print(filename, v, *(f"{x:.2f}" for x in (min(f), q1, q2, q3, max(f), geo)))
 
 
-UNOPTIMIZED = ["c", "cpp", "rust", "blood_orig", "goose", "go", "csharp", "python_jit", "javascript"]
-OPTIMIZED = ["c_opt", "cpp_opt", "rust_opt", "blood", "goose_opt", "go_opt", "csharp_opt", "python_opt", "javascript_opt"]
+UNOPTIMIZED = ["c", "cpp", "rust", "blood", "goose", "go", "csharp", "python_jit", "javascript"]
+OPTIMIZED = ["c_opt", "cpp_opt", "rust_opt", "blood_opt", "goose_opt", "go_opt", "csharp_opt", "python_opt", "javascript_opt"]
 def log_ticks(values, ratio=1.5):
     top = max(values)
     cand = [1, 1.25, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10, 12, 16, 20, 24, 32, 48, 64,
@@ -113,9 +113,9 @@ def log_ticks(values, ratio=1.5):
 
 
 RUNTIME_UNOPT = ["python_jit", "javascript"]
-NATIVE_UNOPT = ["c", "cpp", "rust", "blood_orig", "goose", "go", "csharp"]
+NATIVE_UNOPT = ["c", "cpp", "rust", "blood", "goose", "go", "csharp"]
 RUNTIME_OPT = ["python_opt", "javascript_opt"]
-NATIVE_OPT = ["c_opt", "cpp_opt", "rust_opt", "blood", "goose_opt", "go_opt", "csharp_opt"]
+NATIVE_OPT = ["c_opt", "cpp_opt", "rust_opt", "blood_opt", "goose_opt", "go_opt", "csharp_opt"]
 
 for group, versions, base, suffix in (
         ("native", NATIVE_UNOPT, None, "Native/kompilierte Sprachen"),

@@ -128,11 +128,11 @@ def build_blood(bench, incremental=False):
     env["BLOOD_CPU"] = "native"
     if not incremental:
         env["BLOOD_OBJ_CACHE"] = "0"
-    out = BUILD / "blood"
+    out = BUILD / "blood_opt"
     if not incremental:
         out.mkdir(parents=True, exist_ok=True)
     return timed(["blood", "build", f"blood_bench.{bench}.main", "-o", str(out / bench),
-                  "--release", "--opt", "3"], cwd=ROOT / "sources" / "blood", env=env)
+                  "--release", "--opt", "3"], cwd=ROOT / "sources" / "blood_opt", env=env)
 
 
 def build_goose(bench, incremental=False):
@@ -206,20 +206,20 @@ def build_rust(incremental=False):
 
 def main():
     out = {"note": "Compilezeiten je Programm (optimierte Fassungen; sauberer Build) und inkrementelle Rebuild-Zeit für binarytrees (Quelle per mtime berührt).",
-           "variants": ["c_opt", "cpp_opt", "rust_opt", "go_opt", "csharp_opt", "blood", "goose_opt"],
+           "variants": ["c_opt", "cpp_opt", "rust_opt", "go_opt", "csharp_opt", "blood_opt", "goose_opt"],
            "per_program_s": {}, "incremental_s": {}}
     names = {"c_opt": "C optimiert", "cpp_opt": "C++ optimiert", "rust_opt": "Rust optimiert",
-             "go_opt": "Go optimiert", "csharp_opt": "C# optimiert", "blood": "Blood optimiert",
+             "go_opt": "Go optimiert", "csharp_opt": "C# optimiert", "blood_opt": "Blood optimiert",
              "goose_opt": "Goose optimiert"}
     out["labels"] = names
     # saubere Ausgabeverzeichnisse
-    for d in ("c_opt", "cpp_opt", "go_opt", "csharp_opt", "csharp_opt_proj", "blood", "goose_opt"):
+    for d in ("c_opt", "cpp_opt", "go_opt", "csharp_opt", "csharp_opt_proj", "blood_opt", "goose_opt"):
         shutil.rmtree(BUILD / d, ignore_errors=True)
     gocache = Path(tempfile.mkdtemp(prefix="lang_bench_br_go_", dir="/tmp/opencode"))
     per = {b: {} for b in BENCH}
     # C, C++, Go, Blood, Goose: je Programm
     for v, fn in (("c_opt", build_c), ("cpp_opt", build_cpp), ("go_opt", build_go),
-                  ("blood", build_blood), ("goose_opt", build_goose), ("csharp_opt", build_csharp)):
+                  ("blood_opt", build_blood), ("goose_opt", build_goose), ("csharp_opt", build_csharp)):
         for b in BENCH:
             sec = fn(b) if v != "go_opt" else build_go(b, False, gocache)
             per[b][v] = sec
@@ -235,7 +235,7 @@ def main():
         ("cpp_opt", build_cpp, ROOT / "sources" / "cpp_opt" / "binarytrees.cpp"),
         ("go_opt", lambda b, incremental=False: build_go(b, incremental, gocache), ROOT / "sources" / "go_opt" / "binarytrees.go"),
         ("csharp_opt", build_csharp, BUILD / "csharp_opt_proj" / "binarytrees" / "Program.cs"),
-        ("blood", build_blood, ROOT / "sources" / "blood" / "binarytrees.blood"),
+        ("blood_opt", build_blood, ROOT / "sources" / "blood_opt" / "binarytrees.blood"),
         ("goose_opt", build_goose, ROOT / "sources" / "goose_opt" / "binarytrees.goose"),
     ):
         saved = touch_and_restore(src)

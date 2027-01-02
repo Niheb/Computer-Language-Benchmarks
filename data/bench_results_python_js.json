@@ -5,7 +5,7 @@
     "c_opt",
     "rust",
     "rust_opt",
-    "blood",
+    "blood_opt",
     "go",
     "go_opt",
     "cpp",
@@ -304,7 +304,7 @@
         0.063130351
       ]
     },
-    "blood": {
+    "blood_opt": {
       "binarytrees": [
         0.152270921,
         0.1500468,
@@ -1242,7 +1242,7 @@
         2664
       ]
     },
-    "blood": {
+    "blood_opt": {
       "binarytrees": [
         142364,
         132372,
@@ -2007,7 +2007,7 @@
         "revcomp": 0.023967228599999998,
         "spectralnorm": 0.0618094752
       },
-      "blood": {
+      "blood_opt": {
         "binarytrees": 0.1501702656,
         "fannkuchredux": 0.8438870204000001,
         "fasta": 0.2246770858,
@@ -2165,7 +2165,7 @@
         "revcomp": 51.48125,
         "spectralnorm": 2.6296875
       },
-      "blood": {
+      "blood_opt": {
         "binarytrees": 128.9875,
         "fannkuchredux": 2.90078125,
         "fasta": 3.40859375,
@@ -2324,7 +2324,7 @@
       "revcomp": "452801ef640b1ffd0f39e7f7416613a9facc6fd3b2fbe4372225cf8126325125",
       "spectralnorm": "4e90d9c34039904b0edcb996c7d262ebe44e1aa8c87edc980f43e50e7ba85b33"
     },
-    "blood": {
+    "blood_opt": {
       "binarytrees": "c34ea868cdb83b11b59002f081e5c2d6c63e07785185382488ba51eea25e7b0e",
       "fannkuchredux": "a729c1e3154342ef55e77e3b650cff845763a370dd06579950a3b7e28015ab6f",
       "fasta": "848d2a06ad50620be81add420087cda2f01a7eef696a8f77b54f3133908f24c4",
@@ -2482,7 +2482,7 @@
       "revcomp": "measured",
       "spectralnorm": "measured"
     },
-    "blood": {
+    "blood_opt": {
       "binarytrees": "measured",
       "fannkuchredux": "measured",
       "fasta": "measured",
@@ -2640,7 +2640,7 @@
       "revcomp": 305,
       "spectralnorm": 63
     },
-    "blood": {
+    "blood_opt": {
       "binarytrees": 188,
       "fannkuchredux": 132,
       "fasta": 231,

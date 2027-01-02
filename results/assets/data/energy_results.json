@@ -144,7 +144,7 @@
           "score_raw": 1.2420089533676786,
           "perf_per_watt_rel": 100.0
         },
-        "blood_orig": {
+        "blood": {
           "runs": [
             {
               "wall_s": 0.587509771,
@@ -165,7 +165,7 @@
           "score_raw": 0.07377851967019118,
           "perf_per_watt_rel": 5.940256668049166
         },
-        "blood": {
+        "blood_opt": {
           "runs": [
             {
               "wall_s": 0.151768678,

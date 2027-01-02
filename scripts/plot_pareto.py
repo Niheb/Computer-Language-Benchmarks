@@ -13,7 +13,7 @@ BENCH = ["binarytrees", "fannkuchredux", "fasta", "knucleotide", "mandelbrot",
          "nbody", "pidigits", "regexredux", "revcomp", "spectralnorm"]
 PAIRS = [
     ("Rust", "rust_opt", "#f58518"),
-    ("Blood", "blood", "#e45756"),
+    ("Blood", "blood_opt", "#e45756"),
     ("C#", "csharp_opt", "#bcbd22"),
     ("C", "c_opt", "#7f9bb8"),
     ("C++", "cpp_opt", "#b279a2"),

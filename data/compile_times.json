@@ -66,7 +66,7 @@
     "rust": {
       "language": "Rust",
       "variant": "Original",
-      "command": "cargo build --release --manifest-path sources/rust_build/Cargo.toml (frisches CARGO_TARGET_DIR, RUSTFLAGS=-C target-cpu=native)",
+      "command": "cargo build --release --manifest-path sources/rust/Cargo.toml (frisches CARGO_TARGET_DIR, RUSTFLAGS=-C target-cpu=native)",
       "tool": "rustc/cargo",
       "runs": 2,
       "times": [
@@ -153,7 +153,7 @@
       "min": 32.5354,
       "max": 32.6432
     },
-    "blood_orig": {
+    "blood": {
       "language": "Blood",
       "variant": "Original",
       "command": "blood build blood_bench.<bench>.main --release --opt 3 (BLOOD_OBJ_CACHE=0)",
@@ -168,7 +168,7 @@
       "min": 3.3308,
       "max": 11.2199
     },
-    "blood": {
+    "blood_opt": {
       "language": "Blood",
       "variant": "Optimiert",
       "command": "blood build blood_bench.<bench>.main --release --opt 3 (BLOOD_OBJ_CACHE=0)",

@@ -2,7 +2,7 @@
 import sys
 import bench_common
 
-VERSIONS = ["c", "c_opt", "rust", "rust_opt", "blood", "blood_orig", "goose", "goose_opt", "go", "go_opt", "cpp", "cpp_opt", "csharp", "csharp_opt", "python_jit", "python_opt", "javascript", "javascript_opt"]
+VERSIONS = ["c", "c_opt", "rust", "rust_opt", "blood_opt", "blood", "goose", "goose_opt", "go", "go_opt", "cpp", "cpp_opt", "csharp", "csharp_opt", "python_jit", "python_opt", "javascript", "javascript_opt"]
 BENCHMARKS = [
     ("binarytrees", ["21"], None, "21"),
     ("fannkuchredux", ["12"], None, "12"),
@@ -33,5 +33,5 @@ if __name__ == "__main__":
     argv = sys.argv[1:]
     variant_outputs = None
     if not _has_custom_output(argv):
-        variant_outputs = {"blood_orig": "data/blood_orig_0030_results.json"}
+        variant_outputs = {"blood": "data/blood_0030_results.json"}
     bench_common.run_suite(VERSIONS, BENCHMARKS, argv, variant_outputs=variant_outputs)

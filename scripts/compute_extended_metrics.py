@@ -26,7 +26,7 @@ BENCH = ["binarytrees", "fannkuchredux", "fasta", "knucleotide", "mandelbrot",
          "nbody", "pidigits", "regexredux", "revcomp", "spectralnorm"]
 LANG_PAIRS = [
     ("Rust", "rust", "rust_opt"),
-    ("Blood", "blood_orig", "blood"),
+    ("Blood", "blood", "blood_opt"),
     ("C#", "csharp", "csharp_opt"),
     ("C", "c", "c_opt"),
     ("C++", "cpp", "cpp_opt"),
@@ -35,7 +35,7 @@ LANG_PAIRS = [
     ("JavaScript", "javascript", "javascript_opt"),
     ("Python", "python_jit", "python_opt"),
 ]
-OPT_VARIANTS = ["rust_opt", "blood", "csharp_opt", "c_opt", "cpp_opt", "go_opt", "goose_opt", "javascript_opt", "python_opt"]
+OPT_VARIANTS = ["rust_opt", "blood_opt", "csharp_opt", "c_opt", "cpp_opt", "go_opt", "goose_opt", "javascript_opt", "python_opt"]
 
 
 def mean(xs):
@@ -227,7 +227,7 @@ def main():
 
     out = {
         "generated_at": "2027-01-01",
-        "note": "Berechnet aus den aktuellen Messdaten (bench_results_python_js_opt.json, blood_orig_0030_results.json, scaling_results.json, compile_times.json, output_tokens.json, output_verification.json, optimization_matrix.json).",
+        "note": "Berechnet aus den aktuellen Messdaten (bench_results_python_js_opt.json, blood_0030_results.json, scaling_results.json, compile_times.json, output_tokens.json, output_verification.json, optimization_matrix.json).",
         "significance_matrix": sig_matrix,
         "complexity": complexity,
         "memory_efficiency": mem_rows,

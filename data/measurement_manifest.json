@@ -1,18 +1,18 @@
 {
-  "generated_at": "2027-01-02T09:28:04+01:00",
-  "git_commit": "93aa87d60107cfa7fd0cea2b80f18cbba34c7694",
+  "generated_at": "2027-01-02T09:38:55+01:00",
+  "git_commit": "1a715e9dbc6167e5931e7f7d136729f6fab65e3f",
   "worktree_dirty": true,
   "environment": {
     "cpu_model": "AMD Ryzen 5 5500",
     "cpu_count": 12,
-    "cpu_mhz": 3391.656,
+    "cpu_mhz": 3399.214,
     "boost": "1",
-    "cpu_temp_c": 57.625,
+    "cpu_temp_c": 46.5,
     "governor": "powersave",
     "loadavg": [
-      0.62255859375,
-      0.54833984375,
-      0.9169921875
+      0.66455078125,
+      0.51904296875,
+      0.68408203125
     ],
     "affinity": [
       0,
@@ -30,12 +30,12 @@
     ],
     "affinity_requested": null,
     "kernel": "7.4.0-6-cachyos",
-    "timestamp": "2027-01-02T09:28:04+0100",
-    "startup_overhead_true_s": 0.000507468,
+    "timestamp": "2027-01-02T09:38:55+0100",
+    "startup_overhead_true_s": 0.000493171,
     "startup_overhead_by_runtime_s": {
-      "compiled": 0.000507468,
-      "python_jit": 0.009288081,
-      "node": 0.023253775
+      "compiled": 0.000493171,
+      "python_jit": 0.008951722,
+      "node": 0.02158005
     },
     "cgroup_memory_peak_supported": false
   },
@@ -45,6 +45,7 @@
     "rust": "rustc 1.101.0 (4fe83d837 2026-12-22) (Arch Linux rust 1:1.101.0-1) | cargo 1.101.0 (6b5fa4792 2026-12-16) (Arch Linux rust 1:1.101.0-1)",
     "rust_opt": "rustc 1.101.0 (4fe83d837 2026-12-22) (Arch Linux rust 1:1.101.0-1) | cargo 1.101.0 (6b5fa4792 2026-12-16) (Arch Linux rust 1:1.101.0-1)",
     "blood": "blood 0.0.30 (#b47e811c, store vintage #0a10e4f8)",
+    "blood_opt": "blood 0.0.30 (#b47e811c, store vintage #0a10e4f8)",
     "goose": "goose v2026.6 (runtime 7dae532b125a)",
     "goose_opt": "goose v2026.6 (runtime 7dae532b125a) | clang version 23.1.7 -O3 -march=native",
     "go": "go version go1.27.5-X:nodwarf5 linux/amd64",
@@ -71,88 +72,88 @@
   "data_files": [
     {
       "file": "data/bench_results.json",
-      "bytes": 8242,
-      "sha256": "ec71b979591507206c19bb30c2cd84f3cc4cef82277099631de45200e21dc868"
+      "bytes": 8267,
+      "sha256": "4d891c53734b251378ce273df513c2a1448ae8d840bcdc2d1dbfd0657feaf1ae"
     },
     {
       "file": "data/bench_results_all.json",
-      "bytes": 15123,
-      "sha256": "5dd52972aed2ab50abb712c1c3902c92b93a5051af5d7a88dd09f76571231843"
+      "bytes": 15148,
+      "sha256": "ae705a5a929fefc904f3b25ac61d7a77a4c8f39114dca2d949a620327e701d15"
     },
     {
       "file": "data/bench_results_alle_opt.json",
-      "bytes": 32345,
-      "sha256": "3e4f5de2c4df9ed503283a8c0173fd4b9d1d5136edade118d31e548fb3939a6b"
+      "bytes": 32370,
+      "sha256": "11cebf63ba2dbac15295f56045107137c07d2348eef2b9b1dd8f641d62d89f89"
     },
     {
       "file": "data/bench_results_baseline.json",
-      "bytes": 8261,
-      "sha256": "01e3db8b334082559c1e84920200d8405021d3ee40701ce9a178d6931576edd8"
+      "bytes": 8262,
+      "sha256": "6190f73f567f6235a218eeae9dc1e04ec3eefb842c98e82221966bf095f68243"
     },
     {
       "file": "data/bench_results_copt.json",
-      "bytes": 18539,
-      "sha256": "48f37203eaacd31b78d90ce5b71fe0c7cb596e878faa22ad8fdb678f04313365"
+      "bytes": 18564,
+      "sha256": "64c694acb6de70bf7fbaa8640d676f89ecba281acc149655a237d1cd992ddb50"
     },
     {
       "file": "data/bench_results_csharp.json",
-      "bytes": 35766,
-      "sha256": "13557a1d426683ea7f72d36c4ab6cd67dbd92dc86d584c4ddba4fe1e6d035db4"
+      "bytes": 35791,
+      "sha256": "a317f7ca07d6a44227493fd41ddbd17564e9e482f3c5ce509910b9eb344b378a"
     },
     {
       "file": "data/bench_results_csharp_opt.json",
-      "bytes": 39213,
-      "sha256": "fcc2bac4ffb6c25b538327203b6e46b5769a966c3764b4f7a80c40f851bc69d4"
+      "bytes": 39238,
+      "sha256": "df2b6cd74ba9c04c090de83e9a289375fd0e3f496dc0f437a84972199bfcb1f7"
     },
     {
       "file": "data/bench_results_fair.json",
-      "bytes": 11713,
-      "sha256": "64b5d02905ee3d299a53a8ce1aec99a016697b992b80ee109e0dd7db9a08624b"
+      "bytes": 11738,
+      "sha256": "30ae797c6d71344ca8f88775c2e7d6062d5bb63523dd5fb658787e2b6a6e7208"
     },
     {
       "file": "data/bench_results_final.json",
-      "bytes": 355215,
-      "sha256": "9d31bbd7d5b92474290686f36c16a9374a01426b2bd8fc8efa6c3548f42d6d17"
+      "bytes": 355280,
+      "sha256": "0193d583e6e44296e2cb98274cc703976d5798ee7665d0b859bd611f75b2d748"
     },
     {
       "file": "data/bench_results_go_cpp.json",
-      "bytes": 25430,
-      "sha256": "36f7b8a101b8cc48b0aec2e6e5e133d8e886a8da97cdd45d7f08951ead17b7bb"
+      "bytes": 25455,
+      "sha256": "3f4255f5f8deba4a1d71f79471a5345804af94a6785c25eafecc7528c729224f"
     },
     {
       "file": "data/bench_results_opt1.json",
-      "bytes": 8249,
-      "sha256": "b3c18d24400a397bf75663ff948146241ffb1bf104082abfaf6f995b3b198a88"
+      "bytes": 8274,
+      "sha256": "998f024a96f22f5ec951721e94530a6a8d4f550719eb15a0b1211ce3baaa3cd9"
     },
     {
       "file": "data/bench_results_opt2.json",
-      "bytes": 8242,
-      "sha256": "ec71b979591507206c19bb30c2cd84f3cc4cef82277099631de45200e21dc868"
+      "bytes": 8267,
+      "sha256": "4d891c53734b251378ce273df513c2a1448ae8d840bcdc2d1dbfd0657feaf1ae"
     },
     {
       "file": "data/bench_results_python_js.json",
-      "bytes": 62305,
-      "sha256": "bf9f1faab61b125e0572e97070d452c6c27fb48f1e2de00fe3db51b9163c450f"
+      "bytes": 62338,
+      "sha256": "a530786123fda4221c14b9b76c618323a5c22bca97b2f67f9c6c085d866c1740"
     },
     {
       "file": "data/bench_results_python_js_opt.json",
-      "bytes": 290362,
-      "sha256": "fac3d711e37a78e40721e020d43a6d4f02828c2ee2a278185d200816d2e6433f"
+      "bytes": 290427,
+      "sha256": "146c8ab7b52e5f5e69f5513eea9dfccd0c35ec3486677f413ef425800a53a94d"
     },
     {
       "file": "data/bench_results_rustopt.json",
-      "bytes": 11714,
-      "sha256": "023897f03faf7f4f825e4cb4467f42653caaa74d6ae47254eb9efbdec085c85d"
+      "bytes": 11739,
+      "sha256": "25472d2e6ef46da20fb25e64dfc9fa918aa5725932c0076190cba63d524fde51"
     },
     {
       "file": "data/scaling_results.json",
-      "bytes": 242236,
-      "sha256": "39c7e2cf86c96f93561a2a08f4bccf7b2bc3c9ff09b12e251b4435b15be1c21a"
+      "bytes": 242761,
+      "sha256": "6bccdcd775d50a55e01d360a0555febd780068a512e4850032003e4e3ae18f99"
     },
     {
       "file": "data/compiler_comparison.json",
-      "bytes": 55275,
-      "sha256": "26264764db67bcc0919673d71c4927f4230f7c23e523a9a228baf7dd7bc0b0f0"
+      "bytes": 55276,
+      "sha256": "26331aeb3b4d47d4c4d749e89f6007594afe7ed872da0a08f5e72905aa1498a7"
     },
     {
       "file": "data/goose_compiler_comparison.json",
@@ -166,18 +167,18 @@
     },
     {
       "file": "data/optimization_matrix.json",
-      "bytes": 5185,
-      "sha256": "146fd789a28ce55bd68e694761dd1996af69485a3ee4d465f7744592e48388b4"
+      "bytes": 5175,
+      "sha256": "de3d3732c0833b5a600f6057293edb0fabd05698a7824daecc362f605068180d"
     },
     {
       "file": "data/code_lines.json",
-      "bytes": 15744,
-      "sha256": "c511693a0fc6ca5ad6097ed38c577fc09328ab1acf588617a5899c8fbbef6ee3"
+      "bytes": 16688,
+      "sha256": "0828e100b9b0230f3e94981725a17a0f841578744fbc407541122595cdb082ba"
     },
     {
       "file": "data/output_verification.json",
-      "bytes": 31803,
-      "sha256": "e13d0815820b078c9ee01c84e818efe1cacc90163cce9d9b9fea2af17fa28954"
+      "bytes": 31793,
+      "sha256": "63e9bc3a3c7b3b853c989aa4e970f5c90afbea347a5ab3372d3955a5044a897c"
     },
     {
       "file": "data/jit_verification.json",
@@ -191,58 +192,58 @@
     },
     {
       "file": "data/compile_times.json",
-      "bytes": 4812,
-      "sha256": "c7f5a90ecd5df1c93aa167d0f014274ad15b6a9e19d2f782e61c8686c5171dbf"
+      "bytes": 4805,
+      "sha256": "71b70c903d8e0faf0b38fcb008b8a2d14b1985f37fa16397f2128361f59c0016"
     },
     {
       "file": "data/output_tokens.json",
-      "bytes": 6629,
-      "sha256": "1cb98894ebaf270e7290a1ca144e1511e8a6bbbd026b4b519297702a77e197c9"
+      "bytes": 6628,
+      "sha256": "327bf447835b80c0d31c18f68d35cb295192738ef530937ef7cda9762881c8c1"
     },
     {
       "file": "data/extra_metrics.json",
-      "bytes": 111523,
-      "sha256": "e2f03f4d1b5daededba3c8531ccbaed8b6daeeb8e61d140cbf8aa6e653da424d"
+      "bytes": 111468,
+      "sha256": "feb4873c3884f6ca1e94e86e6ba4ad4e7f81d0e8e4028507a8ab9b7178de68ed"
     },
     {
       "file": "data/parallelism.json",
-      "bytes": 68144,
-      "sha256": "b80f1d071a710c29ee3731c16f27a45d24575d6cba894a3f2aaed263363d8ce2"
+      "bytes": 68138,
+      "sha256": "404bd4b42d6b3a8b2f7d143dca3b538c263fc77a93f52f7b96ae002f54caa670"
     },
     {
       "file": "data/parallel_scaling.json",
-      "bytes": 118948,
-      "sha256": "722431a5ce97cee1570fa81bffff821623976a22c353946f5833414eac745220"
+      "bytes": 118968,
+      "sha256": "79c6c373154414ad5066f201d4f3da983426663536bafc096e91caf4cda36254"
     },
     {
       "file": "data/energy_results.json",
-      "bytes": 12397,
-      "sha256": "7df5f98e1b2335c252f3a069bdad53b0a2b082a4e6b8dcfacd4cc65a5066d427"
+      "bytes": 12396,
+      "sha256": "2d2c2c4536450dd3e369ba74db10ed345ecfe17e86968a206128507869d75cc8"
     },
     {
       "file": "data/extended_metrics.json",
-      "bytes": 30381,
-      "sha256": "3418c01feacc76f555432e12d1d3244c7e3ad0300f29f7e60ac541dbe5496e72"
+      "bytes": 30488,
+      "sha256": "cc26ad9317770ad7677de6cb1deb6bd8963d87bd2df48088a368a6b9baf46667"
     },
     {
       "file": "data/binary_metrics.json",
-      "bytes": 6489,
-      "sha256": "45a366679767d218aa499cab29245d2590821ae3b2f37243a3224f76edd76f7c"
+      "bytes": 6476,
+      "sha256": "f4e9312cf3d584dd33de47d1dfc5a33165842beb8b6aa31749d731da0a09d9f5"
     },
     {
       "file": "data/compile_breakdown.json",
-      "bytes": 4096,
-      "sha256": "0c40730e5c531358f2a5e18b4782d6a590ad6d196cef88e0206d507863a2845c"
+      "bytes": 4140,
+      "sha256": "7be009bff6f2fc9e9a65beb992e0e6aa6ac0608fa980892b242bd4a1a92dd924"
     },
     {
       "file": "data/hw_counters.json",
-      "bytes": 131420,
-      "sha256": "f726312b743ea5ca4b1e231767bd251831833aa36ab91468603ae364e8ccbca7"
+      "bytes": 131455,
+      "sha256": "6c5ef2477204f606b9df56950e093ba850b9ea37359e70b0ffce1554aed90d96"
     },
     {
       "file": "data/thermal_results.json",
       "bytes": 3701,
-      "sha256": "f08d69c9f196c42c8ffb65c666dbc413273ea072f1304f303a0a9f8415f11188"
+      "sha256": "fc551f1888aa3f9daa3310d14bfe1ee6fcfc2caac20b7670fc4301aab1704a43"
     },
     {
       "file": "data/llm_results.json",
@@ -251,8 +252,8 @@
     },
     {
       "file": "data/insights.json",
-      "bytes": 55282,
-      "sha256": "e4da9c1d85f02014deec1a497e962c7b14e9f67d125b379c5da2d0db44e583b3"
+      "bytes": 55409,
+      "sha256": "6a1800eda01737f70fab4e22d1d4b74615d09a5789240262dc6297e63a87a052"
     }
   ],
   "historical_series_note": "Serien 01-13 wurden mit frueheren Toolchain-/Bibliotheksstaenden gemessen; die exakten Versionen dieser historischen Laeufe wurden nicht separat archiviert. Dieses Manifest beschreibt den aktuellen Stand (Serie 14 sowie Scaling-/Compiler-Messungen)."

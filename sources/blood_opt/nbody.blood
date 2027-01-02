@@ -4,13 +4,18 @@ const N: u64 = 5u64
 const SOLAR_MASS: f64 = 4.0 * std.f64.PI * std.f64.PI
 const DAYS_PER_YEAR: f64 = 365.24
 const PAIRS: u64 = 10u64
+const PADDED: u64 = 12u64
 
+@inline(always)
+@overflow(wrap)
 fn dot4(v: simd<f64, 4>) -> f64 {
     let sq = std.simd.f64x4.mul(v, v)
     (sq.lane(0u64) + sq.lane(1u64)) + (sq.lane(2u64) + sq.lane(3u64))
 }
 
-fn kernel(p: [simd<f64, 4>; 5], mut r: [simd<f64, 4>; 10], mut w: [f64; 10]) {
+@inline(always)
+@overflow(wrap)
+fn kernel(p: [simd<f64, 4>; 5], mut r: [simd<f64, 4>; 12], mut w: [f64; 12]) {
     let k: u64 = 0u64
     for i in 1..N {
         for j in 0..i {
@@ -18,22 +23,23 @@ fn kernel(p: [simd<f64, 4>; 5], mut r: [simd<f64, 4>; 10], mut w: [f64; 10]) {
             k += 1u64
         }
     }
+    let one = std.simd.f64x4.splat(1.0)
     let kk: u64 = 0u64
-    while kk < PAIRS {
-        let d2 = dot4(r[kk])
-        w[kk] = 1.0 / d2.sqrt()
-        kk += 1u64
+    while kk < PADDED {
+        let d2 = std.simd.f64x4.from_array([dot4(r[kk]), dot4(r[kk + 1u64]), dot4(r[kk + 2u64]), dot4(r[kk + 3u64])])
+        std.simd.f64x4.store_slice(std.simd.f64x4.div(one, std.simd.f64x4.sqrt(d2)), mut w, kk)
+        kk += 4u64
     }
 }
 
+@overflow(wrap)
 fn energy(m: [f64; 5], p: [simd<f64, 4>; 5], v: [simd<f64, 4>; 5]) -> f64 {
     let e: f64 = 0.0
     for k in 0..N {
         e += 0.5 * m[k] * dot4(v[k])
     }
-    let zero = std.simd.f64x4.splat(0.0)
-    let r: [simd<f64, 4>; 10] = [zero; 10]
-    let w: [f64; 10] = [0.0; 10]
+    let r: [simd<f64, 4>; 12] = [std.simd.f64x4.splat(1.0); 12]
+    let w: [f64; 12] = [0.0; 12]
     kernel(p, mut r, mut w)
     let k: u64 = 0u64
     for i in 1..N {
@@ -45,20 +51,20 @@ fn energy(m: [f64; 5], p: [simd<f64, 4>; 5], v: [simd<f64, 4>; 5]) -> f64 {
     e
 }
 
+@overflow(wrap)
 fn advance(n: u64, dt: f64, m: [f64; 5], mut p: [simd<f64, 4>; 5], mut v: [simd<f64, 4>; 5]) {
-    let zero = std.simd.f64x4.splat(0.0)
-    let r: [simd<f64, 4>; 10] = [zero; 10]
-    let w: [f64; 10] = [0.0; 10]
+    let r: [simd<f64, 4>; 12] = [std.simd.f64x4.splat(1.0); 12]
+    let w: [f64; 12] = [0.0; 12]
     let rt = std.simd.f64x4.splat(dt)
     for _ in 0..n {
         kernel(p, mut r, mut w)
         let kk: u64 = 0u64
-        while kk < PAIRS {
-            let x = w[kk]
-            let y = x * x
-            let z = x * dt
-            w[kk] = y * z
-            kk += 1u64
+        while kk < PADDED {
+            let x = std.simd.f64x4.load_slice(w, kk)
+            let y = std.simd.f64x4.mul(x, x)
+            let z = std.simd.f64x4.mul(x, rt)
+            std.simd.f64x4.store_slice(std.simd.f64x4.mul(y, z), mut w, kk)
+            kk += 4u64
         }
         let k: u64 = 0u64
         for i in 1..N {
