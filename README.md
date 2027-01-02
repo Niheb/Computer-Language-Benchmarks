@@ -13,7 +13,7 @@ naming scheme (`<benchmark>.<compiler>-<n>.<ext>`).
 
 ## Quick Start
 
-1. **Start all tests (all languages):** run all  variants on all ten benchmarks and the result.html
+1. **Start all tests (all languages):** compile the sources, run all variants of benchmarks and generate result.html
 
    ```bash
    python3 scripts/bench_pipeline.py --all
