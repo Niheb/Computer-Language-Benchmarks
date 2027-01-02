@@ -28,16 +28,16 @@
         "spectralnorm": 165
       },
       "files": {
-        "binarytrees": "c/binarytrees.gcc-2.c",
-        "fannkuchredux": "c/fannkuchredux.gcc-6.c",
-        "fasta": "c/fasta.gcc-3.c",
-        "knucleotide": "c/knucleotide.gcc-1.c",
-        "mandelbrot": "c/mandelbrot.gcc-6.c",
-        "nbody": "c/nbody.gcc-9.c",
-        "pidigits": "c/pidigits.gcc-2.c",
-        "regexredux": "c/regexredux.gcc-5.c",
-        "revcomp": "c/revcomp.gcc-7.c",
-        "spectralnorm": "c/spectralnorm.gcc-6.c"
+        "binarytrees": "sources/c/binarytrees.c",
+        "fannkuchredux": "sources/c/fannkuchredux.c",
+        "fasta": "sources/c/fasta.c",
+        "knucleotide": "sources/c/knucleotide.c",
+        "mandelbrot": "sources/c/mandelbrot.c",
+        "nbody": "sources/c/nbody.c",
+        "pidigits": "sources/c/pidigits.c",
+        "regexredux": "sources/c/regexredux.c",
+        "revcomp": "sources/c/revcomp.c",
+        "spectralnorm": "sources/c/spectralnorm.c"
       }
     },
     "c_opt": {
@@ -55,16 +55,16 @@
         "spectralnorm": 53
       },
       "files": {
-        "binarytrees": "c_opt/binarytrees.c",
-        "fannkuchredux": "c_opt/fannkuchredux.c",
-        "fasta": "c_opt/fasta.c",
-        "knucleotide": "c_opt/knucleotide.c",
-        "mandelbrot": "c_opt/mandelbrot.c",
-        "nbody": "c_opt/nbody.c",
-        "pidigits": "c_opt/pidigits.c",
-        "regexredux": "c_opt/regexredux.c",
-        "revcomp": "c_opt/revcomp.c",
-        "spectralnorm": "c_opt/spectralnorm.c"
+        "binarytrees": "sources/c_opt/binarytrees.c",
+        "fannkuchredux": "sources/c_opt/fannkuchredux.c",
+        "fasta": "sources/c_opt/fasta.c",
+        "knucleotide": "sources/c_opt/knucleotide.c",
+        "mandelbrot": "sources/c_opt/mandelbrot.c",
+        "nbody": "sources/c_opt/nbody.c",
+        "pidigits": "sources/c_opt/pidigits.c",
+        "regexredux": "sources/c_opt/regexredux.c",
+        "revcomp": "sources/c_opt/revcomp.c",
+        "spectralnorm": "sources/c_opt/spectralnorm.c"
       }
     },
     "cpp": {
@@ -82,16 +82,16 @@
         "spectralnorm": 110
       },
       "files": {
-        "binarytrees": "cpp/binarytrees-gpp-7.cpp",
-        "fannkuchredux": "cpp/fannkuchredux-gpp-6.cpp",
-        "fasta": "cpp/fasta-gpp-9.cpp",
-        "knucleotide": "cpp/knucleotide-gpp-2.cpp",
-        "mandelbrot": "cpp/mandelbrot-gpp-4.cpp",
-        "nbody": "cpp/nbody-gpp-0.cpp",
-        "pidigits": "cpp/pidigits-gpp-4.cpp",
-        "regexredux": "cpp/regexredux-gpp-6.cpp",
-        "revcomp": "cpp/revcomp-gpp-2.cpp",
-        "spectralnorm": "cpp/spectralnorm-gpp-6.cpp"
+        "binarytrees": "sources/cpp/binarytrees.cpp",
+        "fannkuchredux": "sources/cpp/fannkuchredux.cpp",
+        "fasta": "sources/cpp/fasta.cpp",
+        "knucleotide": "sources/cpp/knucleotide.cpp",
+        "mandelbrot": "sources/cpp/mandelbrot.cpp",
+        "nbody": "sources/cpp/nbody.cpp",
+        "pidigits": "sources/cpp/pidigits.cpp",
+        "regexredux": "sources/cpp/regexredux.cpp",
+        "revcomp": "sources/cpp/revcomp.cpp",
+        "spectralnorm": "sources/cpp/spectralnorm.cpp"
       }
     },
     "cpp_opt": {
@@ -109,16 +109,16 @@
         "spectralnorm": 53
       },
       "files": {
-        "binarytrees": "cpp_opt/binarytrees.cpp",
-        "fannkuchredux": "cpp_opt/fannkuchredux.cpp",
-        "fasta": "cpp_opt/fasta.cpp",
-        "knucleotide": "cpp_opt/knucleotide.cpp",
-        "mandelbrot": "cpp_opt/mandelbrot.cpp",
-        "nbody": "cpp/nbody-gpp-0.cpp",
-        "pidigits": "cpp_opt/pidigits.cpp",
-        "regexredux": "cpp_opt/regexredux.cpp",
-        "revcomp": "cpp_opt/revcomp.cpp",
-        "spectralnorm": "cpp_opt/spectralnorm.cpp"
+        "binarytrees": "sources/cpp_opt/binarytrees.cpp",
+        "fannkuchredux": "sources/cpp_opt/fannkuchredux.cpp",
+        "fasta": "sources/cpp_opt/fasta.cpp",
+        "knucleotide": "sources/cpp_opt/knucleotide.cpp",
+        "mandelbrot": "sources/cpp_opt/mandelbrot.cpp",
+        "nbody": "sources/cpp/nbody.cpp",
+        "pidigits": "sources/cpp_opt/pidigits.cpp",
+        "regexredux": "sources/cpp_opt/regexredux.cpp",
+        "revcomp": "sources/cpp_opt/revcomp.cpp",
+        "spectralnorm": "sources/cpp_opt/spectralnorm.cpp"
       }
     },
     "rust": {
@@ -136,25 +136,25 @@
         "spectralnorm": 118
       },
       "files": {
-        "binarytrees": "rust/binarytrees.rust-5.rs",
-        "fannkuchredux": "rust/fannkuchredux.rust-6.rs",
-        "fasta": "rust/fasta.rust-7.rs",
-        "knucleotide": "rust/knucleotide.rust-7.rs",
-        "mandelbrot": "rust/mandelbrot.rust-4.rs",
-        "nbody": "rust/nbody.rust-9.rs",
-        "pidigits": "rust/pidigits.rust-4.rs",
-        "regexredux": "rust/regexredux.rust-7.rs",
-        "revcomp": "rust/revcomp.rust-1.rs",
-        "spectralnorm": "rust/spectralnorm.rust-6.rs"
+        "binarytrees": "sources/rust/binarytrees/binarytrees.rs",
+        "fannkuchredux": "sources/rust/fannkuchredux/fannkuchredux.rs",
+        "fasta": "sources/rust/fasta/fasta.rs",
+        "knucleotide": "sources/rust/knucleotide/knucleotide.rs",
+        "mandelbrot": "sources/rust/mandelbrot/mandelbrot.rs",
+        "nbody": "sources/rust/nbody/nbody.rs",
+        "pidigits": "sources/rust/pidigits/pidigits.rs",
+        "regexredux": "sources/rust/regexredux/regexredux.rs",
+        "revcomp": "sources/rust/revcomp/revcomp.rs",
+        "spectralnorm": "sources/rust/spectralnorm/spectralnorm.rs"
       }
     },
     "rust_opt": {
-      "total": 1684,
+      "total": 1683,
       "benchmarks": {
         "binarytrees": 125,
         "fannkuchredux": 105,
         "fasta": 118,
-        "knucleotide": 206,
+        "knucleotide": 205,
         "mandelbrot": 154,
         "nbody": 206,
         "pidigits": 100,
@@ -163,16 +163,16 @@
         "spectralnorm": 63
       },
       "files": {
-        "binarytrees": "rust_opt/binarytrees/src/main.rs",
-        "fannkuchredux": "rust_opt/fannkuchredux/src/main.rs",
-        "fasta": "rust_opt/fasta/src/main.rs",
-        "knucleotide": "rust_opt/knucleotide/src/main.rs",
-        "mandelbrot": "rust_opt/mandelbrot/src/main.rs",
-        "nbody": "rust_opt/nbody/src/main.rs",
-        "pidigits": "rust_opt/pidigits/src/main.rs",
-        "regexredux": "rust_opt/regexredux/src/main.rs",
-        "revcomp": "rust_opt/revcomp/src/main.rs",
-        "spectralnorm": "rust_opt/spectralnorm/src/main.rs"
+        "binarytrees": "sources/rust_opt/binarytrees/binarytrees.rs",
+        "fannkuchredux": "sources/rust_opt/fannkuchredux/fannkuchredux.rs",
+        "fasta": "sources/rust_opt/fasta/fasta.rs",
+        "knucleotide": "sources/rust_opt/knucleotide/knucleotide.rs",
+        "mandelbrot": "sources/rust_opt/mandelbrot/mandelbrot.rs",
+        "nbody": "sources/rust_opt/nbody/nbody.rs",
+        "pidigits": "sources/rust_opt/pidigits/pidigits.rs",
+        "regexredux": "sources/rust_opt/regexredux/regexredux.rs",
+        "revcomp": "sources/rust_opt/revcomp/revcomp.rs",
+        "spectralnorm": "sources/rust_opt/spectralnorm/spectralnorm.rs"
       }
     },
     "go": {
@@ -190,16 +190,16 @@
         "spectralnorm": 81
       },
       "files": {
-        "binarytrees": "go/binarytrees-go-2.go",
-        "fannkuchredux": "go/fannkuchredux-go-3.go",
-        "fasta": "go/fasta-go-2.go",
-        "knucleotide": "go/knucleotide-go-7.go",
-        "mandelbrot": "go/mandelbrot-go-4.go",
-        "nbody": "go/nbody-go-3.go",
-        "pidigits": "go/pidigits-go-4.go",
-        "regexredux": "go/regexredux-go-5.go",
-        "revcomp": "go/revcomp-go-6.go",
-        "spectralnorm": "go/spectralnorm-go-4.go"
+        "binarytrees": "sources/go/binarytrees.go",
+        "fannkuchredux": "sources/go/fannkuchredux.go",
+        "fasta": "sources/go/fasta.go",
+        "knucleotide": "sources/go/knucleotide.go",
+        "mandelbrot": "sources/go/mandelbrot.go",
+        "nbody": "sources/go/nbody.go",
+        "pidigits": "sources/go/pidigits.go",
+        "regexredux": "sources/go/regexredux.go",
+        "revcomp": "sources/go/revcomp.go",
+        "spectralnorm": "sources/go/spectralnorm.go"
       }
     },
     "go_opt": {
@@ -217,16 +217,16 @@
         "spectralnorm": 82
       },
       "files": {
-        "binarytrees": "go_opt/binarytrees/main.go",
-        "fannkuchredux": "go_opt/fannkuchredux/main.go",
-        "fasta": "go_opt/fasta/main.go",
-        "knucleotide": "go_opt/knucleotide/main.go",
-        "mandelbrot": "go_opt/mandelbrot/main.go",
-        "nbody": "go_opt/nbody/main.go",
-        "pidigits": "go/pidigits-go-4.go",
-        "regexredux": "go_opt/regexredux/main.go",
-        "revcomp": "go_opt/revcomp/main.go",
-        "spectralnorm": "go_opt/spectralnorm/main.go"
+        "binarytrees": "sources/go_opt/binarytrees.go",
+        "fannkuchredux": "sources/go_opt/fannkuchredux.go",
+        "fasta": "sources/go_opt/fasta.go",
+        "knucleotide": "sources/go_opt/knucleotide.go",
+        "mandelbrot": "sources/go_opt/mandelbrot.go",
+        "nbody": "sources/go_opt/nbody.go",
+        "pidigits": "sources/go/pidigits.go",
+        "regexredux": "sources/go_opt/regexredux.go",
+        "revcomp": "sources/go_opt/revcomp.go",
+        "spectralnorm": "sources/go_opt/spectralnorm.go"
       }
     },
     "blood": {
@@ -244,16 +244,16 @@
         "spectralnorm": 68
       },
       "files": {
-        "binarytrees": "blood/binarytrees.blood",
-        "fannkuchredux": "blood/fannkuchredux.blood",
-        "fasta": "blood/fasta.blood",
-        "knucleotide": "blood/knucleotide.blood",
-        "mandelbrot": "blood/mandelbrot.blood",
-        "nbody": "blood/nbody.blood",
-        "pidigits": "blood/pidigits.blood",
-        "regexredux": "blood/regexredux.blood",
-        "revcomp": "blood/revcomp.blood",
-        "spectralnorm": "blood/spectralnorm.blood"
+        "binarytrees": "sources/blood/binarytrees.blood",
+        "fannkuchredux": "sources/blood/fannkuchredux.blood",
+        "fasta": "sources/blood/fasta.blood",
+        "knucleotide": "sources/blood/knucleotide.blood",
+        "mandelbrot": "sources/blood/mandelbrot.blood",
+        "nbody": "sources/blood/nbody.blood",
+        "pidigits": "sources/blood/pidigits.blood",
+        "regexredux": "sources/blood/regexredux.blood",
+        "revcomp": "sources/blood/revcomp.blood",
+        "spectralnorm": "sources/blood/spectralnorm.blood"
       }
     },
     "goose": {
@@ -271,16 +271,16 @@
         "spectralnorm": 57
       },
       "files": {
-        "binarytrees": "goose/binarytrees.goose",
-        "fannkuchredux": "goose/fannkuchredux.goose",
-        "fasta": "goose/fasta.goose",
-        "knucleotide": "goose/knucleotide.goose",
-        "mandelbrot": "goose/mandelbrot.goose",
-        "nbody": "goose/nbody.goose",
-        "pidigits": "goose/pidigits.goose",
-        "regexredux": "goose/regexredux.goose",
-        "revcomp": "goose/revcomp.goose",
-        "spectralnorm": "goose/spectralnorm.goose"
+        "binarytrees": "sources/goose/binarytrees.goose",
+        "fannkuchredux": "sources/goose/fannkuchredux.goose",
+        "fasta": "sources/goose/fasta.goose",
+        "knucleotide": "sources/goose/knucleotide.goose",
+        "mandelbrot": "sources/goose/mandelbrot.goose",
+        "nbody": "sources/goose/nbody.goose",
+        "pidigits": "sources/goose/pidigits.goose",
+        "regexredux": "sources/goose/regexredux.goose",
+        "revcomp": "sources/goose/revcomp.goose",
+        "spectralnorm": "sources/goose/spectralnorm.goose"
       }
     },
     "goose_opt": {
@@ -298,16 +298,16 @@
         "spectralnorm": 107
       },
       "files": {
-        "binarytrees": "goose_opt/binarytrees.goose",
-        "fannkuchredux": "goose_opt/fannkuchredux.goose",
-        "fasta": "goose_opt/fasta.goose",
-        "knucleotide": "goose_opt/knucleotide.goose",
-        "mandelbrot": "goose_opt/mandelbrot.goose",
-        "nbody": "goose_opt/nbody.goose",
-        "pidigits": "goose_opt/pidigits.goose",
-        "regexredux": "goose_opt/regexredux.goose",
-        "revcomp": "goose_opt/revcomp.goose",
-        "spectralnorm": "goose_opt/spectralnorm.goose"
+        "binarytrees": "sources/goose_opt/binarytrees.goose",
+        "fannkuchredux": "sources/goose_opt/fannkuchredux.goose",
+        "fasta": "sources/goose_opt/fasta.goose",
+        "knucleotide": "sources/goose_opt/knucleotide.goose",
+        "mandelbrot": "sources/goose_opt/mandelbrot.goose",
+        "nbody": "sources/goose_opt/nbody.goose",
+        "pidigits": "sources/goose_opt/pidigits.goose",
+        "regexredux": "sources/goose_opt/regexredux.goose",
+        "revcomp": "sources/goose_opt/revcomp.goose",
+        "spectralnorm": "sources/goose_opt/spectralnorm.goose"
       }
     },
     "csharp": {
@@ -325,16 +325,16 @@
         "spectralnorm": 86
       },
       "files": {
-        "binarytrees": "csharp/binarytrees-csharpaot-2.cs",
-        "fannkuchredux": "csharp/fannkuchredux-csharpaot-5.cs",
-        "fasta": "csharp/fasta-csharpaot-5.cs",
-        "knucleotide": "csharp/knucleotide-csharpaot-1.cs",
-        "mandelbrot": "csharp/mandelbrot-csharpaot-7.cs",
-        "nbody": "csharp/nbody-csharpaot-9.cs",
-        "pidigits": "csharp/pidigits-csharpaot-6.cs",
-        "regexredux": "csharp/regexredux-csharpaot-2.cs",
-        "revcomp": "csharp/revcomp-csharpaot-7.cs",
-        "spectralnorm": "csharp/spectralnorm-csharpaot-5.cs"
+        "binarytrees": "sources/csharp/binarytrees.cs",
+        "fannkuchredux": "sources/csharp/fannkuchredux.cs",
+        "fasta": "sources/csharp/fasta.cs",
+        "knucleotide": "sources/csharp/knucleotide.cs",
+        "mandelbrot": "sources/csharp/mandelbrot.cs",
+        "nbody": "sources/csharp/nbody.cs",
+        "pidigits": "sources/csharp/pidigits.cs",
+        "regexredux": "sources/csharp/regexredux.cs",
+        "revcomp": "sources/csharp/revcomp.cs",
+        "spectralnorm": "sources/csharp/spectralnorm.cs"
       }
     },
     "csharp_opt": {
@@ -352,16 +352,16 @@
         "spectralnorm": 75
       },
       "files": {
-        "binarytrees": "csharp_opt/binarytrees.cs",
-        "fannkuchredux": "csharp_opt/fannkuchredux.cs",
-        "fasta": "csharp_opt/fasta.cs",
-        "knucleotide": "csharp_opt/knucleotide.cs",
-        "mandelbrot": "csharp_opt/mandelbrot.cs",
-        "nbody": "csharp_opt/nbody.cs",
-        "pidigits": "csharp_opt/pidigits.cs",
-        "regexredux": "csharp_opt/regexredux.cs",
-        "revcomp": "csharp_opt/revcomp.cs",
-        "spectralnorm": "csharp_opt/spectralnorm.cs"
+        "binarytrees": "sources/csharp_opt/binarytrees.cs",
+        "fannkuchredux": "sources/csharp_opt/fannkuchredux.cs",
+        "fasta": "sources/csharp_opt/fasta.cs",
+        "knucleotide": "sources/csharp_opt/knucleotide.cs",
+        "mandelbrot": "sources/csharp_opt/mandelbrot.cs",
+        "nbody": "sources/csharp_opt/nbody.cs",
+        "pidigits": "sources/csharp_opt/pidigits.cs",
+        "regexredux": "sources/csharp_opt/regexredux.cs",
+        "revcomp": "sources/csharp_opt/revcomp.cs",
+        "spectralnorm": "sources/csharp_opt/spectralnorm.cs"
       }
     },
     "python_jit": {
@@ -379,16 +379,16 @@
         "spectralnorm": 47
       },
       "files": {
-        "binarytrees": "python/binarytrees-python3-4.py",
-        "fannkuchredux": "python/fannkuchredux-python3-4.py",
-        "fasta": "python/fasta-python3-5.py",
-        "knucleotide": "python/knucleotide-python3-3.py",
-        "mandelbrot": "python/mandelbrot-python3-7.py",
-        "nbody": "python/nbody-python3-1.py",
-        "pidigits": "python/pidigits-python3-3.py",
-        "regexredux": "python/regexredux-python3-2.py",
-        "revcomp": "python/revcomp-python3-5.py",
-        "spectralnorm": "python/spectralnorm-python3-4.py"
+        "binarytrees": "sources/python/binarytrees.py",
+        "fannkuchredux": "sources/python/fannkuchredux.py",
+        "fasta": "sources/python/fasta.py",
+        "knucleotide": "sources/python/knucleotide.py",
+        "mandelbrot": "sources/python/mandelbrot.py",
+        "nbody": "sources/python/nbody.py",
+        "pidigits": "sources/python/pidigits.py",
+        "regexredux": "sources/python/regexredux.py",
+        "revcomp": "sources/python/revcomp.py",
+        "spectralnorm": "sources/python/spectralnorm.py"
       }
     },
     "python_opt": {
@@ -406,16 +406,16 @@
         "spectralnorm": 131
       },
       "files": {
-        "binarytrees": "python_opt/binarytrees.py",
-        "fannkuchredux": "python_opt/fannkuchredux.py",
-        "fasta": "python_opt/fasta.py",
-        "knucleotide": "python_opt/knucleotide.py",
-        "mandelbrot": "python_opt/mandelbrot.py",
-        "nbody": "python_opt/nbody.py",
-        "pidigits": "python_opt/pidigits.py",
-        "regexredux": "python_opt/regexredux.py",
-        "revcomp": "python_opt/revcomp.py",
-        "spectralnorm": "python_opt/spectralnorm.py"
+        "binarytrees": "sources/python_opt/binarytrees.py",
+        "fannkuchredux": "sources/python_opt/fannkuchredux.py",
+        "fasta": "sources/python_opt/fasta.py",
+        "knucleotide": "sources/python_opt/knucleotide.py",
+        "mandelbrot": "sources/python_opt/mandelbrot.py",
+        "nbody": "sources/python_opt/nbody.py",
+        "pidigits": "sources/python_opt/pidigits.py",
+        "regexredux": "sources/python_opt/regexredux.py",
+        "revcomp": "sources/python_opt/revcomp.py",
+        "spectralnorm": "sources/python_opt/spectralnorm.py"
       }
     },
     "javascript": {
@@ -433,16 +433,16 @@
         "spectralnorm": 116
       },
       "files": {
-        "binarytrees": "javascript/binarytrees-node-6.js",
-        "fannkuchredux": "javascript/fannkuchredux-node-5.js",
-        "fasta": "javascript/fasta-node-5.js",
-        "knucleotide": "javascript/knucleotide-node-3.js",
-        "mandelbrot": "javascript/mandelbrot-node-3.js",
-        "nbody": "javascript/nbody-node-6.js",
-        "pidigits": "javascript/pidigits-node-4.js",
-        "regexredux": "javascript/regexredux-node-3.js",
-        "revcomp": "javascript/revcomp-node-2.js",
-        "spectralnorm": "javascript/spectralnorm-node-6.js"
+        "binarytrees": "sources/javascript/binarytrees.js",
+        "fannkuchredux": "sources/javascript/fannkuchredux.js",
+        "fasta": "sources/javascript/fasta.js",
+        "knucleotide": "sources/javascript/knucleotide.js",
+        "mandelbrot": "sources/javascript/mandelbrot.js",
+        "nbody": "sources/javascript/nbody.js",
+        "pidigits": "sources/javascript/pidigits.js",
+        "regexredux": "sources/javascript/regexredux.js",
+        "revcomp": "sources/javascript/revcomp.js",
+        "spectralnorm": "sources/javascript/spectralnorm.js"
       }
     },
     "javascript_opt": {
@@ -460,16 +460,16 @@
         "spectralnorm": 121
       },
       "files": {
-        "binarytrees": "javascript_opt/binarytrees.js",
-        "fannkuchredux": "javascript_opt/fannkuchredux.js",
-        "fasta": "javascript_opt/fasta.js",
-        "knucleotide": "javascript_opt/knucleotide.js",
-        "mandelbrot": "javascript_opt/mandelbrot.js",
-        "nbody": "javascript_opt/nbody.js",
-        "pidigits": "javascript_opt/pidigits.js",
-        "regexredux": "javascript_opt/regexredux.js",
-        "revcomp": "javascript_opt/revcomp.js",
-        "spectralnorm": "javascript_opt/spectralnorm.js"
+        "binarytrees": "sources/javascript_opt/binarytrees.js",
+        "fannkuchredux": "sources/javascript_opt/fannkuchredux.js",
+        "fasta": "sources/javascript_opt/fasta.js",
+        "knucleotide": "sources/javascript_opt/knucleotide.js",
+        "mandelbrot": "sources/javascript_opt/mandelbrot.js",
+        "nbody": "sources/javascript_opt/nbody.js",
+        "pidigits": "sources/javascript_opt/pidigits.js",
+        "regexredux": "sources/javascript_opt/regexredux.js",
+        "revcomp": "sources/javascript_opt/revcomp.js",
+        "spectralnorm": "sources/javascript_opt/spectralnorm.js"
       }
     }
   }

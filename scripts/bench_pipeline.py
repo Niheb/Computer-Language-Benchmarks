@@ -24,7 +24,7 @@ def build():
         if (ROOT / s).exists():
             run(["sh", s])
     # Rust
-    for workspace, target in (("rust_build", "rust"), ("rust_opt", "rust_opt")):
+    for workspace, target in (("sources/rust", "rust"), ("sources/rust_opt", "rust_opt")):
         run(["cargo", "build", "--release", "--manifest-path", str(ROOT / workspace / "Cargo.toml")])
         out = ROOT / "build" / target
         out.mkdir(parents=True, exist_ok=True)
@@ -44,7 +44,7 @@ def build():
             "Blood compiler 'blood' not found in PATH "
             "(looked in ~/.local/bin, ~/.blood/bin and PATH)")
     for source_name, target_name in (("blood", "blood"), ("blood_orig", "blood_orig")):
-        pkg = ROOT / source_name
+        pkg = ROOT / "sources" / source_name
         if not (pkg / "package.blood").exists():
             print(f"SKIP: {source_name}/package.blood not found", flush=True)
             continue
@@ -96,7 +96,7 @@ def main():
     if a.verify:
         run([py, "scripts/verify_outputs.py", "--force"])
     if a.jit:
-        run([py, "python_support/verify_jit_benchmarks.py"])
+        run([py, "sources/support/python/verify_jit_benchmarks.py"])
     if a.scaling:
         run([py, "scripts/run_scaling.py"])
         run([py, "scripts/plot_scaling.py"])

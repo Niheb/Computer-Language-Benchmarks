@@ -1,0 +1,11 @@
+[package]
+name = "binarytrees"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+rayon = "1"
+
+[[bin]]
+name = "binarytrees"
+path = "binarytrees.rs"

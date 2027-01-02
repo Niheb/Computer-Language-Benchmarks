@@ -1,18 +1,18 @@
 {
-  "generated_at": "2027-01-02T08:46:24+01:00",
-  "git_commit": "f852f8fbc7d081df7574ce8edf3aa8f3ca497794",
+  "generated_at": "2027-01-02T09:28:04+01:00",
+  "git_commit": "93aa87d60107cfa7fd0cea2b80f18cbba34c7694",
   "worktree_dirty": true,
   "environment": {
     "cpu_model": "AMD Ryzen 5 5500",
     "cpu_count": 12,
-    "cpu_mhz": 3353.213,
+    "cpu_mhz": 3391.656,
     "boost": "1",
-    "cpu_temp_c": 72.375,
+    "cpu_temp_c": 57.625,
     "governor": "powersave",
     "loadavg": [
-      5.19091796875,
-      4.935546875,
-      5.09375
+      0.62255859375,
+      0.54833984375,
+      0.9169921875
     ],
     "affinity": [
       0,
@@ -30,12 +30,12 @@
     ],
     "affinity_requested": null,
     "kernel": "7.4.0-6-cachyos",
-    "timestamp": "2027-01-02T08:46:24+0100",
-    "startup_overhead_true_s": 0.000448667,
+    "timestamp": "2027-01-02T09:28:04+0100",
+    "startup_overhead_true_s": 0.000507468,
     "startup_overhead_by_runtime_s": {
-      "compiled": 0.000448667,
-      "python_jit": 0.009483875,
-      "node": 0.023755601
+      "compiled": 0.000507468,
+      "python_jit": 0.009288081,
+      "node": 0.023253775
     },
     "cgroup_memory_peak_supported": false
   },
@@ -171,18 +171,18 @@
     },
     {
       "file": "data/code_lines.json",
-      "bytes": 14856,
-      "sha256": "2b1c4b69cb34161ade885f15c5206639cff4aaa075482da4c7252008a78e6f00"
+      "bytes": 15744,
+      "sha256": "c511693a0fc6ca5ad6097ed38c577fc09328ab1acf588617a5899c8fbbef6ee3"
     },
     {
       "file": "data/output_verification.json",
-      "bytes": 30027,
-      "sha256": "b0e81b383ecd55ee261298cf1d0e0deb743935271744c11e2d89573a58175b60"
+      "bytes": 31803,
+      "sha256": "e13d0815820b078c9ee01c84e818efe1cacc90163cce9d9b9fea2af17fa28954"
     },
     {
       "file": "data/jit_verification.json",
       "bytes": 2123,
-      "sha256": "1c83334b6abb9269eb6fe32a0b003fe650c21af698c63170c455b55432619bb9"
+      "sha256": "ee624ea97b914ec9fba754a9e293f9a585e0d9bb8fa0e46902c4c681550a2843"
     },
     {
       "file": "data/rss_tree_verification.json",
@@ -191,8 +191,8 @@
     },
     {
       "file": "data/compile_times.json",
-      "bytes": 4796,
-      "sha256": "92ffdeb8c7438d77b11b479f165c97c11c1204f6b520f90daa5a3297c6ee7cdb"
+      "bytes": 4812,
+      "sha256": "c7f5a90ecd5df1c93aa167d0f014274ad15b6a9e19d2f782e61c8686c5171dbf"
     },
     {
       "file": "data/output_tokens.json",
@@ -221,8 +221,8 @@
     },
     {
       "file": "data/extended_metrics.json",
-      "bytes": 30373,
-      "sha256": "a28784461ca78f03e10ace3e4397372702cf5580c1af1473ab4d856b28631008"
+      "bytes": 30381,
+      "sha256": "3418c01feacc76f555432e12d1d3244c7e3ad0300f29f7e60ac541dbe5496e72"
     },
     {
       "file": "data/binary_metrics.json",

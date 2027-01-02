@@ -35,7 +35,7 @@ documented fallback is used. No PGO optimizations are used.
 
 All commands in this manual are run from the project root directory unless stated otherwise.
 
-Repository layout: source code lives in the language directories (`c/`, `cpp/`, `rust/`, `go/`, `csharp/`, `blood/`, `goose/`, `python/`, `javascript/`), tooling and scripts in `scripts/` (build scripts in `scripts/build/`), measurement data in `data/`, static report figures in `figures/`, documentation in `docs/`, and the generated website in `results/`.
+Repository layout: source code lives in the language directories (`sources/c/`, `sources/cpp/`, `sources/rust/`, `sources/go/`, `sources/csharp/`, `sources/blood/`, `sources/goose/`, `sources/python/`, `sources/javascript/`), tooling and scripts in `scripts/` (build scripts in `scripts/build/`), measurement data in `data/`, static report figures in `figures/`, documentation in `docs/`, and the generated website in `results/`.
 
 [[prerequisites]]
 == Prerequisites
@@ -67,7 +67,7 @@ Exact versions of the current measurement environment are stored in `data/measur
 The CPU governor may be `powersave` during a measurement run. This produces a warning in
 `scripts/verify_all.py` but is not an error. The cgroup-v2 file `memory.peak` is not available in this
 environment, so Python multiprocessing memory is measured as aggregate PSS over the process tree
-(`python_support/measure_tree_rss.py`).
+(`sources/support/python/measure_tree_rss.py`).
 ====
 
 [[layout]]
@@ -76,14 +76,14 @@ environment, so Python multiprocessing memory is measured as aggregate PSS over 
 [cols="2,4",options="header"]
 |===
 | Path | Contents
-| `c/`, `c_opt/`, `cpp/`, `cpp_opt/` | C and C++ sources (original and optimized)
-| `rust/`, `rust_build/`, `rust_opt/`, `rust_repo/` | Rust sources and Cargo workspaces
-| `go/`, `go_opt/` | Go sources (original and optimized)
-| `csharp/`, `csharp_opt/`, `csharp_support/` | C# sources and helper sources
-| `blood/`, `blood_orig/` | optimized Blood version and reconstructed unoptimized reference
-| `goose/`, `goose_opt/` | Goose sources (original and optimized)
-| `python/`, `python_opt/`, `python_support/` | Python sources, wrappers and startup helpers
-| `javascript/`, `javascript_opt/` | JavaScript sources and npm configuration
+| `sources/c/`, `sources/c_opt/`, `sources/cpp/`, `sources/cpp_opt/` | C and C++ sources (original and optimized)
+| `sources/rust/`, `sources/rust_opt/`, `sources/support/rust_repo/` | Rust sources and Cargo workspaces
+| `sources/go/`, `sources/go_opt/` | Go sources (original and optimized)
+| `sources/csharp/`, `sources/csharp_opt/`, `sources/support/csharp/` | C# sources and helper sources
+| `sources/blood/`, `sources/blood_orig/` | optimized Blood version and reconstructed unoptimized reference
+| `sources/goose/`, `sources/goose_opt/` | Goose sources (original and optimized)
+| `sources/python/`, `sources/python_opt/`, `sources/support/python/` | Python sources, wrappers and startup helpers
+| `sources/javascript/`, `sources/javascript_opt/` | JavaScript sources and npm configuration
 | `build/<variant>/<benchmark>` | built or executable benchmark binaries and wrappers
 | `bench_inputs/` | FASTA inputs for `knucleotide`, `regexredux` and `revcomp`
 | `scripts/build/build_*.sh` | build scripts for the individual variants
@@ -150,23 +150,23 @@ make build
 [[build-blood]]
 === Blood
 
-The optimized Blood sources are in `blood/`. Blood expects the full entry ID
+The optimized Blood sources are in `sources/blood/`. Blood expects the full entry ID
 `blood_bench.<bench>.main` as the build entry (not just the benchmark name):
 
 [source,bash]
 ----
-cd blood
-BLOOD_CPU=native blood build blood_bench.binarytrees.main -o ../build/blood/binarytrees --release --opt 3
+cd sources/blood
+BLOOD_CPU=native blood build blood_bench.binarytrees.main -o ../../build/blood/binarytrees --release --opt 3
 ----
 
-The unoptimized Blood reference is in `blood_orig/`. After switching the Blood toolchain, update the
-lockfile in `blood_orig/` with `blood pkg update` if necessary.
+The unoptimized Blood reference is in `sources/blood_orig/`. After switching the Blood toolchain, update the
+lockfile in `sources/blood_orig/` with `blood pkg update` if necessary.
 
 [[build-goose]]
 === Goose
 
 Goose is built with `scripts/build/build_goose.sh` (GCC) into `build/goose/` and `scripts/build/build_goose_opt.sh` (via
-`goose_opt/goose_cc.sh`, Clang with `-O3 -march=native`) into `build/goose_opt/`.
+`sources/goose_opt/goose_cc.sh`, Clang with `-O3 -march=native`) into `build/goose_opt/`.
 
 [[build-python]]
 === Python and JavaScript wrappers
@@ -175,7 +175,7 @@ The Python and JavaScript programs are wrapped as executable scripts in `build/p
 `build/python_opt/`, `build/javascript/` and `build/javascript_opt/` by the corresponding
 `build_python*.sh` and `build_javascript*.sh` scripts. Python needs CPython 3.14 with experimental JIT
 and `PYTHON_JIT=1`; the path is configured in `scripts/bench_common.py` (`PYTHON_JIT`). The Python
-multiprocessing programs use `python_support/run_fork.py` to force `fork` semantics.
+multiprocessing programs use `sources/support/python/run_fork.py` to force `fork` semantics.
 
 [[measurements]]
 == Running Measurements
@@ -442,7 +442,7 @@ toolchain versions of historical series 01–13 were not archived separately.
 The benchmarks are based on the programs of the
 https://benchmarksgame-team.pages.debian.net/benchmarksgame/[Computer Language Benchmarks Game]
 (3-Clause BSD License). Sources and provenance of the reconstructed unoptimized Blood version are
-documented in `../README.md`, the language-specific READMEs and `blood_orig/HERKUNFT.txt`.
+documented in `../README.md`, the language-specific READMEs and `sources/blood_orig/HERKUNFT.txt`.
 
 Further documents:
 
@@ -452,4 +452,4 @@ Further documents:
 * `results/index.html` / `results/index.en.html` – interactive results website (German/English)
 * `results/README.md` / `results/readme.txt` – notes for the published results folder
 * `data/measurement_manifest.json` – toolchain, environment and checksum data
-* `goose_opt/README.md`, `python_opt/README.md`, `javascript_opt/README.md` – optimization details
+* `sources/goose_opt/README.md`, `sources/python_opt/README.md`, `sources/javascript_opt/README.md` – optimization details

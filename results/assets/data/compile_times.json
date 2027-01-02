@@ -66,7 +66,7 @@
     "rust": {
       "language": "Rust",
       "variant": "Original",
-      "command": "cargo build --release --manifest-path rust_build/Cargo.toml (frisches CARGO_TARGET_DIR, RUSTFLAGS=-C target-cpu=native)",
+      "command": "cargo build --release --manifest-path sources/rust_build/Cargo.toml (frisches CARGO_TARGET_DIR, RUSTFLAGS=-C target-cpu=native)",
       "tool": "rustc/cargo",
       "runs": 2,
       "times": [
@@ -81,7 +81,7 @@
     "rust_opt": {
       "language": "Rust",
       "variant": "Optimiert",
-      "command": "cargo build --release --manifest-path rust_opt/Cargo.toml (frisches CARGO_TARGET_DIR, RUSTFLAGS=-C target-cpu=native)",
+      "command": "cargo build --release --manifest-path sources/rust_opt/Cargo.toml (frisches CARGO_TARGET_DIR, RUSTFLAGS=-C target-cpu=native)",
       "tool": "rustc/cargo",
       "runs": 2,
       "times": [

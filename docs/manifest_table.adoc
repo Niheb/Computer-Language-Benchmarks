@@ -1,9 +1,9 @@
 [options="header",cols="2,3"]
 |===
 | Feld | Wert
-| Git-Commit | `f852f8fbc7d081df7574ce8edf3aa8f3ca497794` 
-| Erzeugt | 2027-01-02T08:46:24+01:00 
-| CPU | AMD Ryzen 5 5500 (12 Threads, Governor powersave, Boost 1, 72.375 °C) 
+| Git-Commit | `93aa87d60107cfa7fd0cea2b80f18cbba34c7694` 
+| Erzeugt | 2027-01-02T09:28:04+01:00 
+| CPU | AMD Ryzen 5 5500 (12 Threads, Governor powersave, Boost 1, 57.625 °C) 
 | Kernel | 7.4.0-6-cachyos 
 |===
 
@@ -69,17 +69,17 @@ Rohdaten-Snapshots (SHA-256):
 | `data/goose_compiler_comparison.json` | 38215 | `bc14c0edb3975e47864f9e4cd85231370608ea0176dacae535b76ecaf19447d7` 
 | `data/goose_significance.json` | 2976 | `5da05331b3cf1f5c61556b9fc5f7dfc755adf4c7c5f85c032d4aa66f028dd245` 
 | `data/optimization_matrix.json` | 5185 | `146fd789a28ce55bd68e694761dd1996af69485a3ee4d465f7744592e48388b4` 
-| `data/code_lines.json` | 14856 | `2b1c4b69cb34161ade885f15c5206639cff4aaa075482da4c7252008a78e6f00` 
-| `data/output_verification.json` | 30027 | `b0e81b383ecd55ee261298cf1d0e0deb743935271744c11e2d89573a58175b60` 
-| `data/jit_verification.json` | 2123 | `1c83334b6abb9269eb6fe32a0b003fe650c21af698c63170c455b55432619bb9` 
+| `data/code_lines.json` | 15744 | `c511693a0fc6ca5ad6097ed38c577fc09328ab1acf588617a5899c8fbbef6ee3` 
+| `data/output_verification.json` | 31803 | `e13d0815820b078c9ee01c84e818efe1cacc90163cce9d9b9fea2af17fa28954` 
+| `data/jit_verification.json` | 2123 | `ee624ea97b914ec9fba754a9e293f9a585e0d9bb8fa0e46902c4c681550a2843` 
 | `data/rss_tree_verification.json` | 6599 | `1365a5e4678975e1826bd98767f34c643af59e5d138f7362d7e6584ec0d4408e` 
-| `data/compile_times.json` | 4796 | `92ffdeb8c7438d77b11b479f165c97c11c1204f6b520f90daa5a3297c6ee7cdb` 
+| `data/compile_times.json` | 4812 | `c7f5a90ecd5df1c93aa167d0f014274ad15b6a9e19d2f782e61c8686c5171dbf` 
 | `data/output_tokens.json` | 6629 | `1cb98894ebaf270e7290a1ca144e1511e8a6bbbd026b4b519297702a77e197c9` 
 | `data/extra_metrics.json` | 111523 | `e2f03f4d1b5daededba3c8531ccbaed8b6daeeb8e61d140cbf8aa6e653da424d` 
 | `data/parallelism.json` | 68144 | `b80f1d071a710c29ee3731c16f27a45d24575d6cba894a3f2aaed263363d8ce2` 
 | `data/parallel_scaling.json` | 118948 | `722431a5ce97cee1570fa81bffff821623976a22c353946f5833414eac745220` 
 | `data/energy_results.json` | 12397 | `7df5f98e1b2335c252f3a069bdad53b0a2b082a4e6b8dcfacd4cc65a5066d427` 
-| `data/extended_metrics.json` | 30373 | `a28784461ca78f03e10ace3e4397372702cf5580c1af1473ab4d856b28631008` 
+| `data/extended_metrics.json` | 30381 | `3418c01feacc76f555432e12d1d3244c7e3ad0300f29f7e60ac541dbe5496e72` 
 | `data/binary_metrics.json` | 6489 | `45a366679767d218aa499cab29245d2590821ae3b2f37243a3224f76edd76f7c` 
 | `data/compile_breakdown.json` | 4096 | `0c40730e5c531358f2a5e18b4782d6a590ad6d196cef88e0206d507863a2845c` 
 | `data/hw_counters.json` | 131420 | `f726312b743ea5ca4b1e231767bd251831833aa36ab91468603ae364e8ccbca7` 

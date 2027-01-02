@@ -9,7 +9,7 @@ for name in binarytrees fannkuchredux fasta knucleotide mandelbrot nbody pidigit
   echo "== $name"
   d="build/csharp_opt_proj/$name"
   rm -rf "$d"; mkdir -p "$d"
-  cp "csharp_opt/$name.cs" "$d/Program.cs"
+  cp "sources/csharp_opt/$name.cs" "$d/Program.cs"
   cat > "$d/program.csproj" <<'EOF'
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>

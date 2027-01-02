@@ -92,7 +92,7 @@ def build_c(bench, incremental=False):
     if not incremental:
         out.mkdir(parents=True, exist_ok=True)
     cmd = ["gcc", "-pipe", "-Wall", "-O3", "-fomit-frame-pointer", "-march=native", "-flto",
-           f"c_opt/{bench}.c", "-o", str(out / bench)] + C_OPT_ARGS[bench]
+           f"sources/c_opt/{bench}.c", "-o", str(out / bench)] + C_OPT_ARGS[bench]
     return timed(cmd, cwd=ROOT, env=env)
 
 
@@ -103,10 +103,10 @@ def build_cpp(bench, incremental=False):
         out.mkdir(parents=True, exist_ok=True)
     if bench == "nbody":
         cmd = ["g++", "-pipe", "-O3", "-fomit-frame-pointer", "-march=native", "-flto", "-std=c++17",
-               "-Wno-ignored-attributes", "cpp/nbody-gpp-0.cpp", "-o", str(out / bench)]
+               "-Wno-ignored-attributes", "sources/cpp/nbody.cpp", "-o", str(out / bench)]
     else:
         cmd = ["g++", "-pipe", "-O3", "-fomit-frame-pointer", "-march=native", "-flto", "-std=c++20",
-               f"cpp_opt/{bench}.cpp", "-o", str(out / bench)] + CPP_OPT_ARGS[bench]
+               f"sources/cpp_opt/{bench}.cpp", "-o", str(out / bench)] + CPP_OPT_ARGS[bench]
     return timed(cmd, cwd=ROOT, env=env)
 
 
@@ -119,8 +119,8 @@ def build_go(bench, incremental=False, gocache=None):
     if not incremental:
         out.mkdir(parents=True, exist_ok=True)
     if bench == "pidigits":
-        return timed(["go", "build", "-o", str(out / bench), "go/pidigits-go-4.go"], cwd=ROOT, env=env)
-    return timed(["go", "build", "-o", f"../build/go_opt/{bench}", f"./{bench}"], cwd=ROOT / "go_opt", env=env)
+        return timed(["go", "build", "-o", str(out / bench), "sources/go/pidigits.go"], cwd=ROOT, env=env)
+    return timed(["go", "build", "-o", f"../../build/go_opt/{bench}", f"{bench}.go"], cwd=ROOT / "sources" / "go_opt", env=env)
 
 
 def build_blood(bench, incremental=False):
@@ -132,7 +132,7 @@ def build_blood(bench, incremental=False):
     if not incremental:
         out.mkdir(parents=True, exist_ok=True)
     return timed(["blood", "build", f"blood_bench.{bench}.main", "-o", str(out / bench),
-                  "--release", "--opt", "3"], cwd=ROOT / "blood", env=env)
+                  "--release", "--opt", "3"], cwd=ROOT / "sources" / "blood", env=env)
 
 
 def build_goose(bench, incremental=False):
@@ -140,8 +140,8 @@ def build_goose(bench, incremental=False):
     out = BUILD / "goose_opt"
     if not incremental:
         out.mkdir(parents=True, exist_ok=True)
-    cc = ROOT / "goose_opt" / "goose_cc.sh"
-    return timed(["goose", "build", f"goose_opt/{bench}.goose", "-o", str(out / bench), "--cc", str(cc)], cwd=ROOT, env=env)
+    cc = ROOT / "sources" / "goose_opt" / "goose_cc.sh"
+    return timed(["goose", "build", f"sources/goose_opt/{bench}.goose", "-o", str(out / bench), "--cc", str(cc)], cwd=ROOT, env=env)
 
 
 def build_csharp(bench, incremental=False):
@@ -158,7 +158,7 @@ def build_csharp(bench, incremental=False):
         if d.exists():
             shutil.rmtree(d)
         d.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(ROOT / "csharp_opt" / f"{bench}.cs", d / "Program.cs")
+        shutil.copy2(ROOT / "sources" / "csharp_opt" / f"{bench}.cs", d / "Program.cs")
         (d / "program.csproj").write_text(CSHARP_CSPROJ, encoding="utf-8")
     sec = timed(["/usr/bin/dotnet", "publish", "-r", "linux-x64", "-c", "Release", "-o", "out"], cwd=d, env=env)
     if not incremental:
@@ -169,7 +169,7 @@ def build_csharp(bench, incremental=False):
 
 def build_rust(incremental=False):
     env = base_env()
-    manifest = ROOT / "rust_opt" / "Cargo.toml"
+    manifest = ROOT / "sources" / "rust_opt" / "Cargo.toml"
     if not incremental:
         target = Path(tempfile.mkdtemp(prefix="lang_bench_br_", dir="/tmp/opencode"))
         env["CARGO_TARGET_DIR"] = str(target)
@@ -200,7 +200,7 @@ def build_rust(incremental=False):
         return units, total
     # inkrementeller Rebuild von binarytrees im Standard-Target
     env.pop("CARGO_TARGET_DIR", None)
-    shutil.rmtree(ROOT / "rust_opt" / "target" / "release" / ".fingerprint" / "binarytrees-dummy", ignore_errors=True)
+    shutil.rmtree(ROOT / "sources" / "rust_opt" / "target" / "release" / ".fingerprint" / "binarytrees-dummy", ignore_errors=True)
     return timed(["cargo", "build", "--release", "-p", "binarytrees", "--manifest-path", str(manifest)], cwd=ROOT, env=env), None
 
 
@@ -231,12 +231,12 @@ def main():
         per[b]["rust_opt"] = rust_units.get(b)
     # Inkrementell: binarytrees
     for v, fn, src in (
-        ("c_opt", build_c, ROOT / "c_opt" / "binarytrees.c"),
-        ("cpp_opt", build_cpp, ROOT / "cpp_opt" / "binarytrees.cpp"),
-        ("go_opt", lambda b, incremental=False: build_go(b, incremental, gocache), ROOT / "go_opt" / "binarytrees" / "main.go"),
+        ("c_opt", build_c, ROOT / "sources" / "c_opt" / "binarytrees.c"),
+        ("cpp_opt", build_cpp, ROOT / "sources" / "cpp_opt" / "binarytrees.cpp"),
+        ("go_opt", lambda b, incremental=False: build_go(b, incremental, gocache), ROOT / "sources" / "go_opt" / "binarytrees.go"),
         ("csharp_opt", build_csharp, BUILD / "csharp_opt_proj" / "binarytrees" / "Program.cs"),
-        ("blood", build_blood, ROOT / "blood" / "binarytrees.blood"),
-        ("goose_opt", build_goose, ROOT / "goose_opt" / "binarytrees.goose"),
+        ("blood", build_blood, ROOT / "sources" / "blood" / "binarytrees.blood"),
+        ("goose_opt", build_goose, ROOT / "sources" / "goose_opt" / "binarytrees.goose"),
     ):
         saved = touch_and_restore(src)
         try:
@@ -246,7 +246,7 @@ def main():
         out["incremental_s"][v] = {"clean_binarytrees_s": per["binarytrees"].get(v), "incremental_s": inc}
         print(f"inkrementell {v:10s} binarytrees {inc:7.3f}s", flush=True)
     # Rust inkrementell (binarytrees)
-    src = ROOT / "rust_opt" / "binarytrees" / "src" / "main.rs"
+    src = ROOT / "sources" / "rust_opt" / "binarytrees" / "binarytrees.rs"
     saved = touch_and_restore(src)
     try:
         inc, _ = build_rust(True)

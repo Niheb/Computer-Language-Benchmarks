@@ -128,7 +128,7 @@ def measure_once(v):
             start = time.perf_counter()
             for b in BENCHES:
                 run(["blood", "build", f"blood_bench.{b}.main", "-o", str(outdir / b),
-                     "--release", "--opt", "3"], cwd=ROOT / pkg, env=env)
+                     "--release", "--opt", "3"], cwd=ROOT / "sources" / pkg, env=env)
             elapsed = time.perf_counter() - start
         else:
             raise ValueError(kind)
@@ -158,10 +158,10 @@ VARIANTS = [
          command="sh build_cpp.sh", tool="g++"),
     dict(kind="cpp_opt", language="C++", variant="Optimiert", script="build_cpp_opt.sh",
          command="sh build_cpp_opt.sh", tool="g++"),
-    dict(kind="rust", language="Rust", variant="Original", workspace="rust_build",
-         command="cargo build --release --manifest-path rust_build/Cargo.toml (frisches CARGO_TARGET_DIR, RUSTFLAGS=-C target-cpu=native)", tool="rustc/cargo"),
-    dict(kind="rust_opt", language="Rust", variant="Optimiert", workspace="rust_opt",
-         command="cargo build --release --manifest-path rust_opt/Cargo.toml (frisches CARGO_TARGET_DIR, RUSTFLAGS=-C target-cpu=native)", tool="rustc/cargo"),
+    dict(kind="rust", language="Rust", variant="Original", workspace="sources/rust",
+         command="cargo build --release --manifest-path sources/rust/Cargo.toml (frisches CARGO_TARGET_DIR, RUSTFLAGS=-C target-cpu=native)", tool="rustc/cargo"),
+    dict(kind="rust_opt", language="Rust", variant="Optimiert", workspace="sources/rust_opt",
+         command="cargo build --release --manifest-path sources/rust_opt/Cargo.toml (frisches CARGO_TARGET_DIR, RUSTFLAGS=-C target-cpu=native)", tool="rustc/cargo"),
     dict(kind="go", language="Go", variant="Original", script="build_go.sh",
          command="sh build_go.sh (frischer GOCACHE)", tool="go"),
     dict(kind="go_opt", language="Go", variant="Optimiert", script="build_go_opt.sh",

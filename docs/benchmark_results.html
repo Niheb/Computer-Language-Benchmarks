@@ -756,8 +756,8 @@ body > #header, body > #content, body > #footer { max-width:1240px; margin-left:
 </style>
 <div class="paragraph">
 <p>Vergleich der 10 Benchmarks aus dem Computer Language Benchmarks Game
-(C in <code>c/</code> und <code>c_opt/</code>, C in `cpp/` und `cpp_opt/`, Rust in `rust/` und `rust_opt/`,
-Go in `go/` und `go_opt/`, Blood-Ports in `blood/`, C# in `csharp/` und `csharp_opt/`, Python in `python/` und `python_opt/`, JavaScript in `javascript/` und `javascript_opt/`) inklusive Laufzeit
+(C in <code>sources/c/</code> und <code>sources/c_opt/</code>, C in `sources/cpp/` und `sources/cpp_opt/`, Rust in `sources/rust/` und `sources/rust_opt/`,
+Go in `sources/go/` und `sources/go_opt/`, Blood-Ports in `sources/blood/`, C# in `sources/csharp/` und `sources/csharp_opt/`, Python in `sources/python/` und `sources/python_opt/`, JavaScript in `sources/javascript/` und `sources/javascript_opt/`) inklusive Laufzeit
 (Min / Mittelwert / Max) und Speicherverbrauch (Peak RSS).
 Die Ergebnisse sind in eine Ausgangsmessung und zwei Optimierungsrunden der
 Blood-Programme unterteilt. Danach folgt eine Optimierung der Rust-Programme.
@@ -799,7 +799,7 @@ Rust nutzt das von <code>rug</code> statisch mitgebaute GMP</p>
 <p>Je Programm 5 Läufe je Messreihe (zwei stark streuende Tests: 15 Läufe); Reihenfolge der Varianten rotierend;
 Laufzeit als Wall-Clock-Zeit. Speicher als Peak-RSS (<code>wait4</code> / <code>ru_maxrss</code>, in MiB). Bei den
 Multiprocessing-Varianten der Python-Programme wurde der Speicher stattdessen als aggregierte PSS-Summe über
-den gesamten Prozessbaum gemessen (<code>python_support/measure_tree_rss.py --runs 5</code>, <code>rss_tree_verification.json</code>;
+den gesamten Prozessbaum gemessen (<code>sources/support/python/measure_tree_rss.py --runs 5</code>, <code>rss_tree_verification.json</code>;
 fünf Läufe je Test).</p>
 </li>
 <li>
@@ -807,7 +807,7 @@ fünf Läufe je Test).</p>
 berechnet und im Ergebnis-JSON unter <code>stats</code> gespeichert; auf der Website erscheinen sie als Fehlerbalken
 in den Benchmark-Diagrammen und als ±-Angaben in den Mittelwerttabellen. Die Einzelwerte aller Läufe stehen
 in den Rohdaten-JSONs. Auffällige Ausreißer wurden nach einem Aufwärmlauf automatisch nachgemessen; zwei
-weiterhin stark streuende Tests (c_opt/spectralnorm, cpp/binarytrees) wurden mit 15 Läufen gemessen. Kleine
+weiterhin stark streuende Tests (sources/c_opt/spectralnorm, sources/cpp/binarytrees) wurden mit 15 Läufen gemessen. Kleine
 Unterschiede unter etwa 5 % sind angesichts der beobachteten Streuung nicht als gesichert zu werten.
 Zusätzlich wird ein Bootstrap-95-%-CI (1000 Resamples) unter <code>stats</code> gespeichert; <code>compare_results.py</code>
 vergleicht zwei Ergebnis-JSONs je Variante/Benchmark und markiert Regressionen/Verbesserungen außerhalb
@@ -849,7 +849,7 @@ Die vollständige Prüfung umfasst alle Varianten und Benchmarks.</p>
 </li>
 <li>
 <p>Python: CPython 3.14.7 (uv-Build, Clang 22.1.3) mit <code>PYTHON_JIT=1</code> (experimentelles JIT) und <code>-OO</code>;
-<code>python_support/run_fork.py</code> stellt <code>multiprocessing</code> auf <code>fork</code> um (wie unter Python 3.13; Python 3.14
+<code>sources/support/python/run_fork.py</code> stellt <code>multiprocessing</code> auf <code>fork</code> um (wie unter Python 3.13; Python 3.14
 würde sonst <code>forkserver</code> nutzen, womit die Programme nicht laufen).</p>
 </li>
 <li>
@@ -857,9 +857,9 @@ würde sonst <code>forkserver</code> nutzen, womit die Programme nicht laufen).<
 </li>
 <li>
 <p>Python-JIT: Der Build ist mit <code>--enable-experimental-jit=yes-off</code> gebaut; die Wrapper setzen
-<code>PYTHON_JIT=1</code>. <code>python_support/check_jit.py</code> bestätigt <code>sys._jit.is_available()</code> und
+<code>PYTHON_JIT=1</code>. <code>sources/support/python/check_jit.py</code> bestätigt <code>sys._jit.is_available()</code> und
 <code>sys._jit.is_enabled()</code> sowie eine neu angelegte ausführbare JIT-Speicherseite.
-<code>python_support/verify_jit_benchmarks.py</code> prüft je optimiertem Programm, ob während der Ausführung eine
+<code>sources/support/python/verify_jit_benchmarks.py</code> prüft je optimiertem Programm, ob während der Ausführung eine
 anonyme ausführbare JIT-Seite entsteht (<code>jit_verification.json</code>): bei 9 von 10 Programmen ja, bei
 <code>knucleotide</code> nein (JIT aktiviert, Python-Anteil dort zu gering / von C-Funktionen dominiert). Alle
 Programme liefen dafür mit den vollen Benchmark-Argumenten.</p>
@@ -880,7 +880,7 @@ Messreihe 13 gingen 109 unverändert ein, 21 wurden wegen Quellcode-/Build-Ände
 20 Tests der neuen Varianten <code>python_opt</code> und <code>javascript_opt</code>.</p>
 </li>
 <li>
-<p>Die Ausgaben wurden mit umgeleitetem <code>stdout</code> (Datei) geprüft. <code>fasta-node-5.js</code> ist nur dann korrekt:
+<p>Die Ausgaben wurden mit umgeleitetem <code>stdout</code> (Datei) geprüft. <code>fasta.js</code> ist nur dann korrekt:
 Bei einer Pipe verwendet es den Ausgabepuffer nach dem asynchronen <code>process.stdout.write</code> wieder. Bei der
 Messung geht <code>stdout</code> ohnehin nach <code>/dev/null</code>.</p>
 </li>
@@ -950,7 +950,7 @@ Messung geht <code>stdout</code> ohnehin nach <code>/dev/null</code>.</p>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Goose</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">v2026.6 (runtime 7dae532b125a), Clang 23.1.7 für goose_opt</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">alle Goose-Programme (<code>goose/</code>, <code>goose_opt/</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">alle Goose-Programme (<code>sources/goose/</code>, <code>sources/goose_opt/</code>)</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">clang / LLVM</p></td>
@@ -1006,7 +1006,7 @@ Messung geht <code>stdout</code> ohnehin nach <code>/dev/null</code>.</p>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">C++</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Flags aus <code>cpp/*.notes.txt</code> mit <code>-march=native</code> statt <code>-march=ivybridge</code> (<code>build_cpp.sh</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Flags aus <code>sources/cpp/*.notes.txt</code> mit <code>-march=native</code> statt <code>-march=ivybridge</code> (<code>build_cpp.sh</code>)</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Go</p></td>
@@ -1030,19 +1030,19 @@ Messung geht <code>stdout</code> ohnehin nach <code>/dev/null</code>.</p>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Python (JIT)</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>PYTHON_JIT=1 python3.14 -OO</code> über <code>python_support/run_fork.py</code> (setzt <code>multiprocessing</code> auf <code>fork</code>); Start-Wrapper aus <code>build_python.sh</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>PYTHON_JIT=1 python3.14 -OO</code> über <code>sources/support/python/run_fork.py</code> (setzt <code>multiprocessing</code> auf <code>fork</code>); Start-Wrapper aus <code>build_python.sh</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">JavaScript</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>node</code> mit den Quellen aus <code>javascript/</code>; Start-Wrapper aus <code>build_javascript.sh</code>; npm-Modul <code>mpzjs</code> 0.7.1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>node</code> mit den Quellen aus <code>sources/javascript/</code>; Start-Wrapper aus <code>build_javascript.sh</code>; npm-Modul <code>mpzjs</code> 0.7.1</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Python optimiert</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>python_opt/</code> mit demselben Aufruf wie Python (JIT, <code>run_fork.py</code>); Start-Wrapper aus <code>build_python_opt.sh</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>sources/python_opt/</code> mit demselben Aufruf wie Python (JIT, <code>run_fork.py</code>); Start-Wrapper aus <code>build_python_opt.sh</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">JavaScript optimiert</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>javascript_opt/</code> mit Node.js; Start-Wrapper aus <code>build_javascript_opt.sh</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>sources/javascript_opt/</code> mit Node.js; Start-Wrapper aus <code>build_javascript_opt.sh</code></p></td>
 </tr>
 </tbody>
 </table>
@@ -1114,7 +1114,7 @@ Messung geht <code>stdout</code> ohnehin nach <code>/dev/null</code>.</p>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Microsoft.Experimental.Collections</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">corefxlab-Archivstand</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>DictionarySlim</code> für <code>knucleotide</code> (C#), Quellen in <code>csharp_support/</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>DictionarySlim</code> für <code>knucleotide</code> (C#), Quellen in <code>sources/support/csharp/</code></p></td>
 </tr>
 </tbody>
 </table>
@@ -2788,7 +2788,7 @@ Bei diesem Benchmark streuen zudem die Rust-Zeiten stark (0.365 bis 0.426 s).</p
 <div class="sectionbody">
 <div class="paragraph">
 <p>Optimierungsdurchgang der Rust-Programme mit Claude Sonnet 5.6, demselben Modell wie bei den Blood-Runden.
-Die Originale in <code>rust/</code> und <code>rust_build/</code> sind unverändert, die optimierten Fassungen liegen in <code>rust_opt/</code>.
+Die Originale in <code>sources/rust/</code> sind unverändert, die optimierten Fassungen liegen in <code>sources/rust_opt/</code>.
 Original-Rust, optimiertes Rust und Blood (Stand Runde 2) wurden in derselben Messreihe gemessen
 (je 5 Läufe, Reihenfolge rotierend).
 Die Ausgaben von Original und optimierter Fassung sind identisch.</p>
@@ -3603,8 +3603,8 @@ Alle Ausgaben sind für die Benchmark-Eingaben byteweise identisch.</p>
 <div class="ulist">
 <ul>
 <li>
-<p><strong>C</strong>: die Programme aus <code>c/</code> (das jeweils schnellste C-gcc-Programm des Benchmarks Game), <strong>nicht nachoptimiert</strong>.
-GCC 16.2.1 mit den Flags aus <code>c/*.notes.txt</code>, aber <code>-march=native</code> statt <code>ivybridge</code>.
+<p><strong>C</strong>: die Programme aus <code>sources/c/</code> (das jeweils schnellste C-gcc-Programm des Benchmarks Game), <strong>nicht nachoptimiert</strong>.
+GCC 16.2.1 mit den Flags aus <code>sources/c/*.notes.txt</code>, aber <code>-march=native</code> statt <code>ivybridge</code>.
 Bibliotheken: APR 1.7.6, GMP 6.3.0, PCRE2 10.50, <code>khash.h</code> (klib). Bauskript: <code>build_c.sh</code>.</p>
 </li>
 <li>
@@ -4082,7 +4082,7 @@ Sehr knappe Abstände (wenige Prozent, <code>revcomp</code> wenige Millisekunden
 <div class="sectionbody">
 <div class="paragraph">
 <p>Optimierungsdurchgang der C-Programme mit Claude Sonnet 5.6, demselben Modell wie bei Rust und Blood.
-Die Originale in <code>c/</code> sind unverändert, die optimierten Fassungen liegen in <code>c_opt/</code> (Bauskript <code>build_c_opt.sh</code>).
+Die Originale in <code>sources/c/</code> sind unverändert, die optimierten Fassungen liegen in <code>sources/c_opt/</code> (Bauskript <code>build_c_opt.sh</code>).
 Alle fünf Varianten wurden in einer gemeinsamen Messreihe gemessen (je 5 Läufe, Reihenfolge rotierend).
 Die Ausgaben aller fünf sind für die Benchmark-Eingaben byteweise identisch.</p>
 </div>
@@ -5294,13 +5294,13 @@ Die Werte zeigen, was mit diesem Aufwand erreichbar war, nicht die Geschwindigke
 <div class="sectionbody">
 <div class="paragraph">
 <p>Zusätzlich zu den bisherigen Varianten wurden die schnellsten im Benchmarks Game gelisteten
-Go- und C++-Programme mitgemessen (Quellen in <code>go/</code> und <code>cpp/</code>, Bau mit <code>build_go.sh</code> und <code>build_cpp.sh</code>).
+Go- und C++-Programme mitgemessen (Quellen in <code>sources/go/</code> und <code>sources/cpp/</code>, Bau mit <code>build_go.sh</code> und <code>build_cpp.sh</code>).
 Sie wurden nicht von Hand optimiert; die Einstellungen stehen im Abschnitt „Messumgebung“.</p>
 </div>
 <div class="ulist">
 <ul>
 <li>
-<p>C: g 16.2.1, Flags aus <code>cpp/*.notes.txt</code> mit <code>-march=native</code> statt <code>-march=ivybridge</code>.
+<p>C: g 16.2.1, Flags aus <code>sources/cpp/*.notes.txt</code> mit <code>-march=native</code> statt <code>-march=ivybridge</code>.
 <code>binarytrees</code> nutzt oneTBB 2023.3.0, <code>regexredux</code> Boost 1.93.0 und PCRE2 10.50, <code>pidigits</code> GMP 6.3.0.</p>
 </li>
 <li>
@@ -5799,7 +5799,7 @@ auf dieser Maschine erreichbar ist, nicht die Geschwindigkeit der Sprachen an si
 <div class="sectionbody">
 <div class="paragraph">
 <p>Optimierungsdurchgang mit Claude Sonnet 5.6, demselben Modell wie bei C, Rust und Blood.
-Die Originale in <code>go/</code> und <code>cpp/</code> sind unverändert, die optimierten Fassungen liegen in <code>go_opt/</code> und <code>cpp_opt/</code>
+Die Originale in <code>sources/go/</code> und <code>sources/cpp/</code> sind unverändert, die optimierten Fassungen liegen in <code>sources/go_opt/</code> und <code>sources/cpp_opt/</code>
 (Bauskripte <code>build_go_opt.sh</code> und <code>build_cpp_opt.sh</code>). PGO wurde nicht verwendet.
 Die Ausgaben der optimierten Fassungen sind für die Benchmark-Eingaben byteweise identisch mit C, Rust und Blood.</p>
 </div>
@@ -6779,7 +6779,7 @@ Sprachen übertragen, bei C++ zum großen Teil der C-Code selbst.</p>
 <div class="sectionbody">
 <div class="paragraph">
 <p>Zusätzlich zu den übrigen Varianten wurden die schnellsten im Benchmarks Game gelisteten C#-Programme mitgemessen
-(Quellen in <code>csharp/</code>, Bau mit <code>build_csharp.sh</code>). Die Seite listet C# nur als „C# naot“ (Native AOT), ein anderes C# gibt es dort nicht.
+(Quellen in <code>sources/csharp/</code>, Bau mit <code>build_csharp.sh</code>). Die Seite listet C# nur als „C# naot“ (Native AOT), ein anderes C# gibt es dort nicht.
 Die Programme sind in diesem Abschnitt noch nicht von Hand optimiert.</p>
 </div>
 <div class="ulist">
@@ -6790,7 +6790,7 @@ Die Programme sind in diesem Abschnitt noch nicht von Hand optimiert.</p>
 </li>
 <li>
 <p><code>knucleotide</code> nutzt <code>DictionarySlim</code> aus <code>Microsoft.Experimental.Collections</code> (dotnet/corefxlab, MIT-Lizenz), das nicht mehr
-im SDK enthalten ist; die Quellen liegen in <code>csharp_support/</code> und werden in das Projekt kopiert.
+im SDK enthalten ist; die Quellen liegen in <code>sources/support/csharp/</code> und werden in das Projekt kopiert.
 <code>pidigits</code> bindet GMP per P/Invoke an das System-GMP.</p>
 </li>
 <li>
@@ -7345,7 +7345,7 @@ Maschine erreichbar ist, nicht die Geschwindigkeit der Sprachen an sich.</p>
 <h2 id="_optimierung_der_c_programme_2">Optimierung der C#-Programme</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>Die optimierten Fassungen liegen in <code>csharp_opt/</code> und werden mit <code>build_csharp_opt.sh</code> gebaut; die Originale in <code>csharp/</code> sind unverändert.
+<p>Die optimierten Fassungen liegen in <code>sources/csharp_opt/</code> und werden mit <code>build_csharp_opt.sh</code> gebaut; die Originale in <code>sources/csharp/</code> sind unverändert.
 Übernommen wurden vor allem die Techniken der optimierten C- und Go-Fassungen. PGO wird nicht verwendet.</p>
 </div>
 <div class="ulist">
@@ -8119,14 +8119,14 @@ Gemessen wird damit nicht mehr die Speicherverwaltung von .NET; dasselbe gilt f�
 <div class="sectionbody">
 <div class="paragraph">
 <p>Zusätzlich zu den bisherigen Varianten wurden die schnellsten im Benchmarks Game gelisteten Python-3- und
-JavaScript-Programme (Node.js) mitgemessen (Quellen in <code>python/</code> bzw. <code>javascript/</code>, Start-Wrapper mit
+JavaScript-Programme (Node.js) mitgemessen (Quellen in <code>sources/python/</code> bzw. <code>sources/javascript/</code>, Start-Wrapper mit
 <code>build_python.sh</code> und <code>build_javascript.sh</code>). Die Programme wurden nicht verändert; PGO wird nicht verwendet.</p>
 </div>
 <div class="ulist">
 <ul>
 <li>
 <p>Python läuft mit CPython 3.14.7 (uv-Build) und aktiviertem experimentellem Copy-and-Patch-JIT (<code>PYTHON_JIT=1</code>,
-<code>-OO</code>). <code>python_support/run_fork.py</code> setzt <code>multiprocessing</code> auf <code>fork</code>, weil die
+<code>-OO</code>). <code>sources/support/python/run_fork.py</code> setzt <code>multiprocessing</code> auf <code>fork</code>, weil die
 Benchmarks-Game-Programme gemeinsamen Speicher zwischen Prozessen nutzen und unter dem neuen Standard
 <code>forkserver</code> nicht laufen.</p>
 </li>
@@ -8816,7 +8816,7 @@ ist aber nicht quellcode-optimiert.</p>
 <h2 id="_optimierung_der_python_und_javascript_programme">Optimierung der Python- und JavaScript-Programme</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>Die optimierten Fassungen liegen in <code>python_opt/</code> und <code>javascript_opt/</code> (Start-Wrapper aus
+<p>Die optimierten Fassungen liegen in <code>sources/python_opt/</code> und <code>sources/javascript_opt/</code> (Start-Wrapper aus
 <code>build_python_opt.sh</code> bzw. <code>build_javascript_opt.sh</code>; Maßnahmen und Ausnahmen in den jeweiligen
 <code>README.md</code>). Python läuft weiterhin mit CPython 3.14.7 und aktiviertem JIT (<code>PYTHON_JIT=1</code>, <code>-OO</code>,
 <code>fork</code>), JavaScript mit Node.js v26.15.0 und <code>mpzjs</code> 0.7.1. PGO wurde nicht verwendet.
@@ -8825,8 +8825,8 @@ Die unveränderten Tests wurden per Cache aus Messreihe 13 übernommen; nur die 
 <div class="ulist">
 <ul>
 <li>
-<p>Wo der optimierte Entwurf das Original nicht schlug, liegt die unveränderte Originalfassung in <code>python_opt/</code>
-bzw. <code>javascript_opt/</code>: Python <code>pidigits</code>, <code>regexredux</code>, <code>revcomp</code>; JavaScript
+<p>Wo der optimierte Entwurf das Original nicht schlug, liegt die unveränderte Originalfassung in <code>sources/python_opt/</code>
+bzw. <code>sources/javascript_opt/</code>: Python <code>pidigits</code>, <code>regexredux</code>, <code>revcomp</code>; JavaScript
 <code>fannkuchredux</code>, <code>pidigits</code>.</p>
 </li>
 <li>
@@ -9071,8 +9071,8 @@ bzw. <code>javascript_opt/</code>: Python <code>pidigits</code>, <code>regexredu
 <thead>
 <tr>
 <th class="tableblock halign-left valign-top">Benchmark</th>
-<th class="tableblock halign-left valign-top">Python (<code>python_opt/</code>)</th>
-<th class="tableblock halign-left valign-top">JavaScript (<code>javascript_opt/</code>)</th>
+<th class="tableblock halign-left valign-top">Python (<code>sources/python_opt/</code>)</th>
+<th class="tableblock halign-left valign-top">JavaScript (<code>sources/javascript_opt/</code>)</th>
 </tr>
 </thead>
 <tbody>
@@ -9158,10 +9158,10 @@ Cardioid-/Periode-2-Abkürzung. Die Fassungen sind nicht auf allen Benchmarks be
 <div class="sectionbody">
 <div class="paragraph">
 <p>Zusätzlich zu den 15 bisherigen Varianten wurden alle zehn Benchmarks in der Sprache Goose
-(Compiler v2026.6, Laufzeit 7dae532b125a) implementiert. Die unoptimierten Quellen liegen in <code>goose/<strong>.goose</strong></code>
+(Compiler v2026.6, Laufzeit 7dae532b125a) implementiert. Die unoptimierten Quellen liegen in <code>sources/goose/<strong>.goose</strong></code>
 und werden mit <code>build_goose.sh</code> per <code>goose build --cc gcc</code> nach <code>build/goose/</code> gebaut.
-Die optimierten Fassungen liegen in <code>goose_opt/.goose</code> und werden mit <code>build_goose_opt.sh</code> über
-<code>goose_opt/goose_cc.sh</code> (Clang 23.1.7, <code>-O3 -march=native</code>) nach <code>build/goose_opt/</code> gebaut.
+Die optimierten Fassungen liegen in <code>sources/goose_opt/.goose</code> und werden mit <code>build_goose_opt.sh</code> über
+<code>sources/goose_opt/goose_cc.sh</code> (Clang 23.1.7, <code>-O3 -march=native</code>) nach <code>build/goose_opt/</code> gebaut.
 Maßnahmen der optimierten Fassungen: Thread-Worker für <code>binarytrees</code> (auf 6 begrenzt, ca. 180 statt 285 MiB),
 <code>fannkuchredux</code>, <code>mandelbrot</code> (zusätzlich Cardioid-/Perioden-2-Abkürzung) und <code>spectralnorm</code>;
 LCG-Periodenblöcke in <code>fasta</code>; Tabellen-/Chunk-Optimierungen in <code>knucleotide</code> und <code>revcomp</code>;
@@ -9405,10 +9405,10 @@ Compiler-Effekt:</p>
 <div class="paragraph">
 <p>Neue gemeinsame Messreihe aller 17 Varianten (je 5 Läufe, Reihenfolge rotierend); die 16 bisherigen Varianten wurden aus Messreihe 14 übernommen, die optimierten Goose-Programme neu gemessen. Blood ist die optimierte Fassung aus Runde 3; Python läuft mit aktiviertem JIT, JavaScript
 mit Node.js. Nach Profiling wurden Hotspots überarbeitet und die betroffenen Tests neu gemessen:
-<code>csharp_opt/mandelbrot</code> (FMA-Innenschleife), <code>fasta</code> in <code>c_opt</code>, <code>cpp_opt</code>, <code>rust_opt</code>, <code>go_opt</code>, <code>csharp_opt</code>, <code>blood</code>, <code>javascript_opt</code> und <code>python_opt</code>
+<code>sources/csharp_opt/mandelbrot</code> (FMA-Innenschleife), <code>fasta</code> in <code>c_opt</code>, <code>cpp_opt</code>, <code>rust_opt</code>, <code>go_opt</code>, <code>csharp_opt</code>, <code>blood</code>, <code>javascript_opt</code> und <code>python_opt</code>
 (LCG-Periode einmal erzeugt und wiederholt ausgegeben; in Python Lookup-Tabelle statt bisect je Zustand) sowie
 <code>knucleotide</code> in denselben Fassungen (paralleler Single-Pass bzw. weniger bytes.count-Muster in Python). Wegen
-der neuen <code>libc</code>-Abhängigkeit in <code>rust_opt/knucleotide</code> (Cargo.lock) wurden alle Rust-optimiert-Tests neu
+der neuen <code>libc</code>-Abhängigkeit in <code>sources/rust_opt/knucleotide</code> (Cargo.lock) wurden alle Rust-optimiert-Tests neu
 gemessen; vier offensichtliche Ausreißer in <code>rust_opt</code> wurden sauber nachgemessen. Alle Ausgaben bleiben byteweise
 identisch.</p>
 </div>
@@ -12004,7 +12004,7 @@ Erzeugt mit <code>plot_optimization_gain.py</code> → <code>optimization_gain.s
 <td class="tableblock halign-left valign-top"><p class="tableblock">1.101.0</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Crates: rayon, num_cpus, pcre2-sys, futures, hashbrown, libc, …; System: GMP/PCRE2</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">natives ELF-Binary (Rust-Std statisch)</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Cargo-Workspaces rust_build / rust_opt</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Cargo-Workspaces sources/rust / sources/rust_opt</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Go</p></td>
@@ -12036,7 +12036,7 @@ Erzeugt mit <code>plot_optimization_gain.py</code> → <code>optimization_gain.s
 <td class="tableblock halign-left valign-top"><p class="tableblock">2026.6</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Backend gcc 16.2.1 bzw. Clang 23.1.7; keine externen Laufzeitbibliotheken</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">natives ELF-Binary</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">goose build --cc gcc bzw. goose_opt/goose_cc.sh</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">goose build --cc gcc bzw. sources/goose_opt/goose_cc.sh</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Python</p></td>
@@ -13080,8 +13080,8 @@ sind dabei stark vom jeweiligen Benchmark und den genutzten Standardbibliotheksf
 <p>Gezählt werden die nicht-leeren Zeilen der jeweiligen Programmquelle je Benchmark und Variante;
 Kommentare zählen mit, Leerzeilen nicht. Gemeinsame Hilfsdateien, Build-Wrapper und externe
 Bibliotheken werden nicht mitgezählt. Fallbacks zählen die tatsächlich gebaute Datei
-(<code>cpp_opt/nbody</code> → <code>cpp/nbody-gpp-0.cpp</code>, <code>go_opt/pidigits</code> → <code>go/pidigits-go-4.go</code>,
-unveränderte Kopien in <code>python_opt/</code> und <code>javascript_opt/</code>). Die Messskripte
+(<code>sources/cpp_opt/nbody</code> → <code>sources/cpp/nbody.cpp</code>, <code>sources/go_opt/pidigits</code> → <code>sources/go/pidigits.go</code>,
+unveränderte Kopien in <code>sources/python_opt/</code> und <code>sources/javascript_opt/</code>). Die Messskripte
 (<code>run_bench_all.py</code>, <code>run_bench.py</code>, <code>run_bench_rustopt.py</code>) ermitteln die Codezeilen bei jedem
 Messlauf neu und speichern sie im Ergebnis-JSON unter <code>code_lines</code>; Diagramm und Tabelle zeigen den
 Stand der Messreihe 14. Für ältere Messreihen wurden die Werte aus dem aktuellen Quellstand ergänzt.</p>
@@ -13383,7 +13383,7 @@ sondern je Benchmark den Faktor zur schnellsten unoptimierten Variante (1× = sc
 1.5× = 50 % langsamer). Es enthält ausschließlich die unoptimierten Fassungen: C, C++, Rust, Blood, Go, C#,
 Python (mit JIT) und JavaScript (Node.js) aus dem Gesamtstand (<code>bench_results_python_js_opt.json</code>) sowie die
 unoptimierte Blood-Fassung aus der Ausgangsmessung (<code>bench_results_baseline.json</code>). Die Quellen der
-unoptimierten Blood-Fassung liegen rekonstruiert in <code>blood_orig/</code>.</p>
+unoptimierten Blood-Fassung liegen rekonstruiert in <code>sources/blood_orig/</code>.</p>
 </div>
 <div class="paragraph">
 <p>Die Diagramme sind zusätzlich nach nativen/kompilierten Sprachen und Runtime/JIT-Sprachen (Python, JavaScript)
@@ -14987,15 +14987,15 @@ hält Git-Commit, Umgebung, Toolchain-/Bibliotheksversionen und SHA-256-Prüfsum
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Git-Commit</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>f852f8fbc7d081df7574ce8edf3aa8f3ca497794</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>93aa87d60107cfa7fd0cea2b80f18cbba34c7694</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Erzeugt</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">2027-01-02T08:46:24+01:00</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2027-01-02T09:28:04+01:00</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">CPU</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">AMD Ryzen 5 5500 (12 Threads, Governor powersave, Boost 1, 72.375 °C)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">AMD Ryzen 5 5500 (12 Threads, Governor powersave, Boost 1, 57.625 °C)</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Kernel</p></td>
@@ -15253,18 +15253,18 @@ hält Git-Commit, Umgebung, Toolchain-/Bibliotheksversionen und SHA-256-Prüfsum
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>data/code_lines.json</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">14856</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>2b1c4b69cb34161ade885f15c5206639cff4aaa075482da4c7252008a78e6f00</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">15744</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>c511693a0fc6ca5ad6097ed38c577fc09328ab1acf588617a5899c8fbbef6ee3</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>data/output_verification.json</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">30027</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>b0e81b383ecd55ee261298cf1d0e0deb743935271744c11e2d89573a58175b60</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">31803</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>e13d0815820b078c9ee01c84e818efe1cacc90163cce9d9b9fea2af17fa28954</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>data/jit_verification.json</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">2123</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>1c83334b6abb9269eb6fe32a0b003fe650c21af698c63170c455b55432619bb9</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ee624ea97b914ec9fba754a9e293f9a585e0d9bb8fa0e46902c4c681550a2843</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>data/rss_tree_verification.json</code></p></td>
@@ -15273,8 +15273,8 @@ hält Git-Commit, Umgebung, Toolchain-/Bibliotheksversionen und SHA-256-Prüfsum
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>data/compile_times.json</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">4796</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>92ffdeb8c7438d77b11b479f165c97c11c1204f6b520f90daa5a3297c6ee7cdb</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4812</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>c7f5a90ecd5df1c93aa167d0f014274ad15b6a9e19d2f782e61c8686c5171dbf</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>data/output_tokens.json</code></p></td>
@@ -15303,8 +15303,8 @@ hält Git-Commit, Umgebung, Toolchain-/Bibliotheksversionen und SHA-256-Prüfsum
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>data/extended_metrics.json</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">30373</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>a28784461ca78f03e10ace3e4397372702cf5580c1af1473ab4d856b28631008</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">30381</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>3418c01feacc76f555432e12d1d3244c7e3ad0300f29f7e60ac541dbe5496e72</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>data/binary_metrics.json</code></p></td>
@@ -15379,20 +15379,20 @@ Benchmark-Skripte: <code>run_bench.py</code>, <code>run_bench_rustopt.py</code>,
 <div class="ulist">
 <ul>
 <li>
-<p><code>rust_repo/</code> ist ein eigenständiges Git-Repository mit den Rust-Programmen: <code>original/</code> und <code>optimized/</code> als
+<p><code>sources/support/rust_repo/</code> ist ein eigenständiges Git-Repository mit den Rust-Programmen: <code>original/</code> und <code>optimized/</code> als
 getrennte Cargo-Workspaces, dazu <code>build.sh</code>, <code>README.md</code> und <code>LICENSE</code>. Die unveränderten Originalquellen liegen
-zusätzlich in <code>rust/</code>, die optimierten Fassungen in <code>rust_opt/</code> (Build-Workspace <code>rust_build/</code>).</p>
+zusätzlich in <code>sources/rust/</code>, die optimierten Fassungen in <code>sources/rust_opt/</code> (jeweils Cargo-Workspace mit <code>&lt;bench&gt;/&lt;bench&gt;.rs</code>).</p>
 </li>
 <li>
-<p>Die unoptimierte Blood-Fassung der Ausgangsmessung liegt rekonstruiert in <code>blood_orig/</code> (zehn Benchmarks,
+<p>Die unoptimierte Blood-Fassung der Ausgangsmessung liegt rekonstruiert in <code>sources/blood_orig/</code> (zehn Benchmarks,
 <code>common.blood</code>, <code>package.blood</code>, <code>package.lock</code>, ursprüngliches <code>README.md</code>); Herkunft und Prüfung stehen in
-<code>blood_orig/HERKUNFT.txt</code>. Die optimierte Fassung aus Runde 3 bleibt in <code>blood/</code>.</p>
+<code>sources/blood_orig/HERKUNFT.txt</code>. Die optimierte Fassung aus Runde 3 bleibt in <code>sources/blood/</code>.</p>
 </li>
 <li>
-<p>Die Python- und JavaScript-Programme liegen unverändert in <code>python/</code> und <code>javascript/</code>; Start-Wrapper erzeugen
-<code>build_python.sh</code> (CPython 3.14 mit JIT, <code>python_support/run_fork.py</code> für <code>fork</code>) und <code>build_javascript.sh</code>
-(Node.js; <code>javascript/package.json</code> nutzt <code>mpzjs</code> 0.7.1). Die optimierten Fassungen liegen in
-<code>python_opt/</code> und <code>javascript_opt/</code> (Wrapper <code>build_python_opt.sh</code> / <code>build_javascript_opt.sh</code>,
+<p>Die Python- und JavaScript-Programme liegen unverändert in <code>sources/python/</code> und <code>sources/javascript/</code>; Start-Wrapper erzeugen
+<code>build_python.sh</code> (CPython 3.14 mit JIT, <code>sources/support/python/run_fork.py</code> für <code>fork</code>) und <code>build_javascript.sh</code>
+(Node.js; <code>sources/javascript/package.json</code> nutzt <code>mpzjs</code> 0.7.1). Die optimierten Fassungen liegen in
+<code>sources/python_opt/</code> und <code>sources/javascript_opt/</code> (Wrapper <code>build_python_opt.sh</code> / <code>build_javascript_opt.sh</code>,
 Maßnahmen in den dortigen <code>README.md</code>).</p>
 </li>
 <li>
@@ -15408,7 +15408,7 @@ Maßnahmen in den dortigen <code>README.md</code>).</p>
 <div id="footer">
 <div id="footer-text">
 Version 16.7<br>
-Last updated 2027-01-01 19:23:35 +0100
+Last updated 2027-01-02 09:27:30 +0100
 </div>
 </div>
 </body>

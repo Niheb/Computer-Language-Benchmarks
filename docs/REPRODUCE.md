@@ -51,7 +51,7 @@ make build
 python3 scripts/bench_pipeline.py --build
 ```
 
-The build scripts (`build_*.sh`) place the binaries under `build/<variant>/<benchmark>`. Blood is built in the Blood project directory; Rust is built in `rust_build/` and `rust_opt/`.
+The build scripts (`build_*.sh`) place the binaries under `build/<variant>/<benchmark>`. Blood is built in the Blood project directory; Rust is built in `sources/rust/` and `sources/rust_opt/`.
 
 ## 3. Main measurement
 
@@ -93,7 +93,7 @@ Checks byte-identical outputs via SHA-256 and writes `data/output_verification.j
 ```bash
 make jit
 # equivalent to:
-python3 python_support/verify_jit_benchmarks.py
+python3 sources/support/python/verify_jit_benchmarks.py
 ```
 
 Writes `data/jit_verification.json`.

@@ -10,9 +10,9 @@ build() {
   echo "== $name"
   d="build/csharp_proj/$name"
   rm -rf "$d"; mkdir -p "$d"
-  cp "csharp/$src" "$d/Program.cs"
+  cp "sources/csharp/$src" "$d/Program.cs"
   # knucleotide nutzt DictionarySlim aus Microsoft.Experimental.Collections (nicht mehr im SDK enthalten).
-  [ "$name" = knucleotide ] && cp csharp_support/*.cs "$d/"
+  [ "$name" = knucleotide ] && cp sources/support/csharp/*.cs "$d/"
   cat > "$d/program.csproj" <<'EOF'
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
@@ -32,13 +32,13 @@ EOF
   (cd "$d" && "$DOTNET" publish -r linux-x64 -c Release -o out >/dev/null 2>&1) || { echo "FAIL $name"; (cd "$d" && "$DOTNET" publish -r linux-x64 -c Release -o out 2>&1 | tail -15); exit 1; }
   cp "$d/out/program" "build/csharp/$name"
 }
-build binarytrees   binarytrees-csharpaot-2.cs
-build fannkuchredux fannkuchredux-csharpaot-5.cs
-build fasta         fasta-csharpaot-5.cs
-build knucleotide   knucleotide-csharpaot-1.cs
-build mandelbrot    mandelbrot-csharpaot-7.cs
-build nbody         nbody-csharpaot-9.cs
-build pidigits      pidigits-csharpaot-6.cs
-build regexredux    regexredux-csharpaot-2.cs
-build revcomp       revcomp-csharpaot-7.cs
-build spectralnorm  spectralnorm-csharpaot-5.cs
+build binarytrees   binarytrees.cs
+build fannkuchredux fannkuchredux.cs
+build fasta         fasta.cs
+build knucleotide   knucleotide.cs
+build mandelbrot    mandelbrot.cs
+build nbody         nbody.cs
+build pidigits      pidigits.cs
+build regexredux    regexredux.cs
+build revcomp       revcomp.cs
+build spectralnorm  spectralnorm.cs

@@ -974,7 +974,7 @@
       "version": "2026.6",
       "libraries": "Backend gcc 16.2.1 bzw. Clang 23.1.7; keine externen Laufzeitbibliotheken",
       "runtime": "natives ELF-Binary",
-      "build": "goose build --cc gcc | goose_opt/goose_cc.sh"
+      "build": "goose build --cc gcc | sources/goose_opt/goose_cc.sh"
     },
     {
       "language": "Python",

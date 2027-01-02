@@ -21,8 +21,8 @@
 
 
 Vergleich der 10 Benchmarks aus dem Computer Language Benchmarks Game
-(C in `c/` und `c_opt/`, C++ in `cpp/` und `cpp_opt/`, Rust in `rust/` und `rust_opt/`,
-Go in `go/` und `go_opt/`, Blood-Ports in `blood/`, C# in `csharp/` und `csharp_opt/`, Python in `python/` und `python_opt/`, JavaScript in `javascript/` und `javascript_opt/`) inklusive Laufzeit
+(C in `sources/c/` und `sources/c_opt/`, C++ in `sources/cpp/` und `sources/cpp_opt/`, Rust in `sources/rust/` und `sources/rust_opt/`,
+Go in `sources/go/` und `sources/go_opt/`, Blood-Ports in `sources/blood/`, C# in `sources/csharp/` und `sources/csharp_opt/`, Python in `sources/python/` und `sources/python_opt/`, JavaScript in `sources/javascript/` und `sources/javascript_opt/`) inklusive Laufzeit
 (Min / Mittelwert / Max) und Speicherverbrauch (Peak RSS).
 Die Ergebnisse sind in eine Ausgangsmessung und zwei Optimierungsrunden der
 Blood-Programme unterteilt. Danach folgt eine Optimierung der Rust-Programme.
@@ -48,13 +48,13 @@ Der aktuelle Stand steht im <<gesamt15,Gesamtstand mit allen 17 Varianten>>.
 * Je Programm 5 Läufe je Messreihe (zwei stark streuende Tests: 15 Läufe); Reihenfolge der Varianten rotierend;
   Laufzeit als Wall-Clock-Zeit. Speicher als Peak-RSS (`wait4` / `ru_maxrss`, in MiB). Bei den
   Multiprocessing-Varianten der Python-Programme wurde der Speicher stattdessen als aggregierte PSS-Summe über
-  den gesamten Prozessbaum gemessen (`python_support/measure_tree_rss.py --runs 5`, `rss_tree_verification.json`;
+  den gesamten Prozessbaum gemessen (`sources/support/python/measure_tree_rss.py --runs 5`, `rss_tree_verification.json`;
   fünf Läufe je Test).
 * Streuung: Die 95-%-Konfidenzintervalle (Mittelwert ± 1,96·s/√n) werden aus den Einzelwerten der Läufe
   berechnet und im Ergebnis-JSON unter `stats` gespeichert; auf der Website erscheinen sie als Fehlerbalken
   in den Benchmark-Diagrammen und als ±-Angaben in den Mittelwerttabellen. Die Einzelwerte aller Läufe stehen
   in den Rohdaten-JSONs. Auffällige Ausreißer wurden nach einem Aufwärmlauf automatisch nachgemessen; zwei
-  weiterhin stark streuende Tests (c_opt/spectralnorm, cpp/binarytrees) wurden mit 15 Läufen gemessen. Kleine
+  weiterhin stark streuende Tests (sources/c_opt/spectralnorm, sources/cpp/binarytrees) wurden mit 15 Läufen gemessen. Kleine
   Unterschiede unter etwa 5 % sind angesichts der beobachteten Streuung nicht als gesichert zu werten.
   Zusätzlich wird ein Bootstrap-95-%-CI (1000 Resamples) unter `stats` gespeichert; `compare_results.py`
   vergleicht zwei Ergebnis-JSONs je Variante/Benchmark und markiert Regressionen/Verbesserungen außerhalb
@@ -82,13 +82,13 @@ Der aktuelle Stand steht im <<gesamt15,Gesamtstand mit allen 17 Varianten>>.
   Die vollständige Prüfung umfasst alle Varianten und Benchmarks.
 * C# wird mit `LC_ALL=C` gestartet, damit es Dezimalpunkte statt Kommas ausgibt.
 * Python: CPython 3.14.7 (uv-Build, Clang 22.1.3) mit `PYTHON_JIT=1` (experimentelles JIT) und `-OO`;
-  `python_support/run_fork.py` stellt `multiprocessing` auf `fork` um (wie unter Python 3.13; Python 3.14
+  `sources/support/python/run_fork.py` stellt `multiprocessing` auf `fork` um (wie unter Python 3.13; Python 3.14
   würde sonst `forkserver` nutzen, womit die Programme nicht laufen).
 * JavaScript: Node.js v26.15.0; `pidigits` nutzt das npm-Modul `mpzjs` 0.7.1.
 * Python-JIT: Der Build ist mit `--enable-experimental-jit=yes-off` gebaut; die Wrapper setzen
-  `PYTHON_JIT=1`. `python_support/check_jit.py` bestätigt `sys._jit.is_available()` und
+  `PYTHON_JIT=1`. `sources/support/python/check_jit.py` bestätigt `sys._jit.is_available()` und
   `sys._jit.is_enabled()` sowie eine neu angelegte ausführbare JIT-Speicherseite.
-  `python_support/verify_jit_benchmarks.py` prüft je optimiertem Programm, ob während der Ausführung eine
+  `sources/support/python/verify_jit_benchmarks.py` prüft je optimiertem Programm, ob während der Ausführung eine
   anonyme ausführbare JIT-Seite entsteht (`jit_verification.json`): bei 9 von 10 Programmen ja, bei
   `knucleotide` nein (JIT aktiviert, Python-Anteil dort zu gering / von C-Funktionen dominiert). Alle
   Programme liefen dafür mit den vollen Benchmark-Argumenten.
@@ -105,7 +105,7 @@ Der aktuelle Stand steht im <<gesamt15,Gesamtstand mit allen 17 Varianten>>.
   der verwendeten Bibliotheken ändert; sonst werden die bisherigen Messwerte übernommen. Von den 130 Tests aus
   Messreihe 13 gingen 109 unverändert ein, 21 wurden wegen Quellcode-/Build-Änderungen neu gemessen; dazu kamen die
   20 Tests der neuen Varianten `python_opt` und `javascript_opt`.
-* Die Ausgaben wurden mit umgeleitetem `stdout` (Datei) geprüft. `fasta-node-5.js` ist nur dann korrekt:
+* Die Ausgaben wurden mit umgeleitetem `stdout` (Datei) geprüft. `fasta.js` ist nur dann korrekt:
   Bei einer Pipe verwendet es den Ausgabepuffer nach dem asynchronen `process.stdout.write` wieder. Bei der
   Messung geht `stdout` ohnehin nach `/dev/null`.
 
@@ -123,7 +123,7 @@ Der aktuelle Stand steht im <<gesamt15,Gesamtstand mit allen 17 Varianten>>.
 | rustc | 1.101.0 (4fe83d837, 2026-12-22), LLVM 23.1.7 | alle Rust-Programme
 | Cargo | 1.101.0 (6b5fa4792, 2026-12-16) | Bau der Rust-Programme
 | Blood | 0.0.30 (Store-Vintage `#b6a0044a`) | alle Blood-Programme (aktuelle Messreihe; historische Ausgangsmessung mit 0.0.25)
-| Goose | v2026.6 (runtime 7dae532b125a), Clang 23.1.7 für goose_opt | alle Goose-Programme (`goose/`, `goose_opt/`)
+| Goose | v2026.6 (runtime 7dae532b125a), Clang 23.1.7 für goose_opt | alle Goose-Programme (`sources/goose/`, `sources/goose_opt/`)
 | clang / LLVM | 23.1.7 | Code-Erzeugung für Blood; außerdem die Vergleichstests mit C
 | LLD | 23.1.7 | Linker für Rust und Blood
 | Asciidoctor | 2.0.26 | HTML-Fassung dieses Berichts
@@ -139,16 +139,16 @@ Der aktuelle Stand steht im <<gesamt15,Gesamtstand mit allen 17 Varianten>>.
 | Rust Original | `opt-level=3`, `codegen-units=1`, `lto=false`, `-C target-cpu=native`
 | Rust optimiert | `opt-level=3`, `codegen-units=1`, `lto="fat"`, `panic="abort"`, `-C target-cpu=native`
 | Blood optimiert | `blood build --release --opt 3`, `BLOOD_CPU=native`
-| C++ | Flags aus `cpp/*.notes.txt` mit `-march=native` statt `-march=ivybridge` (`build_cpp.sh`)
+| C++ | Flags aus `sources/cpp/*.notes.txt` mit `-march=native` statt `-march=ivybridge` (`build_cpp.sh`)
 | Go | `go build`, `GOAMD64=v3`, `CGO_ENABLED=1` (`build_go.sh`); die notes nannten `GOAMD64=v2`
 | C++ optimiert | wie C++, zusätzlich `-flto -std=c++20`; `mandelbrot` mit `-mno-fma -fno-finite-math-only -fopenmp` (`build_cpp_opt.sh`)
 | Go optimiert | wie Go, zusätzlich `GOEXPERIMENT=simd` (`build_go_opt.sh`)
 | C# | `dotnet publish -r linux-x64 -c Release` mit `PublishAot`, `OptimizationPreference=Speed`, `IlcInstructionSet=native`, `net11.0` (`build_csharp.sh`)
 | C# optimiert | wie C#, aber ohne Server- und Hintergrund-GC, mit `InvariantGlobalization` (`build_csharp_opt.sh`)
-| Python (JIT) | `PYTHON_JIT=1 python3.14 -OO` über `python_support/run_fork.py` (setzt `multiprocessing` auf `fork`); Start-Wrapper aus `build_python.sh`
-| JavaScript | `node` mit den Quellen aus `javascript/`; Start-Wrapper aus `build_javascript.sh`; npm-Modul `mpzjs` 0.7.1
-| Python optimiert | `python_opt/` mit demselben Aufruf wie Python (JIT, `run_fork.py`); Start-Wrapper aus `build_python_opt.sh`
-| JavaScript optimiert | `javascript_opt/` mit Node.js; Start-Wrapper aus `build_javascript_opt.sh`
+| Python (JIT) | `PYTHON_JIT=1 python3.14 -OO` über `sources/support/python/run_fork.py` (setzt `multiprocessing` auf `fork`); Start-Wrapper aus `build_python.sh`
+| JavaScript | `node` mit den Quellen aus `sources/javascript/`; Start-Wrapper aus `build_javascript.sh`; npm-Modul `mpzjs` 0.7.1
+| Python optimiert | `sources/python_opt/` mit demselben Aufruf wie Python (JIT, `run_fork.py`); Start-Wrapper aus `build_python_opt.sh`
+| JavaScript optimiert | `sources/javascript_opt/` mit Node.js; Start-Wrapper aus `build_javascript_opt.sh`
 |===
 
 PGO wurde bei keiner Variante verwendet.
@@ -167,7 +167,7 @@ PGO wurde bei keiner Variante verwendet.
 | oneTBB | 2023.3.0 | `binarytrees` (C++)
 | Boost | 1.93.0 | `binarytrees`, `fasta`, `regexredux` (C++)
 | go-pcre | 1.0.0 | `regexredux` (Go, Modul `github.com/GRbit/go-pcre`)
-| Microsoft.Experimental.Collections | corefxlab-Archivstand | `DictionarySlim` für `knucleotide` (C#), Quellen in `csharp_support/`
+| Microsoft.Experimental.Collections | corefxlab-Archivstand | `DictionarySlim` für `knucleotide` (C#), Quellen in `sources/support/csharp/`
 |===
 
 == Ausgangsmessung (vor Optimierung)
@@ -495,7 +495,7 @@ Bei diesem Benchmark streuen zudem die Rust-Zeiten stark (0.365 bis 0.426 s).
 == Optimierung der Rust-Programme
 
 Optimierungsdurchgang der Rust-Programme mit Claude Sonnet 5.6, demselben Modell wie bei den Blood-Runden.
-Die Originale in `rust/` und `rust_build/` sind unverändert, die optimierten Fassungen liegen in `rust_opt/`.
+Die Originale in `sources/rust/` sind unverändert, die optimierten Fassungen liegen in `sources/rust_opt/`.
 Original-Rust, optimiertes Rust und Blood (Stand Runde 2) wurden in derselben Messreihe gemessen
 (je 5 Läufe, Reihenfolge rotierend).
 Die Ausgaben von Original und optimierter Fassung sind identisch.
@@ -673,8 +673,8 @@ und `spectralnorm` bricht in Rust bei ungeradem Argument ab.
 Alle vier Varianten in einer gemeinsamen Messreihe (je 5 Läufe, Reihenfolge rotierend).
 Alle Ausgaben sind für die Benchmark-Eingaben byteweise identisch.
 
-* *C*: die Programme aus `c/` (das jeweils schnellste C-gcc-Programm des Benchmarks Game), *nicht nachoptimiert*.
-  GCC 16.2.1 mit den Flags aus `c/*.notes.txt`, aber `-march=native` statt `ivybridge`.
+* *C*: die Programme aus `sources/c/` (das jeweils schnellste C-gcc-Programm des Benchmarks Game), *nicht nachoptimiert*.
+  GCC 16.2.1 mit den Flags aus `sources/c/*.notes.txt`, aber `-march=native` statt `ivybridge`.
   Bibliotheken: APR 1.7.6, GMP 6.3.0, PCRE2 10.50, `khash.h` (klib). Bauskript: `build_c.sh`.
 * *Rust Original* und *Rust optimiert*: wie oben.
 * *Blood*: Stand Runde 3.
@@ -773,7 +773,7 @@ Sehr knappe Abstände (wenige Prozent, `revcomp` wenige Millisekunden) liegen im
 == Optimierung der C-Programme
 
 Optimierungsdurchgang der C-Programme mit Claude Sonnet 5.6, demselben Modell wie bei Rust und Blood.
-Die Originale in `c/` sind unverändert, die optimierten Fassungen liegen in `c_opt/` (Bauskript `build_c_opt.sh`).
+Die Originale in `sources/c/` sind unverändert, die optimierten Fassungen liegen in `sources/c_opt/` (Bauskript `build_c_opt.sh`).
 Alle fünf Varianten wurden in einer gemeinsamen Messreihe gemessen (je 5 Läufe, Reihenfolge rotierend).
 Die Ausgaben aller fünf sind für die Benchmark-Eingaben byteweise identisch.
 
@@ -1016,10 +1016,10 @@ Neue gemeinsame Messreihe aller fünf Varianten (je 5 Läufe, Reihenfolge rotier
 == Erweiterung: Go und C++
 
 Zusätzlich zu den bisherigen Varianten wurden die schnellsten im Benchmarks Game gelisteten
-Go- und C++-Programme mitgemessen (Quellen in `go/` und `cpp/`, Bau mit `build_go.sh` und `build_cpp.sh`).
+Go- und C++-Programme mitgemessen (Quellen in `sources/go/` und `sources/cpp/`, Bau mit `build_go.sh` und `build_cpp.sh`).
 Sie wurden nicht von Hand optimiert; die Einstellungen stehen im Abschnitt „Messumgebung“.
 
-* C++: g++ 16.2.1, Flags aus `cpp/*.notes.txt` mit `-march=native` statt `-march=ivybridge`.
+* C++: g++ 16.2.1, Flags aus `sources/cpp/*.notes.txt` mit `-march=native` statt `-march=ivybridge`.
   `binarytrees` nutzt oneTBB 2023.3.0, `regexredux` Boost 1.93.0 und PCRE2 10.50, `pidigits` GMP 6.3.0.
 * Go: go 1.27.5 mit `GOAMD64=v3` (native CPU; die notes nannten `GOAMD64=v2`).
   `pidigits` nutzt GMP über cgo, `regexredux` das Modul `github.com/GRbit/go-pcre` in Version 1.0.0
@@ -1115,7 +1115,7 @@ Neue gemeinsame Messreihe aller sieben Varianten (je 5 Läufe, Reihenfolge rotie
 == Optimierung der Go- und C++-Programme
 
 Optimierungsdurchgang mit Claude Sonnet 5.6, demselben Modell wie bei C, Rust und Blood.
-Die Originale in `go/` und `cpp/` sind unverändert, die optimierten Fassungen liegen in `go_opt/` und `cpp_opt/`
+Die Originale in `sources/go/` und `sources/cpp/` sind unverändert, die optimierten Fassungen liegen in `sources/go_opt/` und `sources/cpp_opt/`
 (Bauskripte `build_go_opt.sh` und `build_cpp_opt.sh`). PGO wurde nicht verwendet.
 Die Ausgaben der optimierten Fassungen sind für die Benchmark-Eingaben byteweise identisch mit C, Rust und Blood.
 
@@ -1326,13 +1326,13 @@ Neue gemeinsame Messreihe aller neun Varianten (je 5 Läufe, Reihenfolge rotiere
 == Erweiterung: C#
 
 Zusätzlich zu den übrigen Varianten wurden die schnellsten im Benchmarks Game gelisteten C#-Programme mitgemessen
-(Quellen in `csharp/`, Bau mit `build_csharp.sh`). Die Seite listet C# nur als „C# naot“ (Native AOT), ein anderes C# gibt es dort nicht.
+(Quellen in `sources/csharp/`, Bau mit `build_csharp.sh`). Die Seite listet C# nur als „C# naot“ (Native AOT), ein anderes C# gibt es dort nicht.
 Die Programme sind in diesem Abschnitt noch nicht von Hand optimiert.
 
 * Gebaut mit .NET SDK 11.0.101 für `net11.0` (die notes nennen SDK 9.0.100 und `net9.0`), mit `PublishAot`,
   `OptimizationPreference=Speed`, `IlcInstructionSet=native`, Server- und Concurrent-GC sowie `AllowUnsafeBlocks`.
 * `knucleotide` nutzt `DictionarySlim` aus `Microsoft.Experimental.Collections` (dotnet/corefxlab, MIT-Lizenz), das nicht mehr
-  im SDK enthalten ist; die Quellen liegen in `csharp_support/` und werden in das Projekt kopiert.
+  im SDK enthalten ist; die Quellen liegen in `sources/support/csharp/` und werden in das Projekt kopiert.
   `pidigits` bindet GMP per P/Invoke an das System-GMP.
 * .NET formatiert Zahlen je nach Locale mit Komma. Die Messreihe läuft deshalb mit `LC_ALL=C`.
 
@@ -1425,7 +1425,7 @@ Neue gemeinsame Messreihe aller zehn Varianten (je 5 Läufe, Reihenfolge rotiere
 
 == Optimierung der C#-Programme
 
-Die optimierten Fassungen liegen in `csharp_opt/` und werden mit `build_csharp_opt.sh` gebaut; die Originale in `csharp/` sind unverändert.
+Die optimierten Fassungen liegen in `sources/csharp_opt/` und werden mit `build_csharp_opt.sh` gebaut; die Originale in `sources/csharp/` sind unverändert.
 Übernommen wurden vor allem die Techniken der optimierten C- und Go-Fassungen. PGO wird nicht verwendet.
 
 * Gemeinsame Einstellungen: Native AOT wie bisher, aber Workstation-GC ohne Hintergrund-GC und `InvariantGlobalization` (kein ICU).
@@ -1563,11 +1563,11 @@ Der Zeitfaktor bezieht sich hier nur auf die optimierten Fassungen.
 == Erweiterung: Python (mit JIT) und JavaScript (Node.js)
 
 Zusätzlich zu den bisherigen Varianten wurden die schnellsten im Benchmarks Game gelisteten Python-3- und
-JavaScript-Programme (Node.js) mitgemessen (Quellen in `python/` bzw. `javascript/`, Start-Wrapper mit
+JavaScript-Programme (Node.js) mitgemessen (Quellen in `sources/python/` bzw. `sources/javascript/`, Start-Wrapper mit
 `build_python.sh` und `build_javascript.sh`). Die Programme wurden nicht verändert; PGO wird nicht verwendet.
 
 * Python läuft mit CPython 3.14.7 (uv-Build) und aktiviertem experimentellem Copy-and-Patch-JIT (`PYTHON_JIT=1`,
-  `-OO`). `python_support/run_fork.py` setzt `multiprocessing` auf `fork`, weil die
+  `-OO`). `sources/support/python/run_fork.py` setzt `multiprocessing` auf `fork`, weil die
   Benchmarks-Game-Programme gemeinsamen Speicher zwischen Prozessen nutzen und unter dem neuen Standard
   `forkserver` nicht laufen.
 * JavaScript läuft mit Node.js v26.15.0; `pidigits` bindet GMP über das npm-Modul `mpzjs` 0.7.1 an.
@@ -1672,14 +1672,14 @@ aus Runde 3; Python läuft mit aktiviertem JIT, JavaScript mit Node.js.
 
 == Optimierung der Python- und JavaScript-Programme
 
-Die optimierten Fassungen liegen in `python_opt/` und `javascript_opt/` (Start-Wrapper aus
+Die optimierten Fassungen liegen in `sources/python_opt/` und `sources/javascript_opt/` (Start-Wrapper aus
 `build_python_opt.sh` bzw. `build_javascript_opt.sh`; Maßnahmen und Ausnahmen in den jeweiligen
 `README.md`). Python läuft weiterhin mit CPython 3.14.7 und aktiviertem JIT (`PYTHON_JIT=1`, `-OO`,
 `fork`), JavaScript mit Node.js v26.15.0 und `mpzjs` 0.7.1. PGO wurde nicht verwendet.
 Die unveränderten Tests wurden per Cache aus Messreihe 13 übernommen; nur die neuen Varianten wurden gemessen.
 
-* Wo der optimierte Entwurf das Original nicht schlug, liegt die unveränderte Originalfassung in `python_opt/`
-  bzw. `javascript_opt/`: Python `pidigits`, `regexredux`, `revcomp`; JavaScript
+* Wo der optimierte Entwurf das Original nicht schlug, liegt die unveränderte Originalfassung in `sources/python_opt/`
+  bzw. `sources/javascript_opt/`: Python `pidigits`, `regexredux`, `revcomp`; JavaScript
   `fannkuchredux`, `pidigits`.
 * Die Ausgaben sind für die Benchmark-Eingaben byteweise identisch zu den Originalen.
 
@@ -1723,7 +1723,7 @@ Die unveränderten Tests wurden per Cache aus Messreihe 13 übernommen; nur die 
 
 [options="header",cols="1,4,4"]
 |===
-| Benchmark | Python (`python_opt/`) | JavaScript (`javascript_opt/`)
+| Benchmark | Python (`sources/python_opt/`) | JavaScript (`sources/javascript_opt/`)
 | binarytrees | Echte Bäume in Tupeln, Prüfung mit check_tree, Arbeit in größeren Pool-Paketen | Knoten im Uint32Array je Worker, echter Aufbau/Durchlauf, Pakete auf festen Worker-Pool
 | fannkuchredux | Permutationserzeugung und Flip-Zählung fusioniert, weniger Kopieraufwand | unverändertes Original (Entwurf nicht schneller)
 | fasta | volle LCG-Periode vorberechnet, periodische Ausgabe in großen Blöcken | parallele Chunkerzeugung mit RNG-Sprung, Lookup-Tabelle, synchrones Schreiben
@@ -1751,10 +1751,10 @@ Die unveränderten Tests wurden per Cache aus Messreihe 13 übernommen; nur die 
 == Erweiterung: Goose 2026.6
 
 Zusätzlich zu den 15 bisherigen Varianten wurden alle zehn Benchmarks in der Sprache Goose
-(Compiler v2026.6, Laufzeit 7dae532b125a) implementiert. Die unoptimierten Quellen liegen in `goose/*.goose`
+(Compiler v2026.6, Laufzeit 7dae532b125a) implementiert. Die unoptimierten Quellen liegen in `sources/goose/*.goose`
 und werden mit `build_goose.sh` per `goose build --cc gcc` nach `build/goose/` gebaut.
-Die optimierten Fassungen liegen in `goose_opt/*.goose` und werden mit `build_goose_opt.sh` über
-`goose_opt/goose_cc.sh` (Clang 23.1.7, `-O3 -march=native`) nach `build/goose_opt/` gebaut.
+Die optimierten Fassungen liegen in `sources/goose_opt/*.goose` und werden mit `build_goose_opt.sh` über
+`sources/goose_opt/goose_cc.sh` (Clang 23.1.7, `-O3 -march=native`) nach `build/goose_opt/` gebaut.
 Maßnahmen der optimierten Fassungen: Thread-Worker für `binarytrees` (auf 6 begrenzt, ca. 180 statt 285 MiB),
 `fannkuchredux`, `mandelbrot` (zusätzlich Cardioid-/Perioden-2-Abkürzung) und `spectralnorm`;
 LCG-Periodenblöcke in `fasta`; Tabellen-/Chunk-Optimierungen in `knucleotide` und `revcomp`;
@@ -1787,10 +1787,10 @@ include::goose_compiler_table.adoc[]
 
 Neue gemeinsame Messreihe aller 17 Varianten (je 5 Läufe, Reihenfolge rotierend); die 16 bisherigen Varianten wurden aus Messreihe 14 übernommen, die optimierten Goose-Programme neu gemessen. Blood ist die optimierte Fassung aus Runde 3; Python läuft mit aktiviertem JIT, JavaScript
 mit Node.js. Nach Profiling wurden Hotspots überarbeitet und die betroffenen Tests neu gemessen:
-`csharp_opt/mandelbrot` (FMA-Innenschleife), `fasta` in `c_opt`, `cpp_opt`, `rust_opt`, `go_opt`, `csharp_opt`, `blood`, `javascript_opt` und `python_opt`
+`sources/csharp_opt/mandelbrot` (FMA-Innenschleife), `fasta` in `c_opt`, `cpp_opt`, `rust_opt`, `go_opt`, `csharp_opt`, `blood`, `javascript_opt` und `python_opt`
 (LCG-Periode einmal erzeugt und wiederholt ausgegeben; in Python Lookup-Tabelle statt bisect je Zustand) sowie
 `knucleotide` in denselben Fassungen (paralleler Single-Pass bzw. weniger bytes.count-Muster in Python). Wegen
-der neuen `libc`-Abhängigkeit in `rust_opt/knucleotide` (Cargo.lock) wurden alle Rust-optimiert-Tests neu
+der neuen `libc`-Abhängigkeit in `sources/rust_opt/knucleotide` (Cargo.lock) wurden alle Rust-optimiert-Tests neu
 gemessen; vier offensichtliche Ausreißer in `rust_opt` wurden sauber nachgemessen. Alle Ausgaben bleiben byteweise
 identisch.
 
@@ -2189,11 +2189,11 @@ Output-Verifikation (SHA-256) und Kategorien der Optimierungsmatrix je Variante.
 | Sprache | Compiler | Version | Externe Bibliotheken | Laufzeit | Build
 | C | gcc | 16.2.1 20261122 | OpenMP (libgomp), APR, GMP, PCRE2, libm, pthread | natives ELF-Binary | build_c.sh / build_c_opt.sh (gcc)
 | C++ | g++ | 16.2.1 20261122 | OpenMP, oneTBB, GMP/GMPXX, PCRE2, pthread, libstdc++ | natives ELF-Binary | build_cpp.sh / build_cpp_opt.sh (g++)
-| Rust | rustc / cargo | 1.101.0 | Crates: rayon, num_cpus, pcre2-sys, futures, hashbrown, libc, …; System: GMP/PCRE2 | natives ELF-Binary (Rust-Std statisch) | Cargo-Workspaces rust_build / rust_opt
+| Rust | rustc / cargo | 1.101.0 | Crates: rayon, num_cpus, pcre2-sys, futures, hashbrown, libc, …; System: GMP/PCRE2 | natives ELF-Binary (Rust-Std statisch) | Cargo-Workspaces sources/rust / sources/rust_opt
 | Go | Go | 1.27.5 | cgo: GMP (pidigits), PCRE2 (regexredux); Modul github.com/GRbit/go-pcre@v1.0.0 | natives ELF-Binary + C-Bibliotheken | go build (build_go.sh / build_go_opt.sh)
 | C# | .NET SDK (Native AOT) | 11.0.101 | GMP und PCRE2 per P/Invoke; keine NuGet-Pakete (DictionarySlim-Quellen) | Native-AOT-ELF (self-contained) | dotnet publish -r linux-x64 -c Release (Native AOT)
 | Blood | Blood | 0.0.30 (#b47e811c) | GMP, PCRE2 (FFI); Blood-Standardbibliothek | natives ELF-Binary (Blood-Runtime) | blood build --release --opt 3
-| Goose | Goose | 2026.6 | Backend gcc 16.2.1 bzw. Clang 23.1.7; keine externen Laufzeitbibliotheken | natives ELF-Binary | goose build --cc gcc bzw. goose_opt/goose_cc.sh
+| Goose | Goose | 2026.6 | Backend gcc 16.2.1 bzw. Clang 23.1.7; keine externen Laufzeitbibliotheken | natives ELF-Binary | goose build --cc gcc bzw. sources/goose_opt/goose_cc.sh
 | Python | CPython (JIT) | 3.14.7 | Standardbibliothek (ctypes für GMP/PCRE2 in einzelnen Programmen) | CPython-Interpreter (PYTHON_JIT=1, -OO) | Wrapper-Skripte (kein Compile)
 | JavaScript | Node.js | v26.15.0 | npm: mpzjs 0.7.1 (pidigits), System-GMP; sonst Standardbibliothek | Node.js-Runtime | Wrapper-Skripte (kein Compile)
 |===
@@ -2406,8 +2406,8 @@ python3 run_llm_benchmark.py --run --model qwen3.8:27b --benchmarks fannkuchredu
 Gezählt werden die nicht-leeren Zeilen der jeweiligen Programmquelle je Benchmark und Variante;
 Kommentare zählen mit, Leerzeilen nicht. Gemeinsame Hilfsdateien, Build-Wrapper und externe
 Bibliotheken werden nicht mitgezählt. Fallbacks zählen die tatsächlich gebaute Datei
-(`cpp_opt/nbody` -> `cpp/nbody-gpp-0.cpp`, `go_opt/pidigits` -> `go/pidigits-go-4.go`,
-unveränderte Kopien in `python_opt/` und `javascript_opt/`). Die Messskripte
+(`sources/cpp_opt/nbody` -> `sources/cpp/nbody.cpp`, `sources/go_opt/pidigits` -> `sources/go/pidigits.go`,
+unveränderte Kopien in `sources/python_opt/` und `sources/javascript_opt/`). Die Messskripte
 (`run_bench_all.py`, `run_bench.py`, `run_bench_rustopt.py`) ermitteln die Codezeilen bei jedem
 Messlauf neu und speichern sie im Ergebnis-JSON unter `code_lines`; Diagramm und Tabelle zeigen den
 Stand der Messreihe 14. Für ältere Messreihen wurden die Werte aus dem aktuellen Quellstand ergänzt.
@@ -2440,7 +2440,7 @@ sondern je Benchmark den Faktor zur schnellsten unoptimierten Variante (1× = sc
 1.5× = 50 % langsamer). Es enthält ausschließlich die unoptimierten Fassungen: C, C++, Rust, Blood, Go, C#,
 Python (mit JIT) und JavaScript (Node.js) aus dem Gesamtstand (`bench_results_python_js_opt.json`) sowie die
 unoptimierte Blood-Fassung aus der Ausgangsmessung (`bench_results_baseline.json`). Die Quellen der
-unoptimierten Blood-Fassung liegen rekonstruiert in `blood_orig/`.
+unoptimierten Blood-Fassung liegen rekonstruiert in `sources/blood_orig/`.
 
 Die Diagramme sind zusätzlich nach nativen/kompilierten Sprachen und Runtime/JIT-Sprachen (Python, JavaScript)
 getrennt; der Bezug 1× ist jeweils die schnellste unoptimierte Fassung derselben Gruppe.
@@ -2592,16 +2592,16 @@ Benchmark-Skripte: `run_bench.py`, `run_bench_rustopt.py`, `run_bench_all.py`; R
 
 === Quellen und Repositories
 
-* `rust_repo/` ist ein eigenständiges Git-Repository mit den Rust-Programmen: `original/` und `optimized/` als
+* `sources/support/rust_repo/` ist ein eigenständiges Git-Repository mit den Rust-Programmen: `original/` und `optimized/` als
   getrennte Cargo-Workspaces, dazu `build.sh`, `README.md` und `LICENSE`. Die unveränderten Originalquellen liegen
-  zusätzlich in `rust/`, die optimierten Fassungen in `rust_opt/` (Build-Workspace `rust_build/`).
-* Die unoptimierte Blood-Fassung der Ausgangsmessung liegt rekonstruiert in `blood_orig/` (zehn Benchmarks,
+  zusätzlich in `sources/rust/`, die optimierten Fassungen in `sources/rust_opt/` (jeweils Cargo-Workspace mit `<bench>/<bench>.rs`).
+* Die unoptimierte Blood-Fassung der Ausgangsmessung liegt rekonstruiert in `sources/blood_orig/` (zehn Benchmarks,
   `common.blood`, `package.blood`, `package.lock`, ursprüngliches `README.md`); Herkunft und Prüfung stehen in
-  `blood_orig/HERKUNFT.txt`. Die optimierte Fassung aus Runde 3 bleibt in `blood/`.
-* Die Python- und JavaScript-Programme liegen unverändert in `python/` und `javascript/`; Start-Wrapper erzeugen
-  `build_python.sh` (CPython 3.14 mit JIT, `python_support/run_fork.py` für `fork`) und `build_javascript.sh`
-  (Node.js; `javascript/package.json` nutzt `mpzjs` 0.7.1). Die optimierten Fassungen liegen in
-  `python_opt/` und `javascript_opt/` (Wrapper `build_python_opt.sh` / `build_javascript_opt.sh`,
+  `sources/blood_orig/HERKUNFT.txt`. Die optimierte Fassung aus Runde 3 bleibt in `sources/blood/`.
+* Die Python- und JavaScript-Programme liegen unverändert in `sources/python/` und `sources/javascript/`; Start-Wrapper erzeugen
+  `build_python.sh` (CPython 3.14 mit JIT, `sources/support/python/run_fork.py` für `fork`) und `build_javascript.sh`
+  (Node.js; `sources/javascript/package.json` nutzt `mpzjs` 0.7.1). Die optimierten Fassungen liegen in
+  `sources/python_opt/` und `sources/javascript_opt/` (Wrapper `build_python_opt.sh` / `build_javascript_opt.sh`,
   Maßnahmen in den dortigen `README.md`).
 * Die Ergebnis-Website mit allen Messreihen und Diagrammen liegt in `results/index.html` und wird mit
   `build_results_site.py` erzeugt (die Diagramme zeichnet `site_charts.js` im Browser).

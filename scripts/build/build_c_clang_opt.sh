@@ -4,7 +4,7 @@ set -e
 cd "$(dirname "$0")/../.."
 mkdir -p build/c_clang_opt
 FLAGS="-pipe -Wall -O3 -fomit-frame-pointer -march=native -flto"
-cc() { name=$1; shift; echo "== $name"; clang $FLAGS "c_opt/$name.c" -o "build/c_clang_opt/$name" "$@"; }
+cc() { name=$1; shift; echo "== $name"; clang $FLAGS "sources/c_opt/$name.c" -o "build/c_clang_opt/$name" "$@"; }
 cc binarytrees   -fopenmp
 cc fannkuchredux -pthread
 cc fasta
