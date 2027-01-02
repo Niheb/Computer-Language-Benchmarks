@@ -84,7 +84,7 @@ The comparison includes nine language ecosystems, each with an unoptimized and a
 - Python 3.14 (with experimental JIT enabled)
 - JavaScript (Node.js)
 
-For Blood, the reconstructed unoptimized reference version (blood_orig) is also included separately. All variants are tested on the same ten benchmarks: binarytrees, fannkuchredux, fasta, knucleotide, mandelbrot, nbody, pidigits, regexredux, revcomp, and spectralnorm.
+The reconstructed unoptimized Blood reference (`blood_orig`) is measured in the same suite directly after the optimized Blood variant (`blood`, then `blood_orig`) and is also written separately to `data/blood_orig_0030_results.json`. All 18 variants are tested on the same ten benchmarks: binarytrees, fannkuchredux, fasta, knucleotide, mandelbrot, nbody, pidigits, regexredux, revcomp, and spectralnorm.
 
 The site is intended both as a quick overview for decision-makers and as a detailed technical reference. All raw data, charts, scripts and the full benchmark report are linked from the pages.
 
@@ -235,11 +235,11 @@ To verify all nine language ecosystems end to end without overwriting the main r
 python3 scripts/run_bench_all.py data/test_run.json --force
 ~~~
 
-This runs the complete timing and output-verification suite (warm-up plus five scored runs per test, extended to up to 15 runs for noisy or very short tests) for C, C++, Rust, Go, C#, Blood, Goose, Python 3.14 (JIT) and JavaScript, including both unoptimized and optimized versions. Without `--force`, unchanged tests are reused from the cache. The separate reconstructed unoptimized Blood reference can be measured with `python3 scripts/run_blood_orig.py --force` (writes `data/blood_orig_0030_results.json`).
+This runs the complete timing and output-verification suite (warm-up plus five scored runs per test, extended to up to 15 runs for noisy or very short tests) for C, C++, Rust, Go, C#, Blood, Goose, Python 3.14 (JIT) and JavaScript, including both unoptimized and optimized versions. Without `--force`, unchanged tests are reused from the cache. `run_bench_all.py` measures all 18 variants including `blood_orig` directly after `blood` and writes the separate reference result file `data/blood_orig_0030_results.json` as well; `python3 scripts/run_blood_orig.py [--force]` remains available to re-measure only `blood_orig`.
 
 `scripts/run_bench_all.py` performs one unweighted warmup run per new test, extends tests with `max/min > 1.25` up to 15 runs, stores mean/median/stdev/95%-CI under `stats`, and captures stdout SHA-256 during the warmup run, comparing it with the reference hashes in `data/output_verification.json` (`output_sha256` / `output_verified`); environment data (CPU model/temperature/MHz, boost, governor, load, kernel, timestamp, startup overhead) is stored under `environment` (`--no-warmup` / `--no-verify-outputs` disable these). `scripts/run_bench.py` and `scripts/run_bench_rustopt.py` use the same shared `bench_common.run_suite` engine; unit tests for the helpers live in `tests/test_bench_common.py` (run with `python3 -m unittest discover -s tests`). `python_support/measure_tree_rss.py --runs 5` measures aggregate PSS over the process tree for Python multiprocessing tests (`--runs` defaults to 5).
 
-`--force` ignores the cache and measures every test again. Changing one benchmark's source only re-runs that
+`--force` ignores the cache and measures every test again (`python3 scripts/bench_pipeline.py --all` passes `--force` to `run_bench_all.py`, so every variant including Blood is measured fresh every time; single stages such as `make measure` stay incremental). Changing one benchmark's source only re-runs that
 benchmark/variant; editing a build script or upgrading a compiler/interpreter or a used library re-runs the affected
 variant. An unchanged run finishes without executing any benchmark.
 

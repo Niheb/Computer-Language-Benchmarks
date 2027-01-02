@@ -1,18 +1,18 @@
 {
-  "generated_at": "2027-01-01T19:25:30+01:00",
-  "git_commit": "ea98d6c3b1020c3bdcb59f6a8677ab5e133b1938",
+  "generated_at": "2027-01-02T08:46:24+01:00",
+  "git_commit": "f852f8fbc7d081df7574ce8edf3aa8f3ca497794",
   "worktree_dirty": true,
   "environment": {
     "cpu_model": "AMD Ryzen 5 5500",
     "cpu_count": 12,
-    "cpu_mhz": 3370.936,
+    "cpu_mhz": 3353.213,
     "boost": "1",
-    "cpu_temp_c": 57.125,
+    "cpu_temp_c": 72.375,
     "governor": "powersave",
     "loadavg": [
-      1.1796875,
-      0.67333984375,
-      0.5673828125
+      5.19091796875,
+      4.935546875,
+      5.09375
     ],
     "affinity": [
       0,
@@ -30,12 +30,12 @@
     ],
     "affinity_requested": null,
     "kernel": "7.4.0-6-cachyos",
-    "timestamp": "2027-01-01T19:25:30+0100",
-    "startup_overhead_true_s": 0.000507679,
+    "timestamp": "2027-01-02T08:46:24+0100",
+    "startup_overhead_true_s": 0.000448667,
     "startup_overhead_by_runtime_s": {
-      "compiled": 0.000507679,
-      "python_jit": 0.009456846,
-      "node": 0.025846109
+      "compiled": 0.000448667,
+      "python_jit": 0.009483875,
+      "node": 0.023755601
     },
     "cgroup_memory_peak_supported": false
   },
@@ -111,8 +111,8 @@
     },
     {
       "file": "data/bench_results_final.json",
-      "bytes": 18559,
-      "sha256": "764ad594bfa7246c5500a6d88f2a88050c5fc368e16ee0786345da00c2a35c09"
+      "bytes": 355215,
+      "sha256": "9d31bbd7d5b92474290686f36c16a9374a01426b2bd8fc8efa6c3548f42d6d17"
     },
     {
       "file": "data/bench_results_go_cpp.json",
@@ -146,18 +146,18 @@
     },
     {
       "file": "data/scaling_results.json",
-      "bytes": 242006,
-      "sha256": "4cf217accd76d4988c547eeba012bbc9da92af7a4804b0e5786085b34203bd22"
+      "bytes": 242236,
+      "sha256": "39c7e2cf86c96f93561a2a08f4bccf7b2bc3c9ff09b12e251b4435b15be1c21a"
     },
     {
       "file": "data/compiler_comparison.json",
-      "bytes": 55303,
-      "sha256": "a25e882fe42a7b044cee5ae23fec01511ce5bcdae9ac7d8e8b7251fd1d1d824d"
+      "bytes": 55275,
+      "sha256": "26264764db67bcc0919673d71c4927f4230f7c23e523a9a228baf7dd7bc0b0f0"
     },
     {
       "file": "data/goose_compiler_comparison.json",
-      "bytes": 38239,
-      "sha256": "5d5f62d9ca66d6dd3edc70b9d4671e3d2c7a0552b65db3643fabfb6918118356"
+      "bytes": 38215,
+      "sha256": "bc14c0edb3975e47864f9e4cd85231370608ea0176dacae535b76ecaf19447d7"
     },
     {
       "file": "data/goose_significance.json",

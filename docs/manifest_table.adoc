@@ -1,9 +1,9 @@
 [options="header",cols="2,3"]
 |===
 | Feld | Wert
-| Git-Commit | `ea98d6c3b1020c3bdcb59f6a8677ab5e133b1938` 
-| Erzeugt | 2027-01-01T19:25:30+01:00 
-| CPU | AMD Ryzen 5 5500 (12 Threads, Governor powersave, Boost 1, 57.125 °C) 
+| Git-Commit | `f852f8fbc7d081df7574ce8edf3aa8f3ca497794` 
+| Erzeugt | 2027-01-02T08:46:24+01:00 
+| CPU | AMD Ryzen 5 5500 (12 Threads, Governor powersave, Boost 1, 72.375 °C) 
 | Kernel | 7.4.0-6-cachyos 
 |===
 
@@ -57,16 +57,16 @@ Rohdaten-Snapshots (SHA-256):
 | `data/bench_results_csharp.json` | 35766 | `13557a1d426683ea7f72d36c4ab6cd67dbd92dc86d584c4ddba4fe1e6d035db4` 
 | `data/bench_results_csharp_opt.json` | 39213 | `fcc2bac4ffb6c25b538327203b6e46b5769a966c3764b4f7a80c40f851bc69d4` 
 | `data/bench_results_fair.json` | 11713 | `64b5d02905ee3d299a53a8ce1aec99a016697b992b80ee109e0dd7db9a08624b` 
-| `data/bench_results_final.json` | 18559 | `764ad594bfa7246c5500a6d88f2a88050c5fc368e16ee0786345da00c2a35c09` 
+| `data/bench_results_final.json` | 355215 | `9d31bbd7d5b92474290686f36c16a9374a01426b2bd8fc8efa6c3548f42d6d17` 
 | `data/bench_results_go_cpp.json` | 25430 | `36f7b8a101b8cc48b0aec2e6e5e133d8e886a8da97cdd45d7f08951ead17b7bb` 
 | `data/bench_results_opt1.json` | 8249 | `b3c18d24400a397bf75663ff948146241ffb1bf104082abfaf6f995b3b198a88` 
 | `data/bench_results_opt2.json` | 8242 | `ec71b979591507206c19bb30c2cd84f3cc4cef82277099631de45200e21dc868` 
 | `data/bench_results_python_js.json` | 62305 | `bf9f1faab61b125e0572e97070d452c6c27fb48f1e2de00fe3db51b9163c450f` 
 | `data/bench_results_python_js_opt.json` | 290362 | `fac3d711e37a78e40721e020d43a6d4f02828c2ee2a278185d200816d2e6433f` 
 | `data/bench_results_rustopt.json` | 11714 | `023897f03faf7f4f825e4cb4467f42653caaa74d6ae47254eb9efbdec085c85d` 
-| `data/scaling_results.json` | 242006 | `4cf217accd76d4988c547eeba012bbc9da92af7a4804b0e5786085b34203bd22` 
-| `data/compiler_comparison.json` | 55303 | `a25e882fe42a7b044cee5ae23fec01511ce5bcdae9ac7d8e8b7251fd1d1d824d` 
-| `data/goose_compiler_comparison.json` | 38239 | `5d5f62d9ca66d6dd3edc70b9d4671e3d2c7a0552b65db3643fabfb6918118356` 
+| `data/scaling_results.json` | 242236 | `39c7e2cf86c96f93561a2a08f4bccf7b2bc3c9ff09b12e251b4435b15be1c21a` 
+| `data/compiler_comparison.json` | 55275 | `26264764db67bcc0919673d71c4927f4230f7c23e523a9a228baf7dd7bc0b0f0` 
+| `data/goose_compiler_comparison.json` | 38215 | `bc14c0edb3975e47864f9e4cd85231370608ea0176dacae535b76ecaf19447d7` 
 | `data/goose_significance.json` | 2976 | `5da05331b3cf1f5c61556b9fc5f7dfc755adf4c7c5f85c032d4aa66f028dd245` 
 | `data/optimization_matrix.json` | 5185 | `146fd789a28ce55bd68e694761dd1996af69485a3ee4d465f7744592e48388b4` 
 | `data/code_lines.json` | 14856 | `2b1c4b69cb34161ade885f15c5206639cff4aaa075482da4c7252008a78e6f00` 

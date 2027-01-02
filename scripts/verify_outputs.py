@@ -28,7 +28,7 @@ BENCHMARKS = {
     "spectralnorm": (["5500"], None),
 }
 VARIANTS = ["c", "c_opt", "cpp", "cpp_opt", "rust", "rust_opt",
-            "go", "go_opt", "blood", "goose", "goose_opt", "csharp", "csharp_opt",
+            "go", "go_opt", "blood", "blood_orig", "goose", "goose_opt", "csharp", "csharp_opt",
             "python_jit", "python_opt", "javascript", "javascript_opt"]
 SLOW_PY = {"binarytrees", "fannkuchredux", "mandelbrot", "nbody", "spectralnorm"}
 ENV = dict(os.environ, LC_ALL="C", LANG="C")
@@ -60,7 +60,7 @@ def main():
     ap.add_argument("--skip-slow-python", action="store_true")
     ap.add_argument("--benchmarks", nargs="*")
     ap.add_argument("--variants", nargs="*")
-    ap.add_argument("--out", default="output_verification.json")
+    ap.add_argument("--out", default=str(ROOT / "data" / "output_verification.json"))
     ap.add_argument("--force", action="store_true")
     args = ap.parse_args()
     benchmarks = args.benchmarks or list(BENCHMARKS)

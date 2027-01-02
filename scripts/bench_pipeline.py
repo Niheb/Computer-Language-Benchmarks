@@ -74,10 +74,12 @@ def main():
     ap.add_argument("--report", action="store_true")
     ap.add_argument("--manifest", action="store_true")
     ap.add_argument("--all", action="store_true")
+    ap.add_argument("--force", action="store_true", help="Benchmarks ohne Cache neu messen")
     a = ap.parse_args()
     if a.all:
         a.build = a.measure = a.verify = a.jit = a.scaling = a.compiler = True
         a.goose_compiler = a.site = a.report = a.manifest = a.check = True
+        a.force = True
     if not any([a.build, a.measure, a.verify, a.jit, a.scaling, a.compiler,
                 a.goose_compiler, a.site, a.report, a.manifest, a.check]):
         ap.print_help()
@@ -86,7 +88,11 @@ def main():
     if a.build:
         build()
     if a.measure:
-        run([py, "scripts/run_bench_all.py"])
+        print("== Benchmarks (18 Varianten inkl. blood und blood_orig) werden gemessen", flush=True)
+        measure_cmd = [py, "scripts/run_bench_all.py"]
+        if a.force:
+            measure_cmd.append("--force")
+        run(measure_cmd)
     if a.verify:
         run([py, "scripts/verify_outputs.py", "--force"])
     if a.jit:

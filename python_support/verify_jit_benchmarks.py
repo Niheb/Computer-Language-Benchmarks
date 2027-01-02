@@ -67,7 +67,7 @@ def has_anon_exec(pid):
 
 
 def main():
-    out_path = ROOT / "jit_verification.json"
+    out_path = ROOT / "data" / "jit_verification.json"
     out = {}
     if out_path.exists():
         try:
