@@ -16,10 +16,10 @@ const DAYS_PER_YEAR: f64 = 365.24;
 const PAIRS: usize = N * (N - 1) / 2;
 
 use std::arch::x86_64::*;
-use std::mem::{MaybeUninit, transmute};
+use std::mem::transmute;
 
 #[repr(align(32))]
-struct AlignedW([f64; PAIRS + 6]);
+#[allow(dead_code)] struct AlignedW([f64; PAIRS + 6]); // field read via transmute
 
 #[inline(always)]
 unsafe fn _mm256_rsqrt_pd(
@@ -76,8 +76,8 @@ unsafe fn energy(
     v: &[__m256d; N],
 ) -> f64 {
     let mut e: f64 = 0.0;
-    let mut r: [__m256d; PAIRS + 3] = MaybeUninit::uninit().assume_init();
-    let w: AlignedW = MaybeUninit::uninit().assume_init();
+    let mut r: [__m256d; PAIRS + 3] = [_mm256_setzero_pd(); PAIRS + 3];
+    let w: AlignedW = AlignedW([0.0; PAIRS + 6]);
     let mut w = transmute::<AlignedW, [f64; PAIRS + 6]>(w);
 
     r[N] = _mm256_set1_pd(0.0);
@@ -122,8 +122,8 @@ unsafe fn advance(
     p: &mut [__m256d; N],
     v: &mut [__m256d; N],
 ) {
-    let mut r: [__m256d; PAIRS + 3] = MaybeUninit::uninit().assume_init();
-    let w: AlignedW = MaybeUninit::uninit().assume_init();
+    let mut r: [__m256d; PAIRS + 3] = [_mm256_setzero_pd(); PAIRS + 3];
+    let w: AlignedW = AlignedW([0.0; PAIRS + 6]);
     let mut w = transmute::<AlignedW, [f64; PAIRS + 6]>(w);
     r[PAIRS] = _mm256_set1_pd(1.0);
     r[PAIRS + 1] = _mm256_set1_pd(1.0);
@@ -131,7 +131,7 @@ unsafe fn advance(
 
     let rt = _mm256_set1_pd(dt);
 
-    let mut rm: [__m256d; N] = MaybeUninit::uninit().assume_init();
+    let mut rm: [__m256d; N] = [_mm256_setzero_pd(); N];
     for i in 0..N { rm[i] = _mm256_set1_pd(m[i]); }
     for _s in 0..n {
         kernel(&mut r, &mut w, &p);
@@ -173,9 +173,9 @@ fn main() {
         .unwrap_or(1000);
 
     unsafe {
-        let mut m: [f64; N] = MaybeUninit::uninit().assume_init();
-        let mut p: [__m256d; N] = MaybeUninit::uninit().assume_init();
-        let mut v: [__m256d; N] = MaybeUninit::uninit().assume_init();
+        let mut m: [f64; N] = [0.0; N];
+        let mut p: [__m256d; N] = [_mm256_setzero_pd(); N];
+        let mut v: [__m256d; N] = [_mm256_setzero_pd(); N];
 
         // sun
         m[0] = SOLAR_MASS;

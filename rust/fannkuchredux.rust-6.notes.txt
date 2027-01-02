@@ -15,3 +15,6 @@ MAKE:
 /opt/src/rust-1.84.1/bin/rustc -C opt-level=3 -C target-cpu=ivybridge -C codegen-units=1 -L /opt/src/rust-libs fannkuchredux.rs -o fannkuchredux.rust-6.rust_run
 
 11.92 seconds to complete and log all make actions
+
+LOKALE ANPASSUNG:
+Unnoetigen transmute in forced_indexing durch u128::to_ne_bytes ersetzt.

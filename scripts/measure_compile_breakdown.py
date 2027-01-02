@@ -103,7 +103,7 @@ def build_cpp(bench, incremental=False):
         out.mkdir(parents=True, exist_ok=True)
     if bench == "nbody":
         cmd = ["g++", "-pipe", "-O3", "-fomit-frame-pointer", "-march=native", "-flto", "-std=c++17",
-               "cpp/nbody-gpp-0.cpp", "-o", str(out / bench)]
+               "-Wno-ignored-attributes", "cpp/nbody-gpp-0.cpp", "-o", str(out / bench)]
     else:
         cmd = ["g++", "-pipe", "-O3", "-fomit-frame-pointer", "-march=native", "-flto", "-std=c++20",
                f"cpp_opt/{bench}.cpp", "-o", str(out / bench)] + CPP_OPT_ARGS[bench]

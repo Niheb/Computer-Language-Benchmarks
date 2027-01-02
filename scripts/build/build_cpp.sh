@@ -13,7 +13,7 @@ cc knucleotide   knucleotide-gpp-2.cpp   -std=c++17 -lpthread
 echo "== mandelbrot"
 sed '1{/^$/d}' cpp/mandelbrot-gpp-4.cpp | sed '1s/^\xEF\xBB\xBF//' > build/cpp/mandelbrot.cpp
 $G -std=c++17 -mno-fma build/cpp/mandelbrot.cpp -o build/cpp/mandelbrot -pthread
-cc nbody         nbody-gpp-0.cpp         -std=c++17
+cc nbody         nbody-gpp-0.cpp         -std=c++17 -Wno-ignored-attributes
 cc pidigits      pidigits-gpp-4.cpp       -std=c++14 -g -lgmp -lgmpxx
 cc regexredux    regexredux-gpp-6.cpp     -std=c++17 -lpcre2-8 -lpthread
 cc revcomp       revcomp-gpp-2.cpp        -DSIMD -std=c++11

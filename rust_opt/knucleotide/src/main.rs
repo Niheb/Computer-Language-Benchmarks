@@ -1,7 +1,6 @@
 // Optimierte Fassung: Ein paralleler Durchlauf über die gemappte Eingabe
 // zählt 1-/2-Mer-Häufigkeiten und die fünf Query-Folgen gleichzeitig
 // (Prefix-State-Machine); die Eingabe wird nicht kopiert.
-use std::env;
 use std::io::{self, Read, Write};
 
 const TARGET: [u8; 18] = [2, 2, 3, 0, 3, 3, 3, 3, 0, 0, 3, 3, 3, 0, 3, 0, 2, 3];

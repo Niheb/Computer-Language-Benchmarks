@@ -94,9 +94,9 @@ int main(void){
       };
 
     struct stat input_Stat;
-    int input_Capacity=16384;
+    PCRE2_SIZE input_Capacity=16384;
     if(!fstat(0, &input_Stat) && S_ISREG(input_Stat.st_mode))
-        input_Capacity=input_Stat.st_size+16384;
+        input_Capacity=static_cast<PCRE2_SIZE>(input_Stat.st_size)+16384;
     string input={(PCRE2_UCHAR *)malloc(input_Capacity), input_Capacity}
       , sequences={(PCRE2_UCHAR *)malloc(input_Capacity), input_Capacity};
     int postreplace_Size;

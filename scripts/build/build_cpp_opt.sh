@@ -16,4 +16,4 @@ cc revcomp       -pthread
 cc spectralnorm  -fopenmp
 # nbody: das C++-Original ist schon schneller als die optimierte C-Fassung; nur zusätzlich -flto.
 echo "== nbody"
-g++ -pipe -O3 -fomit-frame-pointer -march=native -flto -std=c++17 cpp/nbody-gpp-0.cpp -o build/cpp_opt/nbody 2>/dev/null
+g++ -pipe -O3 -fomit-frame-pointer -march=native -flto -std=c++17 -Wno-ignored-attributes cpp/nbody-gpp-0.cpp -o build/cpp_opt/nbody

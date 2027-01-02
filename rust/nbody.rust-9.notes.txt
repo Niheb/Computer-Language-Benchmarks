@@ -125,3 +125,7 @@ warning: 9 warnings emitted
 
 
 11.01 seconds to complete and log all make actions
+
+LOKALE ANPASSUNG:
+Compiler-Warnungen behoben: MaybeUninit::uninit().assume_init() fuer f64-/SIMD-Arrays
+durch Nullinitialisierung ersetzt und den dead_code-Hinweis fuer AlignedW unterdrueckt.

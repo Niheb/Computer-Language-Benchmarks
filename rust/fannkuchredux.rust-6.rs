@@ -80,7 +80,7 @@ fn get<const IMM8: i32>(array: u128) -> i32 {
 
 #[inline(always)]
 fn forced_indexing(array: u128, idx: u8) -> u8 {
-    unsafe { *transmute::<u128, [u8; 16]>(array).get_unchecked(idx as usize) }
+    unsafe { *u128::to_ne_bytes(array).get_unchecked(idx as usize) }
 }
 
 #[inline(always)]

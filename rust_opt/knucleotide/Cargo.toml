@@ -4,9 +4,4 @@ version = "0.1.0"
 edition = "2021"
 
 [dependencies]
-futures = "0.1"
-tokio-threadpool = "0.1"
-itertools = "0.8"
-num = "0.2"
-hashbrown = "0.14"
 libc = "0.2"
