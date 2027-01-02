@@ -13,10 +13,10 @@ naming scheme (`<benchmark>.<compiler>-<n>.<ext>`).
 
 ## Quick Start
 
-1. **Start all tests (all languages):** run all 17 variants on all ten benchmarks (build the variants first with `make build` if needed):
+1. **Start all tests (all languages):** run all 17 variants on all ten benchmarks
 
    ```bash
-   python3 scripts/run_bench_all.py data/test_run.json --force
+   python3 scripts/bench_pipeline.py --all
    ```
 
    The results are written to `data/test_run.json` without overwriting the main results file.
