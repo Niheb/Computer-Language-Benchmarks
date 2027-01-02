@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Ein-Kommando-Pipeline: bauen -> messen -> verifizieren -> Diagramme/Website/Bericht -> Manifest."""
 import argparse
+import os
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -32,18 +34,30 @@ def build():
             if src.exists():
                 (out / b).write_bytes(src.read_bytes())
                 (out / b).chmod(0o755)
-    # Blood (falls CLI vorhanden)
-    blood = ROOT / "blood"
-    if (blood / "package.blood").exists():
-        out = ROOT / "build" / "blood"
+    # Blood: optimized version and reconstructed unoptimized reference
+    env = dict(os.environ, BLOOD_CPU="native")
+    env["PATH"] = os.pathsep.join([
+        str(Path.home() / ".local/bin"), str(Path.home() / ".blood/bin"), env.get("PATH", "")])
+    blood_exe = shutil.which("blood", path=env["PATH"])
+    if not blood_exe:
+        raise RuntimeError(
+            "Blood compiler 'blood' not found in PATH "
+            "(looked in ~/.local/bin, ~/.blood/bin and PATH)")
+    for source_name, target_name in (("blood", "blood"), ("blood_orig", "blood_orig")):
+        pkg = ROOT / source_name
+        if not (pkg / "package.blood").exists():
+            print(f"SKIP: {source_name}/package.blood not found", flush=True)
+            continue
+        out = ROOT / "build" / target_name
         out.mkdir(parents=True, exist_ok=True)
-        env = dict(__import__("os").environ, BLOOD_CPU="native")
+        print(f"== Blood build ({target_name})", flush=True)
         for b in ["binarytrees", "fannkuchredux", "fasta", "knucleotide", "mandelbrot",
                   "nbody", "pidigits", "regexredux", "revcomp", "spectralnorm"]:
-            r = subprocess.run(["blood", "build", f"blood_bench.{b}.main", "-o", str(out / b),
-                                "--release", "--opt", "3"], cwd=blood, env=env)
+            r = subprocess.run([blood_exe, "build", f"blood_bench.{b}.main", "-o", str(out / b),
+                                "--release", "--opt", "3"], cwd=pkg, env=env)
             if r.returncode != 0:
-                print("WARNUNG: Blood-Build fehlgeschlagen fuer", b, flush=True)
+                raise RuntimeError(f"Blood build failed for {target_name}/{b} (exit code {r.returncode})")
+            print(f"  built {target_name}/{b}", flush=True)
 
 
 def main():
