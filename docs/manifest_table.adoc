@@ -1,9 +1,9 @@
 [options="header",cols="2,3"]
 |===
 | Feld | Wert
-| Git-Commit | `1a715e9dbc6167e5931e7f7d136729f6fab65e3f` 
-| Erzeugt | 2027-01-02T09:38:55+01:00 
-| CPU | AMD Ryzen 5 5500 (12 Threads, Governor powersave, Boost 1, 46.5 °C) 
+| Git-Commit | `ef2491f26f8d97b4286a43716c5a48ac6ea32e3e` 
+| Erzeugt | 2027-01-02T09:47:47+01:00 
+| CPU | AMD Ryzen 5 5500 (12 Threads, Governor powersave, Boost 1, 61.125 °C) 
 | Kernel | 7.4.0-6-cachyos 
 |===
 
@@ -58,7 +58,7 @@ Rohdaten-Snapshots (SHA-256):
 | `data/bench_results_csharp.json` | 35791 | `a317f7ca07d6a44227493fd41ddbd17564e9e482f3c5ce509910b9eb344b378a` 
 | `data/bench_results_csharp_opt.json` | 39238 | `df2b6cd74ba9c04c090de83e9a289375fd0e3f496dc0f437a84972199bfcb1f7` 
 | `data/bench_results_fair.json` | 11738 | `30ae797c6d71344ca8f88775c2e7d6062d5bb63523dd5fb658787e2b6a6e7208` 
-| `data/bench_results_final.json` | 355280 | `0193d583e6e44296e2cb98274cc703976d5798ee7665d0b859bd611f75b2d748` 
+| `data/bench_results_final.json` | 18584 | `8db0df204e592b39a96bb2ae86fc0ac787812319df41e502e17c0ef518a7b1b9` 
 | `data/bench_results_go_cpp.json` | 25455 | `3f4255f5f8deba4a1d71f79471a5345804af94a6785c25eafecc7528c729224f` 
 | `data/bench_results_opt1.json` | 8274 | `998f024a96f22f5ec951721e94530a6a8d4f550719eb15a0b1211ce3baaa3cd9` 
 | `data/bench_results_opt2.json` | 8267 | `4d891c53734b251378ce273df513c2a1448ae8d840bcdc2d1dbfd0657feaf1ae` 

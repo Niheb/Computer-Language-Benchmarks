@@ -1,18 +1,18 @@
 {
-  "generated_at": "2027-01-02T09:38:55+01:00",
-  "git_commit": "1a715e9dbc6167e5931e7f7d136729f6fab65e3f",
+  "generated_at": "2027-01-02T09:47:47+01:00",
+  "git_commit": "ef2491f26f8d97b4286a43716c5a48ac6ea32e3e",
   "worktree_dirty": true,
   "environment": {
     "cpu_model": "AMD Ryzen 5 5500",
     "cpu_count": 12,
-    "cpu_mhz": 3399.214,
+    "cpu_mhz": 4241.468,
     "boost": "1",
-    "cpu_temp_c": 46.5,
+    "cpu_temp_c": 61.125,
     "governor": "powersave",
     "loadavg": [
-      0.66455078125,
-      0.51904296875,
-      0.68408203125
+      1.25390625,
+      0.6201171875,
+      0.61962890625
     ],
     "affinity": [
       0,
@@ -30,12 +30,12 @@
     ],
     "affinity_requested": null,
     "kernel": "7.4.0-6-cachyos",
-    "timestamp": "2027-01-02T09:38:55+0100",
-    "startup_overhead_true_s": 0.000493171,
+    "timestamp": "2027-01-02T09:47:47+0100",
+    "startup_overhead_true_s": 0.000495865,
     "startup_overhead_by_runtime_s": {
-      "compiled": 0.000493171,
-      "python_jit": 0.008951722,
-      "node": 0.02158005
+      "compiled": 0.000495865,
+      "python_jit": 0.009099802,
+      "node": 0.021799739
     },
     "cgroup_memory_peak_supported": false
   },
@@ -112,8 +112,8 @@
     },
     {
       "file": "data/bench_results_final.json",
-      "bytes": 355280,
-      "sha256": "0193d583e6e44296e2cb98274cc703976d5798ee7665d0b859bd611f75b2d748"
+      "bytes": 18584,
+      "sha256": "8db0df204e592b39a96bb2ae86fc0ac787812319df41e502e17c0ef518a7b1b9"
     },
     {
       "file": "data/bench_results_go_cpp.json",

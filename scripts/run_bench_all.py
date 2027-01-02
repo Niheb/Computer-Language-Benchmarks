@@ -34,4 +34,4 @@ if __name__ == "__main__":
     variant_outputs = None
     if not _has_custom_output(argv):
         variant_outputs = {"blood": "data/blood_0030_results.json"}
-    bench_common.run_suite(VERSIONS, BENCHMARKS, argv, variant_outputs=variant_outputs)
+    bench_common.run_suite(VERSIONS, BENCHMARKS, argv, default_out="bench_results_python_js_opt.json", variant_outputs=variant_outputs)

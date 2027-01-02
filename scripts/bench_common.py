@@ -257,7 +257,7 @@ def _subset_results(results, variant):
     return sub
 
 
-def run_suite(VERSIONS, BENCHMARKS, argv, default_out="bench_results_final.json", variant_outputs=None):
+def run_suite(VERSIONS, BENCHMARKS, argv, default_out="bench_results_python_js_opt.json", variant_outputs=None):
     args_cli = list(argv)
     FORCE = "--force" in args_cli
     WARMUP = "--no-warmup" not in args_cli
