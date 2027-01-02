@@ -7,7 +7,7 @@ import bench_common
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data" / "thermal_results.json"
 BENCH = "fannkuchredux"
-VERSIONS = ["rust_opt", "blood", "csharp_opt", "c_opt", "cpp_opt", "go_opt", "goose_opt"]
+VERSIONS = ["rust_opt", "blood_opt", "csharp_opt", "c_opt", "cpp_opt", "go_opt", "goose_opt"]
 RUNS = 3
 
 

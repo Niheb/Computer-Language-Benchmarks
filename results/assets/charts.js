@@ -16,10 +16,10 @@
                      10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10000];
   const RUNTIME_VARIANTS = new Set(["python_jit", "python_opt", "javascript", "javascript_opt"]);
   const RUNTIME_BEST = new Set(["python", "javascript"]);
-  const NATIVE_UNOPT = ["c", "cpp", "rust", "blood_orig", "goose", "go", "csharp"];
+  const NATIVE_UNOPT = ["c", "cpp", "rust", "blood", "goose", "go", "csharp"];
   const RUNTIME_UNOPT = ["python_jit", "javascript"];
   const BEST_PAIRS = { c: ["c", "c_opt"], cpp: ["cpp", "cpp_opt"], rust: ["rust", "rust_opt"],
-    blood: ["blood_orig", "blood"], goose: ["goose", "goose_opt"], go: ["go", "go_opt"],
+    blood_opt: ["blood", "blood_opt"], goose: ["goose", "goose_opt"], go: ["go", "go_opt"],
     csharp: ["csharp", "csharp_opt"], python: ["python_jit", "python_opt"],
     javascript: ["javascript", "javascript_opt"] };
   function groupOf(v) {
@@ -415,7 +415,7 @@
     const colorOf = v => v === "goose_ref" ? COLORS["goose"] : (cfgAll.colors ? cfgAll.colors[cfgAll.versions.indexOf(v)] : COLORS[v]);
     const labelOf = v => v === "goose_ref" ? TXT("Goose\nReferenz", "Goose\nreference") : cfgAll.labels[cfgAll.versions.indexOf(v)];
     const pickOf = v => v === "goose_ref" ? null : (cfgAll.choice ? cfgAll.choice[v] : null);
-    const timeOf = v => (v === "blood_orig" ? S.bloodOriginal.time : v === "goose_ref" ? data.time["goose"] : data.time[v]);
+    const timeOf = v => (v === "blood" ? S.bloodOriginal.time : v === "goose_ref" ? data.time["goose"] : data.time[v]);
     const baseVars = (group === "runtime" ? RUNTIME_UNOPT : NATIVE_UNOPT).filter(v => timeOf(v));
     const baseFor = b => {
       if (baseVars.length) return Math.min.apply(null, baseVars.map(w => timeOf(w)[b]));
@@ -639,7 +639,7 @@
     if (!vs.length) { host.textContent = TXT("Keine Skalierungsdaten in dieser Gruppe","No scaling data in this group"); return; }
     const labelFor = v => (v === refv && group === "runtime" ? lab(v) + TXT(" (Referenz)"," (reference)") : lab(v));
     const defaults = group === "runtime" ? ["python_jit", "python_opt", "javascript", "javascript_opt", refv].filter(Boolean) :
-      ["c_opt", "cpp_opt", "rust_opt", "blood", "goose", "goose_opt", "go_opt", "csharp_opt"];
+      ["c_opt", "cpp_opt", "rust_opt", "blood_opt", "goose", "goose_opt", "go_opt", "csharp_opt"];
     if (!host._active) host._active = new Set(defaults.filter(v => vs.indexOf(v) >= 0));
     const active = host._active;
     const isTime = metric !== "rss";
@@ -755,7 +755,7 @@
     const ser = latestSeries();
     if (!ot || !ct || !ser) { host.textContent = TXT("Keine Pareto-Daten vorhanden","No Pareto data available"); return; }
     const pairs = [
-      ["Rust", "rust_opt", "#f58518"], ["Blood", "blood", "#e45756"], ["C#", "csharp_opt", "#bcbd22"],
+      ["Rust", "rust_opt", "#f58518"], ["Blood", "blood_opt", "#e45756"], ["C#", "csharp_opt", "#bcbd22"],
       ["C", "c_opt", "#7f9bb8"], ["C++", "cpp_opt", "#b279a2"], ["Go", "go_opt", "#54a24b"],
       ["Goose", "goose_opt", "#6a3d9a"], ["JavaScript", "javascript_opt", "#e0a83a"],
       ["Python", "python_opt", "#1f7a73"]
@@ -857,7 +857,7 @@
     const ser = latestSeries();
     if (!ser) { host.textContent = TXT("Keine Messdaten vorhanden","No measurement data available"); return; }
     const pairs = [
-      ["Rust", "rust", "rust_opt"], ["Blood", "blood_orig", "blood"], ["C#", "csharp", "csharp_opt"],
+      ["Rust", "rust", "rust_opt"], ["Blood", "blood", "blood_opt"], ["C#", "csharp", "csharp_opt"],
       ["C", "c", "c_opt"], ["C++", "cpp", "cpp_opt"], ["Go", "go", "go_opt"],
       ["Goose", "goose", "goose_opt"], ["JavaScript", "javascript", "javascript_opt"],
       ["Python", "python_jit", "python_opt"]
@@ -926,7 +926,7 @@
     cbl.setAttribute("transform", "translate(" + (W - 22) + "," + (cbTop + cbH / 2) + ") rotate(90)");
     // Fussnote
     text(svg, W / 2, H - 14,
-         TXT("Werte > 1× = optimierte Fassung schneller; berechnet aus den Ø-Laufzeiten der Messreihe 14 (Blood unoptimiert aus blood_orig_0030_results.json).","Values > 1× = optimized version faster; calculated from the Ø runtimes of measurement series 14 (Blood unoptimized from blood_orig_0030_results.json)."),
+         TXT("Werte > 1× = optimierte Fassung schneller; berechnet aus den Ø-Laufzeiten der Messreihe 14 (Blood unoptimiert aus blood_0030_results.json).","Values > 1× = optimized version faster; calculated from the Ø runtimes of measurement series 14 (Blood unoptimized from blood_0030_results.json)."),
          { "text-anchor": "middle", "font-size": 9.2, fill: "#5d6d7e" });
   }
 
@@ -1046,7 +1046,7 @@
     if (!entry || !entry.variants) { host.textContent = TXT("Keine Daten für ","No data for ") + test; return; }
     const levels = ps.threads || [1, 2, 4, 6, 12];
     const defs = [
-      ["rust_opt", TXT("Rust optimiert","Rust optimized"), "#f58518"], ["blood", TXT("Blood optimiert","Blood optimized"), "#e45756"],
+      ["rust_opt", TXT("Rust optimiert","Rust optimized"), "#f58518"], ["blood_opt", TXT("Blood optimiert","Blood optimized"), "#e45756"],
       ["csharp_opt", TXT("C# optimiert","C# optimized"), "#bcbd22"], ["c_opt", TXT("C optimiert","C optimized"), "#7f9bb8"],
       ["cpp_opt", TXT("C++ optimiert","C++ optimized"), "#b279a2"], ["go_opt", TXT("Go optimiert","Go optimized"), "#54a24b"],
       ["goose_opt", TXT("Goose optimiert","Goose optimized"), "#6a3d9a"]

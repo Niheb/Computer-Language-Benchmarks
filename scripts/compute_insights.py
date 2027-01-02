@@ -21,10 +21,10 @@ sys.path.insert(0, str(ROOT))
 import build_results_site as site
 
 BENCH = site.BENCH
-OPT_COMPILED = ["rust_opt", "blood", "c_opt", "cpp_opt", "csharp_opt", "go_opt", "goose_opt"]
-OPT_ALL = ["rust_opt", "blood", "c_opt", "cpp_opt", "csharp_opt", "go_opt", "goose_opt",
+OPT_COMPILED = ["rust_opt", "blood_opt", "c_opt", "cpp_opt", "csharp_opt", "go_opt", "goose_opt"]
+OPT_ALL = ["rust_opt", "blood_opt", "c_opt", "cpp_opt", "csharp_opt", "go_opt", "goose_opt",
            "javascript_opt", "python_opt"]
-OPT_NAMES = {"rust_opt": "Rust", "blood": "Blood", "c_opt": "C", "cpp_opt": "C++",
+OPT_NAMES = {"rust_opt": "Rust", "blood_opt": "Blood", "c_opt": "C", "cpp_opt": "C++",
              "csharp_opt": "C#", "go_opt": "Go", "goose_opt": "Goose",
              "javascript_opt": "JavaScript", "python_opt": "Python"}
 LANG_TO_OPT = {v: k for k, v in OPT_NAMES.items()}
@@ -325,7 +325,7 @@ def main():
     }
 
     # ---------- TOST-Aequivalenztests (5 % Grenze) Spitzengruppe ----------
-    top_group = ["rust_opt", "blood", "c_opt", "cpp_opt", "csharp_opt"]
+    top_group = ["rust_opt", "blood_opt", "c_opt", "cpp_opt", "csharp_opt"]
     margin = 0.05
     log_margin = math.log(1.0 + margin)
     rng = random.Random(54321)
@@ -383,13 +383,13 @@ def main():
     rb = next((c for c in ext.get("significance_matrix", {}).get("cells", {}).values()
                if False), None)
     sm = ext.get("significance_matrix", {})
-    rb_cell = sm.get("cells", {}).get("rust_opt|blood", {})
+    rb_cell = sm.get("cells", {}).get("rust_opt|blood_opt", {})
     headlines.append(
         f"Rust ist nicht pauschal dominant: gegen Blood {rb_cell.get('wins', '–')} signifikante Siege, "
         f"{rb_cell.get('losses', '–')} Niederlagen, {rb_cell.get('not_significant', '–')} nicht signifikant "
         f"(geom. Faktor {rb_cell.get('geo_speedup', 0):.2f}×).")
     # Optimierungsgewinne
-    pairs_opt = [("Rust", "rust", "rust_opt"), ("Blood", "blood_orig", "blood"), ("C#", "csharp", "csharp_opt"),
+    pairs_opt = [("Rust", "rust", "rust_opt"), ("Blood", "blood", "blood_opt"), ("C#", "csharp", "csharp_opt"),
                  ("C", "c", "c_opt"), ("C++", "cpp", "cpp_opt"), ("Go", "go", "go_opt"),
                  ("Goose", "goose", "goose_opt"), ("JavaScript", "javascript", "javascript_opt"),
                  ("Python", "python_jit", "python_opt")]
@@ -411,7 +411,7 @@ def main():
             f"{worst['language']} braucht {worst['total_s']:.2f} s ({worst['compile_share_pct']:.1f} % Compile-Anteil).")
     mem = ext.get("memory_efficiency", [])
     if mem:
-        b_mem = next((r for r in mem if r["v"] == "blood"), None)
+        b_mem = next((r for r in mem if r["v"] == "blood_opt"), None)
         r_mem = next((r for r in mem if r["v"] == "rust_opt"), None)
         if b_mem and r_mem:
             headlines.append(
@@ -428,7 +428,7 @@ def main():
     # Hardware headline (binarytrees)
     hw_variants = hw.get("benchmarks", {}).get("binarytrees", {}).get("variants", hw.get("variants", {}))
     if hw_variants:
-        bh = hw_variants.get("blood", {})
+        bh = hw_variants.get("blood_opt", {})
         ch = hw_variants.get("c_opt", {})
         cpph = hw_variants.get("cpp_opt", {})
         if bh:

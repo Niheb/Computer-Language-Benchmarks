@@ -3,7 +3,7 @@
   "versions": [
     "rust",
     "rust_opt",
-    "blood"
+    "blood_opt"
   ],
   "timings": {
     "rust": {
@@ -150,7 +150,7 @@
         0.060058562
       ]
     },
-    "blood": {
+    "blood_opt": {
       "binarytrees": [
         0.423415661,
         0.423460108,
@@ -368,7 +368,7 @@
         2740
       ]
     },
-    "blood": {
+    "blood_opt": {
       "binarytrees": [
         143872,
         137252,
@@ -533,7 +533,7 @@
         "revcomp": 0.026999146800000002,
         "spectralnorm": 0.0606964666
       },
-      "blood": {
+      "blood_opt": {
         "binarytrees": 0.4286353328,
         "fannkuchredux": 1.5113700317999998,
         "fasta": 0.2179060536,
@@ -571,7 +571,7 @@
         "revcomp": 51.46796875,
         "spectralnorm": 2.64765625
       },
-      "blood": {
+      "blood_opt": {
         "binarytrees": 133.55859375,
         "fannkuchredux": 2.81328125,
         "fasta": 3.47734375,
@@ -610,7 +610,7 @@
       "revcomp": 305,
       "spectralnorm": 63
     },
-    "blood": {
+    "blood_opt": {
       "binarytrees": 188,
       "fannkuchredux": 132,
       "fasta": 231,

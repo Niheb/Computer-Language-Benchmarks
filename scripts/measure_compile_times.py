@@ -69,7 +69,7 @@ def clean_variant(v):
         "go": ["go"], "go_opt": ["go_opt"],
         "csharp": ["csharp", "csharp_proj"], "csharp_opt": ["csharp_opt", "csharp_opt_proj"],
         "goose": ["goose"], "goose_opt": ["goose_opt"],
-        "blood": ["blood"], "blood_orig": ["blood_orig"],
+        "blood_opt": ["blood_opt"], "blood": ["blood"],
         "rust": ["rust"], "rust_opt": ["rust_opt"],
     }
     for name in targets[kind]:
@@ -119,16 +119,16 @@ def measure_once(v):
                 dst = out / b
                 shutil.copy2(src, dst)
                 dst.chmod(0o755)
-        elif kind in ("blood", "blood_orig"):
+        elif kind in ("blood_opt", "blood"):
             env["BLOOD_CPU"] = "native"
             env["BLOOD_OBJ_CACHE"] = "0"
             outdir = BUILD / kind
             outdir.mkdir(parents=True, exist_ok=True)
-            pkg = "blood" if kind == "blood" else "blood_orig"
+            pkg = "blood_opt" if kind == "blood_opt" else "blood"
             start = time.perf_counter()
             for b in BENCHES:
                 run(["blood", "build", f"blood_bench.{b}.main", "-o", str(outdir / b),
-                     "--release", "--opt", "3"], cwd=ROOT / pkg, env=env)
+                     "--release", "--opt", "3"], cwd=ROOT / "sources" / pkg, env=env)
             elapsed = time.perf_counter() - start
         else:
             raise ValueError(kind)
@@ -158,10 +158,10 @@ VARIANTS = [
          command="sh build_cpp.sh", tool="g++"),
     dict(kind="cpp_opt", language="C++", variant="Optimiert", script="build_cpp_opt.sh",
          command="sh build_cpp_opt.sh", tool="g++"),
-    dict(kind="rust", language="Rust", variant="Original", workspace="rust_build",
-         command="cargo build --release --manifest-path rust_build/Cargo.toml (frisches CARGO_TARGET_DIR, RUSTFLAGS=-C target-cpu=native)", tool="rustc/cargo"),
-    dict(kind="rust_opt", language="Rust", variant="Optimiert", workspace="rust_opt",
-         command="cargo build --release --manifest-path rust_opt/Cargo.toml (frisches CARGO_TARGET_DIR, RUSTFLAGS=-C target-cpu=native)", tool="rustc/cargo"),
+    dict(kind="rust", language="Rust", variant="Original", workspace="sources/rust",
+         command="cargo build --release --manifest-path sources/rust/Cargo.toml (frisches CARGO_TARGET_DIR, RUSTFLAGS=-C target-cpu=native)", tool="rustc/cargo"),
+    dict(kind="rust_opt", language="Rust", variant="Optimiert", workspace="sources/rust_opt",
+         command="cargo build --release --manifest-path sources/rust_opt/Cargo.toml (frisches CARGO_TARGET_DIR, RUSTFLAGS=-C target-cpu=native)", tool="rustc/cargo"),
     dict(kind="go", language="Go", variant="Original", script="build_go.sh",
          command="sh build_go.sh (frischer GOCACHE)", tool="go"),
     dict(kind="go_opt", language="Go", variant="Optimiert", script="build_go_opt.sh",
@@ -170,9 +170,9 @@ VARIANTS = [
          command="sh build_csharp.sh", tool="dotnet"),
     dict(kind="csharp_opt", language="C#", variant="Optimiert", script="build_csharp_opt.sh",
          command="sh build_csharp_opt.sh", tool="dotnet"),
-    dict(kind="blood_orig", language="Blood", variant="Original",
+    dict(kind="blood", language="Blood", variant="Original",
          command="blood build blood_bench.<bench>.main --release --opt 3 (BLOOD_OBJ_CACHE=0)", tool="blood"),
-    dict(kind="blood", language="Blood", variant="Optimiert",
+    dict(kind="blood_opt", language="Blood", variant="Optimiert",
          command="blood build blood_bench.<bench>.main --release --opt 3 (BLOOD_OBJ_CACHE=0)", tool="blood"),
     dict(kind="goose", language="Goose", variant="Original", script="build_goose.sh",
          command="sh build_goose.sh", tool="goose"),

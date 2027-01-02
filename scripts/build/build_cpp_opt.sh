@@ -1,10 +1,10 @@
 #!/bin/sh
-# Baut die optimierten C++-Programme aus cpp_opt/.
+# Baut die optimierten C++-Programme aus sources/cpp_opt/.
 set -e
 cd "$(dirname "$0")/../.."
 mkdir -p build/cpp_opt
 G="g++ -pipe -O3 -fomit-frame-pointer -march=native -flto -std=c++20"
-cc() { name=$1; shift; echo "== $name"; $G "cpp_opt/$name.cpp" -o "build/cpp_opt/$name" "$@"; }
+cc() { name=$1; shift; echo "== $name"; $G "sources/cpp_opt/$name.cpp" -o "build/cpp_opt/$name" "$@"; }
 cc binarytrees   -fopenmp
 cc fannkuchredux -pthread
 cc fasta
@@ -16,4 +16,4 @@ cc revcomp       -pthread
 cc spectralnorm  -fopenmp
 # nbody: das C++-Original ist schon schneller als die optimierte C-Fassung; nur zusätzlich -flto.
 echo "== nbody"
-g++ -pipe -O3 -fomit-frame-pointer -march=native -flto -std=c++17 cpp/nbody-gpp-0.cpp -o build/cpp_opt/nbody 2>/dev/null
+g++ -pipe -O3 -fomit-frame-pointer -march=native -flto -std=c++17 -Wno-ignored-attributes sources/cpp/nbody.cpp -o build/cpp_opt/nbody

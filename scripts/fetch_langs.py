@@ -12,7 +12,7 @@ import urllib.request
 from pathlib import Path
 
 BASE = "https://benchmarksgame-team.pages.debian.net/benchmarksgame"
-ROOT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parent
+ROOT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parents[1] / "sources"
 LANGS = {"gpp": ("cpp", "cpp", "C++ g++"), "go": ("go", "go", "Go"), "csharpaot": ("csharp", "cs", "C# naot"),
          "python3": ("python", "py", "Python 3"), "node": ("javascript", "js", "Node.js")}
 BENCH = ["binarytrees", "fannkuchredux", "fasta", "knucleotide", "mandelbrot",
@@ -59,9 +59,9 @@ for (b, folder), (urlname, label) in chosen.items():
     source = strip(pres[0])
     log = strip(pres[1])
     out = ROOT / folder
-    out.mkdir(exist_ok=True)
-    (out / f"{urlname}.{ext}").write_text(source, encoding="utf-8")
-    (out / f"{urlname}.notes.txt").write_text(f"# {title}\n# URL: {BASE}/program/{urlname}.html\n\n\n{log}", encoding="utf-8")
+    out.mkdir(parents=True, exist_ok=True)
+    (out / f"{b}.{ext}").write_text(source, encoding="utf-8")
+    (out / f"{b}.notes.txt").write_text(f"# {title}\n# URL: {BASE}/program/{urlname}.html\n\n\n{log}", encoding="utf-8")
     make = re.search(r"MAKE:\n(.*?)\n\n", log, re.S)
     print(f"{folder:6} {urlname:28} {len(source):6} B  {label:14} {make.group(1).splitlines()[0][:110] if make else '?'}")
 print(len(chosen), "Dateien")

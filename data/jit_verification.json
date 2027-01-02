@@ -5,7 +5,7 @@
     ],
     "stdin": null,
     "full_benchmark_args": true,
-    "seconds": 11.502,
+    "seconds": 11.573,
     "returncode": 0,
     "processes_seen": 13,
     "jit_code_page_seen": true
@@ -16,7 +16,7 @@
     ],
     "stdin": null,
     "full_benchmark_args": true,
-    "seconds": 90.843,
+    "seconds": 91.338,
     "returncode": 0,
     "processes_seen": 13,
     "jit_code_page_seen": true
@@ -27,7 +27,7 @@
     ],
     "stdin": null,
     "full_benchmark_args": true,
-    "seconds": 0.062,
+    "seconds": 0.072,
     "returncode": 0,
     "processes_seen": 1,
     "jit_code_page_seen": true
@@ -36,7 +36,7 @@
     "args": [],
     "stdin": "bench_inputs/fasta25000000.txt",
     "full_benchmark_args": true,
-    "seconds": 0.837,
+    "seconds": 0.829,
     "returncode": 0,
     "processes_seen": 13,
     "jit_code_page_seen": false
@@ -47,7 +47,7 @@
     ],
     "stdin": null,
     "full_benchmark_args": true,
-    "seconds": 57.946,
+    "seconds": 56.416,
     "returncode": 0,
     "processes_seen": 13,
     "jit_code_page_seen": true
@@ -58,7 +58,7 @@
     ],
     "stdin": null,
     "full_benchmark_args": true,
-    "seconds": 154.739,
+    "seconds": 154.701,
     "returncode": 0,
     "processes_seen": 1,
     "jit_code_page_seen": true
@@ -69,7 +69,7 @@
     ],
     "stdin": null,
     "full_benchmark_args": true,
-    "seconds": 0.678,
+    "seconds": 0.679,
     "returncode": 0,
     "processes_seen": 1,
     "jit_code_page_seen": true
@@ -78,16 +78,16 @@
     "args": [],
     "stdin": "bench_inputs/fasta5000000.txt",
     "full_benchmark_args": true,
-    "seconds": 0.818,
+    "seconds": 0.815,
     "returncode": 0,
-    "processes_seen": 13,
+    "processes_seen": 14,
     "jit_code_page_seen": true
   },
   "revcomp": {
     "args": [],
     "stdin": "bench_inputs/fasta10000000.txt",
     "full_benchmark_args": true,
-    "seconds": 0.307,
+    "seconds": 0.354,
     "returncode": 0,
     "processes_seen": 3,
     "jit_code_page_seen": true
@@ -98,7 +98,7 @@
     ],
     "stdin": null,
     "full_benchmark_args": true,
-    "seconds": 11.766,
+    "seconds": 12.244,
     "returncode": 0,
     "processes_seen": 13,
     "jit_code_page_seen": true

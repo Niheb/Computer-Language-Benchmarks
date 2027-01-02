@@ -51,7 +51,7 @@ make build
 python3 scripts/bench_pipeline.py --build
 ```
 
-The build scripts (`build_*.sh`) place the binaries under `build/<variant>/<benchmark>`. Blood is built in the Blood project directory; Rust is built in `rust_build/` and `rust_opt/`.
+The build scripts (`build_*.sh`) place the binaries under `build/<variant>/<benchmark>`. Blood is built in the Blood project directory; Rust is built in `sources/rust/` and `sources/rust_opt/`.
 
 ## 3. Main measurement
 
@@ -67,8 +67,8 @@ Options:
 
 ```bash
 python3 scripts/run_bench_all.py data/bench_results_python_js_opt.json --force
-python3 scripts/run_bench_all.py data/bench_results_python_js_opt.json --variants blood
-python3 scripts/run_bench_all.py data/bench_results_python_js_opt.json --force --variants blood,blood_orig
+python3 scripts/run_bench_all.py data/bench_results_python_js_opt.json --variants blood_opt
+python3 scripts/run_bench_all.py data/bench_results_python_js_opt.json --force --variants blood_opt,blood
 ```
 
 Notes:
@@ -93,7 +93,7 @@ Checks byte-identical outputs via SHA-256 and writes `data/output_verification.j
 ```bash
 make jit
 # equivalent to:
-python3 python_support/verify_jit_benchmarks.py
+python3 sources/support/python/verify_jit_benchmarks.py
 ```
 
 Writes `data/jit_verification.json`.
@@ -137,7 +137,7 @@ Notes:
 - **Energy:** Without root privileges, `data/energy_results.json` is not overwritten if real data already exists. Existing tests are preserved when additional tests are added.
 - **Hardware counters:** By default, all ten benchmarks are measured for the seven optimized compiled variants (2 runs, median); `binarytrees` additionally contains the unoptimized variants.
 - **LLM benchmark:** Requires a reachable Ollama model; without `--run`, only a `pending` status is written.
-- **Separate Blood reference:** To measure the unoptimized Blood reference separately: `python3 scripts/run_blood_orig.py` → `data/blood_orig_0030_results.json`.
+- **Separate Blood reference:** To measure the unoptimized Blood reference separately: `python3 scripts/run_blood.py` → `data/blood_0030_results.json`.
 
 ## 8. Generate charts, report, and website
 
@@ -196,7 +196,7 @@ Key files in the project root directory:
 
 - `data/bench_results_python_js_opt.json` – main measurement series 14 (all variants)
 - `data/bench_results_baseline.json` … `bench_results_*.json` – historical measurement series 01–13
-- `data/blood_orig_0030_results.json` – separate unoptimized Blood reference
+- `data/blood_0030_results.json` – separate unoptimized Blood reference
 - `data/output_verification.json` – SHA-256 verification
 - `data/compile_times.json`, `data/output_tokens.json`, `data/parallelism.json`, `data/parallel_scaling.json`, `data/energy_results.json`, `data/binary_metrics.json`, `data/compile_breakdown.json`, `data/hw_counters.json`, `data/thermal_results.json`, `data/llm_results.json`
 - `data/extended_metrics.json`, `data/extra_metrics.json`, `data/insights.json`

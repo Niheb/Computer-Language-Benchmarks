@@ -1,5 +1,5 @@
 {
-  "note": "Kaltstart: 3 L\u00e4ufe von pidigits 1 mit bench_runner, Median in ms; Binary-Gr\u00f6\u00dfe: Summe der 10 Programme in build/<variante> (nur kompilierte Varianten); Shared Libraries: Union aus ldd, ohne glibc-Kern (libc/libm/pthread/ld-linux).",
+  "note": "Kaltstart: 3 Läufe von pidigits 1 mit bench_runner, Median in ms; Binary-Größe: Summe der 10 Programme in build/<variante> (nur kompilierte Varianten); Shared Libraries: Union aus ldd, ohne glibc-Kern (libc/libm/pthread/ld-linux).",
   "variants": {
     "c": {
       "compiled": true,
@@ -105,7 +105,7 @@
       ],
       "startup_median_ms": 0.600355
     },
-    "blood_orig": {
+    "blood": {
       "compiled": true,
       "size_bytes": 4216368,
       "size_mib": 4.0210418701171875,
@@ -118,7 +118,7 @@
       ],
       "startup_median_ms": 0.48251099999999997
     },
-    "blood": {
+    "blood_opt": {
       "compiled": true,
       "size_bytes": 3337288,
       "size_mib": 3.1826858520507812,

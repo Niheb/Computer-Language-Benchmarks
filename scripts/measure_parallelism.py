@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data" / "parallelism.json"
 DEFAULT_TESTS = ["binarytrees", "fasta", "knucleotide", "pidigits", "regexredux", "revcomp"]
 VERSIONS = ["c", "c_opt", "cpp", "cpp_opt", "rust", "rust_opt",
-            "blood_orig", "blood", "goose", "goose_opt", "go", "go_opt",
+            "blood", "blood_opt", "goose", "goose_opt", "go", "go_opt",
             "csharp", "csharp_opt", "python_jit", "python_opt",
             "javascript", "javascript_opt"]
 

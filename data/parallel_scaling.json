@@ -133,7 +133,7 @@
             "efficiency_pct": 30.072840007643524
           }
         },
-        "blood": {
+        "blood_opt": {
           "1": {
             "threads": 1,
             "wall_median_s": 0.6761908139999999,
@@ -925,7 +925,7 @@
             "efficiency_pct": 75.29949862500489
           }
         },
-        "blood": {
+        "blood_opt": {
           "1": {
             "threads": 1,
             "wall_median_s": 1.6272654069999999,
@@ -1717,7 +1717,7 @@
             "efficiency_pct": 45.754578396360216
           }
         },
-        "blood": {
+        "blood_opt": {
           "1": {
             "threads": 1,
             "wall_median_s": 0.331551961,
@@ -2507,7 +2507,7 @@
             "efficiency_pct": 40.78591456935226
           }
         },
-        "blood": {
+        "blood_opt": {
           "1": {
             "threads": 1,
             "wall_median_s": 0.3598047545,
@@ -3297,7 +3297,7 @@
             "efficiency_pct": 10.528996004780357
           }
         },
-        "blood": {
+        "blood_opt": {
           "1": {
             "threads": 1,
             "wall_median_s": 0.038139492,

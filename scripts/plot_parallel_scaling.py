@@ -12,7 +12,7 @@ data = json.loads((ROOT / "data" / "parallel_scaling.json").read_text())
 tests = data.get("tests") or list(data.get("benchmarks", {}).keys())
 NAMES = {
     "rust_opt": ("Rust optimiert", "#f58518"),
-    "blood": ("Blood optimiert", "#e45756"),
+    "blood_opt": ("Blood optimiert", "#e45756"),
     "csharp_opt": ("C# optimiert", "#bcbd22"),
     "c_opt": ("C optimiert", "#7f9bb8"),
     "cpp_opt": ("C++ optimiert", "#b279a2"),

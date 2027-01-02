@@ -1,0 +1,12 @@
+[package]
+name = "revcomp"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+memchr = "2"
+rayon = "1"
+
+[[bin]]
+name = "revcomp"
+path = "revcomp.rs"

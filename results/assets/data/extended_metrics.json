@@ -1,10 +1,10 @@
 {
   "generated_at": "2027-01-01",
-  "note": "Berechnet aus den aktuellen Messdaten (bench_results_python_js_opt.json, blood_orig_0030_results.json, scaling_results.json, compile_times.json, output_tokens.json, output_verification.json, optimization_matrix.json).",
+  "note": "Berechnet aus den aktuellen Messdaten (bench_results_python_js_opt.json, blood_0030_results.json, scaling_results.json, compile_times.json, output_tokens.json, output_verification.json, optimization_matrix.json).",
   "significance_matrix": {
     "variants": [
       "rust_opt",
-      "blood",
+      "blood_opt",
       "csharp_opt",
       "c_opt",
       "cpp_opt",
@@ -14,7 +14,7 @@
       "python_opt"
     ],
     "cells": {
-      "rust_opt|blood": {
+      "rust_opt|blood_opt": {
         "wins": 6,
         "losses": 2,
         "not_significant": 2,
@@ -62,49 +62,49 @@
         "not_significant": 0,
         "geo_speedup": 28.676264345500186
       },
-      "blood|rust_opt": {
+      "blood_opt|rust_opt": {
         "wins": 2,
         "losses": 6,
         "not_significant": 2,
         "geo_speedup": 0.8590068983283414
       },
-      "blood|csharp_opt": {
+      "blood_opt|csharp_opt": {
         "wins": 7,
         "losses": 3,
         "not_significant": 0,
         "geo_speedup": 1.0129783419926022
       },
-      "blood|c_opt": {
+      "blood_opt|c_opt": {
         "wins": 5,
         "losses": 4,
         "not_significant": 1,
         "geo_speedup": 1.0155817022975038
       },
-      "blood|cpp_opt": {
+      "blood_opt|cpp_opt": {
         "wins": 4,
         "losses": 4,
         "not_significant": 2,
         "geo_speedup": 1.0308578492521365
       },
-      "blood|go_opt": {
+      "blood_opt|go_opt": {
         "wins": 9,
         "losses": 1,
         "not_significant": 0,
         "geo_speedup": 1.0471982542423615
       },
-      "blood|goose_opt": {
+      "blood_opt|goose_opt": {
         "wins": 9,
         "losses": 1,
         "not_significant": 0,
         "geo_speedup": 2.10961787694217
       },
-      "blood|javascript_opt": {
+      "blood_opt|javascript_opt": {
         "wins": 10,
         "losses": 0,
         "not_significant": 0,
         "geo_speedup": 3.4910421465114694
       },
-      "blood|python_opt": {
+      "blood_opt|python_opt": {
         "wins": 10,
         "losses": 0,
         "not_significant": 0,
@@ -116,7 +116,7 @@
         "not_significant": 1,
         "geo_speedup": 0.8480012481200854
       },
-      "csharp_opt|blood": {
+      "csharp_opt|blood_opt": {
         "wins": 3,
         "losses": 7,
         "not_significant": 0,
@@ -164,7 +164,7 @@
         "not_significant": 1,
         "geo_speedup": 0.845827466549515
       },
-      "c_opt|blood": {
+      "c_opt|blood_opt": {
         "wins": 4,
         "losses": 5,
         "not_significant": 1,
@@ -212,7 +212,7 @@
         "not_significant": 2,
         "geo_speedup": 0.8332932605126216
       },
-      "cpp_opt|blood": {
+      "cpp_opt|blood_opt": {
         "wins": 4,
         "losses": 4,
         "not_significant": 2,
@@ -260,7 +260,7 @@
         "not_significant": 0,
         "geo_speedup": 0.8202906134042642
       },
-      "go_opt|blood": {
+      "go_opt|blood_opt": {
         "wins": 1,
         "losses": 9,
         "not_significant": 0,
@@ -308,7 +308,7 @@
         "not_significant": 0,
         "geo_speedup": 0.4071860158738544
       },
-      "goose_opt|blood": {
+      "goose_opt|blood_opt": {
         "wins": 1,
         "losses": 9,
         "not_significant": 0,
@@ -356,7 +356,7 @@
         "not_significant": 0,
         "geo_speedup": 0.2460603058564418
       },
-      "javascript_opt|blood": {
+      "javascript_opt|blood_opt": {
         "wins": 0,
         "losses": 10,
         "not_significant": 0,
@@ -404,7 +404,7 @@
         "not_significant": 0,
         "geo_speedup": 0.03487204567344271
       },
-      "python_opt|blood": {
+      "python_opt|blood_opt": {
         "wins": 0,
         "losses": 10,
         "not_significant": 0,
@@ -451,126 +451,126 @@
   "complexity": {
     "benchmarks": {
       "binarytrees": {
-        "rust_opt": 7.926027440406585,
-        "blood": 7.964582657575327,
-        "csharp_opt": 7.50830796428058,
-        "c_opt": 1.2311141200649112,
-        "cpp_opt": 4.197244241195773,
-        "go_opt": 8.965270580338004,
-        "goose_opt": 10.553255028524985,
-        "javascript_opt": 3.827042960085728,
-        "python_opt": 9.238285314642503
+        "rust_opt": 8.118164475461505,
+        "blood_opt": 7.9027921015514115,
+        "csharp_opt": 7.619369428872791,
+        "c_opt": 3.598521325588198,
+        "cpp_opt": 4.485321206199792,
+        "go_opt": 9.278430327064312,
+        "goose_opt": 10.371158944241781,
+        "javascript_opt": 3.8762183588820527,
+        "python_opt": 9.161542432035391
       },
       "fannkuchredux": {
-        "rust_opt": 17.91305334209018,
-        "blood": 17.598022473522345,
-        "csharp_opt": 14.896636200764487,
-        "c_opt": 18.668200720342963,
-        "cpp_opt": 16.580746735390512,
-        "go_opt": 17.679841764541713,
-        "goose_opt": 19.438163825036725,
-        "javascript_opt": 6.946684955795575,
-        "python_opt": 20.77469324315318
+        "rust_opt": 20.905538297414708,
+        "blood_opt": 17.151295834910727,
+        "csharp_opt": 14.791213983564743,
+        "c_opt": 18.560219308179434,
+        "cpp_opt": 16.669557378053653,
+        "go_opt": 17.770673080170685,
+        "goose_opt": 19.437564795687102,
+        "javascript_opt": 6.9324516907685645,
+        "python_opt": 20.550011361121687
       },
       "fasta": {
-        "rust_opt": 0.03228168523116151,
-        "blood": 0.03864540777386732,
-        "csharp_opt": 0.03305544878962197,
-        "c_opt": 0.02596721657469321,
-        "cpp_opt": 0.011068246480386146,
-        "go_opt": 0.027648470779476155,
-        "goose_opt": -0.006446423297707333,
-        "javascript_opt": 0.0013416158382517384,
-        "python_opt": 0.04520715668923525
+        "rust_opt": 0.04943878288088103,
+        "blood_opt": 0.03927896371598077,
+        "csharp_opt": 0.03652803972271583,
+        "c_opt": 0.01300200107603172,
+        "cpp_opt": 0.034080585053508465,
+        "go_opt": 0.040575120751689016,
+        "goose_opt": 0.05002133941167573,
+        "javascript_opt": 0.03325664369531528,
+        "python_opt": 0.07120532017534814
       },
       "knucleotide": {
-        "rust_opt": 0.9189112788315045,
-        "blood": 0.9330421119086083,
-        "csharp_opt": 0.8977372355453643,
-        "c_opt": 0.9329193621062851,
-        "cpp_opt": 0.9541042546220941,
-        "go_opt": 0.9552694323630313,
-        "goose_opt": 0.9994703266815805,
-        "javascript_opt": 0.6590036498223577,
-        "python_opt": 0.8228159976034211
+        "rust_opt": 0.8597556496195893,
+        "blood_opt": 0.9415811868889904,
+        "csharp_opt": 0.8826238011499636,
+        "c_opt": 0.9231907757842316,
+        "cpp_opt": 0.9347213079616344,
+        "go_opt": 0.8434784891941067,
+        "goose_opt": 1.0023519122121805,
+        "javascript_opt": 0.6137035827276154,
+        "python_opt": 0.8344860191209821
       },
       "mandelbrot": {
-        "rust_opt": 1.3516542443774608,
-        "blood": 1.3679002377249025,
-        "csharp_opt": 1.1655655233306517,
-        "c_opt": 0.7452063676135691,
-        "cpp_opt": 0.9731564803005843,
-        "go_opt": 1.3142240882579554,
-        "goose_opt": 1.5188488345961995,
-        "javascript_opt": 0.3791632598581039,
-        "python_opt": 1.8383840296995582
+        "rust_opt": 1.488707353894062,
+        "blood_opt": 1.2543923242799884,
+        "csharp_opt": 1.1639557907878073,
+        "c_opt": 0.6775078131190542,
+        "cpp_opt": 0.967423579595951,
+        "go_opt": 1.3711088798767361,
+        "goose_opt": 1.5350950424142746,
+        "javascript_opt": 0.3365498682400029,
+        "python_opt": 1.8171332945860246
       },
       "nbody": {
-        "rust_opt": 1.0221880700790553,
-        "blood": 0.9688355591926378,
-        "csharp_opt": 0.9465006178044144,
-        "c_opt": 0.9628106290514022,
-        "cpp_opt": 0.9369097324885252,
-        "go_opt": 0.9590386624347065,
-        "goose_opt": 0.9673419269348017,
-        "javascript_opt": 0.6987115247263934,
-        "python_opt": 0.9941141987249935
+        "rust_opt": 0.9952615659908953,
+        "blood_opt": 0.9654759020129166,
+        "csharp_opt": 0.929552161611151,
+        "c_opt": 0.9646497114507223,
+        "cpp_opt": 0.963278751327517,
+        "go_opt": 0.9583493552149714,
+        "goose_opt": 0.9566008859781446,
+        "javascript_opt": 0.6895265281441469,
+        "python_opt": 1.0001863289505757
       },
       "pidigits": {
-        "rust_opt": 1.960460947865003,
-        "blood": 1.947327478338044,
-        "csharp_opt": 1.8466500271021773,
-        "c_opt": 1.9741184592542727,
-        "cpp_opt": 1.8981173551032786,
-        "go_opt": 1.742380850962734,
-        "goose_opt": 1.962635732728683,
-        "javascript_opt": 1.1661262374052799,
-        "python_opt": 1.0442416079324983
+        "rust_opt": 1.9780778741942326,
+        "blood_opt": 1.9374023726535006,
+        "csharp_opt": 1.842448998762474,
+        "c_opt": 1.9646841758431077,
+        "cpp_opt": 1.912258094264852,
+        "go_opt": 1.727061891893819,
+        "goose_opt": 1.9440908413512543,
+        "javascript_opt": 1.1349425077541444,
+        "python_opt": 1.0374096694158472
       },
       "regexredux": {
-        "rust_opt": 1.016967265707021,
-        "blood": 0.9886185704937687,
-        "csharp_opt": 0.9926471085057154,
-        "c_opt": 0.9850335641440695,
-        "cpp_opt": 0.9772480164706883,
-        "go_opt": 0.9879306798840045,
-        "goose_opt": 0.9904136720300498,
-        "javascript_opt": 0.9605583541950768,
-        "python_opt": 0.9692922089418298
+        "rust_opt": 0.9958243308825254,
+        "blood_opt": 1.0003045163970918,
+        "csharp_opt": 0.9967366502321281,
+        "c_opt": 0.977536344140972,
+        "cpp_opt": 0.9864528129728776,
+        "go_opt": 1.0007967462030343,
+        "goose_opt": 0.9866387282651529,
+        "javascript_opt": 0.9703136118769743,
+        "python_opt": 0.9485348868099646
       },
       "revcomp": {
-        "rust_opt": 1.0325257864330346,
-        "blood": 0.9006644199929518,
-        "csharp_opt": 0.9295074402524455,
-        "c_opt": 0.8413961927343946,
-        "cpp_opt": 0.8519549928271891,
-        "go_opt": 0.9230595109321839,
-        "goose_opt": 0.9803381495559244,
-        "javascript_opt": 0.7926928374914977,
-        "python_opt": 0.7908479381688318
+        "rust_opt": 0.929987253947923,
+        "blood_opt": 0.8822385889509825,
+        "csharp_opt": 0.9215615527830892,
+        "c_opt": 0.9326417809685338,
+        "cpp_opt": 0.8666205419158469,
+        "go_opt": 0.9359917649279179,
+        "goose_opt": 0.977366704523475,
+        "javascript_opt": 0.781360865141956,
+        "python_opt": 0.7673878128566903
       },
       "spectralnorm": {
-        "rust_opt": 1.0895077443350198,
-        "blood": 1.0994949742076436,
-        "csharp_opt": 0.909576051745086,
-        "c_opt": -0.22538380401539457,
-        "cpp_opt": 0.08449516953973671,
-        "go_opt": 0.9184640375370384,
-        "goose_opt": 1.466669446764974,
-        "javascript_opt": 0.3063361107843718,
-        "python_opt": 1.5955196842013768
+        "rust_opt": 1.7587222536758464,
+        "blood_opt": 1.0200109843482137,
+        "csharp_opt": 0.8079202289137984,
+        "c_opt": 0.040385465295925606,
+        "cpp_opt": 0.25839569159205455,
+        "go_opt": 0.9528409176494236,
+        "goose_opt": 1.4836056565345013,
+        "javascript_opt": 0.2986815996801489,
+        "python_opt": 1.6006583390872986
       }
     },
     "variants": {
-      "rust_opt": 1.0610167653840272,
-      "blood": 1.0440567723507062,
-      "csharp_opt": 0.9695738631550649,
-      "c_opt": 0.9478649955788436,
-      "cpp_opt": 0.9636303674613392,
-      "go_opt": 0.9734846711593554,
-      "goose_opt": 1.2330698867232772,
-      "javascript_opt": 0.7457021811089455,
-      "python_opt": 1.019177903328746
+      "rust_opt": 1.2422658423882937,
+      "blood_opt": 1.0101577503726529,
+      "csharp_opt": 0.9631444059216395,
+      "c_opt": 0.948645746209628,
+      "cpp_opt": 0.9653511654617339,
+      "go_opt": 0.9795730507090028,
+      "goose_opt": 1.2429787843733409,
+      "javascript_opt": 0.7354436966430515,
+      "python_opt": 1.0187979991832115
     }
   },
   "memory_efficiency": [
@@ -584,7 +584,7 @@
       "eff": 100.0
     },
     {
-      "v": "blood",
+      "v": "blood_opt",
       "time_s": 3.6903224714666667,
       "rss_mib": 659.3455729166667,
       "time_x_rss": 2433.1977841964385,
@@ -665,13 +665,13 @@
       "eff": 26.86046593121744
     },
     {
-      "v": "blood_orig",
-      "time_s": 8.9740314486,
-      "rss_mib": 1203.6864583333333,
-      "time_x_rss": 10801.920131337287,
-      "geo": 4.8693889554288114,
-      "raw": 0.0001706130154955881,
-      "eff": 12.72168997711583
+      "v": "blood",
+      "time_s": 8.9484982136,
+      "rss_mib": 1192.38984375,
+      "time_x_rss": 10670.09838671166,
+      "geo": 4.8729873627624,
+      "raw": 0.0001721022097652217,
+      "eff": 12.83273114099741
     },
     {
       "v": "go",
@@ -799,7 +799,7 @@
       "fallback": 2
     },
     {
-      "v": "blood_orig",
+      "v": "blood",
       "verified": 10,
       "total": 10,
       "errors": 0,
@@ -809,7 +809,7 @@
       "fallback": 0
     },
     {
-      "v": "blood",
+      "v": "blood_opt",
       "verified": 10,
       "total": 10,
       "errors": 0,
@@ -942,7 +942,7 @@
       "version": "1.101.0",
       "libraries": "Crates: rayon, num_cpus, pcre2-sys, futures, hashbrown, libc, \u2026; System: GMP/PCRE2",
       "runtime": "natives ELF-Binary (Rust-Std statisch)",
-      "build": "Cargo-Workspaces rust_build / rust_opt"
+      "build": "Cargo-Workspaces sources/rust / sources/rust_opt"
     },
     {
       "language": "Go",
@@ -974,7 +974,7 @@
       "version": "2026.6",
       "libraries": "Backend gcc 16.2.1 bzw. Clang 23.1.7; keine externen Laufzeitbibliotheken",
       "runtime": "natives ELF-Binary",
-      "build": "goose build --cc gcc | goose_opt/goose_cc.sh"
+      "build": "goose build --cc gcc | sources/goose_opt/goose_cc.sh"
     },
     {
       "language": "Python",
@@ -1028,7 +1028,7 @@
     },
     {
       "language": "Blood",
-      "opt": "blood",
+      "opt": "blood_opt",
       "compile_s": 6.1736,
       "run_s": 3.6903224714666667,
       "total_s": 9.863922471466667,

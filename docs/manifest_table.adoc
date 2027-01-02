@@ -1,9 +1,9 @@
 [options="header",cols="2,3"]
 |===
 | Feld | Wert
-| Git-Commit | `ea98d6c3b1020c3bdcb59f6a8677ab5e133b1938` 
-| Erzeugt | 2027-01-01T19:25:30+01:00 
-| CPU | AMD Ryzen 5 5500 (12 Threads, Governor powersave, Boost 1, 57.125 °C) 
+| Git-Commit | `ef2491f26f8d97b4286a43716c5a48ac6ea32e3e` 
+| Erzeugt | 2027-01-02T09:47:47+01:00 
+| CPU | AMD Ryzen 5 5500 (12 Threads, Governor powersave, Boost 1, 61.125 °C) 
 | Kernel | 7.4.0-6-cachyos 
 |===
 
@@ -15,6 +15,7 @@
 | rust | `rustc 1.101.0 (4fe83d837 2026-12-22) (Arch Linux rust 1:1.101.0-1) \| cargo 1.101.0 (6b5fa4792 2026-12-16) (Arch Linux rust 1:1.101.0-1)` 
 | rust_opt | `rustc 1.101.0 (4fe83d837 2026-12-22) (Arch Linux rust 1:1.101.0-1) \| cargo 1.101.0 (6b5fa4792 2026-12-16) (Arch Linux rust 1:1.101.0-1)` 
 | blood | `blood 0.0.30 (#b47e811c, store vintage #0a10e4f8)` 
+| blood_opt | `blood 0.0.30 (#b47e811c, store vintage #0a10e4f8)` 
 | goose | `goose v2026.6 (runtime 7dae532b125a)` 
 | goose_opt | `goose v2026.6 (runtime 7dae532b125a) \| clang version 23.1.7 -O3 -march=native` 
 | go | `go version go1.27.5-X:nodwarf5 linux/amd64` 
@@ -49,41 +50,41 @@ Rohdaten-Snapshots (SHA-256):
 [options="header",cols="3,1,4"]
 |===
 | Datei | Bytes | SHA-256
-| `data/bench_results.json` | 8242 | `ec71b979591507206c19bb30c2cd84f3cc4cef82277099631de45200e21dc868` 
-| `data/bench_results_all.json` | 15123 | `5dd52972aed2ab50abb712c1c3902c92b93a5051af5d7a88dd09f76571231843` 
-| `data/bench_results_alle_opt.json` | 32345 | `3e4f5de2c4df9ed503283a8c0173fd4b9d1d5136edade118d31e548fb3939a6b` 
-| `data/bench_results_baseline.json` | 8261 | `01e3db8b334082559c1e84920200d8405021d3ee40701ce9a178d6931576edd8` 
-| `data/bench_results_copt.json` | 18539 | `48f37203eaacd31b78d90ce5b71fe0c7cb596e878faa22ad8fdb678f04313365` 
-| `data/bench_results_csharp.json` | 35766 | `13557a1d426683ea7f72d36c4ab6cd67dbd92dc86d584c4ddba4fe1e6d035db4` 
-| `data/bench_results_csharp_opt.json` | 39213 | `fcc2bac4ffb6c25b538327203b6e46b5769a966c3764b4f7a80c40f851bc69d4` 
-| `data/bench_results_fair.json` | 11713 | `64b5d02905ee3d299a53a8ce1aec99a016697b992b80ee109e0dd7db9a08624b` 
-| `data/bench_results_final.json` | 18559 | `764ad594bfa7246c5500a6d88f2a88050c5fc368e16ee0786345da00c2a35c09` 
-| `data/bench_results_go_cpp.json` | 25430 | `36f7b8a101b8cc48b0aec2e6e5e133d8e886a8da97cdd45d7f08951ead17b7bb` 
-| `data/bench_results_opt1.json` | 8249 | `b3c18d24400a397bf75663ff948146241ffb1bf104082abfaf6f995b3b198a88` 
-| `data/bench_results_opt2.json` | 8242 | `ec71b979591507206c19bb30c2cd84f3cc4cef82277099631de45200e21dc868` 
-| `data/bench_results_python_js.json` | 62305 | `bf9f1faab61b125e0572e97070d452c6c27fb48f1e2de00fe3db51b9163c450f` 
-| `data/bench_results_python_js_opt.json` | 290362 | `fac3d711e37a78e40721e020d43a6d4f02828c2ee2a278185d200816d2e6433f` 
-| `data/bench_results_rustopt.json` | 11714 | `023897f03faf7f4f825e4cb4467f42653caaa74d6ae47254eb9efbdec085c85d` 
-| `data/scaling_results.json` | 242006 | `4cf217accd76d4988c547eeba012bbc9da92af7a4804b0e5786085b34203bd22` 
-| `data/compiler_comparison.json` | 55303 | `a25e882fe42a7b044cee5ae23fec01511ce5bcdae9ac7d8e8b7251fd1d1d824d` 
-| `data/goose_compiler_comparison.json` | 38239 | `5d5f62d9ca66d6dd3edc70b9d4671e3d2c7a0552b65db3643fabfb6918118356` 
+| `data/bench_results.json` | 8267 | `4d891c53734b251378ce273df513c2a1448ae8d840bcdc2d1dbfd0657feaf1ae` 
+| `data/bench_results_all.json` | 15148 | `ae705a5a929fefc904f3b25ac61d7a77a4c8f39114dca2d949a620327e701d15` 
+| `data/bench_results_alle_opt.json` | 32370 | `11cebf63ba2dbac15295f56045107137c07d2348eef2b9b1dd8f641d62d89f89` 
+| `data/bench_results_baseline.json` | 8262 | `6190f73f567f6235a218eeae9dc1e04ec3eefb842c98e82221966bf095f68243` 
+| `data/bench_results_copt.json` | 18564 | `64c694acb6de70bf7fbaa8640d676f89ecba281acc149655a237d1cd992ddb50` 
+| `data/bench_results_csharp.json` | 35791 | `a317f7ca07d6a44227493fd41ddbd17564e9e482f3c5ce509910b9eb344b378a` 
+| `data/bench_results_csharp_opt.json` | 39238 | `df2b6cd74ba9c04c090de83e9a289375fd0e3f496dc0f437a84972199bfcb1f7` 
+| `data/bench_results_fair.json` | 11738 | `30ae797c6d71344ca8f88775c2e7d6062d5bb63523dd5fb658787e2b6a6e7208` 
+| `data/bench_results_final.json` | 18584 | `8db0df204e592b39a96bb2ae86fc0ac787812319df41e502e17c0ef518a7b1b9` 
+| `data/bench_results_go_cpp.json` | 25455 | `3f4255f5f8deba4a1d71f79471a5345804af94a6785c25eafecc7528c729224f` 
+| `data/bench_results_opt1.json` | 8274 | `998f024a96f22f5ec951721e94530a6a8d4f550719eb15a0b1211ce3baaa3cd9` 
+| `data/bench_results_opt2.json` | 8267 | `4d891c53734b251378ce273df513c2a1448ae8d840bcdc2d1dbfd0657feaf1ae` 
+| `data/bench_results_python_js.json` | 62338 | `a530786123fda4221c14b9b76c618323a5c22bca97b2f67f9c6c085d866c1740` 
+| `data/bench_results_python_js_opt.json` | 290427 | `146c8ab7b52e5f5e69f5513eea9dfccd0c35ec3486677f413ef425800a53a94d` 
+| `data/bench_results_rustopt.json` | 11739 | `25472d2e6ef46da20fb25e64dfc9fa918aa5725932c0076190cba63d524fde51` 
+| `data/scaling_results.json` | 242761 | `6bccdcd775d50a55e01d360a0555febd780068a512e4850032003e4e3ae18f99` 
+| `data/compiler_comparison.json` | 55276 | `26331aeb3b4d47d4c4d749e89f6007594afe7ed872da0a08f5e72905aa1498a7` 
+| `data/goose_compiler_comparison.json` | 38215 | `bc14c0edb3975e47864f9e4cd85231370608ea0176dacae535b76ecaf19447d7` 
 | `data/goose_significance.json` | 2976 | `5da05331b3cf1f5c61556b9fc5f7dfc755adf4c7c5f85c032d4aa66f028dd245` 
-| `data/optimization_matrix.json` | 5185 | `146fd789a28ce55bd68e694761dd1996af69485a3ee4d465f7744592e48388b4` 
-| `data/code_lines.json` | 14856 | `2b1c4b69cb34161ade885f15c5206639cff4aaa075482da4c7252008a78e6f00` 
-| `data/output_verification.json` | 30027 | `b0e81b383ecd55ee261298cf1d0e0deb743935271744c11e2d89573a58175b60` 
-| `data/jit_verification.json` | 2123 | `1c83334b6abb9269eb6fe32a0b003fe650c21af698c63170c455b55432619bb9` 
+| `data/optimization_matrix.json` | 5175 | `de3d3732c0833b5a600f6057293edb0fabd05698a7824daecc362f605068180d` 
+| `data/code_lines.json` | 16688 | `0828e100b9b0230f3e94981725a17a0f841578744fbc407541122595cdb082ba` 
+| `data/output_verification.json` | 31793 | `63e9bc3a3c7b3b853c989aa4e970f5c90afbea347a5ab3372d3955a5044a897c` 
+| `data/jit_verification.json` | 2123 | `ee624ea97b914ec9fba754a9e293f9a585e0d9bb8fa0e46902c4c681550a2843` 
 | `data/rss_tree_verification.json` | 6599 | `1365a5e4678975e1826bd98767f34c643af59e5d138f7362d7e6584ec0d4408e` 
-| `data/compile_times.json` | 4796 | `92ffdeb8c7438d77b11b479f165c97c11c1204f6b520f90daa5a3297c6ee7cdb` 
-| `data/output_tokens.json` | 6629 | `1cb98894ebaf270e7290a1ca144e1511e8a6bbbd026b4b519297702a77e197c9` 
-| `data/extra_metrics.json` | 111523 | `e2f03f4d1b5daededba3c8531ccbaed8b6daeeb8e61d140cbf8aa6e653da424d` 
-| `data/parallelism.json` | 68144 | `b80f1d071a710c29ee3731c16f27a45d24575d6cba894a3f2aaed263363d8ce2` 
-| `data/parallel_scaling.json` | 118948 | `722431a5ce97cee1570fa81bffff821623976a22c353946f5833414eac745220` 
-| `data/energy_results.json` | 12397 | `7df5f98e1b2335c252f3a069bdad53b0a2b082a4e6b8dcfacd4cc65a5066d427` 
-| `data/extended_metrics.json` | 30373 | `a28784461ca78f03e10ace3e4397372702cf5580c1af1473ab4d856b28631008` 
-| `data/binary_metrics.json` | 6489 | `45a366679767d218aa499cab29245d2590821ae3b2f37243a3224f76edd76f7c` 
-| `data/compile_breakdown.json` | 4096 | `0c40730e5c531358f2a5e18b4782d6a590ad6d196cef88e0206d507863a2845c` 
-| `data/hw_counters.json` | 131420 | `f726312b743ea5ca4b1e231767bd251831833aa36ab91468603ae364e8ccbca7` 
-| `data/thermal_results.json` | 3701 | `f08d69c9f196c42c8ffb65c666dbc413273ea072f1304f303a0a9f8415f11188` 
+| `data/compile_times.json` | 4805 | `71b70c903d8e0faf0b38fcb008b8a2d14b1985f37fa16397f2128361f59c0016` 
+| `data/output_tokens.json` | 6628 | `327bf447835b80c0d31c18f68d35cb295192738ef530937ef7cda9762881c8c1` 
+| `data/extra_metrics.json` | 111468 | `feb4873c3884f6ca1e94e86e6ba4ad4e7f81d0e8e4028507a8ab9b7178de68ed` 
+| `data/parallelism.json` | 68138 | `404bd4b42d6b3a8b2f7d143dca3b538c263fc77a93f52f7b96ae002f54caa670` 
+| `data/parallel_scaling.json` | 118968 | `79c6c373154414ad5066f201d4f3da983426663536bafc096e91caf4cda36254` 
+| `data/energy_results.json` | 12396 | `2d2c2c4536450dd3e369ba74db10ed345ecfe17e86968a206128507869d75cc8` 
+| `data/extended_metrics.json` | 30488 | `cc26ad9317770ad7677de6cb1deb6bd8963d87bd2df48088a368a6b9baf46667` 
+| `data/binary_metrics.json` | 6476 | `f4e9312cf3d584dd33de47d1dfc5a33165842beb8b6aa31749d731da0a09d9f5` 
+| `data/compile_breakdown.json` | 4140 | `7be009bff6f2fc9e9a65beb992e0e6aa6ac0608fa980892b242bd4a1a92dd924` 
+| `data/hw_counters.json` | 131455 | `6c5ef2477204f606b9df56950e093ba850b9ea37359e70b0ffce1554aed90d96` 
+| `data/thermal_results.json` | 3701 | `fc551f1888aa3f9daa3310d14bfe1ee6fcfc2caac20b7670fc4301aab1704a43` 
 | `data/llm_results.json` | 582 | `6a9e5bcf7ef2eaf65772636f56db1fcaa7ffe863d32151741df614c7774e8c7d` 
-| `data/insights.json` | 55282 | `e4da9c1d85f02014deec1a497e962c7b14e9f67d125b379c5da2d0db44e583b3` 
+| `data/insights.json` | 55409 | `6a1800eda01737f70fab4e22d1d4b74615d09a5789240262dc6297e63a87a052` 
 |===

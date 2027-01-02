@@ -38,7 +38,7 @@ def main():
         matrix = json.loads((ROOT / "data" / "optimization_matrix.json").read_text())
         for b, per in matrix.items():
             for v in variants:
-                key = "blood_orig" if v == "blood_orig" else v
+                key = "blood" if v == "blood" else v
                 if key not in per:
                     errors.append(f"optimization_matrix fehlt {b}/{v}")
         for svg in ("boxplot_unoptimiert_native.svg", "boxplot_unoptimiert_runtime.svg",

@@ -9,7 +9,7 @@ OUT = ROOT / "data" / "binary_metrics.json"
 BENCH = ["binarytrees", "fannkuchredux", "fasta", "knucleotide", "mandelbrot",
          "nbody", "pidigits", "regexredux", "revcomp", "spectralnorm"]
 VERSIONS = ["c", "c_opt", "cpp", "cpp_opt", "rust", "rust_opt",
-            "blood_orig", "blood", "goose", "goose_opt", "go", "go_opt",
+            "blood", "blood_opt", "goose", "goose_opt", "go", "go_opt",
             "csharp", "csharp_opt", "python_jit", "python_opt",
             "javascript", "javascript_opt"]
 RUNTIMES = {"python_jit", "python_opt", "javascript", "javascript_opt"}

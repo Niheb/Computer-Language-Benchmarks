@@ -14,7 +14,7 @@ Static, bilingual benchmark results website comparing ten standard **Computer La
 - **Python 3.14** (experimental JIT)
 - **JavaScript** (Node.js)
 
-Each language is included in an unoptimized and an optimized version; the reconstructed unoptimized Blood reference (`blood_orig`) is included separately.
+Each language is included in an unoptimized and an optimized version; the reconstructed unoptimized Blood reference (`blood`) is included separately.
 
 ## Start the website
 

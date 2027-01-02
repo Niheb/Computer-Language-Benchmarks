@@ -58,7 +58,7 @@ def main():
              "C++": "g++ 16.2.1", "Blood": "Blood 0.0.30", "Rust": "rustc/cargo 1.101.0",
              "C#": ".NET 11.0.101 (Native AOT)"}
     lang_map = {"C": ("c", "c_opt"), "Goose": ("goose", "goose_opt"), "Go": ("go", "go_opt"),
-                "C++": ("cpp", "cpp_opt"), "Blood": ("blood_orig", "blood"),
+                "C++": ("cpp", "cpp_opt"), "Blood": ("blood", "blood_opt"),
                 "Rust": ("rust", "rust_opt"), "C#": ("csharp", "csharp_opt")}
     entries = []
     for lang, (orig, opt) in lang_map.items():

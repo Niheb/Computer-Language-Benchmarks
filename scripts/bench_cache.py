@@ -24,56 +24,66 @@ PYTHON_JIT = os.environ.get("PYTHON_JIT", str(Path.home() / ".local/bin/python3.
 
 def _files_for(variant, bench):
     if variant == "c":
-        pats = [f"c/{bench}.*.c", "build_c.sh"]
-        if bench == "knucleotide":
-            pats.append("c/include/*")
+        pats = [f"sources/c/{bench}.c", "sources/c/include/*", "scripts/build/build_c.sh"]
         return pats
     if variant == "c_opt":
-        return [f"c_opt/{bench}.c", "build_c_opt.sh"]
+        return [f"sources/c_opt/{bench}.c", "scripts/build/build_c_opt.sh"]
     if variant == "cpp":
-        return [f"cpp/{bench}-*.cpp", "build_cpp.sh"]
+        return [f"sources/cpp/{bench}.cpp", "scripts/build/build_cpp.sh"]
     if variant == "cpp_opt":
-        return [f"cpp_opt/{bench}.cpp", "build_cpp_opt.sh"]
+        return [f"sources/cpp_opt/{bench}.cpp", f"sources/cpp/{bench}.cpp", "scripts/build/build_cpp_opt.sh"]
     if variant == "rust":
-        return [f"rust_build/{bench}/src/main.rs", f"rust_build/{bench}/Cargo.toml",
-                "rust_build/Cargo.toml", "rust_build/Cargo.lock"]
+        return [f"sources/rust/{bench}/{bench}.rs", f"sources/rust/{bench}/Cargo.toml",
+                "sources/rust/Cargo.toml", "sources/rust/Cargo.lock"]
     if variant == "rust_opt":
-        return [f"rust_opt/{bench}/src/main.rs", f"rust_opt/{bench}/Cargo.toml",
-                "rust_opt/Cargo.toml", "rust_opt/Cargo.lock"]
+        return [f"sources/rust_opt/{bench}/{bench}.rs", f"sources/rust_opt/{bench}/Cargo.toml",
+                "sources/rust_opt/Cargo.toml", "sources/rust_opt/Cargo.lock"]
+    if variant == "blood_opt":
+        return [f"sources/blood_opt/{bench}.blood", "sources/blood_opt/common.blood",
+                "sources/blood_opt/package.blood", "sources/blood_opt/package.lock"]
     if variant == "blood":
-        return [f"blood/{bench}.blood", "blood/common.blood", "blood/package.blood", "blood/package.lock"]
-    if variant == "blood_orig":
-        return [f"blood_orig/{bench}.blood", "blood_orig/common.blood",
-                "blood_orig/package.blood", "blood_orig/package.lock"]
+        return [f"sources/blood/{bench}.blood", "sources/blood/common.blood",
+                "sources/blood/package.blood", "sources/blood/package.lock"]
     if variant == "goose":
-        return [f"goose/{bench}.goose", "build_goose.sh"]
+        return [f"sources/goose/{bench}.goose", "scripts/build/build_goose.sh"]
     if variant == "goose_opt":
-        return [f"goose_opt/{bench}.goose", "goose_opt/goose_cc.sh", "build_goose_opt.sh",
-                f"goose_opt/{bench}.build", f"goose_opt/{bench}_*.c", f"goose_opt/{bench}_*.h"]
+        pats = [f"sources/goose_opt/{bench}.goose", "sources/goose_opt/goose_cc.sh",
+                "scripts/build/build_goose_opt.sh"]
+        if bench == "pidigits":
+            pats += ["sources/goose_opt/pidigits.build", "sources/goose_opt/pidigits_empty.c",
+                     "sources/goose_opt/pidigits_gmp.h"]
+        else:
+            pats += [f"sources/goose_opt/{bench}.build", f"sources/goose_opt/{bench}_*.c",
+                     f"sources/goose_opt/{bench}_*.h"]
+        return pats
     if variant == "go":
-        return [f"go/{bench}-*.go", "go/go.mod", "go/go.sum", "build_go.sh"]
+        return [f"sources/go/{bench}.go", "sources/go/go.mod", "sources/go/go.sum",
+                "scripts/build/build_go.sh"]
     if variant == "go_opt":
-        return [f"go_opt/{bench}/*.go", f"go_opt/{bench}/**/*.go", "go_opt/go.mod", "go_opt/go.sum", f"go/{bench}-*.go", "build_go_opt.sh"]
+        return [f"sources/go_opt/{bench}.go", "sources/go_opt/go.mod", "sources/go_opt/go.sum",
+                f"sources/go/{bench}.go", "scripts/build/build_go_opt.sh"]
     if variant == "csharp":
-        pats = [f"csharp/{bench}-*.cs", "build_csharp.sh"]
+        pats = [f"sources/csharp/{bench}.cs", "scripts/build/build_csharp.sh"]
         if bench == "knucleotide":
-            pats.append("csharp_support/*.cs")
+            pats.append("sources/support/csharp/*.cs")
         return pats
     if variant == "csharp_opt":
-        return [f"csharp_opt/{bench}.cs", "build_csharp_opt.sh"]
+        return [f"sources/csharp_opt/{bench}.cs", "scripts/build/build_csharp_opt.sh"]
     if variant == "python_jit":
-        return [f"python/{bench}-*.py", "python_support/run_fork.py", "build_python.sh"]
+        return [f"sources/python/{bench}.py", "sources/support/python/run_fork.py",
+                "scripts/build/build_python.sh"]
     if variant == "python_opt":
-        return [f"python_opt/{bench}.py", "python_support/run_fork.py", "build_python_opt.sh"]
+        return [f"sources/python_opt/{bench}.py", "sources/support/python/run_fork.py",
+                "scripts/build/build_python_opt.sh"]
     if variant == "javascript":
-        pats = [f"javascript/{bench}-*.js", "build_javascript.sh"]
+        pats = [f"sources/javascript/{bench}.js", "scripts/build/build_javascript.sh"]
         if bench == "pidigits":
-            pats += ["javascript/package.json", "javascript/package-lock.json"]
+            pats += ["sources/javascript/package.json", "sources/javascript/package-lock.json"]
         return pats
     if variant == "javascript_opt":
-        pats = [f"javascript_opt/{bench}.js", "build_javascript_opt.sh"]
+        pats = [f"sources/javascript_opt/{bench}.js", "scripts/build/build_javascript_opt.sh"]
         if bench == "pidigits":
-            pats += ["javascript/package.json", "javascript/package-lock.json"]
+            pats += ["sources/javascript/package.json", "sources/javascript/package-lock.json"]
         return pats
     raise KeyError(f"unbekannte Variante: {variant}")
 
@@ -102,7 +112,7 @@ def _tool_version_cached(variant):
         return _run(["g++", "--version"]).splitlines()[0]
     if variant in ("rust", "rust_opt"):
         return _run(["rustc", "--version"]) + " | " + _run(["cargo", "--version"])
-    if variant in ("blood", "blood_orig"):
+    if variant in ("blood_opt", "blood"):
         return _run(["blood", "--version"]).splitlines()[0]
     if variant in ("go", "go_opt"):
         return _run(["go", "version"])
@@ -166,13 +176,13 @@ def _lib_version_cached(name):
     if name == "onetbb":
         return _run(["pkg-config", "--modversion", "tbb"])
     if name == "mpzjs":
-        p = ROOT / "javascript" / "node_modules" / "mpzjs" / "package.json"
+        p = ROOT / "sources" / "javascript" / "node_modules" / "mpzjs" / "package.json"
         if p.exists():
             try:
                 return json.loads(p.read_text()).get("version", "unbekannt")
             except Exception:
                 pass
-        lock = ROOT / "javascript" / "package-lock.json"
+        lock = ROOT / "sources" / "javascript" / "package-lock.json"
         if lock.exists():
             try:
                 return json.loads(lock.read_text())["packages"]["node_modules/mpzjs"]["version"]

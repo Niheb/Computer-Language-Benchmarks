@@ -15,7 +15,7 @@ import bench_common
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data" / "parallel_scaling.json"
 DEFAULT_TESTS = ["binarytrees", "mandelbrot", "spectralnorm", "knucleotide", "revcomp"]
-VERSIONS = ["rust_opt", "blood", "csharp_opt", "c_opt", "cpp_opt", "go_opt", "goose_opt"]
+VERSIONS = ["rust_opt", "blood_opt", "csharp_opt", "c_opt", "cpp_opt", "go_opt", "goose_opt"]
 LEVELS = [(1, "0"), (2, "0,1"), (4, "0-3"), (6, "0-5"), (12, "0-11")]
 
 

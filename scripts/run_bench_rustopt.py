@@ -2,7 +2,7 @@
 import sys
 import bench_common
 
-VERSIONS = ["rust", "rust_opt", "blood"]
+VERSIONS = ["rust", "rust_opt", "blood_opt", "blood"]
 BENCHMARKS = [
     ("binarytrees", ["21"], None, "21"),
     ("fannkuchredux", ["12"], None, "12"),

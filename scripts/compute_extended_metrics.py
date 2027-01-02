@@ -26,7 +26,7 @@ BENCH = ["binarytrees", "fannkuchredux", "fasta", "knucleotide", "mandelbrot",
          "nbody", "pidigits", "regexredux", "revcomp", "spectralnorm"]
 LANG_PAIRS = [
     ("Rust", "rust", "rust_opt"),
-    ("Blood", "blood_orig", "blood"),
+    ("Blood", "blood", "blood_opt"),
     ("C#", "csharp", "csharp_opt"),
     ("C", "c", "c_opt"),
     ("C++", "cpp", "cpp_opt"),
@@ -35,7 +35,7 @@ LANG_PAIRS = [
     ("JavaScript", "javascript", "javascript_opt"),
     ("Python", "python_jit", "python_opt"),
 ]
-OPT_VARIANTS = ["rust_opt", "blood", "csharp_opt", "c_opt", "cpp_opt", "go_opt", "goose_opt", "javascript_opt", "python_opt"]
+OPT_VARIANTS = ["rust_opt", "blood_opt", "csharp_opt", "c_opt", "cpp_opt", "go_opt", "goose_opt", "javascript_opt", "python_opt"]
 
 
 def mean(xs):
@@ -159,7 +159,7 @@ def main():
          "runtime": "natives ELF-Binary", "build": "build_cpp.sh / build_cpp_opt.sh (g++)"},
         {"language": "Rust", "compiler": "rustc / cargo", "version": "1.101.0",
          "libraries": "Crates: rayon, num_cpus, pcre2-sys, futures, hashbrown, libc, …; System: GMP/PCRE2",
-         "runtime": "natives ELF-Binary (Rust-Std statisch)", "build": "Cargo-Workspaces rust_build / rust_opt"},
+         "runtime": "natives ELF-Binary (Rust-Std statisch)", "build": "Cargo-Workspaces sources/rust / sources/rust_opt"},
         {"language": "Go", "compiler": "Go", "version": "1.27.5",
          "libraries": "cgo: GMP (pidigits), PCRE2 (regexredux); Modul github.com/GRbit/go-pcre@v1.0.0",
          "runtime": "natives ELF-Binary + C-Bibliotheken", "build": "go build (build_go.sh / build_go_opt.sh)"},
@@ -171,7 +171,7 @@ def main():
          "runtime": "natives ELF-Binary (Blood-Runtime)", "build": "blood build --release --opt 3"},
         {"language": "Goose", "compiler": "Goose", "version": "2026.6",
          "libraries": "Backend gcc 16.2.1 bzw. Clang 23.1.7; keine externen Laufzeitbibliotheken",
-         "runtime": "natives ELF-Binary", "build": "goose build --cc gcc | goose_opt/goose_cc.sh"},
+         "runtime": "natives ELF-Binary", "build": "goose build --cc gcc | sources/goose_opt/goose_cc.sh"},
         {"language": "Python", "compiler": "CPython (JIT)", "version": "3.14.7",
          "libraries": "Standardbibliothek (ctypes für GMP/PCRE2 in einzelnen Programmen)",
          "runtime": "CPython-Interpreter (PYTHON_JIT=1, -OO)", "build": "Wrapper-Skripte (kein Compile)"},
@@ -227,7 +227,7 @@ def main():
 
     out = {
         "generated_at": "2027-01-01",
-        "note": "Berechnet aus den aktuellen Messdaten (bench_results_python_js_opt.json, blood_orig_0030_results.json, scaling_results.json, compile_times.json, output_tokens.json, output_verification.json, optimization_matrix.json).",
+        "note": "Berechnet aus den aktuellen Messdaten (bench_results_python_js_opt.json, blood_0030_results.json, scaling_results.json, compile_times.json, output_tokens.json, output_verification.json, optimization_matrix.json).",
         "significance_matrix": sig_matrix,
         "complexity": complexity,
         "memory_efficiency": mem_rows,

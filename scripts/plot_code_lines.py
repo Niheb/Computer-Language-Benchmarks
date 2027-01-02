@@ -18,18 +18,18 @@ ROOT = Path(__file__).resolve().parents[1]
 data = json.loads((ROOT / "data" / "bench_results_python_js_opt.json").read_text())
 baseline = json.loads((ROOT / "data" / "bench_results_baseline.json").read_text())
 lines = data["code_lines"]
-lines["blood_orig"] = baseline["code_lines"]["blood"]
+lines["blood"] = baseline["code_lines"]["blood"]
 BENCH = ["binarytrees", "fannkuchredux", "fasta", "knucleotide", "mandelbrot",
          "nbody", "pidigits", "regexredux", "revcomp", "spectralnorm"]
 VARIANTS = ["c", "c_opt", "cpp", "cpp_opt", "rust", "rust_opt",
-            "blood_orig", "blood", "goose", "goose_opt", "go", "go_opt", "csharp", "csharp_opt",
+            "blood", "blood_opt", "goose", "goose_opt", "go", "go_opt", "csharp", "csharp_opt",
             "python_jit", "python_opt", "javascript", "javascript_opt"]
 LABELS = {
     "c": "C Original", "c_opt": "C optimiert",
     "cpp": "C++ Original", "cpp_opt": "C++ optimiert",
     "rust": "Rust Original", "rust_opt": "Rust optimiert",
     "go": "Go Original", "go_opt": "Go optimiert",
-    "blood": "Blood optimiert", "blood_orig": "Blood",
+    "blood_opt": "Blood optimiert", "blood": "Blood",
     "goose": "Goose", "goose_opt": "Goose optimiert",
     "csharp": "C# Original", "csharp_opt": "C# optimiert",
     "python_jit": "Python Original", "python_opt": "Python optimiert",

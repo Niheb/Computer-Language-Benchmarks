@@ -4,103 +4,109 @@
       "status": "ok",
       "sha256": "341de11a51feab3d8122b4b5d6a68b038a2d14434aa9bc2372f39300bf5f48e1",
       "bytes": 455,
-      "seconds": 0.4882
+      "seconds": 0.4881
     },
     "c_opt": {
       "status": "ok",
       "sha256": "341de11a51feab3d8122b4b5d6a68b038a2d14434aa9bc2372f39300bf5f48e1",
       "bytes": 455,
-      "seconds": 0.194
+      "seconds": 0.1969
     },
     "cpp": {
       "status": "ok",
       "sha256": "341de11a51feab3d8122b4b5d6a68b038a2d14434aa9bc2372f39300bf5f48e1",
       "bytes": 455,
-      "seconds": 0.3156
+      "seconds": 0.3001
     },
     "cpp_opt": {
       "status": "ok",
       "sha256": "341de11a51feab3d8122b4b5d6a68b038a2d14434aa9bc2372f39300bf5f48e1",
       "bytes": 455,
-      "seconds": 0.1894
+      "seconds": 0.1909
     },
     "rust": {
       "status": "ok",
       "sha256": "341de11a51feab3d8122b4b5d6a68b038a2d14434aa9bc2372f39300bf5f48e1",
       "bytes": 455,
-      "seconds": 0.4087
+      "seconds": 0.3898
     },
     "rust_opt": {
       "status": "ok",
       "sha256": "341de11a51feab3d8122b4b5d6a68b038a2d14434aa9bc2372f39300bf5f48e1",
       "bytes": 455,
-      "seconds": 0.1611
+      "seconds": 0.1629
     },
     "go": {
       "status": "ok",
       "sha256": "341de11a51feab3d8122b4b5d6a68b038a2d14434aa9bc2372f39300bf5f48e1",
       "bytes": 455,
-      "seconds": 3.0162
+      "seconds": 3.1327
     },
     "go_opt": {
       "status": "ok",
       "sha256": "341de11a51feab3d8122b4b5d6a68b038a2d14434aa9bc2372f39300bf5f48e1",
       "bytes": 455,
-      "seconds": 0.2885
+      "seconds": 0.2365
+    },
+    "blood_opt": {
+      "status": "ok",
+      "sha256": "341de11a51feab3d8122b4b5d6a68b038a2d14434aa9bc2372f39300bf5f48e1",
+      "bytes": 455,
+      "seconds": 0.1551
     },
     "blood": {
       "status": "ok",
       "sha256": "341de11a51feab3d8122b4b5d6a68b038a2d14434aa9bc2372f39300bf5f48e1",
       "bytes": 455,
-      "seconds": 0.1803
-    },
-    "csharp": {
-      "status": "ok",
-      "sha256": "341de11a51feab3d8122b4b5d6a68b038a2d14434aa9bc2372f39300bf5f48e1",
-      "bytes": 455,
-      "seconds": 3.8593
-    },
-    "csharp_opt": {
-      "status": "ok",
-      "sha256": "341de11a51feab3d8122b4b5d6a68b038a2d14434aa9bc2372f39300bf5f48e1",
-      "bytes": 455,
-      "seconds": 0.2499
-    },
-    "javascript": {
-      "status": "ok",
-      "sha256": "341de11a51feab3d8122b4b5d6a68b038a2d14434aa9bc2372f39300bf5f48e1",
-      "bytes": 455,
-      "seconds": 3.28
-    },
-    "javascript_opt": {
-      "status": "ok",
-      "sha256": "341de11a51feab3d8122b4b5d6a68b038a2d14434aa9bc2372f39300bf5f48e1",
-      "bytes": 455,
-      "seconds": 0.9851
-    },
-    "python_jit": {
-      "status": "ok",
-      "sha256": "341de11a51feab3d8122b4b5d6a68b038a2d14434aa9bc2372f39300bf5f48e1",
-      "bytes": 455,
-      "seconds": 11.2104
-    },
-    "python_opt": {
-      "status": "ok",
-      "sha256": "341de11a51feab3d8122b4b5d6a68b038a2d14434aa9bc2372f39300bf5f48e1",
-      "bytes": 455,
-      "seconds": 11.5033
+      "seconds": 0.5517
     },
     "goose": {
       "status": "ok",
       "sha256": "341de11a51feab3d8122b4b5d6a68b038a2d14434aa9bc2372f39300bf5f48e1",
       "bytes": 455,
-      "seconds": 1.9908
+      "seconds": 2.0076
     },
     "goose_opt": {
       "status": "ok",
       "sha256": "341de11a51feab3d8122b4b5d6a68b038a2d14434aa9bc2372f39300bf5f48e1",
       "bytes": 455,
-      "seconds": 0.4062
+      "seconds": 0.4006
+    },
+    "csharp": {
+      "status": "ok",
+      "sha256": "341de11a51feab3d8122b4b5d6a68b038a2d14434aa9bc2372f39300bf5f48e1",
+      "bytes": 455,
+      "seconds": 4.1791
+    },
+    "csharp_opt": {
+      "status": "ok",
+      "sha256": "341de11a51feab3d8122b4b5d6a68b038a2d14434aa9bc2372f39300bf5f48e1",
+      "bytes": 455,
+      "seconds": 0.233
+    },
+    "python_jit": {
+      "status": "ok",
+      "sha256": "341de11a51feab3d8122b4b5d6a68b038a2d14434aa9bc2372f39300bf5f48e1",
+      "bytes": 455,
+      "seconds": 11.3038
+    },
+    "python_opt": {
+      "status": "ok",
+      "sha256": "341de11a51feab3d8122b4b5d6a68b038a2d14434aa9bc2372f39300bf5f48e1",
+      "bytes": 455,
+      "seconds": 11.2214
+    },
+    "javascript": {
+      "status": "ok",
+      "sha256": "341de11a51feab3d8122b4b5d6a68b038a2d14434aa9bc2372f39300bf5f48e1",
+      "bytes": 455,
+      "seconds": 3.406
+    },
+    "javascript_opt": {
+      "status": "ok",
+      "sha256": "341de11a51feab3d8122b4b5d6a68b038a2d14434aa9bc2372f39300bf5f48e1",
+      "bytes": 455,
+      "seconds": 1.0281
     }
   },
   "fannkuchredux": {
@@ -108,103 +114,109 @@
       "status": "ok",
       "sha256": "4265a65135c506a68d90d6474003fb9030b7ee244a06c046bd89b3932a28ce20",
       "bytes": 29,
-      "seconds": 1.6622
+      "seconds": 1.7102
     },
     "c_opt": {
       "status": "ok",
       "sha256": "4265a65135c506a68d90d6474003fb9030b7ee244a06c046bd89b3932a28ce20",
       "bytes": 29,
-      "seconds": 0.622
+      "seconds": 0.6574
     },
     "cpp": {
       "status": "ok",
       "sha256": "4265a65135c506a68d90d6474003fb9030b7ee244a06c046bd89b3932a28ce20",
       "bytes": 29,
-      "seconds": 1.4481
+      "seconds": 1.5584
     },
     "cpp_opt": {
       "status": "ok",
       "sha256": "4265a65135c506a68d90d6474003fb9030b7ee244a06c046bd89b3932a28ce20",
       "bytes": 29,
-      "seconds": 0.6355
+      "seconds": 0.6561
     },
     "rust": {
       "status": "ok",
       "sha256": "4265a65135c506a68d90d6474003fb9030b7ee244a06c046bd89b3932a28ce20",
       "bytes": 29,
-      "seconds": 1.43
+      "seconds": 1.736
     },
     "rust_opt": {
       "status": "ok",
       "sha256": "4265a65135c506a68d90d6474003fb9030b7ee244a06c046bd89b3932a28ce20",
       "bytes": 29,
-      "seconds": 0.7244
+      "seconds": 2.4203
     },
     "go": {
       "status": "ok",
       "sha256": "4265a65135c506a68d90d6474003fb9030b7ee244a06c046bd89b3932a28ce20",
       "bytes": 29,
-      "seconds": 5.0537
+      "seconds": 5.188
     },
     "go_opt": {
       "status": "ok",
       "sha256": "4265a65135c506a68d90d6474003fb9030b7ee244a06c046bd89b3932a28ce20",
       "bytes": 29,
-      "seconds": 0.8366
+      "seconds": 0.8436
+    },
+    "blood_opt": {
+      "status": "ok",
+      "sha256": "4265a65135c506a68d90d6474003fb9030b7ee244a06c046bd89b3932a28ce20",
+      "bytes": 29,
+      "seconds": 0.8403
     },
     "blood": {
       "status": "ok",
       "sha256": "4265a65135c506a68d90d6474003fb9030b7ee244a06c046bd89b3932a28ce20",
       "bytes": 29,
-      "seconds": 0.8266
-    },
-    "csharp": {
-      "status": "ok",
-      "sha256": "4265a65135c506a68d90d6474003fb9030b7ee244a06c046bd89b3932a28ce20",
-      "bytes": 29,
-      "seconds": 1.6178
-    },
-    "csharp_opt": {
-      "status": "ok",
-      "sha256": "4265a65135c506a68d90d6474003fb9030b7ee244a06c046bd89b3932a28ce20",
-      "bytes": 29,
-      "seconds": 0.6301
-    },
-    "javascript": {
-      "status": "ok",
-      "sha256": "4265a65135c506a68d90d6474003fb9030b7ee244a06c046bd89b3932a28ce20",
-      "bytes": 29,
-      "seconds": 3.036
-    },
-    "javascript_opt": {
-      "status": "ok",
-      "sha256": "4265a65135c506a68d90d6474003fb9030b7ee244a06c046bd89b3932a28ce20",
-      "bytes": 29,
-      "seconds": 2.9603
-    },
-    "python_jit": {
-      "status": "ok",
-      "sha256": "4265a65135c506a68d90d6474003fb9030b7ee244a06c046bd89b3932a28ce20",
-      "bytes": 29,
-      "seconds": 94.2653
-    },
-    "python_opt": {
-      "status": "ok",
-      "sha256": "4265a65135c506a68d90d6474003fb9030b7ee244a06c046bd89b3932a28ce20",
-      "bytes": 29,
-      "seconds": 89.7089
+      "seconds": 1.5311
     },
     "goose": {
       "status": "ok",
       "sha256": "4265a65135c506a68d90d6474003fb9030b7ee244a06c046bd89b3932a28ce20",
       "bytes": 29,
-      "seconds": 21.7917
+      "seconds": 22.0015
     },
     "goose_opt": {
       "status": "ok",
       "sha256": "4265a65135c506a68d90d6474003fb9030b7ee244a06c046bd89b3932a28ce20",
       "bytes": 29,
-      "seconds": 2.0294
+      "seconds": 2.012
+    },
+    "csharp": {
+      "status": "ok",
+      "sha256": "4265a65135c506a68d90d6474003fb9030b7ee244a06c046bd89b3932a28ce20",
+      "bytes": 29,
+      "seconds": 1.627
+    },
+    "csharp_opt": {
+      "status": "ok",
+      "sha256": "4265a65135c506a68d90d6474003fb9030b7ee244a06c046bd89b3932a28ce20",
+      "bytes": 29,
+      "seconds": 0.6164
+    },
+    "python_jit": {
+      "status": "ok",
+      "sha256": "4265a65135c506a68d90d6474003fb9030b7ee244a06c046bd89b3932a28ce20",
+      "bytes": 29,
+      "seconds": 94.9886
+    },
+    "python_opt": {
+      "status": "ok",
+      "sha256": "4265a65135c506a68d90d6474003fb9030b7ee244a06c046bd89b3932a28ce20",
+      "bytes": 29,
+      "seconds": 92.0984
+    },
+    "javascript": {
+      "status": "ok",
+      "sha256": "4265a65135c506a68d90d6474003fb9030b7ee244a06c046bd89b3932a28ce20",
+      "bytes": 29,
+      "seconds": 3.2369
+    },
+    "javascript_opt": {
+      "status": "ok",
+      "sha256": "4265a65135c506a68d90d6474003fb9030b7ee244a06c046bd89b3932a28ce20",
+      "bytes": 29,
+      "seconds": 3.2082
     }
   },
   "fasta": {
@@ -212,103 +224,109 @@
       "status": "ok",
       "sha256": "3fcf4f78104c8a65ef210fe1d469f4e473456c791225f2f1f9114f4986aa09fa",
       "bytes": 254166745,
-      "seconds": 0.6809
+      "seconds": 0.708
     },
     "c_opt": {
       "status": "ok",
       "sha256": "3fcf4f78104c8a65ef210fe1d469f4e473456c791225f2f1f9114f4986aa09fa",
       "bytes": 254166745,
-      "seconds": 0.0672
+      "seconds": 0.0739
     },
     "cpp": {
       "status": "ok",
       "sha256": "3fcf4f78104c8a65ef210fe1d469f4e473456c791225f2f1f9114f4986aa09fa",
       "bytes": 254166745,
-      "seconds": 0.6096
+      "seconds": 0.618
     },
     "cpp_opt": {
       "status": "ok",
       "sha256": "3fcf4f78104c8a65ef210fe1d469f4e473456c791225f2f1f9114f4986aa09fa",
       "bytes": 254166745,
-      "seconds": 0.0658
+      "seconds": 0.0763
     },
     "rust": {
       "status": "ok",
       "sha256": "3fcf4f78104c8a65ef210fe1d469f4e473456c791225f2f1f9114f4986aa09fa",
       "bytes": 254166745,
-      "seconds": 0.6083
+      "seconds": 0.81
     },
     "rust_opt": {
       "status": "ok",
       "sha256": "3fcf4f78104c8a65ef210fe1d469f4e473456c791225f2f1f9114f4986aa09fa",
       "bytes": 254166745,
-      "seconds": 0.0648
+      "seconds": 0.0753
     },
     "go": {
       "status": "ok",
       "sha256": "3fcf4f78104c8a65ef210fe1d469f4e473456c791225f2f1f9114f4986aa09fa",
       "bytes": 254166745,
-      "seconds": 0.7494
+      "seconds": 0.7476
     },
     "go_opt": {
       "status": "ok",
       "sha256": "3fcf4f78104c8a65ef210fe1d469f4e473456c791225f2f1f9114f4986aa09fa",
       "bytes": 254166745,
-      "seconds": 0.0659
+      "seconds": 0.0755
+    },
+    "blood_opt": {
+      "status": "ok",
+      "sha256": "3fcf4f78104c8a65ef210fe1d469f4e473456c791225f2f1f9114f4986aa09fa",
+      "bytes": 254166745,
+      "seconds": 0.068
     },
     "blood": {
       "status": "ok",
       "sha256": "3fcf4f78104c8a65ef210fe1d469f4e473456c791225f2f1f9114f4986aa09fa",
       "bytes": 254166745,
-      "seconds": 0.067
-    },
-    "csharp": {
-      "status": "ok",
-      "sha256": "3fcf4f78104c8a65ef210fe1d469f4e473456c791225f2f1f9114f4986aa09fa",
-      "bytes": 254166745,
-      "seconds": 0.7947
-    },
-    "csharp_opt": {
-      "status": "ok",
-      "sha256": "3fcf4f78104c8a65ef210fe1d469f4e473456c791225f2f1f9114f4986aa09fa",
-      "bytes": 254166745,
-      "seconds": 0.0686
-    },
-    "python_jit": {
-      "status": "ok",
-      "sha256": "3fcf4f78104c8a65ef210fe1d469f4e473456c791225f2f1f9114f4986aa09fa",
-      "bytes": 254166745,
-      "seconds": 16.1063
-    },
-    "python_opt": {
-      "status": "ok",
-      "sha256": "3fcf4f78104c8a65ef210fe1d469f4e473456c791225f2f1f9114f4986aa09fa",
-      "bytes": 254166745,
-      "seconds": 0.1319
-    },
-    "javascript": {
-      "status": "ok",
-      "sha256": "3fcf4f78104c8a65ef210fe1d469f4e473456c791225f2f1f9114f4986aa09fa",
-      "bytes": 254166745,
-      "seconds": 1.1185
-    },
-    "javascript_opt": {
-      "status": "ok",
-      "sha256": "3fcf4f78104c8a65ef210fe1d469f4e473456c791225f2f1f9114f4986aa09fa",
-      "bytes": 254166745,
-      "seconds": 0.1077
+      "seconds": 0.7023
     },
     "goose": {
       "status": "ok",
       "sha256": "3fcf4f78104c8a65ef210fe1d469f4e473456c791225f2f1f9114f4986aa09fa",
       "bytes": 254166745,
-      "seconds": 1.02
+      "seconds": 1.0564
     },
     "goose_opt": {
       "status": "ok",
       "sha256": "3fcf4f78104c8a65ef210fe1d469f4e473456c791225f2f1f9114f4986aa09fa",
       "bytes": 254166745,
-      "seconds": 0.0692
+      "seconds": 0.0722
+    },
+    "csharp": {
+      "status": "ok",
+      "sha256": "3fcf4f78104c8a65ef210fe1d469f4e473456c791225f2f1f9114f4986aa09fa",
+      "bytes": 254166745,
+      "seconds": 0.7724
+    },
+    "csharp_opt": {
+      "status": "ok",
+      "sha256": "3fcf4f78104c8a65ef210fe1d469f4e473456c791225f2f1f9114f4986aa09fa",
+      "bytes": 254166745,
+      "seconds": 0.0731
+    },
+    "python_jit": {
+      "status": "ok",
+      "sha256": "3fcf4f78104c8a65ef210fe1d469f4e473456c791225f2f1f9114f4986aa09fa",
+      "bytes": 254166745,
+      "seconds": 16.5269
+    },
+    "python_opt": {
+      "status": "ok",
+      "sha256": "3fcf4f78104c8a65ef210fe1d469f4e473456c791225f2f1f9114f4986aa09fa",
+      "bytes": 254166745,
+      "seconds": 0.1326
+    },
+    "javascript": {
+      "status": "ok",
+      "sha256": "3fcf4f78104c8a65ef210fe1d469f4e473456c791225f2f1f9114f4986aa09fa",
+      "bytes": 254166745,
+      "seconds": 1.146
+    },
+    "javascript_opt": {
+      "status": "ok",
+      "sha256": "3fcf4f78104c8a65ef210fe1d469f4e473456c791225f2f1f9114f4986aa09fa",
+      "bytes": 254166745,
+      "seconds": 0.1155
     }
   },
   "knucleotide": {
@@ -316,103 +334,109 @@
       "status": "ok",
       "sha256": "f8c042fe770dda8f870b967605ea40ca2e353f2bdf92e89a327209dd31d445c7",
       "bytes": 259,
-      "seconds": 1.4637
+      "seconds": 1.5823
     },
     "c_opt": {
       "status": "ok",
       "sha256": "f8c042fe770dda8f870b967605ea40ca2e353f2bdf92e89a327209dd31d445c7",
       "bytes": 259,
-      "seconds": 0.1145
+      "seconds": 0.1303
     },
     "cpp": {
       "status": "ok",
       "sha256": "f8c042fe770dda8f870b967605ea40ca2e353f2bdf92e89a327209dd31d445c7",
       "bytes": 259,
-      "seconds": 0.9571
+      "seconds": 0.9644
     },
     "cpp_opt": {
       "status": "ok",
       "sha256": "f8c042fe770dda8f870b967605ea40ca2e353f2bdf92e89a327209dd31d445c7",
       "bytes": 259,
-      "seconds": 0.1224
+      "seconds": 0.1292
     },
     "rust": {
       "status": "ok",
       "sha256": "f8c042fe770dda8f870b967605ea40ca2e353f2bdf92e89a327209dd31d445c7",
       "bytes": 259,
-      "seconds": 0.9655
+      "seconds": 0.9841
     },
     "rust_opt": {
       "status": "ok",
       "sha256": "f8c042fe770dda8f870b967605ea40ca2e353f2bdf92e89a327209dd31d445c7",
       "bytes": 259,
-      "seconds": 0.0426
+      "seconds": 0.0506
     },
     "go": {
       "status": "ok",
       "sha256": "f8c042fe770dda8f870b967605ea40ca2e353f2bdf92e89a327209dd31d445c7",
       "bytes": 259,
-      "seconds": 1.8194
+      "seconds": 1.864
     },
     "go_opt": {
       "status": "ok",
       "sha256": "f8c042fe770dda8f870b967605ea40ca2e353f2bdf92e89a327209dd31d445c7",
       "bytes": 259,
-      "seconds": 0.0568
+      "seconds": 0.0621
+    },
+    "blood_opt": {
+      "status": "ok",
+      "sha256": "f8c042fe770dda8f870b967605ea40ca2e353f2bdf92e89a327209dd31d445c7",
+      "bytes": 259,
+      "seconds": 0.145
     },
     "blood": {
       "status": "ok",
       "sha256": "f8c042fe770dda8f870b967605ea40ca2e353f2bdf92e89a327209dd31d445c7",
       "bytes": 259,
-      "seconds": 0.1551
-    },
-    "csharp": {
-      "status": "ok",
-      "sha256": "f8c042fe770dda8f870b967605ea40ca2e353f2bdf92e89a327209dd31d445c7",
-      "bytes": 259,
-      "seconds": 1.8011
-    },
-    "csharp_opt": {
-      "status": "ok",
-      "sha256": "f8c042fe770dda8f870b967605ea40ca2e353f2bdf92e89a327209dd31d445c7",
-      "bytes": 259,
-      "seconds": 0.0892
-    },
-    "python_jit": {
-      "status": "ok",
-      "sha256": "f8c042fe770dda8f870b967605ea40ca2e353f2bdf92e89a327209dd31d445c7",
-      "bytes": 259,
-      "seconds": 14.8082
-    },
-    "python_opt": {
-      "status": "ok",
-      "sha256": "f8c042fe770dda8f870b967605ea40ca2e353f2bdf92e89a327209dd31d445c7",
-      "bytes": 259,
-      "seconds": 0.7886
-    },
-    "javascript": {
-      "status": "ok",
-      "sha256": "f8c042fe770dda8f870b967605ea40ca2e353f2bdf92e89a327209dd31d445c7",
-      "bytes": 259,
-      "seconds": 8.0853
-    },
-    "javascript_opt": {
-      "status": "ok",
-      "sha256": "f8c042fe770dda8f870b967605ea40ca2e353f2bdf92e89a327209dd31d445c7",
-      "bytes": 259,
-      "seconds": 0.266
+      "seconds": 2.924
     },
     "goose": {
       "status": "ok",
       "sha256": "f8c042fe770dda8f870b967605ea40ca2e353f2bdf92e89a327209dd31d445c7",
       "bytes": 259,
-      "seconds": 1.2087
+      "seconds": 1.2616
     },
     "goose_opt": {
       "status": "ok",
       "sha256": "f8c042fe770dda8f870b967605ea40ca2e353f2bdf92e89a327209dd31d445c7",
       "bytes": 259,
-      "seconds": 0.6846
+      "seconds": 0.7034
+    },
+    "csharp": {
+      "status": "ok",
+      "sha256": "f8c042fe770dda8f870b967605ea40ca2e353f2bdf92e89a327209dd31d445c7",
+      "bytes": 259,
+      "seconds": 1.9233
+    },
+    "csharp_opt": {
+      "status": "ok",
+      "sha256": "f8c042fe770dda8f870b967605ea40ca2e353f2bdf92e89a327209dd31d445c7",
+      "bytes": 259,
+      "seconds": 0.0951
+    },
+    "python_jit": {
+      "status": "ok",
+      "sha256": "f8c042fe770dda8f870b967605ea40ca2e353f2bdf92e89a327209dd31d445c7",
+      "bytes": 259,
+      "seconds": 15.788
+    },
+    "python_opt": {
+      "status": "ok",
+      "sha256": "f8c042fe770dda8f870b967605ea40ca2e353f2bdf92e89a327209dd31d445c7",
+      "bytes": 259,
+      "seconds": 0.8263
+    },
+    "javascript": {
+      "status": "ok",
+      "sha256": "f8c042fe770dda8f870b967605ea40ca2e353f2bdf92e89a327209dd31d445c7",
+      "bytes": 259,
+      "seconds": 9.8347
+    },
+    "javascript_opt": {
+      "status": "ok",
+      "sha256": "f8c042fe770dda8f870b967605ea40ca2e353f2bdf92e89a327209dd31d445c7",
+      "bytes": 259,
+      "seconds": 0.2519
     }
   },
   "mandelbrot": {
@@ -420,103 +444,109 @@
       "status": "ok",
       "sha256": "609262469ee6a0262ccd03932e557f745c9e7b997ad17835a02a0232a64807be",
       "bytes": 32000015,
-      "seconds": 0.3272
+      "seconds": 0.3357
     },
     "c_opt": {
       "status": "ok",
       "sha256": "609262469ee6a0262ccd03932e557f745c9e7b997ad17835a02a0232a64807be",
       "bytes": 32000015,
-      "seconds": 0.2233
+      "seconds": 0.2254
     },
     "cpp": {
       "status": "ok",
       "sha256": "9e726325da14f19c3cb1e6eb75fca742498affe968347299b64815ec199b555d",
       "bytes": 32016015,
-      "seconds": 0.2185
+      "seconds": 0.2289
     },
     "cpp_opt": {
       "status": "ok",
       "sha256": "609262469ee6a0262ccd03932e557f745c9e7b997ad17835a02a0232a64807be",
       "bytes": 32000015,
-      "seconds": 0.2218
+      "seconds": 0.229
     },
     "rust": {
       "status": "ok",
       "sha256": "609262469ee6a0262ccd03932e557f745c9e7b997ad17835a02a0232a64807be",
       "bytes": 32000015,
-      "seconds": 0.2032
+      "seconds": 0.3747
     },
     "rust_opt": {
       "status": "ok",
       "sha256": "609262469ee6a0262ccd03932e557f745c9e7b997ad17835a02a0232a64807be",
       "bytes": 32000015,
-      "seconds": 0.2038
+      "seconds": 0.3638
     },
     "go": {
       "status": "ok",
       "sha256": "609262469ee6a0262ccd03932e557f745c9e7b997ad17835a02a0232a64807be",
       "bytes": 32000015,
-      "seconds": 0.9274
+      "seconds": 0.9523
     },
     "go_opt": {
       "status": "ok",
       "sha256": "609262469ee6a0262ccd03932e557f745c9e7b997ad17835a02a0232a64807be",
       "bytes": 32000015,
-      "seconds": 0.2632
+      "seconds": 0.2509
+    },
+    "blood_opt": {
+      "status": "ok",
+      "sha256": "609262469ee6a0262ccd03932e557f745c9e7b997ad17835a02a0232a64807be",
+      "bytes": 32000015,
+      "seconds": 0.2045
     },
     "blood": {
       "status": "ok",
       "sha256": "609262469ee6a0262ccd03932e557f745c9e7b997ad17835a02a0232a64807be",
       "bytes": 32000015,
-      "seconds": 0.2343
-    },
-    "csharp": {
-      "status": "ok",
-      "sha256": "609262469ee6a0262ccd03932e557f745c9e7b997ad17835a02a0232a64807be",
-      "bytes": 32000015,
-      "seconds": 0.2185
-    },
-    "csharp_opt": {
-      "status": "ok",
-      "sha256": "609262469ee6a0262ccd03932e557f745c9e7b997ad17835a02a0232a64807be",
-      "bytes": 32000015,
-      "seconds": 0.2003
-    },
-    "javascript": {
-      "status": "ok",
-      "sha256": "609262469ee6a0262ccd03932e557f745c9e7b997ad17835a02a0232a64807be",
-      "bytes": 32000015,
-      "seconds": 1.0148
-    },
-    "javascript_opt": {
-      "status": "ok",
-      "sha256": "609262469ee6a0262ccd03932e557f745c9e7b997ad17835a02a0232a64807be",
-      "bytes": 32000015,
-      "seconds": 0.5054
-    },
-    "python_jit": {
-      "status": "ok",
-      "sha256": "609262469ee6a0262ccd03932e557f745c9e7b997ad17835a02a0232a64807be",
-      "bytes": 32000015,
-      "seconds": 65.2532
-    },
-    "python_opt": {
-      "status": "ok",
-      "sha256": "609262469ee6a0262ccd03932e557f745c9e7b997ad17835a02a0232a64807be",
-      "bytes": 32000015,
-      "seconds": 58.0769
+      "seconds": 0.229
     },
     "goose": {
       "status": "ok",
       "sha256": "609262469ee6a0262ccd03932e557f745c9e7b997ad17835a02a0232a64807be",
       "bytes": 32000015,
-      "seconds": 13.6822
+      "seconds": 14.0294
     },
     "goose_opt": {
       "status": "ok",
       "sha256": "609262469ee6a0262ccd03932e557f745c9e7b997ad17835a02a0232a64807be",
       "bytes": 32000015,
-      "seconds": 0.4873
+      "seconds": 0.4863
+    },
+    "csharp": {
+      "status": "ok",
+      "sha256": "609262469ee6a0262ccd03932e557f745c9e7b997ad17835a02a0232a64807be",
+      "bytes": 32000015,
+      "seconds": 0.2222
+    },
+    "csharp_opt": {
+      "status": "ok",
+      "sha256": "609262469ee6a0262ccd03932e557f745c9e7b997ad17835a02a0232a64807be",
+      "bytes": 32000015,
+      "seconds": 0.2055
+    },
+    "python_jit": {
+      "status": "ok",
+      "sha256": "609262469ee6a0262ccd03932e557f745c9e7b997ad17835a02a0232a64807be",
+      "bytes": 32000015,
+      "seconds": 67.0778
+    },
+    "python_opt": {
+      "status": "ok",
+      "sha256": "609262469ee6a0262ccd03932e557f745c9e7b997ad17835a02a0232a64807be",
+      "bytes": 32000015,
+      "seconds": 56.5702
+    },
+    "javascript": {
+      "status": "ok",
+      "sha256": "609262469ee6a0262ccd03932e557f745c9e7b997ad17835a02a0232a64807be",
+      "bytes": 32000015,
+      "seconds": 1.0708
+    },
+    "javascript_opt": {
+      "status": "ok",
+      "sha256": "609262469ee6a0262ccd03932e557f745c9e7b997ad17835a02a0232a64807be",
+      "bytes": 32000015,
+      "seconds": 0.5254
     }
   },
   "nbody": {
@@ -524,103 +554,109 @@
       "status": "ok",
       "sha256": "3e6c9ef9d26cfe312a4cd8e1b81b3f671b88fbce84de543e8c23c206a942504d",
       "bytes": 26,
-      "seconds": 1.325
+      "seconds": 1.3686
     },
     "c_opt": {
       "status": "ok",
       "sha256": "3e6c9ef9d26cfe312a4cd8e1b81b3f671b88fbce84de543e8c23c206a942504d",
       "bytes": 26,
-      "seconds": 1.3159
+      "seconds": 1.3648
     },
     "cpp": {
       "status": "ok",
       "sha256": "3e6c9ef9d26cfe312a4cd8e1b81b3f671b88fbce84de543e8c23c206a942504d",
       "bytes": 26,
-      "seconds": 1.2843
+      "seconds": 1.3224
     },
     "cpp_opt": {
       "status": "ok",
       "sha256": "3e6c9ef9d26cfe312a4cd8e1b81b3f671b88fbce84de543e8c23c206a942504d",
       "bytes": 26,
-      "seconds": 1.2853
+      "seconds": 1.3239
     },
     "rust": {
       "status": "ok",
       "sha256": "3e6c9ef9d26cfe312a4cd8e1b81b3f671b88fbce84de543e8c23c206a942504d",
       "bytes": 26,
-      "seconds": 1.2462
+      "seconds": 51.0433
     },
     "rust_opt": {
       "status": "ok",
       "sha256": "3e6c9ef9d26cfe312a4cd8e1b81b3f671b88fbce84de543e8c23c206a942504d",
       "bytes": 26,
-      "seconds": 1.3117
+      "seconds": 50.6717
     },
     "go": {
       "status": "ok",
       "sha256": "3e6c9ef9d26cfe312a4cd8e1b81b3f671b88fbce84de543e8c23c206a942504d",
       "bytes": 26,
-      "seconds": 2.6038
+      "seconds": 2.6456
     },
     "go_opt": {
       "status": "ok",
       "sha256": "3e6c9ef9d26cfe312a4cd8e1b81b3f671b88fbce84de543e8c23c206a942504d",
       "bytes": 26,
-      "seconds": 1.8494
+      "seconds": 1.8614
+    },
+    "blood_opt": {
+      "status": "ok",
+      "sha256": "3e6c9ef9d26cfe312a4cd8e1b81b3f671b88fbce84de543e8c23c206a942504d",
+      "bytes": 26,
+      "seconds": 1.3735
     },
     "blood": {
       "status": "ok",
       "sha256": "3e6c9ef9d26cfe312a4cd8e1b81b3f671b88fbce84de543e8c23c206a942504d",
       "bytes": 26,
-      "seconds": 1.3607
-    },
-    "csharp": {
-      "status": "ok",
-      "sha256": "3e6c9ef9d26cfe312a4cd8e1b81b3f671b88fbce84de543e8c23c206a942504d",
-      "bytes": 26,
-      "seconds": 1.9001
-    },
-    "csharp_opt": {
-      "status": "ok",
-      "sha256": "3e6c9ef9d26cfe312a4cd8e1b81b3f671b88fbce84de543e8c23c206a942504d",
-      "bytes": 26,
-      "seconds": 1.5076
-    },
-    "javascript": {
-      "status": "ok",
-      "sha256": "3e6c9ef9d26cfe312a4cd8e1b81b3f671b88fbce84de543e8c23c206a942504d",
-      "bytes": 26,
-      "seconds": 3.5881
-    },
-    "javascript_opt": {
-      "status": "ok",
-      "sha256": "3e6c9ef9d26cfe312a4cd8e1b81b3f671b88fbce84de543e8c23c206a942504d",
-      "bytes": 26,
-      "seconds": 3.5037
-    },
-    "python_jit": {
-      "status": "ok",
-      "sha256": "3e6c9ef9d26cfe312a4cd8e1b81b3f671b88fbce84de543e8c23c206a942504d",
-      "bytes": 26,
-      "seconds": 224.6024
-    },
-    "python_opt": {
-      "status": "ok",
-      "sha256": "3e6c9ef9d26cfe312a4cd8e1b81b3f671b88fbce84de543e8c23c206a942504d",
-      "bytes": 26,
-      "seconds": 150.9347
+      "seconds": 1.3845
     },
     "goose": {
       "status": "ok",
       "sha256": "3e6c9ef9d26cfe312a4cd8e1b81b3f671b88fbce84de543e8c23c206a942504d",
       "bytes": 26,
-      "seconds": 3.0372
+      "seconds": 3.1016
     },
     "goose_opt": {
       "status": "ok",
       "sha256": "3e6c9ef9d26cfe312a4cd8e1b81b3f671b88fbce84de543e8c23c206a942504d",
       "bytes": 26,
-      "seconds": 1.7738
+      "seconds": 1.7795
+    },
+    "csharp": {
+      "status": "ok",
+      "sha256": "3e6c9ef9d26cfe312a4cd8e1b81b3f671b88fbce84de543e8c23c206a942504d",
+      "bytes": 26,
+      "seconds": 1.9392
+    },
+    "csharp_opt": {
+      "status": "ok",
+      "sha256": "3e6c9ef9d26cfe312a4cd8e1b81b3f671b88fbce84de543e8c23c206a942504d",
+      "bytes": 26,
+      "seconds": 1.5173
+    },
+    "python_jit": {
+      "status": "ok",
+      "sha256": "3e6c9ef9d26cfe312a4cd8e1b81b3f671b88fbce84de543e8c23c206a942504d",
+      "bytes": 26,
+      "seconds": 229.4449
+    },
+    "python_opt": {
+      "status": "ok",
+      "sha256": "3e6c9ef9d26cfe312a4cd8e1b81b3f671b88fbce84de543e8c23c206a942504d",
+      "bytes": 26,
+      "seconds": 156.2983
+    },
+    "javascript": {
+      "status": "ok",
+      "sha256": "3e6c9ef9d26cfe312a4cd8e1b81b3f671b88fbce84de543e8c23c206a942504d",
+      "bytes": 26,
+      "seconds": 3.7475
+    },
+    "javascript_opt": {
+      "status": "ok",
+      "sha256": "3e6c9ef9d26cfe312a4cd8e1b81b3f671b88fbce84de543e8c23c206a942504d",
+      "bytes": 26,
+      "seconds": 3.6201
     }
   },
   "pidigits": {
@@ -628,103 +664,109 @@
       "status": "ok",
       "sha256": "bdfa7b6c756d96492f472f97aee9cc139bee954d271eacedfd7ace5d2875f06c",
       "bytes": 16893,
-      "seconds": 0.4151
+      "seconds": 0.4253
     },
     "c_opt": {
       "status": "ok",
       "sha256": "bdfa7b6c756d96492f472f97aee9cc139bee954d271eacedfd7ace5d2875f06c",
       "bytes": 16893,
-      "seconds": 0.4209
+      "seconds": 0.4247
     },
     "cpp": {
       "status": "ok",
       "sha256": "bdfa7b6c756d96492f472f97aee9cc139bee954d271eacedfd7ace5d2875f06c",
       "bytes": 16893,
-      "seconds": 0.4433
+      "seconds": 0.4567
     },
     "cpp_opt": {
       "status": "ok",
       "sha256": "bdfa7b6c756d96492f472f97aee9cc139bee954d271eacedfd7ace5d2875f06c",
       "bytes": 16893,
-      "seconds": 0.4074
+      "seconds": 0.4106
     },
     "rust": {
       "status": "ok",
       "sha256": "bdfa7b6c756d96492f472f97aee9cc139bee954d271eacedfd7ace5d2875f06c",
       "bytes": 16893,
-      "seconds": 0.4102
+      "seconds": 0.4047
     },
     "rust_opt": {
       "status": "ok",
       "sha256": "bdfa7b6c756d96492f472f97aee9cc139bee954d271eacedfd7ace5d2875f06c",
       "bytes": 16893,
-      "seconds": 0.3951
+      "seconds": 0.4031
     },
     "go": {
       "status": "ok",
       "sha256": "bdfa7b6c756d96492f472f97aee9cc139bee954d271eacedfd7ace5d2875f06c",
       "bytes": 16893,
-      "seconds": 0.4882
+      "seconds": 0.4679
     },
     "go_opt": {
       "status": "ok",
       "sha256": "bdfa7b6c756d96492f472f97aee9cc139bee954d271eacedfd7ace5d2875f06c",
       "bytes": 16893,
-      "seconds": 0.4913
+      "seconds": 0.471
+    },
+    "blood_opt": {
+      "status": "ok",
+      "sha256": "bdfa7b6c756d96492f472f97aee9cc139bee954d271eacedfd7ace5d2875f06c",
+      "bytes": 16893,
+      "seconds": 0.4096
     },
     "blood": {
       "status": "ok",
       "sha256": "bdfa7b6c756d96492f472f97aee9cc139bee954d271eacedfd7ace5d2875f06c",
       "bytes": 16893,
-      "seconds": 0.4137
-    },
-    "csharp": {
-      "status": "ok",
-      "sha256": "bdfa7b6c756d96492f472f97aee9cc139bee954d271eacedfd7ace5d2875f06c",
-      "bytes": 16893,
-      "seconds": 0.4586
-    },
-    "csharp_opt": {
-      "status": "ok",
-      "sha256": "bdfa7b6c756d96492f472f97aee9cc139bee954d271eacedfd7ace5d2875f06c",
-      "bytes": 16893,
-      "seconds": 0.4611
-    },
-    "python_jit": {
-      "status": "ok",
-      "sha256": "bdfa7b6c756d96492f472f97aee9cc139bee954d271eacedfd7ace5d2875f06c",
-      "bytes": 16893,
-      "seconds": 0.6654
-    },
-    "python_opt": {
-      "status": "ok",
-      "sha256": "bdfa7b6c756d96492f472f97aee9cc139bee954d271eacedfd7ace5d2875f06c",
-      "bytes": 16893,
-      "seconds": 0.6503
-    },
-    "javascript": {
-      "status": "ok",
-      "sha256": "bdfa7b6c756d96492f472f97aee9cc139bee954d271eacedfd7ace5d2875f06c",
-      "bytes": 16893,
-      "seconds": 0.6566
-    },
-    "javascript_opt": {
-      "status": "ok",
-      "sha256": "bdfa7b6c756d96492f472f97aee9cc139bee954d271eacedfd7ace5d2875f06c",
-      "bytes": 16893,
-      "seconds": 0.6361
+      "seconds": 0.8204
     },
     "goose": {
       "status": "ok",
       "sha256": "bdfa7b6c756d96492f472f97aee9cc139bee954d271eacedfd7ace5d2875f06c",
       "bytes": 16893,
-      "seconds": 6.7275
+      "seconds": 6.8661
     },
     "goose_opt": {
       "status": "ok",
       "sha256": "bdfa7b6c756d96492f472f97aee9cc139bee954d271eacedfd7ace5d2875f06c",
       "bytes": 16893,
-      "seconds": 0.4882
+      "seconds": 0.4733
+    },
+    "csharp": {
+      "status": "ok",
+      "sha256": "bdfa7b6c756d96492f472f97aee9cc139bee954d271eacedfd7ace5d2875f06c",
+      "bytes": 16893,
+      "seconds": 0.4441
+    },
+    "csharp_opt": {
+      "status": "ok",
+      "sha256": "bdfa7b6c756d96492f472f97aee9cc139bee954d271eacedfd7ace5d2875f06c",
+      "bytes": 16893,
+      "seconds": 0.4384
+    },
+    "python_jit": {
+      "status": "ok",
+      "sha256": "bdfa7b6c756d96492f472f97aee9cc139bee954d271eacedfd7ace5d2875f06c",
+      "bytes": 16893,
+      "seconds": 0.6604
+    },
+    "python_opt": {
+      "status": "ok",
+      "sha256": "bdfa7b6c756d96492f472f97aee9cc139bee954d271eacedfd7ace5d2875f06c",
+      "bytes": 16893,
+      "seconds": 0.6636
+    },
+    "javascript": {
+      "status": "ok",
+      "sha256": "bdfa7b6c756d96492f472f97aee9cc139bee954d271eacedfd7ace5d2875f06c",
+      "bytes": 16893,
+      "seconds": 0.6325
+    },
+    "javascript_opt": {
+      "status": "ok",
+      "sha256": "bdfa7b6c756d96492f472f97aee9cc139bee954d271eacedfd7ace5d2875f06c",
+      "bytes": 16893,
+      "seconds": 0.6473
     }
   },
   "regexredux": {
@@ -732,103 +774,109 @@
       "status": "ok",
       "sha256": "a37e6da1d43b332d5c0f4fc25b76090e9095d4c97c25f1a7186385e87706e4af",
       "bytes": 298,
-      "seconds": 0.5069
+      "seconds": 0.5011
     },
     "c_opt": {
       "status": "ok",
       "sha256": "a37e6da1d43b332d5c0f4fc25b76090e9095d4c97c25f1a7186385e87706e4af",
       "bytes": 298,
-      "seconds": 0.4973
+      "seconds": 0.4955
     },
     "cpp": {
       "status": "ok",
       "sha256": "a37e6da1d43b332d5c0f4fc25b76090e9095d4c97c25f1a7186385e87706e4af",
       "bytes": 298,
-      "seconds": 0.5743
+      "seconds": 0.5785
     },
     "cpp_opt": {
       "status": "ok",
       "sha256": "a37e6da1d43b332d5c0f4fc25b76090e9095d4c97c25f1a7186385e87706e4af",
       "bytes": 298,
-      "seconds": 0.4882
+      "seconds": 0.5148
     },
     "rust": {
       "status": "ok",
       "sha256": "a37e6da1d43b332d5c0f4fc25b76090e9095d4c97c25f1a7186385e87706e4af",
       "bytes": 298,
-      "seconds": 0.4902
+      "seconds": 0.5092
     },
     "rust_opt": {
       "status": "ok",
       "sha256": "a37e6da1d43b332d5c0f4fc25b76090e9095d4c97c25f1a7186385e87706e4af",
       "bytes": 298,
-      "seconds": 0.4685
+      "seconds": 0.4726
     },
     "go": {
       "status": "ok",
       "sha256": "a37e6da1d43b332d5c0f4fc25b76090e9095d4c97c25f1a7186385e87706e4af",
       "bytes": 298,
-      "seconds": 1.4265
+      "seconds": 1.4345
     },
     "go_opt": {
       "status": "ok",
       "sha256": "a37e6da1d43b332d5c0f4fc25b76090e9095d4c97c25f1a7186385e87706e4af",
       "bytes": 298,
-      "seconds": 0.5384
+      "seconds": 0.533
+    },
+    "blood_opt": {
+      "status": "ok",
+      "sha256": "a37e6da1d43b332d5c0f4fc25b76090e9095d4c97c25f1a7186385e87706e4af",
+      "bytes": 298,
+      "seconds": 0.5277
     },
     "blood": {
       "status": "ok",
       "sha256": "a37e6da1d43b332d5c0f4fc25b76090e9095d4c97c25f1a7186385e87706e4af",
       "bytes": 298,
-      "seconds": 0.595
-    },
-    "csharp": {
-      "status": "ok",
-      "sha256": "a37e6da1d43b332d5c0f4fc25b76090e9095d4c97c25f1a7186385e87706e4af",
-      "bytes": 298,
-      "seconds": 0.7059
-    },
-    "csharp_opt": {
-      "status": "ok",
-      "sha256": "a37e6da1d43b332d5c0f4fc25b76090e9095d4c97c25f1a7186385e87706e4af",
-      "bytes": 298,
-      "seconds": 0.5804
-    },
-    "python_jit": {
-      "status": "ok",
-      "sha256": "a37e6da1d43b332d5c0f4fc25b76090e9095d4c97c25f1a7186385e87706e4af",
-      "bytes": 298,
-      "seconds": 0.7774
-    },
-    "python_opt": {
-      "status": "ok",
-      "sha256": "a37e6da1d43b332d5c0f4fc25b76090e9095d4c97c25f1a7186385e87706e4af",
-      "bytes": 298,
-      "seconds": 0.7773
-    },
-    "javascript": {
-      "status": "ok",
-      "sha256": "a37e6da1d43b332d5c0f4fc25b76090e9095d4c97c25f1a7186385e87706e4af",
-      "bytes": 298,
-      "seconds": 1.8935
-    },
-    "javascript_opt": {
-      "status": "ok",
-      "sha256": "a37e6da1d43b332d5c0f4fc25b76090e9095d4c97c25f1a7186385e87706e4af",
-      "bytes": 298,
-      "seconds": 0.5843
+      "seconds": 0.6329
     },
     "goose": {
       "status": "ok",
       "sha256": "a37e6da1d43b332d5c0f4fc25b76090e9095d4c97c25f1a7186385e87706e4af",
       "bytes": 298,
-      "seconds": 1.4381
+      "seconds": 1.4675
     },
     "goose_opt": {
       "status": "ok",
       "sha256": "a37e6da1d43b332d5c0f4fc25b76090e9095d4c97c25f1a7186385e87706e4af",
       "bytes": 298,
-      "seconds": 0.3644
+      "seconds": 0.3459
+    },
+    "csharp": {
+      "status": "ok",
+      "sha256": "a37e6da1d43b332d5c0f4fc25b76090e9095d4c97c25f1a7186385e87706e4af",
+      "bytes": 298,
+      "seconds": 0.6995
+    },
+    "csharp_opt": {
+      "status": "ok",
+      "sha256": "a37e6da1d43b332d5c0f4fc25b76090e9095d4c97c25f1a7186385e87706e4af",
+      "bytes": 298,
+      "seconds": 0.5715
+    },
+    "python_jit": {
+      "status": "ok",
+      "sha256": "a37e6da1d43b332d5c0f4fc25b76090e9095d4c97c25f1a7186385e87706e4af",
+      "bytes": 298,
+      "seconds": 0.7718
+    },
+    "python_opt": {
+      "status": "ok",
+      "sha256": "a37e6da1d43b332d5c0f4fc25b76090e9095d4c97c25f1a7186385e87706e4af",
+      "bytes": 298,
+      "seconds": 0.7909
+    },
+    "javascript": {
+      "status": "ok",
+      "sha256": "a37e6da1d43b332d5c0f4fc25b76090e9095d4c97c25f1a7186385e87706e4af",
+      "bytes": 298,
+      "seconds": 1.9146
+    },
+    "javascript_opt": {
+      "status": "ok",
+      "sha256": "a37e6da1d43b332d5c0f4fc25b76090e9095d4c97c25f1a7186385e87706e4af",
+      "bytes": 298,
+      "seconds": 0.5755
     }
   },
   "revcomp": {
@@ -836,103 +884,109 @@
       "status": "ok",
       "sha256": "927140f479a933bdd77038894bf987ab2ec4bc707b9bda2d737bae09a714a5b6",
       "bytes": 101666745,
-      "seconds": 0.0665
+      "seconds": 0.0551
     },
     "c_opt": {
       "status": "ok",
       "sha256": "927140f479a933bdd77038894bf987ab2ec4bc707b9bda2d737bae09a714a5b6",
       "bytes": 101666745,
-      "seconds": 0.0633
+      "seconds": 0.0526
     },
     "cpp": {
       "status": "ok",
       "sha256": "927140f479a933bdd77038894bf987ab2ec4bc707b9bda2d737bae09a714a5b6",
       "bytes": 101666745,
-      "seconds": 0.0717
+      "seconds": 0.0736
     },
     "cpp_opt": {
       "status": "ok",
       "sha256": "927140f479a933bdd77038894bf987ab2ec4bc707b9bda2d737bae09a714a5b6",
       "bytes": 101666745,
-      "seconds": 0.0554
+      "seconds": 0.0529
     },
     "rust": {
       "status": "ok",
       "sha256": "927140f479a933bdd77038894bf987ab2ec4bc707b9bda2d737bae09a714a5b6",
       "bytes": 101666745,
-      "seconds": 0.0646
+      "seconds": 0.062
     },
     "rust_opt": {
       "status": "ok",
       "sha256": "927140f479a933bdd77038894bf987ab2ec4bc707b9bda2d737bae09a714a5b6",
       "bytes": 101666745,
-      "seconds": 0.0502
+      "seconds": 0.057
     },
     "go": {
       "status": "ok",
       "sha256": "927140f479a933bdd77038894bf987ab2ec4bc707b9bda2d737bae09a714a5b6",
       "bytes": 101666745,
-      "seconds": 0.0791
+      "seconds": 0.0843
     },
     "go_opt": {
       "status": "ok",
       "sha256": "927140f479a933bdd77038894bf987ab2ec4bc707b9bda2d737bae09a714a5b6",
       "bytes": 101666745,
-      "seconds": 0.0561
+      "seconds": 0.0574
+    },
+    "blood_opt": {
+      "status": "ok",
+      "sha256": "927140f479a933bdd77038894bf987ab2ec4bc707b9bda2d737bae09a714a5b6",
+      "bytes": 101666745,
+      "seconds": 0.055
     },
     "blood": {
       "status": "ok",
       "sha256": "927140f479a933bdd77038894bf987ab2ec4bc707b9bda2d737bae09a714a5b6",
       "bytes": 101666745,
-      "seconds": 0.0724
-    },
-    "csharp": {
-      "status": "ok",
-      "sha256": "927140f479a933bdd77038894bf987ab2ec4bc707b9bda2d737bae09a714a5b6",
-      "bytes": 101666745,
-      "seconds": 0.1313
-    },
-    "csharp_opt": {
-      "status": "ok",
-      "sha256": "927140f479a933bdd77038894bf987ab2ec4bc707b9bda2d737bae09a714a5b6",
-      "bytes": 101666745,
-      "seconds": 0.0892
-    },
-    "python_jit": {
-      "status": "ok",
-      "sha256": "927140f479a933bdd77038894bf987ab2ec4bc707b9bda2d737bae09a714a5b6",
-      "bytes": 101666745,
-      "seconds": 0.3508
-    },
-    "python_opt": {
-      "status": "ok",
-      "sha256": "927140f479a933bdd77038894bf987ab2ec4bc707b9bda2d737bae09a714a5b6",
-      "bytes": 101666745,
-      "seconds": 0.3094
-    },
-    "javascript": {
-      "status": "ok",
-      "sha256": "927140f479a933bdd77038894bf987ab2ec4bc707b9bda2d737bae09a714a5b6",
-      "bytes": 101666745,
-      "seconds": 1.0662
-    },
-    "javascript_opt": {
-      "status": "ok",
-      "sha256": "927140f479a933bdd77038894bf987ab2ec4bc707b9bda2d737bae09a714a5b6",
-      "bytes": 101666745,
-      "seconds": 0.3512
+      "seconds": 0.1865
     },
     "goose": {
       "status": "ok",
       "sha256": "927140f479a933bdd77038894bf987ab2ec4bc707b9bda2d737bae09a714a5b6",
       "bytes": 101666745,
-      "seconds": 0.2596
+      "seconds": 0.2696
     },
     "goose_opt": {
       "status": "ok",
       "sha256": "927140f479a933bdd77038894bf987ab2ec4bc707b9bda2d737bae09a714a5b6",
       "bytes": 101666745,
-      "seconds": 0.1698
+      "seconds": 0.167
+    },
+    "csharp": {
+      "status": "ok",
+      "sha256": "927140f479a933bdd77038894bf987ab2ec4bc707b9bda2d737bae09a714a5b6",
+      "bytes": 101666745,
+      "seconds": 0.1074
+    },
+    "csharp_opt": {
+      "status": "ok",
+      "sha256": "927140f479a933bdd77038894bf987ab2ec4bc707b9bda2d737bae09a714a5b6",
+      "bytes": 101666745,
+      "seconds": 0.0555
+    },
+    "python_jit": {
+      "status": "ok",
+      "sha256": "927140f479a933bdd77038894bf987ab2ec4bc707b9bda2d737bae09a714a5b6",
+      "bytes": 101666745,
+      "seconds": 0.337
+    },
+    "python_opt": {
+      "status": "ok",
+      "sha256": "927140f479a933bdd77038894bf987ab2ec4bc707b9bda2d737bae09a714a5b6",
+      "bytes": 101666745,
+      "seconds": 0.3207
+    },
+    "javascript": {
+      "status": "ok",
+      "sha256": "927140f479a933bdd77038894bf987ab2ec4bc707b9bda2d737bae09a714a5b6",
+      "bytes": 101666745,
+      "seconds": 1.0998
+    },
+    "javascript_opt": {
+      "status": "ok",
+      "sha256": "927140f479a933bdd77038894bf987ab2ec4bc707b9bda2d737bae09a714a5b6",
+      "bytes": 101666745,
+      "seconds": 0.3584
     }
   },
   "spectralnorm": {
@@ -940,103 +994,109 @@
       "status": "ok",
       "sha256": "f9d5b5e3eb7657cf1bbba4cc856651864df9cd9fd9a6be9b9bc5fcbb67150deb",
       "bytes": 12,
-      "seconds": 0.1449
+      "seconds": 0.1849
     },
     "c_opt": {
       "status": "ok",
       "sha256": "f9d5b5e3eb7657cf1bbba4cc856651864df9cd9fd9a6be9b9bc5fcbb67150deb",
       "bytes": 12,
-      "seconds": 0.0667
+      "seconds": 0.09
     },
     "cpp": {
       "status": "ok",
       "sha256": "f9d5b5e3eb7657cf1bbba4cc856651864df9cd9fd9a6be9b9bc5fcbb67150deb",
       "bytes": 12,
-      "seconds": 0.1374
+      "seconds": 0.1549
     },
     "cpp_opt": {
       "status": "ok",
       "sha256": "f9d5b5e3eb7657cf1bbba4cc856651864df9cd9fd9a6be9b9bc5fcbb67150deb",
       "bytes": 12,
-      "seconds": 0.0901
+      "seconds": 0.0917
     },
     "rust": {
       "status": "ok",
       "sha256": "f9d5b5e3eb7657cf1bbba4cc856651864df9cd9fd9a6be9b9bc5fcbb67150deb",
       "bytes": 12,
-      "seconds": 0.1471
+      "seconds": 0.1389
     },
     "rust_opt": {
       "status": "ok",
       "sha256": "f9d5b5e3eb7657cf1bbba4cc856651864df9cd9fd9a6be9b9bc5fcbb67150deb",
       "bytes": 12,
-      "seconds": 0.0614
+      "seconds": 0.9452
     },
     "go": {
       "status": "ok",
       "sha256": "f9d5b5e3eb7657cf1bbba4cc856651864df9cd9fd9a6be9b9bc5fcbb67150deb",
       "bytes": 12,
-      "seconds": 0.3988
+      "seconds": 0.3709
     },
     "go_opt": {
       "status": "ok",
       "sha256": "f9d5b5e3eb7657cf1bbba4cc856651864df9cd9fd9a6be9b9bc5fcbb67150deb",
       "bytes": 12,
-      "seconds": 0.11
+      "seconds": 0.0634
+    },
+    "blood_opt": {
+      "status": "ok",
+      "sha256": "f9d5b5e3eb7657cf1bbba4cc856651864df9cd9fd9a6be9b9bc5fcbb67150deb",
+      "bytes": 12,
+      "seconds": 0.0628
     },
     "blood": {
       "status": "ok",
       "sha256": "f9d5b5e3eb7657cf1bbba4cc856651864df9cd9fd9a6be9b9bc5fcbb67150deb",
       "bytes": 12,
-      "seconds": 0.0921
-    },
-    "csharp": {
-      "status": "ok",
-      "sha256": "f9d5b5e3eb7657cf1bbba4cc856651864df9cd9fd9a6be9b9bc5fcbb67150deb",
-      "bytes": 12,
-      "seconds": 0.2185
-    },
-    "csharp_opt": {
-      "status": "ok",
-      "sha256": "f9d5b5e3eb7657cf1bbba4cc856651864df9cd9fd9a6be9b9bc5fcbb67150deb",
-      "bytes": 12,
-      "seconds": 0.0629
-    },
-    "javascript": {
-      "status": "ok",
-      "sha256": "f9d5b5e3eb7657cf1bbba4cc856651864df9cd9fd9a6be9b9bc5fcbb67150deb",
-      "bytes": 12,
-      "seconds": 0.3715
-    },
-    "javascript_opt": {
-      "status": "ok",
-      "sha256": "f9d5b5e3eb7657cf1bbba4cc856651864df9cd9fd9a6be9b9bc5fcbb67150deb",
-      "bytes": 12,
-      "seconds": 0.3367
-    },
-    "python_jit": {
-      "status": "ok",
-      "sha256": "f9d5b5e3eb7657cf1bbba4cc856651864df9cd9fd9a6be9b9bc5fcbb67150deb",
-      "bytes": 12,
-      "seconds": 38.0792
-    },
-    "python_opt": {
-      "status": "ok",
-      "sha256": "f9d5b5e3eb7657cf1bbba4cc856651864df9cd9fd9a6be9b9bc5fcbb67150deb",
-      "bytes": 12,
-      "seconds": 11.4475
+      "seconds": 0.2181
     },
     "goose": {
       "status": "ok",
       "sha256": "f9d5b5e3eb7657cf1bbba4cc856651864df9cd9fd9a6be9b9bc5fcbb67150deb",
       "bytes": 12,
-      "seconds": 1.3258
+      "seconds": 1.3675
     },
     "goose_opt": {
       "status": "ok",
       "sha256": "f9d5b5e3eb7657cf1bbba4cc856651864df9cd9fd9a6be9b9bc5fcbb67150deb",
       "bytes": 12,
-      "seconds": 0.282
+      "seconds": 0.2894
+    },
+    "csharp": {
+      "status": "ok",
+      "sha256": "f9d5b5e3eb7657cf1bbba4cc856651864df9cd9fd9a6be9b9bc5fcbb67150deb",
+      "bytes": 12,
+      "seconds": 0.1991
+    },
+    "csharp_opt": {
+      "status": "ok",
+      "sha256": "f9d5b5e3eb7657cf1bbba4cc856651864df9cd9fd9a6be9b9bc5fcbb67150deb",
+      "bytes": 12,
+      "seconds": 0.0681
+    },
+    "python_jit": {
+      "status": "ok",
+      "sha256": "f9d5b5e3eb7657cf1bbba4cc856651864df9cd9fd9a6be9b9bc5fcbb67150deb",
+      "bytes": 12,
+      "seconds": 43.3953
+    },
+    "python_opt": {
+      "status": "ok",
+      "sha256": "f9d5b5e3eb7657cf1bbba4cc856651864df9cd9fd9a6be9b9bc5fcbb67150deb",
+      "bytes": 12,
+      "seconds": 11.5634
+    },
+    "javascript": {
+      "status": "ok",
+      "sha256": "f9d5b5e3eb7657cf1bbba4cc856651864df9cd9fd9a6be9b9bc5fcbb67150deb",
+      "bytes": 12,
+      "seconds": 0.3771
+    },
+    "javascript_opt": {
+      "status": "ok",
+      "sha256": "f9d5b5e3eb7657cf1bbba4cc856651864df9cd9fd9a6be9b9bc5fcbb67150deb",
+      "bytes": 12,
+      "seconds": 0.341
     }
   }
 }

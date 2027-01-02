@@ -234,7 +234,30 @@ def collect_environment():
     }
 
 
-def run_suite(VERSIONS, BENCHMARKS, argv, default_out="bench_results_final.json"):
+def _subset_results(results, variant):
+    sub = {}
+    variant_maps = ("timings", "rss_kb", "cpu_user_s", "cpu_sys_s", "run_temp_c",
+                    "run_loadavg1", "status", "fingerprints", "output_sha256",
+                    "output_verified", "code_lines")
+    for k, v in results.items():
+        if k == "versions":
+            sub[k] = [variant]
+        elif k in variant_maps:
+            sub[k] = {variant: v[variant]} if isinstance(v, dict) and variant in v else {}
+        elif k in ("means", "stats") and isinstance(v, dict):
+            inner = {}
+            for kk, vv in v.items():
+                if isinstance(vv, dict) and variant in vv:
+                    inner[kk] = {variant: vv[variant]}
+                else:
+                    inner[kk] = vv
+            sub[k] = inner
+        else:
+            sub[k] = v
+    return sub
+
+
+def run_suite(VERSIONS, BENCHMARKS, argv, default_out="bench_results_python_js_opt.json", variant_outputs=None):
     args_cli = list(argv)
     FORCE = "--force" in args_cli
     WARMUP = "--no-warmup" not in args_cli
@@ -365,6 +388,15 @@ def run_suite(VERSIONS, BENCHMARKS, argv, default_out="bench_results_final.json"
         results["means"] = means
         results["stats"] = stats
         out_json.write_text(json.dumps(results, indent=2))
+        if variant_outputs:
+            for variant, rel in variant_outputs.items():
+                if variant not in ACTIVE_VERSIONS:
+                    continue
+                sub_path = Path(rel)
+                if not sub_path.is_absolute():
+                    sub_path = ROOT / sub_path
+                sub_path.parent.mkdir(parents=True, exist_ok=True)
+                sub_path.write_text(json.dumps(_subset_results(results, variant), indent=2))
 
 
     save()

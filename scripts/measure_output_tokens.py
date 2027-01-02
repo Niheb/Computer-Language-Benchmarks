@@ -26,7 +26,7 @@ TOKENIZER = "o200k_base"
 
 def main():
     enc = tiktoken.get_encoding(TOKENIZER)
-    variants = code_lines.VARIANTS + ["blood_orig"]
+    variants = code_lines.VARIANTS
     data = {}
     for v in variants:
         per = {}

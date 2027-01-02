@@ -19,14 +19,14 @@ ROOT = Path(__file__).resolve().parents[1]
 BENCH = ["binarytrees", "fannkuchredux", "fasta", "knucleotide", "mandelbrot",
          "nbody", "pidigits", "regexredux", "revcomp", "spectralnorm"]
 VERSIONS = ["c", "c_opt", "cpp", "cpp_opt", "rust", "rust_opt",
-            "blood_orig", "blood", "goose", "goose_opt", "go", "go_opt",
+            "blood", "blood_opt", "goose", "goose_opt", "go", "go_opt",
             "csharp", "csharp_opt", "python_jit", "python_opt",
             "javascript", "javascript_opt"]
 LANG_PAIRS = [
     ("Rust", "rust", "rust_opt"),
     ("C++", "cpp", "cpp_opt"),
     ("C", "c", "c_opt"),
-    ("Blood", "blood_orig", "blood"),
+    ("Blood", "blood", "blood_opt"),
     ("C#", "csharp", "csharp_opt"),
     ("Go", "go", "go_opt"),
     ("Goose", "goose", "goose_opt"),
@@ -37,15 +37,15 @@ LANG_PAIRS = [
 
 def load_data():
     main = json.loads((ROOT / "data" / "bench_results_python_js_opt.json").read_text())
-    orig = json.loads((ROOT / "data" / "blood_orig_0030_results.json").read_text())
+    orig = json.loads((ROOT / "data" / "blood_0030_results.json").read_text())
     for key in ("timings", "rss_kb", "cpu_user_s", "cpu_sys_s"):
-        main[key]["blood_orig"] = orig[key]["blood_orig"]
+        main[key]["blood"] = orig[key]["blood"]
     for key in ("timings", "rss_mib"):
-        main["means"][key]["blood_orig"] = orig["means"][key]["blood_orig"]
+        main["means"][key]["blood"] = orig["means"][key]["blood"]
     main.setdefault("stats", {})
     for key in ("timings", "rss_mib"):
-        main["stats"].setdefault(key, {})["blood_orig"] = orig["stats"][key]["blood_orig"]
-    main.setdefault("code_lines", {})["blood_orig"] = orig["code_lines"]["blood_orig"]
+        main["stats"].setdefault(key, {})["blood"] = orig["stats"][key]["blood"]
+    main.setdefault("code_lines", {})["blood"] = orig["code_lines"]["blood"]
     return main
 
 
@@ -147,7 +147,7 @@ def main():
         })
 
     out = {
-        "note": "Berechnet aus bench_results_python_js_opt.json und blood_orig_0030_results.json.",
+        "note": "Berechnet aus bench_results_python_js_opt.json und blood_0030_results.json.",
         "benchmarks": BENCH,
         "parallelism": parall,
         "stability": stability,

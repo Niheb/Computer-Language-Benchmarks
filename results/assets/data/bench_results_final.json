@@ -5,7 +5,7 @@
     "c_opt",
     "rust",
     "rust_opt",
-    "blood"
+    "blood_opt"
   ],
   "timings": {
     "c": {
@@ -296,7 +296,7 @@
         0.061336305
       ]
     },
-    "blood": {
+    "blood_opt": {
       "binarytrees": [
         0.138222618,
         0.140858167,
@@ -658,7 +658,7 @@
         2728
       ]
     },
-    "blood": {
+    "blood_opt": {
       "binarytrees": [
         139308,
         125204,
@@ -847,7 +847,7 @@
         "revcomp": 0.026972557200000004,
         "spectralnorm": 0.060657220199999994
       },
-      "blood": {
+      "blood_opt": {
         "binarytrees": 0.1408438488,
         "fannkuchredux": 0.8338900618,
         "fasta": 0.21212263779999999,
@@ -909,7 +909,7 @@
         "revcomp": 51.54375,
         "spectralnorm": 2.66640625
       },
-      "blood": {
+      "blood_opt": {
         "binarytrees": 120.4953125,
         "fannkuchredux": 2.8921875,
         "fasta": 3.43984375,
@@ -972,7 +972,7 @@
       "revcomp": 305,
       "spectralnorm": 63
     },
-    "blood": {
+    "blood_opt": {
       "binarytrees": 188,
       "fannkuchredux": 132,
       "fasta": 231,
